@@ -14,5 +14,16 @@ public class Attraction
         }
     }
 
-    public int Capacity { get; set; }
+    private int _capacity;
+    public int Capacity
+    {
+        get => _capacity;
+        set
+        {
+            if (value <= 0)
+                throw new ArgumentOutOfRangeException(nameof(Capacity), "Capacity must be greater than zero.");
+            _capacity = value;
+        }
+    }
+
 }
