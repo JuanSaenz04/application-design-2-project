@@ -25,5 +25,15 @@ public class Attraction
         }
     }
 
-    public int MinimumAge { get; set; }
+    private int _minimumAge;
+    public int MinimumAge
+    {
+        get => _minimumAge;
+        set
+        {
+            if (value < 0)
+                throw new ArgumentOutOfRangeException(nameof(MinimumAge), "Minimum Age cannot be negative.");
+            _minimumAge = value;
+        }
+    }
 }
