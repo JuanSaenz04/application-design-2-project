@@ -14,4 +14,5 @@ public class Attraction
         }
     }
 
+    public int Capacity { get; set; }
 }
