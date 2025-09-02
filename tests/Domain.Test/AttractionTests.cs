@@ -65,4 +65,10 @@ public class AttractionTests
     {
         _attraction.Capacity = -1;
     }
+    
+    [TestMethod]
+    public void MinimumAge_Default_ShouldBeZero()
+    {
+        Assert.AreEqual(0, _attraction.MinimumAge);
+    }
 }
