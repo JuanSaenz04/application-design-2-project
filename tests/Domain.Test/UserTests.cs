@@ -1,11 +1,12 @@
 namespace Domain.Test;
 
 using Domain;
+using Domain.Test.Doubles;
 
 [TestClass]
 public class UserTests
 {
-    private User _user = new();
+    private TestUser _user = new();
 
 
     [TestInitialize]

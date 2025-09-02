@@ -1,6 +1,6 @@
 namespace Domain;
 
-public class User
+public abstract class User
 {
     
 }
