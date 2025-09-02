@@ -32,4 +32,11 @@ public class AttractionTests
         Assert.AreEqual(name, _attraction.Name);
     }
     
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void Name_AssignedNull_ShouldThrowArgumentException()
+    {
+        _attraction.Name = null!;
+    }
+    
 }
