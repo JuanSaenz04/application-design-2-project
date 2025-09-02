@@ -784,4 +784,6 @@ coverage*[.json, .xml, .info]
 
 # Ionide (cross platform F# VS Code tools) working folder
 
+GEMINI.md
+
 # End of https://www.toptal.com/developers/gitignore/api/csharp,dotnetcore,aspnetcore,rider,visualstudiocode,vs
