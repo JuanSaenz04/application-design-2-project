@@ -16,4 +16,11 @@ public class AttractionTests
     {
         Assert.IsInstanceOfType<Attraction>(_attraction);
     }
+    
+    [TestMethod]
+    public void Name_Default_ReturnsEmptyString()
+    {
+        Assert.AreEqual(string.Empty, _attraction.Name);
+    }
+    
 }
