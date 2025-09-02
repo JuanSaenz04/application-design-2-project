@@ -25,4 +25,5 @@ public class Attraction
         }
     }
 
+    public int MinimumAge { get; set; }
 }
