@@ -58,4 +58,11 @@ public class AttractionTests
         _attraction.Capacity = 20;
         Assert.AreEqual(20, _attraction.Capacity);
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentOutOfRangeException))]
+    public void Capacity_AssignedNegative_ShouldThrowArgumentOutOfRangeException()
+    {
+        _attraction.Capacity = -1;
+    }
 }
