@@ -1,5 +1,7 @@
 namespace Domain.Test;
 
+using Domain;
+
 [TestClass]
 public class UserTests
 {
