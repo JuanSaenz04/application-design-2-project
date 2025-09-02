@@ -2,5 +2,16 @@
 
 public class Attraction
 {
-    public string Name { get; set; } = string.Empty;
+    private string _name = string.Empty;
+    public string Name
+    {
+        get => _name;
+        set
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                throw new ArgumentException("Name is required.");
+            _name = value;
+        }
+    }
+
 }
