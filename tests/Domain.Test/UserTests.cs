@@ -5,11 +5,18 @@ using Domain;
 [TestClass]
 public class UserTests
 {
+    private User _user = new();
+
+
+    [TestInitialize]
+    public void Setup()
+    {
+        _user = new();
+    }
+
     [TestMethod]
     public void Constructor_ShouldCreateInstance()
     {
-        var user = new User();
-
-        Assert.IsInstanceOfType<User>(user);
+        Assert.IsInstanceOfType<User>(_user);
     }
 }
