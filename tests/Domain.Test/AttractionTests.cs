@@ -22,5 +22,13 @@ public class AttractionTests
     {
         Assert.AreEqual(string.Empty, _attraction.Name);
     }
+
+    [TestMethod]
+    public void Name_SetValue_ReturnsSetValue()
+    {
+        _attraction.Name = "Climbing Wall";
+        
+        Assert.AreEqual("Climbing Wall", _attraction.Name);
+    }
     
 }
