@@ -4,6 +4,7 @@ public class Attraction
 {
     private string _name = string.Empty;
     private int _capacity;
+    private int _minimumAge;
     public string Name
     {
         get => _name;
@@ -24,8 +25,7 @@ public class Attraction
             _capacity = value;
         }
     }
-
-    private int _minimumAge;
+    
     public int MinimumAge
     {
         get => _minimumAge;
