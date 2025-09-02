@@ -51,4 +51,11 @@ public class AttractionTests
     {
         Assert.AreEqual(0, _attraction.Capacity);
     }
+    
+    [TestMethod]
+    public void Capacity_AssignedPositiveValue_ReturnsSameValue()
+    {
+        _attraction.Capacity = 20;
+        Assert.AreEqual(20, _attraction.Capacity);
+    }
 }
