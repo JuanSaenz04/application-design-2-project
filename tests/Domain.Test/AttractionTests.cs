@@ -39,4 +39,11 @@ public class AttractionTests
         _attraction.Name = null!;
     }
     
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void Name_AssignedWhitespace_ShouldThrowArgumentException()
+    {
+        _attraction.Name = "   ";
+    }
+    
 }
