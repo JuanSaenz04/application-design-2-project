@@ -79,4 +79,11 @@ public class AttractionTests
         _attraction.MinimumAge = 18;
         Assert.AreEqual(18, _attraction.MinimumAge);
     }
+    
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentOutOfRangeException))]
+    public void MinAge_AssignedNegativeValue_ThrowsArgumentOutOfRangeException()
+    {
+        _attraction.MinimumAge = -1;
+    }
 }
