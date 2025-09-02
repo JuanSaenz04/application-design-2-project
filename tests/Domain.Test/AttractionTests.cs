@@ -26,9 +26,10 @@ public class AttractionTests
     [TestMethod]
     public void Name_SetValue_ReturnsSetValue()
     {
-        _attraction.Name = "Climbing Wall";
+        const string name = "Climbing Wall";
+        _attraction.Name = name;
         
-        Assert.AreEqual("Climbing Wall", _attraction.Name);
+        Assert.AreEqual(name, _attraction.Name);
     }
     
 }
