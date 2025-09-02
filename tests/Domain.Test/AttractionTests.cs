@@ -71,4 +71,12 @@ public class AttractionTests
     {
         Assert.AreEqual(0, _attraction.MinimumAge);
     }
+    
+    
+    [TestMethod]
+    public void MinAge_AssignedPositiveValue_ReturnsSameValue()
+    {
+        _attraction.MinimumAge = 18;
+        Assert.AreEqual(18, _attraction.MinimumAge);
+    }
 }
