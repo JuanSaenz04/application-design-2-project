@@ -46,4 +46,9 @@ public class AttractionTests
         _attraction.Name = "   ";
     }
     
+    [TestMethod]
+    public void Capacity_Default_ShouldBeZero()
+    {
+        Assert.AreEqual(0, _attraction.Capacity);
+    }
 }
