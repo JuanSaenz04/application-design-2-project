@@ -151,4 +151,12 @@ public class AttractionTests
         _attraction.Capacity = 20;
         Assert.AreEqual(20, _attraction.RemainingCapacity);
     }
+
+    [TestMethod]
+    public void RemainingCapacity_WhenNotEmpty_ShouldEqualCapacityMinusOccupancy()
+    {
+        _attraction.Capacity = 20;
+        _attraction.Occupancy = 10;
+        Assert.AreEqual(10, _attraction.RemainingCapacity);
+    }
 }
