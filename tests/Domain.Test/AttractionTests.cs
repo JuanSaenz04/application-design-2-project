@@ -93,7 +93,6 @@ public class AttractionTests
        Assert.IsNull(_attraction.Description); 
     }
     
-    
     [TestMethod]
     public void Description_AssignedNonNullValue_ReturnsSameValue()
     {
@@ -102,4 +101,11 @@ public class AttractionTests
 
         Assert.AreEqual(description, _attraction.Description);
     }
+    
+    [TestMethod]
+    public void Type_Default_ShouldBeRollerCoaster()
+    {
+        Assert.AreEqual(AttractionType.RollerCoaster, _attraction.Type);
+    }
+    
 }
