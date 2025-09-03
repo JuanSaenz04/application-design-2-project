@@ -30,6 +30,7 @@ public class Attraction
             }
 
             _capacity = value;
+            RemainingCapacity = value;
         }
     }
 
@@ -51,6 +52,7 @@ public class Attraction
 
     public AttractionType Type { get; set; } = AttractionType.RollerCoaster;
     public int Occupancy { get; set; }
+    public int RemainingCapacity { get; private set; }
 
     public Attraction()
     {
@@ -63,5 +65,6 @@ public class Attraction
         MinimumAge = minimumAge;
         Type = type;
         Description = descrpition;
+        RemainingCapacity = Capacity;
     }
 }
