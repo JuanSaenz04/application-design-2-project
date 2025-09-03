@@ -94,4 +94,9 @@ public class Attraction
         Description = description;
         RemainingCapacity = Capacity;
     }
+
+    public bool TryEntry()
+    {
+        return true;
+    }
 }
