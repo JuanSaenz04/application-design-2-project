@@ -213,4 +213,16 @@ public class AttractionTests
 
         Assert.IsFalse(result);
     }
+
+    [TestMethod]
+    public void TryEntry_WithValidRemainingCapacity_DecreasesRemainingCapacity()
+    {
+        _attraction.Capacity = 5;
+        _attraction.Occupancy = 2;
+
+        var oldRemainingCapacity = _attraction.RemainingCapacity;
+        var result = _attraction.TryEntry();
+
+        Assert.IsTrue(_attraction.RemainingCapacity == oldRemainingCapacity - 1);
+    }
 }
