@@ -23,8 +23,8 @@ public class IncidenceTests
     }
     
     [TestMethod]
-    public void Active_Default_IsFalse()
+    public void Active_Default_IsTrue()
     {
-        Assert.AreEqual(false, _incidence.IsActive);
+        Assert.AreEqual(true, _incidence.IsActive);
     }
 }
