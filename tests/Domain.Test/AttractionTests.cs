@@ -129,5 +129,15 @@ public class AttractionTests
         Assert.AreEqual(AttractionType.InteractiveZone, _attraction.Type);
     }
 
-    
+    [TestMethod]
+    public void Constructor_WithValidParameters_ShouldSetAllProperties()
+    {
+        var attraction = new Attraction("RollerCoaster", AttractionType.RollerCoaster, 20, 18, "New attraction");
+        Assert.AreEqual("RollerCoaster", attraction.Name);
+        Assert.AreEqual(AttractionType.RollerCoaster, attraction.Type);
+        Assert.AreEqual(20, attraction.Capacity);
+        Assert.AreEqual(18, attraction.MinimumAge);
+        Assert.AreEqual("New attraction", attraction.Description);
+    }
+
 }
