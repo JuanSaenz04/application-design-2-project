@@ -204,7 +204,6 @@ public class AttractionTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(InvalidOperationException))]
     public void TryEntry_WithNoRemainCapacity_ReturnsFalse()
     {
         _attraction.Capacity = 5;

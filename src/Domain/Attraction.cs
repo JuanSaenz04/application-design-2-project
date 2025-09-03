@@ -97,6 +97,11 @@ public class Attraction
 
     public bool TryEntry()
     {
+        if(Occupancy == Capacity)
+        {
+            return false;
+        }
+
         return true;
     }
 }
