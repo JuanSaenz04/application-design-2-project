@@ -21,4 +21,10 @@ public class IncidenceTests
     {
         Assert.AreEqual(string.Empty, _incidence.Reason);
     }
+    
+    [TestMethod]
+    public void Active_Default_IsFalse()
+    {
+        Assert.AreEqual(false, _incidence.IsActive);
+    }
 }
