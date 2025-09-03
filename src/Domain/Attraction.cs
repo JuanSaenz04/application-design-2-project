@@ -5,6 +5,8 @@ public class Attraction
     private string _name = string.Empty;
     private int _capacity;
     private int _minimumAge;
+    private int _occupancy;
+
     public string Name
     {
         get => _name;
@@ -30,7 +32,7 @@ public class Attraction
             }
 
             _capacity = value;
-            RemainingCapacity = value;
+            RemainingCapacity = Math.Max(0, Capacity - Occupancy);
         }
     }
 
@@ -51,7 +53,17 @@ public class Attraction
     public string? Description { get; set; }
 
     public AttractionType Type { get; set; } = AttractionType.RollerCoaster;
-    public int Occupancy { get; set; }
+
+    public int Occupancy
+    {
+        get => _occupancy;
+        set
+        {
+            _occupancy = value;
+            RemainingCapacity = Math.Max(0, Capacity - Occupancy);
+        }
+    }
+
     public int RemainingCapacity { get; private set; }
 
     public Attraction()
