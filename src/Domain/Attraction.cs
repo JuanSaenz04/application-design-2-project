@@ -102,6 +102,7 @@ public class Attraction
             return false;
         }
 
+        Occupancy++;
         return true;
     }
 }
