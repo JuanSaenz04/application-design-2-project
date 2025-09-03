@@ -64,6 +64,11 @@ public class Attraction
                 throw new ArgumentOutOfRangeException(nameof(Occupancy), "Occupancy cannot exceed Capacity.");
             }
 
+            if (value < 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(Occupancy), "Occupancy cannot be Negative.");
+            }
+
             _occupancy = value;
             RemainingCapacity = Math.Max(0, Capacity - Occupancy);
         }
