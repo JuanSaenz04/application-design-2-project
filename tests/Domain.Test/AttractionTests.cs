@@ -174,4 +174,12 @@ public class AttractionTests
         _attraction.Occupancy = 15;
         Assert.AreEqual(0, _attraction.RemainingCapacity);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentOutOfRangeException))]
+    public void Occupancy_AssignedValueGreaterThanCapacity_ShouldThrowArgumentOutOfRangeException()
+    {
+        _attraction.Capacity = 10;
+        _attraction.Occupancy = 15;
+    }
 }
