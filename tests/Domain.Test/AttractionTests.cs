@@ -146,6 +146,13 @@ public class AttractionTests
     }
 
     [TestMethod]
+    public void Occupancy_NewValue_ChangesCorrectly()
+    {
+        _attraction.Occupancy = 3;
+        Assert.AreEqual(_attraction.Occupancy, 3);
+    }
+
+    [TestMethod]
     public void RemainingCapacity_WhenEmpty_ShouldEqualCapacity()
     {
         _attraction.Capacity = 20;
