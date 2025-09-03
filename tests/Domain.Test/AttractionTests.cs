@@ -202,4 +202,16 @@ public class AttractionTests
 
         Assert.IsTrue(result);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void TryEntry_WithNoRemainCapacity_ReturnsFalse()
+    {
+        _attraction.Capacity = 5;
+        _attraction.Occupancy = 5;
+
+        var result = _attraction.TryEntry();
+
+        Assert.IsFalse(result);
+    }
 }
