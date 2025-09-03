@@ -40,4 +40,17 @@ public class Attraction
     public string? Description { get; set; }
 
     public AttractionType Type { get; set; } = AttractionType.RollerCoaster;
+    
+    public Attraction()
+    {
+        
+    }
+    public Attraction(string name, AttractionType type, int capacity, int minimumAge, string descrpition)
+    {
+        Name = name;
+        Capacity = capacity;
+        MinimumAge = minimumAge;
+        Type = type;
+        Description = descrpition;
+    }
 }
