@@ -64,12 +64,12 @@ public class Attraction
         get => _occupancy;
         set
         {
-            if (value > Capacity)
+            if(value > Capacity)
             {
                 throw new ArgumentOutOfRangeException(nameof(Occupancy), "Occupancy cannot exceed capacity.");
             }
 
-            if (value < 0)
+            if(value < 0)
             {
                 throw new ArgumentOutOfRangeException(nameof(Occupancy), "Occupancy cannot be negative.");
             }
