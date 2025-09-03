@@ -10,18 +10,19 @@ public class IncidenceTests
     {
         _incidence = new Incidence();
     }
+
     [TestMethod]
     public void Constructor_ShouldCreateInstance()
     {
         Assert.IsInstanceOfType<Incidence>(_incidence);
     }
-    
+
     [TestMethod]
     public void Reason_Default_ReturnsEmptyString()
     {
         Assert.AreEqual(string.Empty, _incidence.Reason);
     }
-    
+
     [TestMethod]
     public void Active_Default_IsTrue()
     {
