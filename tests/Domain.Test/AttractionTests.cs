@@ -182,4 +182,13 @@ public class AttractionTests
     {
         _attraction.Occupancy = -1;
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentOutOfRangeException))]
+    public void Capacity_SetLessThanCurrentOccupancy_ShouldThrowArgumentOutOfRangeException()
+    {
+        _attraction.Capacity = 5;
+        _attraction.Occupancy = 5;
+        _attraction.Capacity = 3;
+    }
 }
