@@ -74,7 +74,7 @@ public class AttractionTests
     
     
     [TestMethod]
-    public void MinAge_AssignedPositiveValue_ReturnsSameValue()
+    public void MinimumAge_AssignedPositiveValue_ReturnsSameValue()
     {
         _attraction.MinimumAge = 18;
         Assert.AreEqual(18, _attraction.MinimumAge);
@@ -82,8 +82,9 @@ public class AttractionTests
     
     [TestMethod]
     [ExpectedException(typeof(ArgumentOutOfRangeException))]
-    public void MinAge_AssignedNegativeValue_ThrowsArgumentOutOfRangeException()
+    public void MinimumAge_AssignedNegativeValue_ThrowsArgumentOutOfRangeException()
     {
         _attraction.MinimumAge = -1;
     }
+    
 }
