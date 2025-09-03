@@ -92,4 +92,13 @@ public class AttractionTests
     {
        Assert.IsNull(_attraction.Description); 
     }
+    
+    
+    [TestMethod]
+    public void Description_AssignedNonNullValue_ReturnsSameValue()
+    {
+        _attraction.Description = "Family Game";
+
+        Assert.AreEqual("Family Game", _attraction.Description);
+    }
 }
