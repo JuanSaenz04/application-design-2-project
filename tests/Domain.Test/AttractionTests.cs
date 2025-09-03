@@ -97,8 +97,9 @@ public class AttractionTests
     [TestMethod]
     public void Description_AssignedNonNullValue_ReturnsSameValue()
     {
-        _attraction.Description = "Family Game";
+        const string description = "Family Game";
+        _attraction.Description = description;
 
-        Assert.AreEqual("Family Game", _attraction.Description);
+        Assert.AreEqual(description, _attraction.Description);
     }
 }
