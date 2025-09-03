@@ -3,11 +3,16 @@ namespace Domain.Test;
 [TestClass]
 public class IncidenceTests
 {
+    private Incidence _incidence = new Incidence();
+
+    [TestInitialize]
+    public void SetUp()
+    {
+        _incidence = new Incidence();
+    }
     [TestMethod]
     public void Constructor_ShouldCreateInstance()
     {
-        var incidence = new Incidence();
-
-        Assert.IsInstanceOfType<Incidence>(incidence);
+        Assert.IsInstanceOfType<Incidence>(_incidence);
     }
 }
