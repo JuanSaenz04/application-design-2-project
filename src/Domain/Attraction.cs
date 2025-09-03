@@ -59,6 +59,11 @@ public class Attraction
         get => _occupancy;
         set
         {
+            if (value > Capacity)
+            {
+                throw new ArgumentOutOfRangeException(nameof(Occupancy), "Occupancy cannot exceed Capacity.");
+            }
+
             _occupancy = value;
             RemainingCapacity = Math.Max(0, Capacity - Occupancy);
         }
