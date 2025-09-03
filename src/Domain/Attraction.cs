@@ -21,7 +21,7 @@ public class Attraction
         set
         {
             if (value < 0)
-                throw new ArgumentOutOfRangeException(nameof(Capacity), "Capacity must be greater than zero.");
+                throw new ArgumentOutOfRangeException(nameof(Capacity), "Capacity must be greater or equal than zero.");
             _capacity = value;
         }
     }
