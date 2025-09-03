@@ -191,4 +191,15 @@ public class AttractionTests
         _attraction.Occupancy = 5;
         _attraction.Capacity = 3;
     }
+
+    [TestMethod]
+    public void TryEntry_WithValidAgeAndCapacity_ReturnsTrue()
+    {
+        _attraction.Capacity = 5;
+        _attraction.Occupancy = 2;
+
+        var result = _attraction.TryEntry();
+
+        Assert.IsTrue(result);
+    }
 }
