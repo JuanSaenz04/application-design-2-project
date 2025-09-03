@@ -10,29 +10,39 @@ public class Attraction
         get => _name;
         set
         {
-            if (string.IsNullOrWhiteSpace(value))
+            if(string.IsNullOrWhiteSpace(value))
+            {
                 throw new ArgumentException("Name is required.");
+            }
+
             _name = value;
         }
     }
+
     public int Capacity
     {
         get => _capacity;
         set
         {
-            if (value < 0)
+            if(value < 0)
+            {
                 throw new ArgumentOutOfRangeException(nameof(Capacity), "Capacity must be greater or equal than zero.");
+            }
+
             _capacity = value;
         }
     }
-    
+
     public int MinimumAge
     {
         get => _minimumAge;
         set
         {
-            if (value < 0)
+            if(value < 0)
+            {
                 throw new ArgumentOutOfRangeException(nameof(MinimumAge), "Minimum Age cannot be negative.");
+            }
+
             _minimumAge = value;
         }
     }
@@ -40,11 +50,11 @@ public class Attraction
     public string? Description { get; set; }
 
     public AttractionType Type { get; set; } = AttractionType.RollerCoaster;
-    
+
     public Attraction()
     {
-        
     }
+
     public Attraction(string name, AttractionType type, int capacity, int minimumAge, string descrpition)
     {
         Name = name;

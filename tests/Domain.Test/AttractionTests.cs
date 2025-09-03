@@ -10,13 +10,13 @@ public class AttractionTests
     {
         _attraction = new Attraction();
     }
-    
+
     [TestMethod]
     public void Constructor_ShouldCreateInstance()
     {
         Assert.IsInstanceOfType<Attraction>(_attraction);
     }
-    
+
     [TestMethod]
     public void Name_Default_ReturnsEmptyString()
     {
@@ -28,58 +28,57 @@ public class AttractionTests
     {
         const string name = "Climbing Wall";
         _attraction.Name = name;
-        
+
         Assert.AreEqual(name, _attraction.Name);
     }
-    
+
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
     public void Name_AssignedNull_ShouldThrowArgumentException()
     {
         _attraction.Name = null!;
     }
-    
+
     [TestMethod]
     [ExpectedException(typeof(ArgumentException))]
     public void Name_AssignedWhitespace_ShouldThrowArgumentException()
     {
         _attraction.Name = "   ";
     }
-    
+
     [TestMethod]
     public void Capacity_Default_ShouldBeZero()
     {
         Assert.AreEqual(0, _attraction.Capacity);
     }
-    
+
     [TestMethod]
     public void Capacity_AssignedPositiveValue_ReturnsSameValue()
     {
         _attraction.Capacity = 20;
         Assert.AreEqual(20, _attraction.Capacity);
     }
-    
+
     [TestMethod]
     [ExpectedException(typeof(ArgumentOutOfRangeException))]
     public void Capacity_AssignedNegative_ShouldThrowArgumentOutOfRangeException()
     {
         _attraction.Capacity = -1;
     }
-    
+
     [TestMethod]
     public void MinimumAge_Default_ShouldBeZero()
     {
         Assert.AreEqual(0, _attraction.MinimumAge);
     }
-    
-    
+
     [TestMethod]
     public void MinimumAge_AssignedPositiveValue_ReturnsSameValue()
     {
         _attraction.MinimumAge = 18;
         Assert.AreEqual(18, _attraction.MinimumAge);
     }
-    
+
     [TestMethod]
     [ExpectedException(typeof(ArgumentOutOfRangeException))]
     public void MinimumAge_AssignedNegativeValue_ThrowsArgumentOutOfRangeException()
@@ -90,9 +89,9 @@ public class AttractionTests
     [TestMethod]
     public void Description_Default_ShouldBeNull()
     {
-       Assert.IsNull(_attraction.Description); 
+        Assert.IsNull(_attraction.Description);
     }
-    
+
     [TestMethod]
     public void Description_AssignedNonNullValue_ReturnsSameValue()
     {
@@ -101,13 +100,13 @@ public class AttractionTests
 
         Assert.AreEqual(description, _attraction.Description);
     }
-    
+
     [TestMethod]
     public void Type_Default_ShouldBeRollerCoaster()
     {
         Assert.AreEqual(AttractionType.RollerCoaster, _attraction.Type);
     }
-    
+
     [TestMethod]
     public void Type_AssignedSimulator_ReturnsSimulator()
     {
@@ -139,5 +138,4 @@ public class AttractionTests
         Assert.AreEqual(18, attraction.MinimumAge);
         Assert.AreEqual("New attraction", attraction.Description);
     }
-
 }
