@@ -15,4 +15,10 @@ public class IncidenceTests
     {
         Assert.IsInstanceOfType<Incidence>(_incidence);
     }
+    
+    [TestMethod]
+    public void Reason_Default_ReturnsEmptyString()
+    {
+        Assert.AreEqual(string.Empty, _incidence.Reason);
+    }
 }
