@@ -31,6 +31,11 @@ public class Attraction
                 throw new ArgumentOutOfRangeException(nameof(Capacity), "Capacity must be greater or equal than zero.");
             }
 
+            if(value < Occupancy)
+            {
+                throw new ArgumentOutOfRangeException(nameof(Capacity), "Capacity cannot be set below current occupancy.");
+            }
+
             _capacity = value;
             RemainingCapacity = Math.Max(0, Capacity - Occupancy);
         }
