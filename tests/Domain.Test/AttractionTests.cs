@@ -108,4 +108,26 @@ public class AttractionTests
         Assert.AreEqual(AttractionType.RollerCoaster, _attraction.Type);
     }
     
+    [TestMethod]
+    public void Type_AssignedSimulator_ReturnsSimulator()
+    {
+        _attraction.Type = AttractionType.Simulator;
+        Assert.AreEqual(AttractionType.Simulator, _attraction.Type);
+    }
+
+    [TestMethod]
+    public void Type_AssignedShow_ReturnsShow()
+    {
+        _attraction.Type = AttractionType.Show;
+        Assert.AreEqual(AttractionType.Show, _attraction.Type);
+    }
+
+    [TestMethod]
+    public void Type_AssignedInteractiveZone_ReturnsInteractiveZone()
+    {
+        _attraction.Type = AttractionType.InteractiveZone;
+        Assert.AreEqual(AttractionType.InteractiveZone, _attraction.Type);
+    }
+
+    
 }
