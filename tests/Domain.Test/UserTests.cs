@@ -1,13 +1,10 @@
-namespace Domain.Test;
-
-using Domain;
 using Domain.Test.Doubles;
 
+namespace Domain.Test;
 [TestClass]
 public class UserTests
 {
     private User _user = new TestUser();
-
 
     [TestInitialize]
     public void Setup()
@@ -66,7 +63,7 @@ public class UserTests
     [TestMethod]
     public void EmailSetter_WhenEmailIsEmpty_ShouldThrowArgumentException()
     {
-        Assert.ThrowsException<ArgumentException>(() => _user.Email = "");
+        Assert.ThrowsException<ArgumentException>(() => _user.Email = string.Empty);
     }
 
     [TestMethod]
@@ -91,5 +88,5 @@ public class UserTests
     public void EmailSetter_WhenEmailEndsWithDot_ShouldThrowArgumentException()
     {
         Assert.ThrowsException<ArgumentException>(() => _user.Email = "test@user.com.");
-    } 
+    }
 }

@@ -2,7 +2,7 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace Domain.Test.Doubles;
 
-internal class TestUser : User
+internal sealed class TestUser : User
 {
     [SetsRequiredMembers]
     public TestUser()

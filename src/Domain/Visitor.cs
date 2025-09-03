@@ -5,8 +5,8 @@ namespace Domain;
 
 public class Visitor : User
 {
-    public MembershipLevel MembershipLevel { get; set; } = MembershipLevel.Standard; 
-    
+    public MembershipLevel MembershipLevel { get; set; } = MembershipLevel.Standard;
+
     [SetsRequiredMembers]
     public Visitor(string firstName, string lastName, string email)
     {
@@ -15,5 +15,4 @@ public class Visitor : User
         Email = email;
         MembershipLevel = MembershipLevel.Standard;
     }
-
 }
