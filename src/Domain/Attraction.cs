@@ -50,6 +50,7 @@ public class Attraction
     public string? Description { get; set; }
 
     public AttractionType Type { get; set; } = AttractionType.RollerCoaster;
+    public int Occupancy { get; set; }
 
     public Attraction()
     {
