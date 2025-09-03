@@ -86,5 +86,10 @@ public class AttractionTests
     {
         _attraction.MinimumAge = -1;
     }
-    
+
+    [TestMethod]
+    public void Description_Default_ShouldBeNull()
+    {
+       Assert.IsNull(_attraction.Description); 
+    }
 }
