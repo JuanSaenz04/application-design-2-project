@@ -61,12 +61,12 @@ public class Attraction
         {
             if (value > Capacity)
             {
-                throw new ArgumentOutOfRangeException(nameof(Occupancy), "Occupancy cannot exceed Capacity.");
+                throw new ArgumentOutOfRangeException(nameof(Occupancy), "Occupancy cannot exceed capacity.");
             }
 
             if (value < 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(Occupancy), "Occupancy cannot be Negative.");
+                throw new ArgumentOutOfRangeException(nameof(Occupancy), "Occupancy cannot be negative.");
             }
 
             _occupancy = value;
@@ -80,13 +80,13 @@ public class Attraction
     {
     }
 
-    public Attraction(string name, AttractionType type, int capacity, int minimumAge, string descrpition)
+    public Attraction(string name, AttractionType type, int capacity, int minimumAge, string description)
     {
         Name = name;
         Capacity = capacity;
         MinimumAge = minimumAge;
         Type = type;
-        Description = descrpition;
+        Description = description;
         RemainingCapacity = Capacity;
     }
 }
