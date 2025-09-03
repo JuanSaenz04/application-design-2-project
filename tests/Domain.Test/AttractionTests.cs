@@ -138,4 +138,10 @@ public class AttractionTests
         Assert.AreEqual(18, attraction.MinimumAge);
         Assert.AreEqual("New attraction", attraction.Description);
     }
+
+    [TestMethod]
+    public void Occupancy_Default_ShouldBeZero()
+    {
+        Assert.AreEqual(_attraction.Occupancy, 0);
+    }
 }
