@@ -221,7 +221,7 @@ public class AttractionTests
         _attraction.Occupancy = 2;
 
         var oldRemainingCapacity = _attraction.RemainingCapacity;
-        var result = _attraction.TryEntry();
+        _attraction.TryEntry();
 
         Assert.IsTrue(_attraction.RemainingCapacity == oldRemainingCapacity - 1);
     }
