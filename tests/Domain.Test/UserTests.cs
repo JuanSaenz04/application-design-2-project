@@ -1,6 +1,7 @@
 using Domain.Test.Doubles;
 
 namespace Domain.Test;
+
 [TestClass]
 public class UserTests
 {
@@ -88,5 +89,31 @@ public class UserTests
     public void EmailSetter_WhenEmailEndsWithDot_ShouldThrowArgumentException()
     {
         Assert.ThrowsException<ArgumentException>(() => _user.Email = "test@user.com.");
+    }
+
+    [TestMethod]
+    public void CheckPassword_WhenPasswordIsCorrect_ShouldReturnTrue()
+    {
+        Assert.IsTrue(_user.CheckPassword("password"));
+    }
+
+    [TestMethod]
+    public void CheckPassword_WhenPasswordIsIncorrect_ShouldReturnFalse()
+    {
+        Assert.IsFalse(_user.CheckPassword("wrongpassword"));
+    }
+
+    [TestMethod]
+    public void ChangePassword_WhenOldPasswordIsCorrect_ShouldChangeToNewPassword()
+    {
+        const string newPassword = "newpassword";
+        _user.ChangePassword("password", newPassword);
+        Assert.IsTrue(_user.CheckPassword(newPassword));
+    }
+
+    [TestMethod]
+    public void ChangePassword_WhenOldPasswordIsIncorrect_ShouldThrowArgumentException()
+    {
+        Assert.ThrowsException<ArgumentException>(() => _user.ChangePassword("wrongpassword", "newpassword"));
     }
 }

@@ -1,5 +1,6 @@
 using System.Net.Mail;
 using System.Text.RegularExpressions;
+using Domain.Helpers;
 
 namespace Domain;
 
@@ -29,6 +30,40 @@ public abstract class User
                 throw new ArgumentException("The provided email address is not valid.");
             }
         }
+    }
+
+    public byte[] HashedPassword { get; private set; } = [];
+    public byte[] Salt { get; private set; } = [];
+
+    protected User()
+    {
+    }
+
+    protected User(string password)
+    {
+        SetPassword(password);
+    }
+
+    public bool CheckPassword(string password)
+    {
+        var hashedPasswordToCompare = Crypto.HashPassword(password, Salt);
+        return HashedPassword.SequenceEqual(hashedPasswordToCompare);
+    }
+
+    public void ChangePassword(string oldPassword, string newPassword)
+    {
+        if(!CheckPassword(oldPassword))
+        {
+            throw new ArgumentException("The provided old password is not correct.");
+        }
+
+        SetPassword(newPassword);
+    }
+
+    private void SetPassword(string newPassword)
+    {
+        Salt = Crypto.GenerateSalt();
+        HashedPassword = Crypto.HashPassword(newPassword, Salt);
     }
 
     public virtual bool HasAdminPermissions => false;

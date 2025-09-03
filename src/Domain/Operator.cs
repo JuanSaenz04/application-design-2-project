@@ -7,7 +7,8 @@ public class Operator : User
     public override bool HasOperatorPermissions => true;
 
     [SetsRequiredMembers]
-    public Operator(string firstName, string lastName, string email)
+    public Operator(string firstName, string lastName, string email, string initialPassword)
+        : base(initialPassword)
     {
         FirstName = firstName;
         LastName = lastName;

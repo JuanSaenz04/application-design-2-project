@@ -6,12 +6,13 @@ namespace Domain.Test;
 public class VisitorTest
 {
     private static readonly DateTime _defaultBirthDate = new(1990, 1, 1);
-    private Visitor _visitor = new("Default", "User", "default@user.com", _defaultBirthDate);
+    private static readonly string InitialPassword = "password";
+    private Visitor _visitor = new("Default", "User", "default@user.com", InitialPassword, _defaultBirthDate);
 
     [TestInitialize]
     public void Setup()
     {
-        _visitor = new("Default", "User", "default@user.com", _defaultBirthDate);
+        _visitor = new("Default", "User", "default@user.com", InitialPassword, _defaultBirthDate);
     }
 
     [TestMethod]
@@ -49,5 +50,11 @@ public class VisitorTest
         var newBirthDate = new DateTime(2002, 2, 2);
         _visitor.BirthDate = newBirthDate;
         Assert.AreEqual(newBirthDate, _visitor.BirthDate);
+    }
+
+    [TestMethod]
+    public void CheckPassword_WhenPasswordIsCorrect_ShouldReturnTrue()
+    {
+        Assert.IsTrue(_visitor.CheckPassword(InitialPassword));
     }
 }

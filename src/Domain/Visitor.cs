@@ -9,7 +9,8 @@ public class Visitor : User
     public DateTime BirthDate { get; set; }
 
     [SetsRequiredMembers]
-    public Visitor(string firstName, string lastName, string email, DateTime birthDate)
+    public Visitor(string firstName, string lastName, string email, string initialPassword, DateTime birthDate)
+        : base(initialPassword)
     {
         FirstName = firstName;
         LastName = lastName;

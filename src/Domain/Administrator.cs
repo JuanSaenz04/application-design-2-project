@@ -7,7 +7,8 @@ public class Administrator : User
     public override bool HasAdminPermissions => true;
 
     [SetsRequiredMembers]
-    public Administrator(string firstName, string lastName, string email)
+    public Administrator(string firstName, string lastName, string email, string initialPassword)
+        : base(initialPassword)
     {
         FirstName = firstName;
         LastName = lastName;
