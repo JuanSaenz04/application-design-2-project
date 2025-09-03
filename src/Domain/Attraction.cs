@@ -36,4 +36,6 @@ public class Attraction
             _minimumAge = value;
         }
     }
+
+    public string? Description { get; set; }
 }
