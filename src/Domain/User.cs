@@ -30,4 +30,7 @@ public abstract class User
             }
         }
     }
+
+    public virtual bool HasAdminPermissions => false;
+    public virtual bool HasOperatorPermissions => false;
 }

@@ -6,13 +6,15 @@ namespace Domain;
 public class Visitor : User
 {
     public MembershipLevel MembershipLevel { get; set; } = MembershipLevel.Standard;
+    public DateTime BirthDate { get; set; }
 
     [SetsRequiredMembers]
-    public Visitor(string firstName, string lastName, string email)
+    public Visitor(string firstName, string lastName, string email, DateTime birthDate)
     {
         FirstName = firstName;
         LastName = lastName;
         Email = email;
         MembershipLevel = MembershipLevel.Standard;
+        BirthDate = birthDate;
     }
 }

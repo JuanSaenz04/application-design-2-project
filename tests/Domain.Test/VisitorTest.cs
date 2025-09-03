@@ -5,12 +5,13 @@ namespace Domain.Test;
 [TestClass]
 public class VisitorTest
 {
-    private Visitor _visitor = new("Default", "User", "default@user.com");
+    private static readonly DateTime _defaultBirthDate = new(1990, 1, 1);
+    private Visitor _visitor = new("Default", "User", "default@user.com", _defaultBirthDate);
 
     [TestInitialize]
     public void Setup()
     {
-        _visitor = new("Default", "User", "default@user.com");
+        _visitor = new("Default", "User", "default@user.com", _defaultBirthDate);
     }
 
     [TestMethod]
@@ -34,5 +35,19 @@ public class VisitorTest
     {
         _visitor.MembershipLevel = MembershipLevel.Premium;
         Assert.AreEqual(MembershipLevel.Premium, _visitor.MembershipLevel);
+    }
+
+    [TestMethod]
+    public void BirthDateGetter_WhenSetInConstructor_ShouldReturnSetValue()
+    {
+        Assert.AreEqual(_defaultBirthDate, _visitor.BirthDate);
+    }
+
+    [TestMethod]
+    public void BirthDateSetter_ShouldModifyTheValue()
+    {
+        var newBirthDate = new DateTime(2002, 2, 2);
+        _visitor.BirthDate = newBirthDate;
+        Assert.AreEqual(newBirthDate, _visitor.BirthDate);
     }
 }
