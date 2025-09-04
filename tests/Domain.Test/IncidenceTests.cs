@@ -3,12 +3,12 @@ namespace Domain.Test;
 [TestClass]
 public class IncidenceTests
 {
-    private Incidence _incidence = new Incidence();
+    private Incidence _incidence = new Incidence(string.Empty);
 
     [TestInitialize]
     public void SetUp()
     {
-        _incidence = new Incidence();
+        _incidence = new Incidence(string.Empty);
     }
 
     [TestMethod]
