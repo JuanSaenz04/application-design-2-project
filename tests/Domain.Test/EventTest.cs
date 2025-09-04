@@ -22,4 +22,12 @@ public class EventTest
     {
         Assert.AreEqual(string.Empty, _event.Name);
     }
+
+    [TestMethod]
+    public void NameSetter_ShouldModifyTheValue()
+    {
+        const string newNameValue = "New name";
+        _event.Name = newNameValue;
+        Assert.AreEqual(newNameValue, _event.Name);
+    }
 }
