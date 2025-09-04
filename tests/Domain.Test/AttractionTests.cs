@@ -225,4 +225,15 @@ public class AttractionTests
 
         Assert.IsTrue(_attraction.RemainingCapacity == oldRemainingCapacity - 1);
     }
+
+    [TestMethod]
+    public void Exit_WithOccupancy_DecreasesOccupancy()
+    {
+        _attraction.Capacity = 5;
+        _attraction.Occupancy = 2;
+
+        var oldOccupancy = _attraction.Occupancy;
+        _attraction.Exit();
+        Assert.AreEqual(_attraction.Occupancy, oldOccupancy - 1);
+    }
 }
