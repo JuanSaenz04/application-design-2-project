@@ -281,4 +281,11 @@ public class AttractionTests
     {
         Assert.IsTrue(_attraction.IsActive);
     }
+
+    [TestMethod]
+    public void IsActive_WhenIsTrueAndITurnItFalse_ShouldBeFalse()
+    {
+        _attraction.IsActive = false;
+        Assert.IsFalse(_attraction.IsActive);
+    }
 }
