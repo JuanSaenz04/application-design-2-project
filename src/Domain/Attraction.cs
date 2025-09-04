@@ -5,6 +5,8 @@ public class Attraction
     private string _name = string.Empty;
     private int _capacity;
     private int _minimumAge;
+    private int _occupancy;
+
     public string Name
     {
         get => _name;
@@ -29,7 +31,13 @@ public class Attraction
                 throw new ArgumentOutOfRangeException(nameof(Capacity), "Capacity must be greater or equal than zero.");
             }
 
+            if(value < Occupancy)
+            {
+                throw new ArgumentOutOfRangeException(nameof(Capacity), "Capacity cannot be set below current occupancy.");
+            }
+
             _capacity = value;
+            RemainingCapacity = Math.Max(0, Capacity - Occupancy);
         }
     }
 
@@ -51,16 +59,59 @@ public class Attraction
 
     public AttractionType Type { get; set; } = AttractionType.RollerCoaster;
 
+    public int Occupancy
+    {
+        get => _occupancy;
+        set
+        {
+            if(value > Capacity)
+            {
+                throw new ArgumentOutOfRangeException(nameof(Occupancy), "Occupancy cannot exceed capacity.");
+            }
+
+            if(value < 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(Occupancy), "Occupancy cannot be negative.");
+            }
+
+            _occupancy = value;
+            RemainingCapacity = Math.Max(0, Capacity - Occupancy);
+        }
+    }
+
+    public int RemainingCapacity { get; private set; }
+    public bool IsActive { get; set; } = true;
+
     public Attraction()
     {
     }
 
-    public Attraction(string name, AttractionType type, int capacity, int minimumAge, string descrpition)
+    public Attraction(string name, AttractionType type, int capacity, int minimumAge, string description)
     {
         Name = name;
         Capacity = capacity;
         MinimumAge = minimumAge;
         Type = type;
-        Description = descrpition;
+        Description = description;
+        RemainingCapacity = Capacity;
+    }
+
+    public bool TryEntry()
+    {
+        if(Occupancy == Capacity)
+        {
+            return false;
+        }
+
+        Occupancy++;
+        return true;
+    }
+
+    public void Exit()
+    {
+        if(Occupancy > 0)
+        {
+            Occupancy--;
+        }
     }
 }

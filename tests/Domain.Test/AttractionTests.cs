@@ -138,4 +138,154 @@ public class AttractionTests
         Assert.AreEqual(18, attraction.MinimumAge);
         Assert.AreEqual("New attraction", attraction.Description);
     }
+
+    [TestMethod]
+    public void Occupancy_Default_ShouldBeZero()
+    {
+        Assert.AreEqual(_attraction.Occupancy, 0);
+    }
+
+    [TestMethod]
+    public void Occupancy_NewValue_ChangesCorrectly()
+    {
+        _attraction.Capacity = 10;
+        _attraction.Occupancy = 3;
+        Assert.AreEqual(_attraction.Occupancy, 3);
+    }
+
+    [TestMethod]
+    public void RemainingCapacity_WhenEmpty_ShouldEqualCapacity()
+    {
+        _attraction.Capacity = 20;
+        Assert.AreEqual(20, _attraction.RemainingCapacity);
+    }
+
+    [TestMethod]
+    public void RemainingCapacity_WhenNotEmpty_ShouldEqualCapacityMinusOccupancy()
+    {
+        _attraction.Capacity = 20;
+        _attraction.Occupancy = 10;
+        Assert.AreEqual(10, _attraction.RemainingCapacity);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentOutOfRangeException))]
+    public void Occupancy_AssignedValueGreaterThanCapacity_ShouldThrowArgumentOutOfRangeException()
+    {
+        _attraction.Capacity = 10;
+        _attraction.Occupancy = 15;
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentOutOfRangeException))]
+    public void Occupancy_AssignedNegative_ShouldThrowArgumentOutOfRangeException()
+    {
+        _attraction.Occupancy = -1;
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentOutOfRangeException))]
+    public void Capacity_SetLessThanCurrentOccupancy_ShouldThrowArgumentOutOfRangeException()
+    {
+        _attraction.Capacity = 5;
+        _attraction.Occupancy = 5;
+        _attraction.Capacity = 3;
+    }
+
+    [TestMethod]
+    public void TryEntry_WithRemainCapacity_ReturnsTrue()
+    {
+        _attraction.Capacity = 5;
+        _attraction.Occupancy = 2;
+
+        var result = _attraction.TryEntry();
+
+        Assert.IsTrue(result);
+    }
+
+    [TestMethod]
+    public void TryEntry_WithNoRemainCapacity_ReturnsFalse()
+    {
+        _attraction.Capacity = 5;
+        _attraction.Occupancy = 5;
+
+        var result = _attraction.TryEntry();
+
+        Assert.IsFalse(result);
+    }
+
+    [TestMethod]
+    public void TryEntry_WithValidRemainingCapacity_DecreasesRemainingCapacity()
+    {
+        _attraction.Capacity = 5;
+        _attraction.Occupancy = 2;
+
+        var oldRemainingCapacity = _attraction.RemainingCapacity;
+        _attraction.TryEntry();
+
+        Assert.IsTrue(_attraction.RemainingCapacity == oldRemainingCapacity - 1);
+    }
+
+    [TestMethod]
+    public void Exit_WithOccupancy_DecreasesOccupancy()
+    {
+        _attraction.Capacity = 5;
+        _attraction.Occupancy = 2;
+
+        var oldOccupancy = _attraction.Occupancy;
+        _attraction.Exit();
+
+        Assert.AreEqual(_attraction.Occupancy, oldOccupancy - 1);
+    }
+
+    [TestMethod]
+    public void Exit_WithOccupancyZero_StaysAtZero()
+    {
+        _attraction.Capacity = 5;
+        _attraction.Occupancy = 0;
+
+        var oldOccupancy = _attraction.Occupancy;
+        _attraction.Exit();
+
+        Assert.AreEqual(_attraction.Occupancy, oldOccupancy);
+    }
+
+    [TestMethod]
+    public void Exit_WhenTryEntryBefore_DecreasesCorrectly()
+    {
+        _attraction.Capacity = 5;
+        _attraction.Occupancy = 3;
+
+        var oldOccupancy = _attraction.Occupancy;
+        _attraction.TryEntry();
+        _attraction.Exit();
+
+        Assert.AreEqual(_attraction.Occupancy, oldOccupancy);
+    }
+
+    [TestMethod]
+    public void TryEntry_WhenExitBefore_IncreasesCorrectly()
+    {
+        _attraction.Capacity = 5;
+        _attraction.Occupancy = 3;
+
+        var oldOccupancy = _attraction.Occupancy;
+        _attraction.Exit();
+        _attraction.TryEntry();
+
+        Assert.AreEqual(_attraction.Occupancy, oldOccupancy);
+    }
+
+    [TestMethod]
+    public void IsActive_Default_ShouldBeTrue()
+    {
+        Assert.IsTrue(_attraction.IsActive);
+    }
+
+    [TestMethod]
+    public void IsActive_WhenIsTrueAndITurnItFalse_ShouldBeFalse()
+    {
+        _attraction.IsActive = false;
+        Assert.IsFalse(_attraction.IsActive);
+    }
 }
