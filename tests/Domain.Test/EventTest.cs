@@ -86,4 +86,10 @@ public class EventTest
         _event.AdditionalCost = newAdditionalCostValue;
         Assert.AreEqual(newAdditionalCostValue, _event.AdditionalCost);
     }
+
+    [TestMethod]
+    public void Attractions_Default_ReturnsEmptyAttractionsList()
+    {
+        CollectionAssert.AreEqual(new List<Attraction>(), _event.Attractions);
+    }
 }
