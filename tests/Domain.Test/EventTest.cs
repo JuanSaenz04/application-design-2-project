@@ -30,4 +30,11 @@ public class EventTest
         _event.Name = newNameValue;
         Assert.AreEqual(newNameValue, _event.Name);
     }
+
+    [TestMethod]
+    public void Date_Default_ReturnsTodaysDate()
+    {
+        Assert.AreEqual(DateTime.Today, _event.Date);
+    }
+
 }
