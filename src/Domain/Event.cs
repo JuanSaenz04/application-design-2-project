@@ -6,4 +6,5 @@ public class Event
     public DateTime Date { get; set; } = DateTime.Today;
     public TimeSpan Time { get; set; } = TimeSpan.Zero;
     public int Capacity { get; set; } = 0;
+    public int AdditionalCost => 0;
 }
