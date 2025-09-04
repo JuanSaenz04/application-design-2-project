@@ -19,6 +19,18 @@ public class TimeServiceTests
     }
 
     [TestMethod]
+    public void TimeService_WhenUsingEmptyConstructor_InitializesWithSystemTimeProvider()
+    {
+        var systemTimeService = new TimeService();
+        var systemUtcNow = DateTimeOffset.UtcNow;
+
+        var serviceTime = systemTimeService.CurrentTime;
+
+        // Account for executing time
+        Assert.IsTrue((serviceTime - systemUtcNow).Duration() < TimeSpan.FromSeconds(1));
+    }
+
+    [TestMethod]
     public void CurrentTime_DefaultIsProviderUtcNow()
     {
         var result = _timeService.CurrentTime;
