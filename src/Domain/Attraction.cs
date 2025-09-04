@@ -81,6 +81,7 @@ public class Attraction
 
     public int RemainingCapacity { get; private set; }
     public bool IsActive { get; set; } = true;
+    public List<Incidence> Incidences { get; } = [];
 
     public Attraction()
     {
