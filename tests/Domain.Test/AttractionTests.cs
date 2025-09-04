@@ -318,4 +318,17 @@ public class AttractionTests
 
         Assert.IsFalse(_attraction.HasActiveIncidence);
     }
+
+    [TestMethod]
+    public void TryEntry_WhenAttractionIsInactive_ShouldReturnFalseAndNotChangeOccupancy()
+    {
+        _attraction.Capacity = 5;
+        _attraction.IsActive = false;
+
+        var ok = _attraction.TryEntry();
+
+        Assert.IsFalse(ok);
+        Assert.AreEqual(0, _attraction.Occupancy);
+        Assert.AreEqual(5, _attraction.RemainingCapacity);
+    }
 }
