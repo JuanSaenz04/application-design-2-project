@@ -275,4 +275,10 @@ public class AttractionTests
 
         Assert.AreEqual(_attraction.Occupancy, oldOccupancy);
     }
+
+    [TestMethod]
+    public void IsActive_Default_ShouldBeTrue()
+    {
+        Assert.IsTrue(_attraction.IsActive);
+    }
 }
