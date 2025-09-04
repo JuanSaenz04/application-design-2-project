@@ -16,4 +16,10 @@ public class EventTest
     {
         Assert.IsInstanceOfType<Event>(_event);
     }
+
+    [TestMethod]
+    public void Name_Default_ReturnsEmptyString()
+    {
+        Assert.AreEqual(string.Empty, _event.Name);
+    }
 }
