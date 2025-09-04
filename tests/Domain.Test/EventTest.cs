@@ -44,4 +44,10 @@ public class EventTest
         _event.Date = newDateValue;
         Assert.AreEqual(newDateValue, _event.Date);
     }
+
+    [TestMethod]
+    public void Time_Default_ReturnsZero()
+    {
+        Assert.AreEqual(TimeSpan.Zero, _event.Time);
+    }
 }
