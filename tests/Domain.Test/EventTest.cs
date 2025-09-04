@@ -36,4 +36,12 @@ public class EventTest
     {
         Assert.AreEqual(DateTime.Today, _event.Date);
     }
+
+    [TestMethod]
+    public void DateSetter_ShouldModifyTheValue()
+    {
+        DateTime newDateValue = DateTime.Today.AddDays(1);
+        _event.Date = newDateValue;
+        Assert.AreEqual(newDateValue, _event.Date);
+    }
 }
