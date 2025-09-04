@@ -6,15 +6,9 @@ namespace API.Controllers;
 
 [ApiController]
 [Route("time")]
-public class TimeController() : ControllerBase
+public class TimeController(ITimeService timeService) : ControllerBase
 {
-    private readonly ITimeService _timeService = null!;
-
-    public TimeController(ITimeService timeService)
-        : this()
-    {
-        _timeService = timeService;
-    }
+    private readonly ITimeService _timeService = timeService;
 
     [HttpGet]
     public ActionResult<DateTimeOffset> GetCurrentTime()
