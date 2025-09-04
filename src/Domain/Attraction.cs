@@ -82,7 +82,7 @@ public class Attraction
     public int RemainingCapacity { get; private set; }
     public bool IsActive { get; set; } = true;
     public List<Incidence> Incidences { get; } = [];
-    public bool HasActiveIncidence { get; set; } = false;
+    public bool HasActiveIncidence => Incidences.Any(i => i.IsActive);
 
     public Attraction()
     {
