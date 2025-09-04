@@ -32,7 +32,9 @@ public class IncidenceTests
     [TestMethod]
     public void Constructor_WithValidParameters_ShouldSetAllProperties()
     {
-        var attraction = new Incidence("Electrical Fault");
-        Assert.AreEqual("Electrical Fault", attraction.Reason);
+        const string reason = "Electrical Fault";
+        var attraction = new Incidence(reason);
+
+        Assert.AreEqual(reason, attraction.Reason);
     }
 }
