@@ -44,4 +44,14 @@ public class VisitTest
         _visit.ExitTime = newExitTime;
         Assert.AreEqual(newExitTime, _visit.ExitTime);
     }
+
+    [TestMethod]
+    public void AttractionVisitedSetter_ShouldSetTheAttractionVisited()
+    {
+        Attraction attraction = new Attraction();
+
+        _visit.AttractionVisited = attraction;
+
+        Assert.AreEqual(attraction, _visit.AttractionVisited);
+    }
 }
