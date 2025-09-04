@@ -105,4 +105,9 @@ public class Attraction
         Occupancy++;
         return true;
     }
+
+    public void Exit()
+    {
+        Occupancy--;
+    }
 }
