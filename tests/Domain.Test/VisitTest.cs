@@ -48,7 +48,7 @@ public class VisitTest
     [TestMethod]
     public void AttractionVisitedSetter_ShouldSetTheAttractionVisited()
     {
-        Attraction attraction = new Attraction();
+        var attraction = new Attraction();
 
         _visit.AttractionVisited = attraction;
 
