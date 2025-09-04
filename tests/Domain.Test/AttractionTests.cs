@@ -249,4 +249,30 @@ public class AttractionTests
 
         Assert.AreEqual(_attraction.Occupancy, oldOccupancy);
     }
+
+    [TestMethod]
+    public void Exit_WhenTryEntryBefore_DecreasesCorrectly()
+    {
+        _attraction.Capacity = 5;
+        _attraction.Occupancy = 3;
+
+        var oldOccupancy = _attraction.Occupancy;
+        _attraction.TryEntry();
+        _attraction.Exit();
+
+        Assert.AreEqual(_attraction.Occupancy, oldOccupancy);
+    }
+
+    [TestMethod]
+    public void TryEntry_WhenExitBefore_IncreasesCorrectly()
+    {
+        _attraction.Capacity = 5;
+        _attraction.Occupancy = 3;
+
+        var oldOccupancy = _attraction.Occupancy;
+        _attraction.Exit();
+        _attraction.TryEntry();
+
+        Assert.AreEqual(_attraction.Occupancy, oldOccupancy);
+    }
 }
