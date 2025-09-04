@@ -16,4 +16,18 @@ public class VisitTest
     {
         Assert.IsInstanceOfType<Visit>(_visit);
     }
+
+    [TestMethod]
+    public void EntryTime_Default_ReturnsTodaysDate()
+    {
+        Assert.AreEqual(DateTime.Today, _visit.EntryTime);
+    }
+
+    [TestMethod]
+    public void EntryTimeSetter_ShouldModifyTheValue()
+    {
+        var newEntryTime = DateTime.Today.AddDays(1);
+        _visit.EntryTime = newEntryTime;
+        Assert.AreEqual(newEntryTime, _visit.EntryTime);
+    }
 }
