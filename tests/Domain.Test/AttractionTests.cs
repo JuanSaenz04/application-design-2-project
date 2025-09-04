@@ -295,4 +295,11 @@ public class AttractionTests
         Assert.IsNotNull(_attraction.Incidences);
         Assert.AreEqual(0, _attraction.Incidences.Count);
     }
+
+    [TestMethod]
+    public void HasActiveIncidence_WithNoIncidences_ShouldBeFalse()
+    {
+        Assert.IsFalse(_attraction.HasActiveIncidence);
+    }
+
 }
