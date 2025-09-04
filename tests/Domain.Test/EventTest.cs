@@ -50,4 +50,12 @@ public class EventTest
     {
         Assert.AreEqual(TimeSpan.Zero, _event.Time);
     }
+
+    [TestMethod]
+    public void TimeSetter_ShouldModifyTheValue()
+    {
+        TimeSpan newTimeValue = TimeSpan.Zero.Add(new TimeSpan(1, 0, 0));
+        _event.Time = newTimeValue;
+        Assert.AreEqual(newTimeValue, _event.Time);
+    }
 }
