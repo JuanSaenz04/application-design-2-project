@@ -36,5 +36,4 @@ public class EventTest
     {
         Assert.AreEqual(DateTime.Today, _event.Date);
     }
-
 }
