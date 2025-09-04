@@ -105,6 +105,11 @@ public class Attraction
             return false;
         }
 
+        if(HasActiveIncidence)
+        {
+            return false;
+        }
+
         if(Occupancy == Capacity)
         {
             return false;
