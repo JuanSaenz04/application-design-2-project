@@ -30,4 +30,18 @@ public class VisitTest
         _visit.EntryTime = newEntryTime;
         Assert.AreEqual(newEntryTime, _visit.EntryTime);
     }
+
+    [TestMethod]
+    public void ExitTime_Default_ReturnsTodaysDate()
+    {
+        Assert.AreEqual(DateTime.Today, _visit.ExitTime);
+    }
+
+    [TestMethod]
+    public void ExitTimeSetter_ShouldModifyTheValue()
+    {
+        var newExitTime = DateTime.Today.AddDays(1);
+        _visit.ExitTime = newExitTime;
+        Assert.AreEqual(newExitTime, _visit.ExitTime);
+    }
 }
