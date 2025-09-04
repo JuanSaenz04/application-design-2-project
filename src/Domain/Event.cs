@@ -2,5 +2,5 @@
 
 public class Event
 {
-    public string Name => string.Empty;
+    public string Name { get; set; } = string.Empty;
 }
