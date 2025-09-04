@@ -3,10 +3,17 @@
 [TestClass]
 public class EventTest
 {
+    private Event _event = new();
+
+    [TestInitialize]
+    public void Setup()
+    {
+        _event = new();
+    }
+
     [TestMethod]
     public void Constructor_ShouldCreateInstance()
     {
-        var @event = new Event();
-        Assert.IsInstanceOfType<Event>(@event);
+        Assert.IsInstanceOfType<Event>(_event);
     }
 }
