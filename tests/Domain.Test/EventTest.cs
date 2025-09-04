@@ -58,4 +58,10 @@ public class EventTest
         _event.Time = newTimeValue;
         Assert.AreEqual(newTimeValue, _event.Time);
     }
+
+    [TestMethod]
+    public void Capacity_Default_Returns0()
+    {
+        Assert.AreEqual(0, _event.Capacity);
+    }
 }
