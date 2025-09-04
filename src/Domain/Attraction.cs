@@ -98,7 +98,7 @@ public class Attraction
         RemainingCapacity = Capacity;
     }
 
-    public bool TryEntry()
+    public bool TryEnter()
     {
         if(!IsActive)
         {
