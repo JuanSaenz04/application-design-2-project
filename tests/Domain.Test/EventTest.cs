@@ -64,4 +64,12 @@ public class EventTest
     {
         Assert.AreEqual(0, _event.Capacity);
     }
+
+    [TestMethod]
+    public void CapacitySetter_ShouldModifyTheValue()
+    {
+        const int newCapacityValue = 100;
+        _event.Capacity = newCapacityValue;
+        Assert.AreEqual(newCapacityValue, _event.Capacity);
+    }
 }
