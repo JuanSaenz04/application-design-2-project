@@ -28,4 +28,11 @@ public class IncidenceTests
     {
         Assert.AreEqual(true, _incidence.IsActive);
     }
+
+    [TestMethod]
+    public void Constructor_WithValidParameters_ShouldSetAllProperties()
+    {
+        var attraction = new Incidence("Electrical Fault");
+        Assert.AreEqual("Electrical Fault", attraction.Reason);
+    }
 }
