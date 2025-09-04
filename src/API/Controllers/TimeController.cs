@@ -15,9 +15,12 @@ public class TimeController(ITimeService timeService) : ControllerBase
     {
         var currentTime = _timeService.CurrentTime;
 
-        var formattedTime = currentTime.ToString("yyyy-MM-ddTHH:mm");
+        var dto = new GetTimeDTO()
+        {
+            TimeValue = currentTime.ToString("yyyy-MM-ddTHH:mm")
+        };
 
-        return Ok(formattedTime);
+        return Ok(dto);
     }
 
     [HttpPost]
