@@ -100,6 +100,11 @@ public class Attraction
 
     public bool TryEntry()
     {
+        if(!IsActive)
+        {
+            return false;
+        }
+
         if(Occupancy == Capacity)
         {
             return false;
