@@ -48,7 +48,7 @@ public class Attraction
         {
             if(value < 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(MinimumAge), "Minimum Age cannot be negative.");
+                throw new ArgumentOutOfRangeException(nameof(MinimumAge), "Minimum age cannot be negative.");
             }
 
             _minimumAge = value;
@@ -81,6 +81,8 @@ public class Attraction
 
     public int RemainingCapacity { get; private set; }
     public bool IsActive { get; set; } = true;
+    public List<Incidence> Incidences { get; } = [];
+    public bool HasActiveIncidence => Incidences.Any(i => i.IsActive);
 
     public Attraction()
     {
@@ -96,9 +98,19 @@ public class Attraction
         RemainingCapacity = Capacity;
     }
 
-    public bool TryEntry()
+    public bool TryEnter()
     {
-        if(Occupancy == Capacity)
+        if(!IsActive)
+        {
+            return false;
+        }
+
+        if(HasActiveIncidence)
+        {
+            return false;
+        }
+
+        if(RemainingCapacity == 0)
         {
             return false;
         }

@@ -198,7 +198,7 @@ public class AttractionTests
         _attraction.Capacity = 5;
         _attraction.Occupancy = 2;
 
-        var result = _attraction.TryEntry();
+        var result = _attraction.TryEnter();
 
         Assert.IsTrue(result);
     }
@@ -209,7 +209,7 @@ public class AttractionTests
         _attraction.Capacity = 5;
         _attraction.Occupancy = 5;
 
-        var result = _attraction.TryEntry();
+        var result = _attraction.TryEnter();
 
         Assert.IsFalse(result);
     }
@@ -221,7 +221,7 @@ public class AttractionTests
         _attraction.Occupancy = 2;
 
         var oldRemainingCapacity = _attraction.RemainingCapacity;
-        _attraction.TryEntry();
+        _attraction.TryEnter();
 
         Assert.IsTrue(_attraction.RemainingCapacity == oldRemainingCapacity - 1);
     }
@@ -257,7 +257,7 @@ public class AttractionTests
         _attraction.Occupancy = 3;
 
         var oldOccupancy = _attraction.Occupancy;
-        _attraction.TryEntry();
+        _attraction.TryEnter();
         _attraction.Exit();
 
         Assert.AreEqual(_attraction.Occupancy, oldOccupancy);
@@ -271,7 +271,7 @@ public class AttractionTests
 
         var oldOccupancy = _attraction.Occupancy;
         _attraction.Exit();
-        _attraction.TryEntry();
+        _attraction.TryEnter();
 
         Assert.AreEqual(_attraction.Occupancy, oldOccupancy);
     }
@@ -287,5 +287,62 @@ public class AttractionTests
     {
         _attraction.IsActive = false;
         Assert.IsFalse(_attraction.IsActive);
+    }
+
+    [TestMethod]
+    public void Incidences_Default_ShouldBeEmpty()
+    {
+        Assert.IsNotNull(_attraction.Incidences);
+        Assert.AreEqual(0, _attraction.Incidences.Count);
+    }
+
+    [TestMethod]
+    public void HasActiveIncidence_WithNoIncidences_ShouldBeFalse()
+    {
+        Assert.IsFalse(_attraction.HasActiveIncidence);
+    }
+
+    [TestMethod]
+    public void HasActiveIncidence_WithOneActive_ShouldBeTrue()
+    {
+        _attraction.Incidences.Add(new Incidence { IsActive = true, Reason = "X" });
+
+        Assert.IsTrue(_attraction.HasActiveIncidence);
+    }
+
+    [TestMethod]
+    public void HasActiveIncidence_WithOnlyInactive_ShouldBeFalse()
+    {
+        _attraction.Incidences.Add(new Incidence { IsActive = false, Reason = "X" });
+        _attraction.Incidences.Add(new Incidence { IsActive = false, Reason = "Y" });
+
+        Assert.IsFalse(_attraction.HasActiveIncidence);
+    }
+
+    [TestMethod]
+    public void TryEntry_WhenAttractionIsInactive_ShouldReturnFalseAndNotChangeOccupancy()
+    {
+        _attraction.Capacity = 5;
+        _attraction.IsActive = false;
+
+        var ok = _attraction.TryEnter();
+
+        Assert.IsFalse(ok);
+        Assert.AreEqual(0, _attraction.Occupancy);
+        Assert.AreEqual(5, _attraction.RemainingCapacity);
+    }
+
+    [TestMethod]
+    public void TryEntry_WhenAttractionHasAnActiveIncidence_ShouldReturnFalseAndNotChangeOccupancy()
+    {
+        _attraction.Capacity = 5;
+        _attraction.IsActive = true;
+        _attraction.Incidences.Add(new Incidence { IsActive = true, Reason = "X" });
+
+        var ok = _attraction.TryEnter();
+
+        Assert.IsFalse(ok);
+        Assert.AreEqual(0, _attraction.Occupancy);
+        Assert.AreEqual(5, _attraction.RemainingCapacity);
     }
 }
