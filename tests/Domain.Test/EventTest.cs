@@ -78,4 +78,12 @@ public class EventTest
     {
         Assert.AreEqual(0, _event.AdditionalCost);
     }
+
+    [TestMethod]
+    public void AdditionalCostSetter_ShouldModifyTheValue()
+    {
+        const int newAdditionalCostValue = 100;
+        _event.AdditionalCost = newAdditionalCostValue;
+        Assert.AreEqual(newAdditionalCostValue, _event.AdditionalCost);
+    }
 }
