@@ -288,4 +288,11 @@ public class AttractionTests
         _attraction.IsActive = false;
         Assert.IsFalse(_attraction.IsActive);
     }
+
+    [TestMethod]
+    public void Incidences_Default_ShouldBeEmpty()
+    {
+        Assert.IsNotNull(_attraction.Incidences);
+        Assert.AreEqual(0, _attraction.Incidences.Count);
+    }
 }
