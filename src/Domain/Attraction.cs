@@ -48,7 +48,7 @@ public class Attraction
         {
             if(value < 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(MinimumAge), "Minimum Age cannot be negative.");
+                throw new ArgumentOutOfRangeException(nameof(MinimumAge), "Minimum age cannot be negative.");
             }
 
             _minimumAge = value;
@@ -110,7 +110,7 @@ public class Attraction
             return false;
         }
 
-        if(Occupancy == Capacity)
+        if(RemainingCapacity == 0)
         {
             return false;
         }
