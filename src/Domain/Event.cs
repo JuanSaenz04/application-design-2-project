@@ -7,4 +7,5 @@ public class Event
     public TimeSpan Time { get; set; } = TimeSpan.Zero;
     public int Capacity { get; set; } = 0;
     public int AdditionalCost { get; set; } = 0;
+    public List<Attraction> Attractions { get; } = [];
 }
