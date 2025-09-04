@@ -72,4 +72,10 @@ public class EventTest
         _event.Capacity = newCapacityValue;
         Assert.AreEqual(newCapacityValue, _event.Capacity);
     }
+
+    [TestMethod]
+    public void AdditionalCost_Default_Returns0()
+    {
+        Assert.AreEqual(0, _event.AdditionalCost);
+    }
 }
