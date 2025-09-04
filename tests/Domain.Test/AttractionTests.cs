@@ -301,4 +301,12 @@ public class AttractionTests
     {
         Assert.IsFalse(_attraction.HasActiveIncidence);
     }
+
+    [TestMethod]
+    public void HasActiveIncidence_WithOneActive_ShouldBeTrue()
+    {
+        _attraction.Incidences.Add(new Incidence { IsActive = true, Reason = "X" });
+
+        Assert.IsTrue(_attraction.HasActiveIncidence);
+    }
 }
