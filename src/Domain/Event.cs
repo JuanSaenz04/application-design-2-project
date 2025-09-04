@@ -5,5 +5,5 @@ public class Event
     public string Name { get; set; } = string.Empty;
     public DateTime Date { get; set; } = DateTime.Today;
     public TimeSpan Time { get; set; } = TimeSpan.Zero;
-    public int Capacity => 0;
+    public int Capacity { get; set; } = 0;
 }
