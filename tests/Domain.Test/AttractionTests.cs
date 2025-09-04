@@ -301,5 +301,4 @@ public class AttractionTests
     {
         Assert.IsFalse(_attraction.HasActiveIncidence);
     }
-
 }
