@@ -236,4 +236,15 @@ public class AttractionTests
         _attraction.Exit();
         Assert.AreEqual(_attraction.Occupancy, oldOccupancy - 1);
     }
+
+    [TestMethod]
+    public void Exit_WithOccupancyZero_StaysAtZero()
+    {
+        _attraction.Capacity = 5;
+        _attraction.Occupancy = 0;
+
+        var oldOccupancy = _attraction.Occupancy;
+        _attraction.Exit();
+        Assert.AreEqual(_attraction.Occupancy, 0);
+    }
 }
