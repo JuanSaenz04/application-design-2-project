@@ -108,6 +108,9 @@ public class Attraction
 
     public void Exit()
     {
-        Occupancy--;
+        if(Occupancy > 0)
+        {
+            Occupancy--;
+        }
     }
 }
