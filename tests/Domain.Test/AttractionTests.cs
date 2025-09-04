@@ -234,6 +234,7 @@ public class AttractionTests
 
         var oldOccupancy = _attraction.Occupancy;
         _attraction.Exit();
+
         Assert.AreEqual(_attraction.Occupancy, oldOccupancy - 1);
     }
 
@@ -245,6 +246,7 @@ public class AttractionTests
 
         var oldOccupancy = _attraction.Occupancy;
         _attraction.Exit();
-        Assert.AreEqual(_attraction.Occupancy, 0);
+
+        Assert.AreEqual(_attraction.Occupancy, oldOccupancy);
     }
 }
