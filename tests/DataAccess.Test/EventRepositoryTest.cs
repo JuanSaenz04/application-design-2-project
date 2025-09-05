@@ -29,23 +29,23 @@ public class EventRepositoryTests
     [TestMethod]
     public void Add_ShouldAssignId()
     {
-        var _event = new Event();
+        var @event = new Event();
 
-        _repository.Add(_event);
+        _repository.Add(@event);
 
-        Assert.AreNotEqual(Guid.Empty, _event.Id);
+        Assert.AreNotEqual(Guid.Empty, @event.Id);
     }
 
     [TestMethod]
     public void Add_ShouldPersistEvent()
     {
-        var _event = new Event();
+        var @event = new Event();
 
-        _repository.Add(_event);
+        _repository.Add(@event);
 
-        var stored = _repository.GetById(_event.Id);
+        var stored = _repository.GetById(@event.Id);
         Assert.IsNotNull(stored);
-        Assert.AreEqual(_event.Name, stored.Name);
+        Assert.AreEqual(@event.Name, stored.Name);
     }
 
     [TestMethod]
@@ -153,13 +153,13 @@ public class EventRepositoryTests
     [TestMethod]
     public void GetById_WhenEventHasIncidences_ShouldReturnEventWithIncidences()
     {
-        var _event = new Event { Name = "Haunted House" };
+        var @event = new Event { Name = "Haunted House" };
         var attraction = new Attraction("Lights failure", AttractionType.Show, 2, 2, "description");
-        _event.Attractions.Add(attraction);
-        _context.Events.Add(_event);
+        @event.Attractions.Add(attraction);
+        _context.Events.Add(@event);
         _context.SaveChanges();
 
-        var stored = _repository.GetById(_event.Id);
+        var stored = _repository.GetById(@event.Id);
 
         Assert.IsNotNull(stored);
         Assert.AreEqual("Haunted House", stored.Name);
