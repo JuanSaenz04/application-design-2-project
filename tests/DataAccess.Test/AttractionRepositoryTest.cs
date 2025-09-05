@@ -1,0 +1,152 @@
+﻿using DataAccess.Repositories;
+using DataAccess.Test.Helpers;
+using Domain;
+
+namespace DataAccess.Test;
+
+[TestClass]
+public class AttractionRepositoryTests
+{
+    private TestDbContextFactory _factory = null!;
+    private SqlContext _context = null!;
+    private AttractionRepository _repository = null!;
+
+    [TestInitialize]
+    public void Setup()
+    {
+        _factory = new TestDbContextFactory();
+        _context = _factory.CreateDbContext();
+        _repository = new AttractionRepository(_context);
+    }
+
+    [TestCleanup]
+    public void Cleanup()
+    {
+        _context.Dispose();
+        _factory.Dispose();
+    }
+
+    [TestMethod]
+    public void Add_ShouldAssignId()
+    {
+        var attraction = new Attraction();
+
+        _repository.Add(attraction);
+
+        Assert.AreNotEqual(Guid.Empty, attraction.Id);
+    }
+
+    [TestMethod]
+    public void Add_ShouldPersistAttraction()
+    {
+        var attraction = new Attraction();
+
+        _repository.Add(attraction);
+
+        var stored = _repository.GetById(attraction.Id);
+        Assert.IsNotNull(stored);
+        Assert.AreEqual(attraction.Name, stored.Name);
+    }
+
+    [TestMethod]
+    public void GetAll_WhenNoAttractions_ShouldReturnEmpty()
+    {
+        var all = _repository.GetAll();
+
+        Assert.AreEqual(0, all.Count());
+    }
+
+    [TestMethod]
+    public void GetAll_WhenAttractionsExist_ShouldReturnAllAttractions()
+    {
+        var a = new Attraction { Name = "Attraction A" };
+        var b = new Attraction() { Name = "Attraction B" };
+        var c = new Attraction() { Name = "Attraction C" };
+        _repository.Add(a);
+        _repository.Add(b);
+        _repository.Add(c);
+
+        var all = _repository.GetAll();
+
+        Assert.AreEqual(3, all.Count());
+        Assert.AreEqual(1, all.Count(x => x.Name is "Attraction A"));
+        Assert.AreEqual(1, all.Count(x => x.Name is "Attraction B"));
+        Assert.AreEqual(1, all.Count(x => x.Name is "Attraction C"));
+    }
+
+    [TestMethod]
+    public void GetById_WhenExists_ShouldReturnAttraction()
+    {
+        var a = new Attraction();
+        _repository.Add(a);
+
+        var found = _repository.GetById(a.Id);
+
+        Assert.IsNotNull(found);
+        Assert.AreEqual(a.Id, found.Id);
+    }
+
+    [TestMethod]
+    public void GetById_WhenNotExists_ShouldReturnNull()
+    {
+        var missingId = Guid.NewGuid();
+
+        var found = _repository.GetById(missingId);
+
+        Assert.IsNull(found);
+    }
+
+    [TestMethod]
+    public void Update_ShouldPersistModifiedValues()
+    {
+        var a = new Attraction();
+        _repository.Add(a);
+
+        a.Name = "Updated";
+        _repository.Update(a);
+
+        var stored = _repository.GetById(a.Id);
+        Assert.IsNotNull(stored);
+        Assert.AreEqual("Updated", stored.Name);
+    }
+
+    [TestMethod]
+    public void Delete_WhenAttractionExists_ShouldRemoveAfterSave()
+    {
+        var a = new Attraction();
+        _repository.Add(a);
+
+        _repository.Delete(a.Id);
+        _repository.Save();
+
+        var found = _repository.GetById(a.Id);
+        Assert.IsNull(found);
+        Assert.AreEqual(0, _repository.GetAll().Count());
+    }
+
+    [TestMethod]
+    public void Delete_WhenAttractionDoesNotExist_ShouldNotAffectOthers()
+    {
+        var existing = new Attraction();
+        _repository.Add(existing);
+        var missingId = Guid.NewGuid();
+
+        _repository.Delete(missingId);
+        _repository.Save();
+
+        Assert.AreEqual(1, _repository.GetAll().Count());
+        Assert.IsNotNull(_repository.GetById(existing.Id));
+    }
+
+    [TestMethod]
+    public void Save_ShouldPersistPendingChanges()
+    {
+        var a = new Attraction();
+        _repository.Add(a);
+
+        _repository.Save();
+
+        var found = _repository.GetById(a.Id);
+        Assert.IsNotNull(found);
+    }
+}
