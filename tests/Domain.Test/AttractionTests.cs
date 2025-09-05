@@ -345,4 +345,40 @@ public class AttractionTests
         Assert.AreEqual(0, _attraction.Occupancy);
         Assert.AreEqual(5, _attraction.RemainingCapacity);
     }
+
+    [TestMethod]
+    public void TryEnter_WhenAvailable_IncrementsOccupancyAndReturnsTrue()
+    {
+        _attraction.Capacity = 3;
+        _attraction.Occupancy = 1;
+
+        var ok = _attraction.TryEnter();
+
+        Assert.IsTrue(ok);
+        Assert.AreEqual(2, _attraction.Occupancy);
+        Assert.AreEqual(1, _attraction.RemainingCapacity);
+    }
+
+    [TestMethod]
+    public void Capacity_SetEqualToCurrentOccupancy_Allows()
+    {
+        _attraction.Capacity = 5;
+        _attraction.Occupancy = 5;
+
+        _attraction.Capacity = 5;
+
+        Assert.AreEqual(5, _attraction.Capacity);
+        Assert.AreEqual(5, _attraction.Occupancy);
+        Assert.AreEqual(0, _attraction.RemainingCapacity);
+    }
+
+    [TestMethod]
+    public void ReportIncidence_WhenCalled_ShouldAddToList()
+    {
+        var incidence = new Incidence("Broken");
+        _attraction.Incidences.Add(incidence);
+
+        Assert.AreEqual(1, _attraction.Incidences.Count);
+        Assert.AreEqual("Broken", _attraction.Incidences[0].Reason);
+    }
 }

@@ -37,7 +37,6 @@ public class Attraction
             }
 
             _capacity = value;
-            RemainingCapacity = Math.Max(0, Capacity - Occupancy);
         }
     }
 
@@ -75,11 +74,10 @@ public class Attraction
             }
 
             _occupancy = value;
-            RemainingCapacity = Math.Max(0, Capacity - Occupancy);
         }
     }
 
-    public int RemainingCapacity { get; private set; }
+    public int RemainingCapacity => Math.Max(0, Capacity - Occupancy);
     public bool IsActive { get; set; } = true;
     public List<Incidence> Incidences { get; } = [];
     public bool HasActiveIncidence => Incidences.Any(i => i.IsActive);
@@ -95,7 +93,6 @@ public class Attraction
         MinimumAge = minimumAge;
         Type = type;
         Description = description;
-        RemainingCapacity = Capacity;
     }
 
     public bool TryEnter()
