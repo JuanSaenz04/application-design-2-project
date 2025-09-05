@@ -1,5 +1,5 @@
-﻿using DataAccess.Repositories;
-using DataAccess.Test.Helpers;
+﻿using DataAccess.Helpers;
+using DataAccess.Repositories;
 using Domain;
 
 namespace DataAccess.Test;

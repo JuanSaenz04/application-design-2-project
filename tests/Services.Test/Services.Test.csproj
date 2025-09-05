@@ -23,7 +23,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Services\Services.csproj" />
-    <ProjectReference Include="..\DataAccess.Test\DataAccess.Test.csproj" />
   </ItemGroup>
 
 </Project>
