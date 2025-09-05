@@ -9,6 +9,19 @@ public class Event
     public int AdditionalCost { get; set; } = 0;
     public List<Attraction> Attractions { get; } = [];
 
+    public Event()
+    {
+    }
+
+    public Event(string name, DateTime date, TimeSpan time, int capacity, int additionalCost)
+    {
+        Name = name;
+        Date = date;
+        Time = time;
+        Capacity = capacity;
+        AdditionalCost = additionalCost;
+    }
+
     public void AddAttraction(Attraction attraction)
     {
         if(!Attractions.Contains(attraction))
