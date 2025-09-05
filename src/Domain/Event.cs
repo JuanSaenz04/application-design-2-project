@@ -11,6 +11,9 @@ public class Event
 
     public void AddAttraction(Attraction attraction)
     {
-        Attractions.Add(attraction);
+        if(!Attractions.Contains(attraction))
+        {
+            Attractions.Add(attraction);
+        }
     }
 }
