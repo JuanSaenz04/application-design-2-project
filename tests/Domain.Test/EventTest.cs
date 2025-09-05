@@ -94,6 +94,25 @@ public class EventTest
     }
 
     [TestMethod]
+    public void ConstructorWithParameters_ShouldCreateInstance()
+    {
+        var name = "Evento loco";
+        var date = DateTime.Today;
+        var time = TimeSpan.Zero;
+        var capacity = 100;
+        var additionalCost = 50;
+
+        _event.Name = name;
+        _event.Date = date;
+        _event.Time = time;
+        _event.Capacity = capacity;
+        _event.AdditionalCost = additionalCost;
+
+        Event event2 = new Event(name, date, time, capacity, additionalCost);
+        Assert.IsTrue(_event.Name == event2.Name && _event.Date == event2.Date && _event.Time == event2.Time && _event.Capacity == event2.Capacity && _event.AdditionalCost == event2.AdditionalCost);
+    }
+
+    [TestMethod]
     public void AddAttraction_AddsAttractionCorrectly()
     {
         var attraction = new Attraction();
