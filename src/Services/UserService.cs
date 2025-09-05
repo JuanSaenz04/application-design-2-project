@@ -1,3 +1,4 @@
+using AutoMapper;
 using DataAccess.Interfaces;
 using Domain;
 using DTOs.Response.User;
@@ -6,9 +7,10 @@ using Services.Interfaces;
 
 namespace Services;
 
-public class UserService(IUserRepository userRepository) : IUserService
+public class UserService(IUserRepository userRepository, IMapper mapper) : IUserService
 {
     private readonly IUserRepository _userRepository = userRepository;
+    private readonly IMapper _mapper = mapper;
 
     public void SignupVisitor(string firstName, string lastName, string email, string password, DateTime birthDate)
     {
@@ -24,10 +26,6 @@ public class UserService(IUserRepository userRepository) : IUserService
 
     public IEnumerable<UserSummaryDTO> GetUserSummariesList()
     {
-        return _userRepository.GetAll().Select(u => new UserSummaryDTO
-        {
-            Id = u.Id,
-            Email = u.Email
-        });
+        return _mapper.Map<IEnumerable<UserSummaryDTO>>(_userRepository.GetAll());
     }
 }

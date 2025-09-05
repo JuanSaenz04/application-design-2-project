@@ -1,7 +1,10 @@
+using AutoMapper;
 using DataAccess;
 using DataAccess.Repositories;
 using DataAccess.Test.Helpers;
+using Microsoft.Extensions.Logging.Abstractions;
 using Services.Interfaces;
+using Services.Mapping;
 
 namespace Services.Test;
 
@@ -18,7 +21,15 @@ public class UserServiceTests
         _factory = new TestDbContextFactory();
         _context = _factory.CreateDbContext();
         var userRepository = new UserRepository(_context);
-        _userService = new UserService(userRepository);
+
+        var mapperConfig = new MapperConfiguration(cfg =>
+        {
+            cfg.AddProfile<UserProfile>();
+        }, NullLoggerFactory.Instance);
+
+        var mapper = mapperConfig.CreateMapper();
+
+        _userService = new UserService(userRepository, mapper);
     }
 
     [TestCleanup]
@@ -50,6 +61,7 @@ public class UserServiceTests
         var users = _userService.GetUserSummariesList();
 
         Assert.AreEqual(1, users.Count());
+        Assert.IsTrue(users.Any(u => u.Email == "test@example.com"));
     }
 
     [TestMethod]
