@@ -375,7 +375,7 @@ public class AttractionTests
     [TestMethod]
     public void ReportIncidence_WhenCalled_ShouldAddToList()
     {
-        var incidence = new Incidence { IsActive = true, Reason = "Broken" };
+        var incidence = new Incidence("Broken");
         _attraction.Incidences.Add(incidence);
 
         Assert.AreEqual(1, _attraction.Incidences.Count);
