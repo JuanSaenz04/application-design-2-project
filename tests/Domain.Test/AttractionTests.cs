@@ -387,4 +387,12 @@ public class AttractionTests
     {
         Assert.AreEqual(Guid.Empty, _attraction.Id);
     }
+
+    [TestMethod]
+    public void IdSetter_ShouldModifyTheValue()
+    {
+        var newId = Guid.NewGuid();
+        _attraction.Id = newId;
+        Assert.AreEqual(newId, _attraction.Id);
+    }
 }
