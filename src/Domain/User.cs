@@ -1,4 +1,3 @@
-using System.Net.Mail;
 using System.Text.RegularExpressions;
 using Domain.Helpers;
 
@@ -8,6 +7,7 @@ public abstract class User
 {
     private string _email = string.Empty;
 
+    public Guid Id { get; set; } = Guid.Empty;
     public required string FirstName { get; set; } = string.Empty;
     public required string LastName { get; set; } = string.Empty;
     public required string Email
@@ -20,15 +20,7 @@ public abstract class User
                 throw new ArgumentException("The provided email address is not valid.");
             }
 
-            try
-            {
-                var address = new MailAddress(value);
-                _email = value;
-            }
-            catch
-            {
-                throw new ArgumentException("The provided email address is not valid.");
-            }
+            _email = value;
         }
     }
 
@@ -40,6 +32,7 @@ public abstract class User
     }
 
     protected User(string password)
+        : this()
     {
         SetPassword(password);
     }
