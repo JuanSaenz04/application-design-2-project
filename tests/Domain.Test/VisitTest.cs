@@ -3,12 +3,18 @@
 [TestClass]
 public class VisitTest
 {
-    private Visit _visit = new();
+    private Visit _visit = new()
+    {
+        TicketUsed = null
+    };
 
     [TestInitialize]
     public void Setup()
     {
-        _visit = new();
+        _visit = new()
+        {
+            TicketUsed = null
+        };
     }
 
     [TestMethod]
