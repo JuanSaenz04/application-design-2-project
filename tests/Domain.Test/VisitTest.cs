@@ -54,4 +54,14 @@ public class VisitTest
 
         Assert.AreEqual(attraction, _visit.AttractionVisited);
     }
+
+    [TestMethod]
+    public void TicketUsedSetter_ShouldSetTheTicketUsed()
+    {
+        var ticket = new Ticket { OwnerId = Guid.NewGuid(), Owner = new Visitor("Juan", "Perez", "juan@gmail.com", "hola", DateTime.Today) };
+
+        _visit.TicketUsed = ticket;
+
+        Assert.AreEqual(ticket, _visit.TicketUsed);
+    }
 }
