@@ -3,12 +3,12 @@ namespace Domain.Test;
 [TestClass]
 public class IncidenceTests
 {
-    private Incidence _incidence = new Incidence();
+    private Incidence _incidence = new Incidence(string.Empty);
 
     [TestInitialize]
     public void SetUp()
     {
-        _incidence = new Incidence();
+        _incidence = new Incidence(string.Empty);
     }
 
     [TestMethod]
@@ -27,5 +27,14 @@ public class IncidenceTests
     public void Active_Default_IsTrue()
     {
         Assert.AreEqual(true, _incidence.IsActive);
+    }
+
+    [TestMethod]
+    public void Constructor_WithValidParameters_ShouldSetAllProperties()
+    {
+        const string reason = "Electrical Fault";
+        var attraction = new Incidence(reason);
+
+        Assert.AreEqual(reason, attraction.Reason);
     }
 }

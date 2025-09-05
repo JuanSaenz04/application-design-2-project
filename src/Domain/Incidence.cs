@@ -1,7 +1,7 @@
 namespace Domain;
 
-public class Incidence
+public class Incidence(string reason)
 {
-    public string Reason { get; set; } = string.Empty;
+    public string Reason { get; set; } = reason;
     public bool IsActive { get; set; } = true;
 }

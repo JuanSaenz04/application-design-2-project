@@ -305,7 +305,7 @@ public class AttractionTests
     [TestMethod]
     public void HasActiveIncidence_WithOneActive_ShouldBeTrue()
     {
-        _attraction.Incidences.Add(new Incidence { IsActive = true, Reason = "X" });
+        _attraction.Incidences.Add(new Incidence("X"));
 
         Assert.IsTrue(_attraction.HasActiveIncidence);
     }
@@ -313,8 +313,8 @@ public class AttractionTests
     [TestMethod]
     public void HasActiveIncidence_WithOnlyInactive_ShouldBeFalse()
     {
-        _attraction.Incidences.Add(new Incidence { IsActive = false, Reason = "X" });
-        _attraction.Incidences.Add(new Incidence { IsActive = false, Reason = "Y" });
+        _attraction.Incidences.Add(new Incidence("X") { IsActive = false });
+        _attraction.Incidences.Add(new Incidence("Y") { IsActive = false });
 
         Assert.IsFalse(_attraction.HasActiveIncidence);
     }
@@ -337,7 +337,7 @@ public class AttractionTests
     {
         _attraction.Capacity = 5;
         _attraction.IsActive = true;
-        _attraction.Incidences.Add(new Incidence { IsActive = true, Reason = "X" });
+        _attraction.Incidences.Add(new Incidence("X"));
 
         var ok = _attraction.TryEnter();
 

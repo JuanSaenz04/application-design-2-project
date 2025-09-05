@@ -20,6 +20,20 @@ public class UserTests
     }
 
     [TestMethod]
+    public void IdGetter_WhenNotSet_ShouldReturnDefaultValue()
+    {
+        Assert.AreEqual(Guid.Empty, _user.Id);
+    }
+
+    [TestMethod]
+    public void IdSetter_ShouldModifyTheValue()
+    {
+        var newId = Guid.NewGuid();
+        _user.Id = newId;
+        Assert.AreEqual(newId, _user.Id);
+    }
+
+    [TestMethod]
     public void FirstNameGetter_WhenNotSet_ShouldReturnDefaultValue()
     {
         Assert.AreEqual("Test", _user.FirstName);
