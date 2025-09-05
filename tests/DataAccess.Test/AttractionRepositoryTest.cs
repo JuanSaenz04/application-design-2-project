@@ -149,4 +149,21 @@ public class AttractionRepositoryTests
         var found = _repository.GetById(a.Id);
         Assert.IsNotNull(found);
     }
+
+    [TestMethod]
+    public void GetById_WhenAttractionHasIncidences_ShouldReturnAttractionWithIncidences()
+    {
+        var attraction = new Attraction { Name = "Haunted House" };
+        var incidence = new Incidence("Lights failure");
+        attraction.Incidences.Add(incidence);
+        _context.Attractions.Add(attraction);
+        _context.SaveChanges();
+
+        var stored = _repository.GetById(attraction.Id);
+
+        Assert.IsNotNull(stored);
+        Assert.AreEqual("Haunted House", stored.Name);
+        Assert.AreEqual(1, stored.Incidences.Count);
+        Assert.AreEqual("Lights failure", stored.Incidences.First().Reason);
+    }
 }

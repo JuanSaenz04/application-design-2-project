@@ -1,5 +1,6 @@
 ﻿using DataAccess.Interfaces;
 using Domain;
+using Microsoft.EntityFrameworkCore;
 
 namespace DataAccess.Repositories;
 
@@ -9,7 +10,9 @@ public class AttractionRepository(SqlContext context) : IRepository<Attraction>
 
     public IEnumerable<Attraction> GetAll()
     {
-        return _context.Attractions;
+        return _context.Attractions
+            .Include(a => a.Incidences)
+            .ToList();
     }
 
     public Attraction? GetById(Guid id)
