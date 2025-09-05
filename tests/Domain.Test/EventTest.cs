@@ -92,4 +92,14 @@ public class EventTest
     {
         CollectionAssert.AreEqual(new List<Attraction>(), _event.Attractions);
     }
+
+    [TestMethod]
+    public void AddAttraction_AddsAttractionCorrectly()
+    {
+        var attraction = new Attraction();
+
+        _event.AddAttraction(attraction);
+
+        Assert.IsTrue(_event.Attractions.Contains(attraction));
+    }
 }
