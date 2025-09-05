@@ -102,4 +102,15 @@ public class EventTest
 
         Assert.IsTrue(_event.Attractions.Contains(attraction));
     }
+
+    [TestMethod]
+    public void AddAttraction_DoesntAddRepeatedAttractions()
+    {
+        var attraction = new Attraction();
+
+        _event.AddAttraction(attraction);
+        _event.AddAttraction(attraction);
+
+        Assert.IsTrue(_event.Attractions.Contains(attraction) && _event.Attractions.Count == 1);
+    }
 }
