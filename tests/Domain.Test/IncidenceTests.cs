@@ -33,8 +33,15 @@ public class IncidenceTests
     public void Constructor_WithValidParameters_ShouldSetAllProperties()
     {
         const string reason = "Electrical Fault";
-        var attraction = new Incidence(reason);
+        var incidence = new Incidence(reason);
 
-        Assert.AreEqual(reason, attraction.Reason);
+        Assert.AreEqual(reason, incidence.Reason);
+    }
+
+    [TestMethod]
+    public void Reason_ChangedToANewReason_ChangesCorrectly()
+    {
+        _incidence.Reason = "New Reason";
+        Assert.AreEqual("New Reason", _incidence.Reason);
     }
 }
