@@ -25,6 +25,4 @@ public class TimeService : ITimeService
         var nowUtc = _timeProvider.GetUtcNow();
         _timeOffset = desiredUtc - nowUtc;
     }
-
-    public void Reset() => _timeOffset = TimeSpan.Zero;
 }
