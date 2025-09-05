@@ -29,4 +29,9 @@ public class Event
             Attractions.Add(attraction);
         }
     }
+
+    public void DeleteAttraction(Attraction attraction)
+    {
+        Attractions.Remove(attraction);
+    }
 }
