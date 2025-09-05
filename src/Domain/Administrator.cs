@@ -6,6 +6,10 @@ public class Administrator : User
 {
     public override bool HasAdminPermissions => true;
 
+    protected Administrator()
+    {
+    }
+
     [SetsRequiredMembers]
     public Administrator(string firstName, string lastName, string email, string initialPassword)
         : base(initialPassword)

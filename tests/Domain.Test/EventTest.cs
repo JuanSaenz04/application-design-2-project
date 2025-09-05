@@ -92,4 +92,55 @@ public class EventTest
     {
         CollectionAssert.AreEqual(new List<Attraction>(), _event.Attractions);
     }
+
+    [TestMethod]
+    public void ConstructorWithParameters_ShouldCreateInstance()
+    {
+        var name = "Evento loco";
+        var date = DateTime.Today;
+        var time = TimeSpan.Zero;
+        var capacity = 100;
+        var additionalCost = 50;
+
+        _event.Name = name;
+        _event.Date = date;
+        _event.Time = time;
+        _event.Capacity = capacity;
+        _event.AdditionalCost = additionalCost;
+
+        var event2 = new Event(name, date, time, capacity, additionalCost);
+        Assert.IsTrue(_event.Name == event2.Name && _event.Date == event2.Date && _event.Time == event2.Time && _event.Capacity == event2.Capacity && _event.AdditionalCost == event2.AdditionalCost);
+    }
+
+    [TestMethod]
+    public void AddAttraction_AddsAttractionCorrectly()
+    {
+        var attraction = new Attraction();
+
+        _event.AddAttraction(attraction);
+
+        Assert.IsTrue(_event.Attractions.Contains(attraction));
+    }
+
+    [TestMethod]
+    public void AddAttraction_DoesntAddRepeatedAttractions()
+    {
+        var attraction = new Attraction();
+
+        _event.AddAttraction(attraction);
+        _event.AddAttraction(attraction);
+
+        Assert.IsTrue(_event.Attractions.Contains(attraction) && _event.Attractions.Count == 1);
+    }
+
+    [TestMethod]
+    public void DeleteAttraction_DeletesAttractionCorrectly()
+    {
+        var attraction = new Attraction();
+
+        _event.AddAttraction(attraction);
+        _event.DeleteAttraction(attraction);
+
+        Assert.IsTrue(!_event.Attractions.Contains(attraction));
+    }
 }

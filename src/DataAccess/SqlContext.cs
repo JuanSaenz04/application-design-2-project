@@ -1,0 +1,17 @@
+using System.Reflection;
+using Domain;
+using Microsoft.EntityFrameworkCore;
+
+namespace DataAccess;
+
+public class SqlContext(DbContextOptions<SqlContext> options) : DbContext(options)
+{
+    public DbSet<User> Users { get; set; }
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
+
+        modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
+    }
+}
