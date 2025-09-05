@@ -132,4 +132,15 @@ public class EventTest
 
         Assert.IsTrue(_event.Attractions.Contains(attraction) && _event.Attractions.Count == 1);
     }
+
+    [TestMethod]
+    public void DeleteAttraction_DeletesAttractionCorrectly()
+    {
+        var attraction = new Attraction();
+
+        _event.AddAttraction(attraction);
+        _event.DeleteAttraction(attraction);
+
+        Assert.IsTrue(!_event.Attractions.Contains(attraction));
+    }
 }
