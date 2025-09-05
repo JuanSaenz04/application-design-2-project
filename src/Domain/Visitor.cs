@@ -8,6 +8,10 @@ public class Visitor : User
     public MembershipLevel MembershipLevel { get; set; } = MembershipLevel.Standard;
     public DateTime BirthDate { get; set; }
 
+    protected Visitor()
+    {
+    }
+
     [SetsRequiredMembers]
     public Visitor(string firstName, string lastName, string email, string initialPassword, DateTime birthDate)
         : base(initialPassword)
