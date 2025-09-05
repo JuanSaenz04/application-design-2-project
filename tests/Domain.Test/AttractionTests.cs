@@ -381,4 +381,18 @@ public class AttractionTests
         Assert.AreEqual(1, _attraction.Incidences.Count);
         Assert.AreEqual("Broken", _attraction.Incidences[0].Reason);
     }
+
+    [TestMethod]
+    public void IdGetter_WhenNotSet_ShouldReturnDefaultValue()
+    {
+        Assert.AreEqual(Guid.Empty, _attraction.Id);
+    }
+
+    [TestMethod]
+    public void IdSetter_ShouldModifyTheValue()
+    {
+        var newId = Guid.NewGuid();
+        _attraction.Id = newId;
+        Assert.AreEqual(newId, _attraction.Id);
+    }
 }
