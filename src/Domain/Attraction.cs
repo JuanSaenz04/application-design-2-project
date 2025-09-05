@@ -81,6 +81,7 @@ public class Attraction
     public bool IsActive { get; set; } = true;
     public List<Incidence> Incidences { get; } = [];
     public bool HasActiveIncidence => Incidences.Any(i => i.IsActive);
+    public Guid Id { get;}
 
     public Attraction()
     {
