@@ -1,0 +1,85 @@
+using Domain.Enums;
+
+namespace Domain.Test;
+
+[TestClass]
+public class TicketTest
+{
+    private static readonly Guid _defaultOwnerId = Guid.NewGuid();
+    private Ticket _ticket = null!;
+
+    [TestInitialize]
+    public void Setup()
+    {
+        _ticket = new Ticket
+        {
+            OwnerId = _defaultOwnerId,
+            Owner = new Visitor("Test", "Visitor", "test@mail.com", "password", new DateTime(1990, 1, 1))
+            {
+                Id = _defaultOwnerId,
+            },
+        };
+    }
+
+    [TestMethod]
+    public void Constructor_ShouldCreateInstance()
+    {
+        Assert.IsInstanceOfType<Ticket>(_ticket);
+    }
+
+    [TestMethod]
+    public void IdGetter_WhenNotSet_ShouldReturnDefaultValue()
+    {
+        Assert.AreEqual(Guid.Empty, _ticket.Id);
+    }
+
+    [TestMethod]
+    public void IdSetter_ShouldModifyTheValue()
+    {
+        var newId = Guid.NewGuid();
+        _ticket.Id = newId;
+        Assert.AreEqual(newId, _ticket.Id);
+    }
+
+    [TestMethod]
+    public void OwnerIdGetter_ShouldReturnValueSetInInitializer()
+    {
+        Assert.AreEqual(_defaultOwnerId, _ticket.OwnerId);
+    }
+
+    [TestMethod]
+    public void OwnerIdSetter_ShouldModifyTheValue()
+    {
+        var newOwnerId = Guid.NewGuid();
+        _ticket.OwnerId = newOwnerId;
+        Assert.AreEqual(newOwnerId, _ticket.OwnerId);
+    }
+
+    [TestMethod]
+    public void OwnerGetter_ShouldReturnValueSetInInitializer()
+    {
+        Assert.IsNotNull(_ticket.Owner);
+        Assert.AreEqual("test@mail.com", _ticket.Owner.Email);
+    }
+
+    [TestMethod]
+    public void VisitDateGetter_WhenNotSet_ShouldReturnCurrentDate()
+    {
+        var now = DateTimeOffset.Now;
+        var difference = now - _ticket.VisitDate;
+        Assert.IsTrue(difference < TimeSpan.FromSeconds(1));
+    }
+
+    [TestMethod]
+    public void TypeGetter_WhenNotSet_ShouldReturnDefaultValue()
+    {
+        Assert.AreEqual(TicketType.QR, _ticket.Type);
+    }
+
+    [TestMethod]
+    public void TypeSetter_ShouldModifyTheValue()
+    {
+        _ticket.Type = TicketType.NFC;
+        Assert.AreEqual(TicketType.NFC, _ticket.Type);
+    }
+}
