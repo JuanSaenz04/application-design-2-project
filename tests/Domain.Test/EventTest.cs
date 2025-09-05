@@ -100,6 +100,14 @@ public class EventTest
     }
 
     [TestMethod]
+    public void IdSetter_ShouldModifyTheValue()
+    {
+        var newId = Guid.NewGuid();
+        _event.Id = newId;
+        Assert.AreEqual(newId, _event.Id);
+    }
+
+    [TestMethod]
     public void ConstructorWithParameters_ShouldCreateInstance()
     {
         var name = "Evento loco";
