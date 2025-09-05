@@ -8,7 +8,7 @@ public class Event
     public int Capacity { get; set; } = 0;
     public int AdditionalCost { get; set; } = 0;
     public List<Attraction> Attractions { get; } = [];
-    public Guid Id { get;}
+    public Guid Id { get; set; }
 
     public Event()
     {
