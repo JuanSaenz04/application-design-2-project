@@ -37,4 +37,11 @@ public class IncidenceTests
 
         Assert.AreEqual(reason, attraction.Reason);
     }
+
+    [TestMethod]
+    public void Reason_ChangedToANewReason_ChangesCorrectly()
+    {
+        _incidence.Reason = "New Reason";
+        Assert.AreEqual("New Reason", _incidence.Reason);
+    }
 }
