@@ -3,14 +3,9 @@ using Domain;
 
 namespace DataAccess.Repositories;
 
-public class AttractionRepository : IRepository<Attraction>
+public class AttractionRepository(SqlContext context) : IRepository<Attraction>
 {
-    private readonly SqlContext _context;
-
-    public AttractionRepository(SqlContext context)
-    {
-        _context = context;
-    }
+    private readonly SqlContext _context = context;
 
     public IEnumerable<Attraction> GetAll()
     {
