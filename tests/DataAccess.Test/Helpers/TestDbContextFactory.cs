@@ -19,6 +19,7 @@ public class TestDbContextFactory : IDisposable
 
         var dbContext = new SqlContext(options);
 
+        dbContext.Database.EnsureDeleted();
         dbContext.Database.EnsureCreated();
 
         return dbContext;
