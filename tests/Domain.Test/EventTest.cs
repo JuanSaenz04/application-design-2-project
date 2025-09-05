@@ -108,7 +108,7 @@ public class EventTest
         _event.Capacity = capacity;
         _event.AdditionalCost = additionalCost;
 
-        Event event2 = new Event(name, date, time, capacity, additionalCost);
+        var event2 = new Event(name, date, time, capacity, additionalCost);
         Assert.IsTrue(_event.Name == event2.Name && _event.Date == event2.Date && _event.Time == event2.Time && _event.Capacity == event2.Capacity && _event.AdditionalCost == event2.AdditionalCost);
     }
 
