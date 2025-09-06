@@ -1,0 +1,78 @@
+namespace Domain.Test;
+
+[TestClass]
+public class SpecialEventTicketTest
+{
+    private SpecialEventTicket _ticket = null!;
+
+    [TestInitialize]
+    public void Setup()
+    {
+        var owner = new Visitor("Test", "User", "test@mail.com", "password", DateTime.Now.AddYears(-20))
+        {
+            UserId = Guid.NewGuid(),
+            FirstName = "Test",
+            LastName = "User",
+            BirthDate = DateTime.Now.AddYears(-20),
+            Email = "test@example.com"
+        };
+
+        _ticket = new SpecialEventTicket
+        {
+            TicketId = Guid.NewGuid(),
+            OwnerId = owner.UserId,
+            Owner = owner,
+            VisitDate = DateTimeOffset.Now.AddDays(1),
+            Type = Enums.TicketType.QR
+        };
+    }
+
+    [TestMethod]
+    public void Constructor_ShouldInitializeInstance()
+    {
+        Assert.IsInstanceOfType<SpecialEventTicket>(_ticket);
+    }
+
+    [TestMethod]
+    public void Constructor_ShouldInitializeIncludedAttractions()
+    {
+        Assert.IsNotNull(_ticket.IncludedAttractions);
+        Assert.AreEqual(0, _ticket.IncludedAttractionsCount);
+    }
+
+    [TestMethod]
+    public void AddAttraction_ShouldAddAttraction()
+    {
+        var attraction = new Attraction
+        {
+            AttractionId = Guid.NewGuid(),
+            Name = "Attraction name",
+            Description = "Attraction description",
+            IsActive = true
+        };
+
+        _ticket.AddAttraction(attraction);
+
+        Assert.AreEqual(1, _ticket.IncludedAttractionsCount);
+        Assert.IsTrue(_ticket.IncludesAttraction(attraction));
+    }
+
+    [TestMethod]
+    public void RemoveAttraction_ShouldRemoveAttraction()
+    {
+        var attraction = new Attraction
+        {
+            AttractionId = Guid.NewGuid(),
+            Name = "Attraction name",
+            Description = "Attraction description",
+            IsActive = true
+        };
+
+        _ticket.AddAttraction(attraction);
+        Assert.AreEqual(1, _ticket.IncludedAttractionsCount);
+
+        _ticket.RemoveAttraction(attraction);
+        Assert.AreEqual(0, _ticket.IncludedAttractionsCount);
+        Assert.IsFalse(_ticket.IncludesAttraction(attraction));
+    }
+}

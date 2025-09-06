@@ -30,15 +30,15 @@ public class TicketTest
     [TestMethod]
     public void IdGetter_WhenNotSet_ShouldReturnDefaultValue()
     {
-        Assert.AreEqual(Guid.Empty, _ticket.Id);
+        Assert.AreEqual(Guid.Empty, _ticket.TicketId);
     }
 
     [TestMethod]
     public void IdSetter_ShouldModifyTheValue()
     {
         var newId = Guid.NewGuid();
-        _ticket.Id = newId;
-        Assert.AreEqual(newId, _ticket.Id);
+        _ticket.TicketId = newId;
+        Assert.AreEqual(newId, _ticket.TicketId);
     }
 
     [TestMethod]

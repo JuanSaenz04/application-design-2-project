@@ -33,7 +33,7 @@ public class AttractionRepositoryTests
 
         _repository.Add(attraction);
 
-        Assert.AreNotEqual(Guid.Empty, attraction.Id);
+        Assert.AreNotEqual(Guid.Empty, attraction.AttractionId);
     }
 
     [TestMethod]
@@ -43,7 +43,7 @@ public class AttractionRepositoryTests
 
         _repository.Add(attraction);
 
-        var stored = _repository.GetById(attraction.Id);
+        var stored = _repository.GetById(attraction.AttractionId);
         Assert.IsNotNull(stored);
         Assert.AreEqual(attraction.Name, stored.Name);
     }
@@ -80,10 +80,10 @@ public class AttractionRepositoryTests
         var a = new Attraction();
         _repository.Add(a);
 
-        var found = _repository.GetById(a.Id);
+        var found = _repository.GetById(a.AttractionId);
 
         Assert.IsNotNull(found);
-        Assert.AreEqual(a.Id, found.Id);
+        Assert.AreEqual(a.AttractionId, found.AttractionId);
     }
 
     [TestMethod]
@@ -105,7 +105,7 @@ public class AttractionRepositoryTests
         a.Name = "Updated";
         _repository.Update(a);
 
-        var stored = _repository.GetById(a.Id);
+        var stored = _repository.GetById(a.AttractionId);
         Assert.IsNotNull(stored);
         Assert.AreEqual("Updated", stored.Name);
     }
@@ -116,10 +116,10 @@ public class AttractionRepositoryTests
         var a = new Attraction();
         _repository.Add(a);
 
-        _repository.Delete(a.Id);
+        _repository.Delete(a.AttractionId);
         _repository.Save();
 
-        var found = _repository.GetById(a.Id);
+        var found = _repository.GetById(a.AttractionId);
         Assert.IsNull(found);
         Assert.AreEqual(0, _repository.GetAll().Count());
     }
@@ -135,7 +135,7 @@ public class AttractionRepositoryTests
         _repository.Save();
 
         Assert.AreEqual(1, _repository.GetAll().Count());
-        Assert.IsNotNull(_repository.GetById(existing.Id));
+        Assert.IsNotNull(_repository.GetById(existing.AttractionId));
     }
 
     [TestMethod]
@@ -146,7 +146,7 @@ public class AttractionRepositoryTests
 
         _repository.Save();
 
-        var found = _repository.GetById(a.Id);
+        var found = _repository.GetById(a.AttractionId);
         Assert.IsNotNull(found);
     }
 
@@ -159,7 +159,7 @@ public class AttractionRepositoryTests
         _context.Attractions.Add(attraction);
         _context.SaveChanges();
 
-        var stored = _repository.GetById(attraction.Id);
+        var stored = _repository.GetById(attraction.AttractionId);
 
         Assert.IsNotNull(stored);
         Assert.AreEqual("Haunted House", stored.Name);
