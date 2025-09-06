@@ -24,7 +24,7 @@ public class UserRepository(SqlContext context) : IUserRepository
 
     public Administrator? GetAdminById(Guid id)
     {
-        return _context.Users.OfType<Administrator>().FirstOrDefault(a => a.Id == id);
+        return _context.Users.OfType<Administrator>().FirstOrDefault(a => a.UserId == id);
     }
 
     public IEnumerable<User> GetAll()
@@ -39,12 +39,12 @@ public class UserRepository(SqlContext context) : IUserRepository
 
     public Operator? GetOperatorById(Guid id)
     {
-        return _context.Users.OfType<Operator>().FirstOrDefault(o => o.Id == id);
+        return _context.Users.OfType<Operator>().FirstOrDefault(o => o.UserId == id);
     }
 
     public Visitor? GetVisitorById(Guid id)
     {
-        return _context.Users.OfType<Visitor>().FirstOrDefault(v => v.Id == id);
+        return _context.Users.OfType<Visitor>().FirstOrDefault(v => v.UserId == id);
     }
 
     public void Update(User entity)

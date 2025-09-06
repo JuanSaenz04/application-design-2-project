@@ -1,5 +1,5 @@
+using DataAccess.Helpers;
 using DataAccess.Repositories;
-using DataAccess.Test.Helpers;
 using Domain;
 
 namespace DataAccess.Test;
@@ -54,7 +54,7 @@ public class UserRepositoryTests
 
         _repository.Add(admin);
 
-        Assert.AreNotEqual(Guid.Empty, admin.Id);
+        Assert.AreNotEqual(Guid.Empty, admin.UserId);
     }
 
     [TestMethod]
@@ -64,7 +64,7 @@ public class UserRepositoryTests
 
         _repository.Add(visitor);
 
-        var stored = _repository.GetById(visitor.Id);
+        var stored = _repository.GetById(visitor.UserId);
         Assert.IsNotNull(stored);
         Assert.AreEqual(visitor.Email, stored!.Email);
     }
@@ -101,10 +101,10 @@ public class UserRepositoryTests
         var v = NewVisitor();
         _repository.Add(v);
 
-        var found = _repository.GetById(v.Id);
+        var found = _repository.GetById(v.UserId);
 
         Assert.IsNotNull(found);
-        Assert.AreEqual(v.Id, found!.Id);
+        Assert.AreEqual(v.UserId, found!.UserId);
     }
 
     [TestMethod]
@@ -125,11 +125,11 @@ public class UserRepositoryTests
         _repository.Add(admin);
         _repository.Add(visitor);
 
-        var found = _repository.GetAdminById(admin.Id);
+        var found = _repository.GetAdminById(admin.UserId);
 
         Assert.IsNotNull(found);
         Assert.IsInstanceOfType<Administrator>(found);
-        Assert.AreEqual(admin.Id, found!.Id);
+        Assert.AreEqual(admin.UserId, found!.UserId);
     }
 
     [TestMethod]
@@ -138,7 +138,7 @@ public class UserRepositoryTests
         var op = NewOperator();
         _repository.Add(op);
 
-        var found = _repository.GetAdminById(op.Id);
+        var found = _repository.GetAdminById(op.UserId);
 
         Assert.IsNull(found);
     }
@@ -159,11 +159,11 @@ public class UserRepositoryTests
         var op = NewOperator();
         _repository.Add(op);
 
-        var found = _repository.GetOperatorById(op.Id);
+        var found = _repository.GetOperatorById(op.UserId);
 
         Assert.IsNotNull(found);
         Assert.IsInstanceOfType<Operator>(found);
-        Assert.AreEqual(op.Id, found!.Id);
+        Assert.AreEqual(op.UserId, found!.UserId);
     }
 
     [TestMethod]
@@ -172,7 +172,7 @@ public class UserRepositoryTests
         var admin = NewAdmin();
         _repository.Add(admin);
 
-        var found = _repository.GetOperatorById(admin.Id);
+        var found = _repository.GetOperatorById(admin.UserId);
 
         Assert.IsNull(found);
     }
@@ -193,11 +193,11 @@ public class UserRepositoryTests
         var v = NewVisitor();
         _repository.Add(v);
 
-        var found = _repository.GetVisitorById(v.Id);
+        var found = _repository.GetVisitorById(v.UserId);
 
         Assert.IsNotNull(found);
         Assert.IsInstanceOfType<Visitor>(found);
-        Assert.AreEqual(v.Id, found!.Id);
+        Assert.AreEqual(v.UserId, found!.UserId);
     }
 
     [TestMethod]
@@ -206,7 +206,7 @@ public class UserRepositoryTests
         var op = NewOperator();
         _repository.Add(op);
 
-        var found = _repository.GetVisitorById(op.Id);
+        var found = _repository.GetVisitorById(op.UserId);
 
         Assert.IsNull(found);
     }
@@ -230,7 +230,7 @@ public class UserRepositoryTests
         v.FirstName = "Updated";
         _repository.Update(v);
 
-        var stored = _repository.GetById(v.Id);
+        var stored = _repository.GetById(v.UserId);
         Assert.IsNotNull(stored);
         Assert.AreEqual("Updated", stored.FirstName);
     }
@@ -241,10 +241,10 @@ public class UserRepositoryTests
         var v = NewVisitor();
         _repository.Add(v);
 
-        _repository.Delete(v.Id);
+        _repository.Delete(v.UserId);
         _repository.Save();
 
-        var found = _repository.GetById(v.Id);
+        var found = _repository.GetById(v.UserId);
         Assert.IsNull(found);
         Assert.AreEqual(0, _repository.GetAll().Count());
     }
@@ -260,7 +260,7 @@ public class UserRepositoryTests
         _repository.Save();
 
         Assert.AreEqual(1, _repository.GetAll().Count());
-        Assert.IsNotNull(_repository.GetById(existing.Id));
+        Assert.IsNotNull(_repository.GetById(existing.UserId));
     }
 
     [TestMethod]
@@ -271,7 +271,7 @@ public class UserRepositoryTests
 
         _repository.Save();
 
-        var found = _repository.GetById(admin.Id);
+        var found = _repository.GetById(admin.UserId);
         Assert.IsNotNull(found);
     }
 }
