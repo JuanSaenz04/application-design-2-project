@@ -2,7 +2,7 @@ using System.Data.Common;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 
-namespace DataAccess.Test.Helpers;
+namespace DataAccess.Helpers;
 
 public class TestDbContextFactory : IDisposable
 {
@@ -19,6 +19,7 @@ public class TestDbContextFactory : IDisposable
 
         var dbContext = new SqlContext(options);
 
+        dbContext.Database.EnsureDeleted();
         dbContext.Database.EnsureCreated();
 
         return dbContext;

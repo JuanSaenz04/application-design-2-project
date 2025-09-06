@@ -6,8 +6,10 @@ namespace Domain;
 public abstract class User
 {
     private string _email = string.Empty;
+    private byte[] _salt = [];
+    private byte[] _hashedPassword = [];
 
-    public Guid Id { get; set; } = Guid.Empty;
+    public Guid UserId { get; set; } = Guid.Empty;
     public required string FirstName { get; set; } = string.Empty;
     public required string LastName { get; set; } = string.Empty;
     public required string Email
@@ -24,9 +26,6 @@ public abstract class User
         }
     }
 
-    public byte[] HashedPassword { get; private set; } = [];
-    public byte[] Salt { get; private set; } = [];
-
     protected User()
     {
     }
@@ -39,8 +38,8 @@ public abstract class User
 
     public bool CheckPassword(string password)
     {
-        var hashedPasswordToCompare = Crypto.HashPassword(password, Salt);
-        return HashedPassword.SequenceEqual(hashedPasswordToCompare);
+        var hashedPasswordToCompare = Crypto.HashPassword(password, _salt);
+        return _hashedPassword.SequenceEqual(hashedPasswordToCompare);
     }
 
     public void ChangePassword(string oldPassword, string newPassword)
@@ -55,8 +54,8 @@ public abstract class User
 
     private void SetPassword(string newPassword)
     {
-        Salt = Crypto.GenerateSalt();
-        HashedPassword = Crypto.HashPassword(newPassword, Salt);
+        _salt = Crypto.GenerateSalt();
+        _hashedPassword = Crypto.HashPassword(newPassword, _salt);
     }
 
     public virtual bool HasAdminPermissions => false;
