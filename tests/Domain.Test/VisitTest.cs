@@ -3,12 +3,13 @@
 [TestClass]
 public class VisitTest
 {
-    private Visit _visit = new Visit(new Ticket { OwnerId = default, Owner = null });
+    private Visit _visit = null!;
 
     [TestInitialize]
     public void Setup()
     {
-        _visit = new Visit(new Ticket { OwnerId = default, Owner = null });
+        var visitor = new Visitor("Juan", "Perez", "mail@test.com", "password", new DateTime(2000, 1, 1));
+        _visit = new Visit(new Ticket { OwnerId = default, Owner = visitor });
     }
 
     [TestMethod]

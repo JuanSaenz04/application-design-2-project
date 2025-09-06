@@ -274,4 +274,44 @@ public class UserRepositoryTests
         var found = _repository.GetById(admin.UserId);
         Assert.IsNotNull(found);
     }
+
+    [TestMethod]
+    public void CheckPassword_WhenCorrect_ShouldReturnTrue()
+    {
+        var v = NewVisitor();
+        _repository.Add(v);
+
+        var stored = _repository.GetById(v.UserId);
+        Assert.IsNotNull(stored);
+        Assert.IsTrue(stored!.CheckPassword("password"));
+    }
+
+    [TestMethod]
+    public void CheckPassword_WhenIncorrect_ShouldReturnFalse()
+    {
+        var v = NewVisitor();
+        _repository.Add(v);
+
+        var stored = _repository.GetById(v.UserId);
+        Assert.IsNotNull(stored);
+        Assert.IsFalse(stored!.CheckPassword("wrongpassword"));
+    }
+
+    [TestMethod]
+    public void ChangePassword_WhenOldPasswordCorrect_ShouldUpdatePassword()
+    {
+        var v = NewVisitor();
+        _repository.Add(v);
+
+        var stored = _repository.GetById(v.UserId);
+        Assert.IsNotNull(stored);
+        stored!.ChangePassword("password", "newpassword");
+        _repository.Update(stored);
+        _repository.Save();
+
+        var updated = _repository.GetById(v.UserId);
+
+        Assert.IsNotNull(updated);
+        Assert.IsTrue(updated!.CheckPassword("newpassword"));
+    }
 }
