@@ -385,14 +385,14 @@ public class AttractionTests
     [TestMethod]
     public void IdGetter_WhenNotSet_ShouldReturnDefaultValue()
     {
-        Assert.AreEqual(Guid.Empty, _attraction.Id);
+        Assert.AreEqual(Guid.Empty, _attraction.AttractionId);
     }
 
     [TestMethod]
     public void IdSetter_ShouldModifyTheValue()
     {
         var newId = Guid.NewGuid();
-        _attraction.Id = newId;
-        Assert.AreEqual(newId, _attraction.Id);
+        _attraction.AttractionId = newId;
+        Assert.AreEqual(newId, _attraction.AttractionId);
     }
 }

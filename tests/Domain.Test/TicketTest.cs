@@ -30,15 +30,15 @@ public class TicketTest
     [TestMethod]
     public void IdGetter_WhenNotSet_ShouldReturnDefaultValue()
     {
-        Assert.AreEqual(Guid.Empty, _ticket.Id);
+        Assert.AreEqual(Guid.Empty, _ticket.TicketId);
     }
 
     [TestMethod]
     public void IdSetter_ShouldModifyTheValue()
     {
         var newId = Guid.NewGuid();
-        _ticket.Id = newId;
-        Assert.AreEqual(newId, _ticket.Id);
+        _ticket.TicketId = newId;
+        Assert.AreEqual(newId, _ticket.TicketId);
     }
 
     [TestMethod]
@@ -81,5 +81,20 @@ public class TicketTest
     {
         _ticket.Type = TicketType.NFC;
         Assert.AreEqual(TicketType.NFC, _ticket.Type);
+    }
+
+    [TestMethod]
+    public void ProvidesAccessToAttraction_ShouldReturnTrue()
+    {
+        var attraction = new Attraction
+        {
+            AttractionId = Guid.NewGuid(),
+            Name = "Attraction name",
+            Description = "Attraction description",
+            IsActive = true
+        };
+
+        var result = _ticket.ProvidesAccessToAttraction(attraction);
+        Assert.IsTrue(result);
     }
 }
