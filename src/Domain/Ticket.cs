@@ -9,4 +9,6 @@ public class Ticket
     public required Visitor Owner { get; init; }
     public DateTimeOffset VisitDate { get; init; } = DateTimeOffset.Now;
     public TicketType Type { get; set; } = TicketType.QR;
+
+    public virtual bool ProvidesAccessToAttraction(Attraction attraction) => true;
 }

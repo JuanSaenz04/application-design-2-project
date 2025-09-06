@@ -82,4 +82,19 @@ public class TicketTest
         _ticket.Type = TicketType.NFC;
         Assert.AreEqual(TicketType.NFC, _ticket.Type);
     }
+
+    [TestMethod]
+    public void ProvidesAccessToAttraction_ShouldReturnTrue()
+    {
+        var attraction = new Attraction
+        {
+            AttractionId = Guid.NewGuid(),
+            Name = "Attraction name",
+            Description = "Attraction description",
+            IsActive = true
+        };
+
+        var result = _ticket.ProvidesAccessToAttraction(attraction);
+        Assert.IsTrue(result);
+    }
 }

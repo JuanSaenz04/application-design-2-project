@@ -75,4 +75,34 @@ public class SpecialEventTicketTest
         Assert.AreEqual(0, _ticket.IncludedAttractionsCount);
         Assert.IsFalse(_ticket.IncludesAttraction(attraction));
     }
+
+    [TestMethod]
+    public void ProvidesAccessToAttraction_WhenNotIncluded_ShouldReturnFalse()
+    {
+        var attraction = new Attraction
+        {
+            AttractionId = Guid.NewGuid(),
+            Name = "Attraction name",
+            Description = "Attraction description",
+            IsActive = true
+        };
+
+        Assert.IsFalse(_ticket.ProvidesAccessToAttraction(attraction));
+    }
+
+    [TestMethod]
+    public void ProvidesAccessToAttraction_WhenIncluded_ShouldReturnTrue()
+    {
+        var attraction = new Attraction
+        {
+            AttractionId = Guid.NewGuid(),
+            Name = "Attraction name",
+            Description = "Attraction description",
+            IsActive = true
+        };
+
+        _ticket.AddAttraction(attraction);
+
+        Assert.IsTrue(_ticket.ProvidesAccessToAttraction(attraction));
+    }
 }

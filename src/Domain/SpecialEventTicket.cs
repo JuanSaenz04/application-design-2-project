@@ -22,4 +22,9 @@ public class SpecialEventTicket : Ticket
     {
         return _includedAttractions.Contains(attraction);
     }
+
+    public override bool ProvidesAccessToAttraction(Attraction attraction)
+    {
+        return IncludesAttraction(attraction);
+    }
 }
