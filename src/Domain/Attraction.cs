@@ -134,4 +134,9 @@ public class Attraction
 
         Incidences.Add(incidence);
     }
+
+    public void RemoveIncidence(Incidence incidence)
+    {
+        Incidences.Remove(incidence);
+    }
 }
