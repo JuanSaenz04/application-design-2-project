@@ -395,4 +395,12 @@ public class AttractionTests
         _attraction.AttractionId = newId;
         Assert.AreEqual(newId, _attraction.AttractionId);
     }
+
+    [TestMethod]
+    public void Incidences_WhenAddingAnIncidence_UpdatesCorrectly()
+    {
+        _attraction.AddIncidence(new Incidence("Test Incidence"));
+        Assert.AreEqual(1, _attraction.Incidences.Count);
+        Assert.AreEqual("Test Incidence", _attraction.Incidences[0].Reason);
+    }
 }
