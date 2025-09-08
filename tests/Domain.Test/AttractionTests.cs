@@ -411,4 +411,15 @@ public class AttractionTests
         _attraction.AddIncidence(new Incidence("Test Incidence"));
         _attraction.AddIncidence(new Incidence("Test Incidence"));
     }
+
+    [TestMethod]
+    public void Incidences_WhenRemovingAnIncidence_UpdatesCorrectly()
+    {
+        var incidence = new Incidence("Test Incidence");
+        _attraction.AddIncidence(incidence);
+        _attraction.RemoveIncidence(incidence);
+
+        Assert.AreEqual(1, _attraction.Incidences.Count);
+        Assert.AreEqual("Test Incidence", _attraction.Incidences[0].Reason);
+    }
 }
