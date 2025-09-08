@@ -1,39 +1,39 @@
 namespace Domain.Test;
 
 [TestClass]
-public class IncidenceTests
+public class IncidentTests
 {
-    private Incidence _incidence = new Incidence(string.Empty);
+    private Incident _incident = new Incident(string.Empty);
 
     [TestInitialize]
     public void SetUp()
     {
-        _incidence = new Incidence(string.Empty);
+        _incident = new Incident(string.Empty);
     }
 
     [TestMethod]
     public void Constructor_ShouldCreateInstance()
     {
-        Assert.IsInstanceOfType<Incidence>(_incidence);
+        Assert.IsInstanceOfType<Incident>(_incident);
     }
 
     [TestMethod]
     public void Reason_Default_ReturnsEmptyString()
     {
-        Assert.AreEqual(string.Empty, _incidence.Reason);
+        Assert.AreEqual(string.Empty, _incident.Reason);
     }
 
     [TestMethod]
     public void Active_Default_IsTrue()
     {
-        Assert.AreEqual(true, _incidence.IsActive);
+        Assert.AreEqual(true, _incident.IsActive);
     }
 
     [TestMethod]
     public void Constructor_WithValidParameters_ShouldSetAllProperties()
     {
         const string reason = "Electrical Fault";
-        var incidence = new Incidence(reason);
+        var incidence = new Incident(reason);
 
         Assert.AreEqual(reason, incidence.Reason);
     }
@@ -41,7 +41,7 @@ public class IncidenceTests
     [TestMethod]
     public void Reason_ChangedToANewReason_ChangesCorrectly()
     {
-        _incidence.Reason = "New Reason";
-        Assert.AreEqual("New Reason", _incidence.Reason);
+        _incident.Reason = "New Reason";
+        Assert.AreEqual("New Reason", _incident.Reason);
     }
 }
