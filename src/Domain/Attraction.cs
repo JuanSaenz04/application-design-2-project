@@ -98,17 +98,7 @@ public class Attraction
 
     public bool TryEnter()
     {
-        if(!IsActive)
-        {
-            return false;
-        }
-
-        if(HasActiveIncidence)
-        {
-            return false;
-        }
-
-        if(RemainingCapacity == 0)
+        if(!IsActive || HasActiveIncidence || RemainingCapacity == 0)
         {
             return false;
         }
