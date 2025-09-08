@@ -403,4 +403,12 @@ public class AttractionTests
         Assert.AreEqual(1, _attraction.Incidences.Count);
         Assert.AreEqual("Test Incidence", _attraction.Incidences[0].Reason);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void Incidences_WhenAddingAnIncidenceWithAnExistingName_DoesntUpdates()
+    {
+        _attraction.AddIncidence(new Incidence("Test Incidence"));
+        _attraction.AddIncidence(new Incidence("Test Incidence"));
+    }
 }
