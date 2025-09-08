@@ -124,4 +124,9 @@ public class Attraction
             Occupancy--;
         }
     }
+
+    public void AddIncidence(Incidence incidence)
+    {
+        Incidences.Add(incidence);
+    }
 }
