@@ -127,6 +127,11 @@ public class Attraction
 
     public void AddIncidence(Incidence incidence)
     {
+        if (Incidences.Any(i => i.Reason == incidence.Reason))
+        {
+            throw new ArgumentException("Incidence already exists.");
+        }
+
         Incidences.Add(incidence);
     }
 }
