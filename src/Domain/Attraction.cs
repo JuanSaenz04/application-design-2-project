@@ -117,7 +117,7 @@ public class Attraction
 
     public void AddIncident(Incident incident)
     {
-        if (Incidents.Any(i => i.Reason == incident.Reason))
+        if(Incidents.Any(i => i.Reason == incident.Reason))
         {
             throw new ArgumentException("Incident already exists.");
         }
