@@ -1,0 +1,169 @@
+﻿using DataAccess.Helpers;
+using DataAccess.Repositories;
+using Domain;
+
+namespace DataAccess.Test;
+
+[TestClass]
+public class EventRepositoryTests
+{
+    private TestDbContextFactory _factory = null!;
+    private SqlContext _context = null!;
+    private EventRepository _repository = null!;
+
+    [TestInitialize]
+    public void Setup()
+    {
+        _factory = new TestDbContextFactory();
+        _context = _factory.CreateDbContext();
+        _repository = new EventRepository(_context);
+    }
+
+    [TestCleanup]
+    public void Cleanup()
+    {
+        _context.Dispose();
+        _factory.Dispose();
+    }
+
+    [TestMethod]
+    public void Add_ShouldAssignId()
+    {
+        var @event = new Event();
+
+        _repository.Add(@event);
+
+        Assert.AreNotEqual(Guid.Empty, @event.Id);
+    }
+
+    [TestMethod]
+    public void Add_ShouldPersistEvent()
+    {
+        var @event = new Event();
+
+        _repository.Add(@event);
+
+        var stored = _repository.GetById(@event.Id);
+        Assert.IsNotNull(stored);
+        Assert.AreEqual(@event.Name, stored.Name);
+    }
+
+    [TestMethod]
+    public void GetAll_WhenNoEvents_ShouldReturnEmpty()
+    {
+        var all = _repository.GetAll();
+
+        Assert.AreEqual(0, all.Count());
+    }
+
+    [TestMethod]
+    public void GetAll_WhenEventsExist_ShouldReturnAllEvents()
+    {
+        var a = new Event { Name = "Event A" };
+        var b = new Event() { Name = "Event B" };
+        var c = new Event() { Name = "Event C" };
+        _repository.Add(a);
+        _repository.Add(b);
+        _repository.Add(c);
+
+        var all = _repository.GetAll();
+
+        Assert.AreEqual(3, all.Count());
+        Assert.AreEqual(1, all.Count(x => x.Name is "Event A"));
+        Assert.AreEqual(1, all.Count(x => x.Name is "Event B"));
+        Assert.AreEqual(1, all.Count(x => x.Name is "Event C"));
+    }
+
+    [TestMethod]
+    public void GetById_WhenExists_ShouldReturnEvent()
+    {
+        var e = new Event();
+        _repository.Add(e);
+
+        var found = _repository.GetById(e.Id);
+
+        Assert.IsNotNull(found);
+        Assert.AreEqual(e.Id, found.Id);
+    }
+
+    [TestMethod]
+    public void GetById_WhenNotExists_ShouldReturnNull()
+    {
+        var missingId = Guid.NewGuid();
+
+        var found = _repository.GetById(missingId);
+
+        Assert.IsNull(found);
+    }
+
+    [TestMethod]
+    public void Update_ShouldPersistModifiedValues()
+    {
+        var e = new Event();
+        _repository.Add(e);
+
+        e.Name = "Updated";
+        _repository.Update(e);
+
+        var stored = _repository.GetById(e.Id);
+        Assert.IsNotNull(stored);
+        Assert.AreEqual("Updated", stored.Name);
+    }
+
+    [TestMethod]
+    public void Delete_WhenEventExists_ShouldRemoveAfterSave()
+    {
+        var e = new Event();
+        _repository.Add(e);
+
+        _repository.Delete(e.Id);
+        _repository.Save();
+
+        var found = _repository.GetById(e.Id);
+        Assert.IsNull(found);
+        Assert.AreEqual(0, _repository.GetAll().Count());
+    }
+
+    [TestMethod]
+    public void Delete_WhenEventDoesNotExist_ShouldNotAffectOthers()
+    {
+        var existing = new Event();
+        _repository.Add(existing);
+        var missingId = Guid.NewGuid();
+
+        _repository.Delete(missingId);
+        _repository.Save();
+
+        Assert.AreEqual(1, _repository.GetAll().Count());
+        Assert.IsNotNull(_repository.GetById(existing.Id));
+    }
+
+    [TestMethod]
+    public void Save_ShouldPersistPendingChanges()
+    {
+        var e = new Event();
+        _repository.Add(e);
+
+        _repository.Save();
+
+        var found = _repository.GetById(e.Id);
+        Assert.IsNotNull(found);
+    }
+
+    [TestMethod]
+    public void GetById_WhenEventHasIncidences_ShouldReturnEventWithIncidences()
+    {
+        var @event = new Event { Name = "Haunted House" };
+        var attraction = new Attraction("Lights failure", AttractionType.Show, 2, 2, "description");
+        @event.Attractions.Add(attraction);
+        _context.Events.Add(@event);
+        _context.SaveChanges();
+
+        var stored = _repository.GetById(@event.Id);
+
+        Assert.IsNotNull(stored);
+        Assert.AreEqual("Haunted House", stored.Name);
+        Assert.AreEqual(1, stored.Attractions.Count);
+        Assert.AreEqual("Lights failure", stored.Attractions.First().Name);
+    }
+}

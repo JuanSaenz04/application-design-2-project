@@ -94,6 +94,20 @@ public class EventTest
     }
 
     [TestMethod]
+    public void IdGetter_WhenNotSet_ShouldReturnDefaultValue()
+    {
+        Assert.AreEqual(Guid.Empty, _event.Id);
+    }
+
+    [TestMethod]
+    public void IdSetter_ShouldModifyTheValue()
+    {
+        var newId = Guid.NewGuid();
+        _event.Id = newId;
+        Assert.AreEqual(newId, _event.Id);
+    }
+
+    [TestMethod]
     public void ConstructorWithParameters_ShouldCreateInstance()
     {
         var name = "Evento loco";
