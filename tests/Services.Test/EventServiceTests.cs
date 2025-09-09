@@ -53,4 +53,14 @@ public class EventServiceTests
         Assert.IsNotNull(events);
         Assert.AreEqual(0, events.Count());
     }
+
+    [TestMethod]
+    public void RegisterEvent_ShouldAddEvent()
+    {
+        _eventService.RegisterEvent("Example", DateTime.Today, TimeSpan.Zero, 100, 1000);
+        var events = _eventService.GetEventSummariesList();
+
+        Assert.AreEqual(1, events.Count());
+        Assert.IsTrue(events.Any(u => u.Name == "Example"));
+    }
 }
