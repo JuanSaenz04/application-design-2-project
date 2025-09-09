@@ -2,6 +2,7 @@
 using DataAccess;
 using DataAccess.Helpers;
 using DataAccess.Repositories;
+using Domain;
 using DTOs.Response.Attraction;
 using Microsoft.Extensions.Logging.Abstractions;
 using Services.Exceptions;
@@ -94,5 +95,27 @@ public class AttractionServiceTests
             Type = "Show"
         });
         var attractions = _attractionService.GetAttractionSummaries();
+    }
+
+    [TestMethod]
+    public void AskForAttractionById_ShouldReturnCorrectly()
+    {
+        _attractionService.AddAttraction(new AttractionCreationDto()
+        {
+            Name = "Roller Coaster",
+            Description = "A thrilling ride with twists and turns.",
+            Capacity = 120,
+            MinimumAge = 5,
+            Type = "Show"
+        });
+        var attractions = _attractionService.GetAttractionSummaries();
+        var id = attractions.FirstOrDefault().AttractionId;
+        var GivenAttraction = _attractionService.GetAttractionById(id);
+
+        Assert.IsTrue(GivenAttraction.Name == "Roller Coaster");
+        Assert.IsTrue(GivenAttraction.Description == "A thrilling ride with twists and turns.");
+        Assert.IsTrue(GivenAttraction.Capacity == 120);
+        Assert.IsTrue(GivenAttraction.MinimumAge == 5);
+        Assert.IsTrue(GivenAttraction.Type == AttractionType.Show);
     }
 }
