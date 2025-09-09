@@ -2,7 +2,9 @@ using AutoMapper;
 using DataAccess;
 using DataAccess.Helpers;
 using DataAccess.Repositories;
+using DTOs.Request.User;
 using Microsoft.Extensions.Logging.Abstractions;
+using Services.Exceptions;
 using Services.Interfaces;
 using Services.Mapping;
 
@@ -73,5 +75,86 @@ public class UserServiceTests
         {
             _userService.SignupVisitor("Test2", "User2", "test@example.com", "another_password", new DateTime(1990, 1, 1));
         });
+    }
+
+    [TestMethod]
+    public void GetAdministrators_WhenNoAdmins_ShouldReturnEmpty()
+    {
+        var admins = _userService.GetAdministrators();
+
+        Assert.IsNotNull(admins);
+        Assert.AreEqual(0, admins.Count());
+    }
+
+    [TestMethod]
+    public void AddAdministrator_ShouldAddAdmin()
+    {
+        var dto = new UserCreationDTO
+        {
+            FirstName = "Admin",
+            LastName = "One",
+            Email = "admin@mail.com",
+            Password = "password"
+        };
+
+        _userService.AddAdministrator(dto);
+        var admins = _userService.GetAdministrators();
+
+        Assert.AreEqual(1, admins.Count());
+        Assert.IsTrue(admins.Any(a => a.Email == dto.Email));
+    }
+
+    [TestMethod]
+    public void AddAdministrator_WhenEmailAlreadyExists_ShouldThrowException()
+    {
+        var dto = new UserCreationDTO
+        {
+            FirstName = "Admin",
+            LastName = "One",
+            Email = "admin@mail.com",
+            Password = "password"
+        };
+
+        var dto2 = new UserCreationDTO
+        {
+            FirstName = "Admin",
+            LastName = "Two",
+            Email = "admin2@mail.com",
+            Password = "password"
+        };
+
+        _userService.AddAdministrator(dto);
+        Assert.ThrowsException<DuplicateEmailException>(() =>
+        {
+            _userService.AddAdministrator(dto);
+        });
+    }
+
+    [TestMethod]
+    public void GetAdministrators_ReturnsAllAdministrators()
+    {
+        var admin = new UserCreationDTO
+        {
+            FirstName = "Admin",
+            LastName = "One",
+            Email = "admin1@mail.com",
+            Password = "password"
+        };
+
+        var admin2 = new UserCreationDTO
+        {
+            FirstName = "Admin",
+            LastName = "Two",
+            Email = "admin2@mail.com",
+            Password = "password"
+        };
+
+        _userService.AddAdministrator(admin);
+        _userService.AddAdministrator(admin2);
+        var admins = _userService.GetAdministrators();
+
+        Assert.AreEqual(2, admins.Count());
+        Assert.IsTrue(admins.Any(a => a.Email == admin.Email));
+        Assert.IsTrue(admins.Any(a => a.Email == admin2.Email));
     }
 }
