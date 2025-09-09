@@ -32,6 +32,11 @@ public class UserRepository(SqlContext context) : IUserRepository
         return _context.Users;
     }
 
+    public IEnumerable<Administrator> GetAllAdmins()
+    {
+        return _context.Users.OfType<Administrator>();
+    }
+
     public User? GetById(Guid id)
     {
         return _context.Users.Find(id);

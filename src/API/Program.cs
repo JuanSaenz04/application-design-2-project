@@ -1,5 +1,10 @@
+using DataAccess;
+using DataAccess.Interfaces;
+using DataAccess.Repositories;
+using Microsoft.EntityFrameworkCore;
 using Services;
 using Services.Interfaces;
+using Services.Mapping;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -11,7 +16,18 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+// DataAccess
+builder.Services.AddDbContext<SqlContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+builder.Services.AddScoped<IUserRepository, UserRepository>();
+
+// Services
+builder.Services.AddAutoMapper(cfg =>
+{
+    cfg.AddProfile<UserProfile>();
+});
 builder.Services.AddSingleton<ITimeService, TimeService>();
+builder.Services.AddScoped<IUserService, UserService>();
 
 var app = builder.Build();
 
