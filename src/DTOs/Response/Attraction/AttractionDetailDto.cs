@@ -1,4 +1,5 @@
 ﻿using Domain;
+using DTOs.Response.Incident;
 
 namespace DTOs.Response.Attraction;
 
@@ -14,4 +15,5 @@ public class AttractionDetailDto
     public int RemainingCapacity { get; set; }
     public bool IsActive { get; set; }
     public bool HasActiveIncidence { get; set; }
+    public List<IncidentDto> Incidents { get; set; } = [];
 }
