@@ -2,7 +2,6 @@
 using DataAccess.Interfaces;
 using Domain;
 using DTOs.Response.Attraction;
-using Services.Exceptions;
 using Services.Interfaces;
 
 namespace Services;
@@ -54,7 +53,7 @@ public class AttractionService(IRepository<Attraction> attractionRepository, IMa
     public void DeleteAttraction(Guid id)
     {
         var attraction = _attractionRepository.GetById(id);
-        if (attraction == null)
+        if(attraction == null)
         {
             throw new ArgumentException($"Attraction with id {id} not found");
         }

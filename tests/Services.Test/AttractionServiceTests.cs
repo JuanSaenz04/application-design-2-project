@@ -5,7 +5,6 @@ using DataAccess.Repositories;
 using Domain;
 using DTOs.Response.Attraction;
 using Microsoft.Extensions.Logging.Abstractions;
-using Services.Exceptions;
 using Services.Interfaces;
 using Services.Mapping;
 
@@ -94,7 +93,7 @@ public class AttractionServiceTests
             MinimumAge = 22,
             Type = AttractionType.Show
         });
-        var attractions = _attractionService.GetAttractionSummaries();
+        _ = _attractionService.GetAttractionSummaries();
     }
 
     [TestMethod]
@@ -163,8 +162,7 @@ public class AttractionServiceTests
             Type = AttractionType.Show
         };
         _attractionService.AddAttraction(dto);
-
-        var created = _attractionService.GetAttractionSummaries().First();
+        _ = _attractionService.GetAttractionSummaries().First();
         var updatedDto = new AttractionCreationDto
         {
             Name = "House Deluxe",
@@ -207,7 +205,7 @@ public class AttractionServiceTests
             MinimumAge = 0,
             Type = AttractionType.Show
         });
-        var created = _attractionService.GetAttractionSummaries().First();
+        _ = _attractionService.GetAttractionSummaries().First();
 
         _attractionService.DeleteAttraction(Guid.Empty);
 
