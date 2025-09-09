@@ -1,6 +1,6 @@
 namespace Domain;
 
-public class Incidence(string reason)
+public class Incident(string reason)
 {
     public string Reason { get; set; } = reason;
     public bool IsActive { get; set; } = true;

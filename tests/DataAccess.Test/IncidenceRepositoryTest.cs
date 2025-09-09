@@ -29,7 +29,7 @@ public class IncidenceRepositoryTest
     [TestMethod]
     public void Add_ShouldAssignId()
     {
-        var incidence = new Incidence("Test Reason");
+        var incidence = new Incident("Test Reason");
 
         _repository.Add(incidence);
 
@@ -39,7 +39,7 @@ public class IncidenceRepositoryTest
     [TestMethod]
     public void Add_ShouldPersistIncidence()
     {
-        var incidence = new Incidence("Test Reason");
+        var incidence = new Incident("Test Reason");
 
         _repository.Add(incidence);
 
@@ -59,9 +59,9 @@ public class IncidenceRepositoryTest
     [TestMethod]
     public void GetAll_WhenIncidenceExist_ShouldReturnAllIncidences()
     {
-        var a = new Incidence("A");
-        var b = new Incidence("B");
-        var c = new Incidence("C");
+        var a = new Incident("A");
+        var b = new Incident("B");
+        var c = new Incident("C");
         _repository.Add(a);
         _repository.Add(b);
         _repository.Add(c);
@@ -77,7 +77,7 @@ public class IncidenceRepositoryTest
     [TestMethod]
     public void GetById_WhenExists_ShouldReturnIncidences()
     {
-        var incidence = new Incidence("Test Reason");
+        var incidence = new Incident("Test Reason");
         _repository.Add(incidence);
 
         var found = _repository.GetById(incidence.Id);
@@ -99,7 +99,7 @@ public class IncidenceRepositoryTest
     [TestMethod]
     public void Update_ShouldPersistModifiedValues()
     {
-        var a = new Incidence("Initial");
+        var a = new Incident("Initial");
         _repository.Add(a);
 
         a.Reason = "Updated";
@@ -113,7 +113,7 @@ public class IncidenceRepositoryTest
     [TestMethod]
     public void Delete_WhenIncidenceExists_ShouldRemoveAfterSave()
     {
-        var incidence = new Incidence("To be deleted");
+        var incidence = new Incident("To be deleted");
         _repository.Add(incidence);
 
         _repository.Delete(incidence.Id);
@@ -127,7 +127,7 @@ public class IncidenceRepositoryTest
     [TestMethod]
     public void Delete_WhenIncidenceDoesNotExist_ShouldNotAffectOthers()
     {
-        var existing = new Incidence("Existing");
+        var existing = new Incident("Existing");
         _repository.Add(existing);
         var missingId = Guid.NewGuid();
 
@@ -141,7 +141,7 @@ public class IncidenceRepositoryTest
     [TestMethod]
     public void Save_ShouldPersistPendingChanges()
     {
-        var a = new Incidence("Pending");
+        var a = new Incident("Pending");
         _repository.Add(a);
 
         _repository.Save();

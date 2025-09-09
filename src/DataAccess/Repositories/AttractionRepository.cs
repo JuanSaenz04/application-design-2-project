@@ -11,7 +11,7 @@ public class AttractionRepository(SqlContext context) : IRepository<Attraction>
     public IEnumerable<Attraction> GetAll()
     {
         return _context.Attractions
-            .Include(a => a.Incidences)
+            .Include(a => a.Incidents)
             .ToList();
     }
 
