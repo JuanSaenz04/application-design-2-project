@@ -16,4 +16,13 @@ public class EventServiceTests
     {
         Assert.IsInstanceOfType<EventService>(_eventService);
     }
+
+    [TestMethod]
+    public void GetUserSummariesList_ShouldReturnEmptyList_WhenNoEvents()
+    {
+        var events = _eventService.GetEventSummariesList();
+
+        Assert.IsNotNull(events);
+        Assert.AreEqual(0, events.Count());
+    }
 }
