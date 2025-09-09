@@ -14,6 +14,6 @@ public class AttractionDetailDto
     public int Occupancy { get; set; }
     public int RemainingCapacity { get; set; }
     public bool IsActive { get; set; }
-    public bool HasActiveIncidence { get; set; }
+    public bool HasActiveIncident { get; set; }
     public List<IncidentDto> Incidents { get; set; } = [];
 }
