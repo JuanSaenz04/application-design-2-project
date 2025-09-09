@@ -53,6 +53,7 @@ public class AttractionService(IRepository<Attraction> attractionRepository, IMa
 
     public void DeleteAttraction(Guid id)
     {
-        throw new NotImplementedException();
+        _attractionRepository.Delete(id);
+        _attractionRepository.Save();
     }
 }
