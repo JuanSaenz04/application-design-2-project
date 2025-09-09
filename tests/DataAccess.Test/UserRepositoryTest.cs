@@ -314,4 +314,34 @@ public class UserRepositoryTests
         Assert.IsNotNull(updated);
         Assert.IsTrue(updated!.CheckPassword("newpassword"));
     }
+
+    [TestMethod]
+    public void GetAllAdmins_WhenAdminsExist_ShouldReturnAllAdmins()
+    {
+        var a1 = NewAdmin();
+        var a2 = new Administrator("Admin", "Two", "admin2@mail.com", "password");
+
+        _repository.Add(a1);
+        _repository.Add(a2);
+
+        var admins = _repository.GetAllAdmins();
+
+        Assert.AreEqual(2, admins.Count());
+        Assert.IsTrue(admins.Any(a => a.UserId == a1.UserId));
+        Assert.IsTrue(admins.Any(a => a.UserId == a2.UserId));
+    }
+
+    [TestMethod]
+    public void GetAllAdmins_WhenNoAdminsExist_ShouldReturnEmpty()
+    {
+        var o = NewOperator();
+        var v = NewVisitor();
+
+        _repository.Add(o);
+        _repository.Add(v);
+
+        var admins = _repository.GetAllAdmins();
+
+        Assert.AreEqual(0, admins.Count());
+    }
 }
