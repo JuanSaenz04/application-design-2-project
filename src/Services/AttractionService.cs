@@ -1,0 +1,38 @@
+﻿using AutoMapper;
+using DataAccess.Interfaces;
+using Domain;
+using DTOs.Response.Attraction;
+using Services.Exceptions;
+using Services.Interfaces;
+
+namespace Services;
+
+public class AttractionService(IRepository<Attraction> attractionRepository, IMapper mapper) : IAttractionService
+{
+    private readonly IRepository<Attraction> _attractionRepository = attractionRepository;
+    private readonly IMapper _mapper = mapper;
+    public IEnumerable<AttractionSummaryDto> GetAttractionSummaries()
+    {
+        return _mapper.Map<IEnumerable<AttractionSummaryDto>>(_attractionRepository.GetAll());
+    }
+
+    public AttractionDetailDto? GetAttractionById(Guid id)
+    {
+        throw new NotImplementedException();
+    }
+
+    public void AddAttraction(AttractionCreationDto dto)
+    {
+        throw new NotImplementedException();
+    }
+
+    public void UpdateAttraction(Guid id, AttractionCreationDto dto)
+    {
+        throw new NotImplementedException();
+    }
+
+    public void DeleteAttraction(Guid id)
+    {
+        throw new NotImplementedException();
+    }
+}
