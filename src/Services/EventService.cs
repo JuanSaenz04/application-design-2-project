@@ -23,4 +23,9 @@ public class EventService(IEventRepository eventRepository, IMapper mapper) : IE
         _eventRepository.Save();
         return _event.Id;
     }
+
+    public EventSummaryDTO GetEventSummaryById(Guid eventId)
+    {
+        return _mapper.Map<EventSummaryDTO>(_eventRepository.GetById(eventId));
+    }
 }
