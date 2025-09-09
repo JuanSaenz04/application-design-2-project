@@ -66,7 +66,7 @@ public class AttractionServiceTests
             Description = "A thrilling ride with twists and turns.",
             Capacity = 120,
             MinimumAge = 5,
-            Type = "Show"
+            Type = AttractionType.Show
         });
         var attractions = _attractionService.GetAttractionSummaries();
 
@@ -84,7 +84,7 @@ public class AttractionServiceTests
             Description = "A thrilling ride with twists and turns.",
             Capacity = 120,
             MinimumAge = 5,
-            Type = "Show"
+            Type = AttractionType.Show
         });
         _attractionService.AddAttraction(new AttractionCreationDto()
         {
@@ -92,7 +92,7 @@ public class AttractionServiceTests
             Description = "The second ones.",
             Capacity = 13,
             MinimumAge = 22,
-            Type = "Show"
+            Type = AttractionType.Show
         });
         var attractions = _attractionService.GetAttractionSummaries();
     }
@@ -106,7 +106,7 @@ public class AttractionServiceTests
             Description = "A thrilling ride with twists and turns.",
             Capacity = 120,
             MinimumAge = 5,
-            Type = "Show"
+            Type = AttractionType.Show
         });
         var attractions = _attractionService.GetAttractionSummaries();
         var id = attractions.FirstOrDefault().AttractionId;
@@ -129,7 +129,7 @@ public class AttractionServiceTests
             Description = "Scary",
             Capacity = 50,
             MinimumAge = 12,
-            Type = "Show"
+            Type = AttractionType.Show
         };
         _attractionService.AddAttraction(dto);
 
@@ -140,12 +140,12 @@ public class AttractionServiceTests
             Description = "Even scarier!",
             Capacity = 60,
             MinimumAge = 15,
-            Type = "Show"
+            Type = AttractionType.Show
         };
         _attractionService.UpdateAttraction(created.AttractionId, updatedDto);
         var updated = _attractionService.GetAttractionById(created.AttractionId);
         Assert.IsNotNull(updated);
-        Assert.AreEqual("Haunted House Deluxe", updated.Name);
+        Assert.AreEqual("House Deluxe", updated.Name);
         Assert.AreEqual("Even scarier!", updated.Description);
         Assert.AreEqual(60, updated.Capacity);
         Assert.AreEqual(15, updated.MinimumAge);

@@ -35,7 +35,15 @@ public class AttractionService(IRepository<Attraction> attractionRepository, IMa
 
     public void UpdateAttraction(Guid id, AttractionCreationDto dto)
     {
-        throw new NotImplementedException();
+        var attraction = _attractionRepository.GetById(id);
+        attraction.Name = dto.Name;
+        attraction.Description = dto.Description;
+        attraction.Capacity = dto.Capacity;
+        attraction.MinimumAge = dto.MinimumAge;
+        attraction.Type = dto.Type;
+
+        _attractionRepository.Update(attraction);
+        _attractionRepository.Save();
     }
 
     public void DeleteAttraction(Guid id)
