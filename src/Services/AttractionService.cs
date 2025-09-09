@@ -23,6 +23,11 @@ public class AttractionService(IRepository<Attraction> attractionRepository, IMa
 
     public void AddAttraction(AttractionCreationDto dto)
     {
+        if(_attractionRepository.GetAll().Any(a => a.Name == dto.Name))
+        {
+            throw new ArgumentException($"Attraction with name {dto.Name} already exists");
+        }
+
         var attraction = _mapper.Map<Attraction>(dto);
         _attractionRepository.Add(attraction);
         _attractionRepository.Save();
