@@ -2,6 +2,7 @@
 using DataAccess;
 using DataAccess.Helpers;
 using DataAccess.Repositories;
+using Domain;
 using Microsoft.Extensions.Logging.Abstractions;
 using Services.Interfaces;
 using Services.Mapping;
@@ -46,7 +47,7 @@ public class EventServiceTests
     }
 
     [TestMethod]
-    public void GetUserSummariesList_ShouldReturnEmptyList_WhenNoEvents()
+    public void GetEventSummariesList_ShouldReturnEmptyList_WhenNoEvents()
     {
         var events = _eventService.GetEventSummariesList();
 
