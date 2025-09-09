@@ -36,6 +36,11 @@ public class AttractionService(IRepository<Attraction> attractionRepository, IMa
     public void UpdateAttraction(Guid id, AttractionCreationDto dto)
     {
         var attraction = _attractionRepository.GetById(id);
+        if(attraction == null)
+        {
+            throw new ArgumentException($"Attraction with id {id} not found");
+        }
+
         attraction.Name = dto.Name;
         attraction.Description = dto.Description;
         attraction.Capacity = dto.Capacity;

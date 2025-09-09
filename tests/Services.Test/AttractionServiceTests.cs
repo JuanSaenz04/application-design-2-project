@@ -151,6 +151,7 @@ public class AttractionServiceTests
     }
 
     [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
     public void UpdateAttraction_WithAnUnexistingId_ShouldThrowError()
     {
         var dto = new AttractionCreationDto
