@@ -118,4 +118,36 @@ public class AttractionServiceTests
         Assert.IsTrue(GivenAttraction.MinimumAge == 5);
         Assert.IsTrue(GivenAttraction.Type == AttractionType.Show);
     }
+
+    [TestMethod]
+    public void UpdateAttraction_ShouldUpdateCorrectly()
+    {
+        // Arrange
+        var dto = new AttractionCreationDto
+        {
+            Name = "House",
+            Description = "Scary",
+            Capacity = 50,
+            MinimumAge = 12,
+            Type = "Show"
+        };
+        _attractionService.AddAttraction(dto);
+
+        var created = _attractionService.GetAttractionSummaries().First();
+        var updatedDto = new AttractionCreationDto
+        {
+            Name = "House Deluxe",
+            Description = "Even scarier!",
+            Capacity = 60,
+            MinimumAge = 15,
+            Type = "Show"
+        };
+        _attractionService.UpdateAttraction(created.AttractionId, updatedDto);
+        var updated = _attractionService.GetAttractionById(created.AttractionId);
+        Assert.IsNotNull(updated);
+        Assert.AreEqual("Haunted House Deluxe", updated.Name);
+        Assert.AreEqual("Even scarier!", updated.Description);
+        Assert.AreEqual(60, updated.Capacity);
+        Assert.AreEqual(15, updated.MinimumAge);
+    }
 }
