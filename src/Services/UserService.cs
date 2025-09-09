@@ -1,6 +1,7 @@
 using AutoMapper;
 using DataAccess.Interfaces;
 using Domain;
+using DTOs.Request.User;
 using DTOs.Response.User;
 using Services.Exceptions;
 using Services.Interfaces;
@@ -27,5 +28,23 @@ public class UserService(IUserRepository userRepository, IMapper mapper) : IUser
     public IEnumerable<UserSummaryDTO> GetUserSummariesList()
     {
         return _mapper.Map<IEnumerable<UserSummaryDTO>>(_userRepository.GetAll());
+    }
+
+    public IEnumerable<UserSummaryDTO> GetAdministrators()
+    {
+        var admins = _userRepository.GetAllAdmins();
+        return _mapper.Map<IEnumerable<UserSummaryDTO>>(admins);
+    }
+
+    public void AddAdministrator(UserCreationDTO dto)
+    {
+        if(_userRepository.GetAll().Any(u => u.Email == dto.Email))
+        {
+            throw new DuplicateEmailException(dto.Email);
+        }
+
+        var admin = _mapper.Map<Administrator>(dto);
+        _userRepository.Add(admin);
+        _userRepository.Save();
     }
 }
