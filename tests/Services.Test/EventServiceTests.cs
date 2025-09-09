@@ -73,4 +73,17 @@ public class EventServiceTests
 
         Assert.AreEqual("Ejemplo", result.Name);
     }
+
+    [TestMethod]
+    public void DeleteEvent_ShouldDeleteEvent()
+    {
+        var eventId = _eventService.RegisterEvent("Ejemplo", DateTime.Today, TimeSpan.Zero, 100, 1000);
+
+        _eventService.DeleteEvent(eventId);
+
+        var events = _eventService.GetEventSummariesList();
+
+        Assert.IsNotNull(events);
+        Assert.AreEqual(0, events.Count());
+    }
 }
