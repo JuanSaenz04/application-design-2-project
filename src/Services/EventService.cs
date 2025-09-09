@@ -28,4 +28,10 @@ public class EventService(IEventRepository eventRepository, IMapper mapper) : IE
     {
         return _mapper.Map<EventSummaryDTO>(_eventRepository.GetById(eventId));
     }
+
+    public void DeleteEvent(Guid eventId)
+    {
+        _eventRepository.Delete(eventId);
+        _eventRepository.Save();
+    }
 }
