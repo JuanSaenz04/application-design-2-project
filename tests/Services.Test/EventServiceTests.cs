@@ -3,10 +3,17 @@
 [TestClass]
 public class EventServiceTests
 {
+    private EventService _eventService = new EventService();
+
+    [TestInitialize]
+    public void Setup()
+    {
+        _eventService = new EventService();
+    }
+
     [TestMethod]
     public void Constructor_ShouldCreateInstance()
     {
-        var _eventService = new EventService();
         Assert.IsInstanceOfType<EventService>(_eventService);
     }
 }
