@@ -72,4 +72,27 @@ public class AttractionServiceTests
         Assert.AreEqual(1, attractions.Count());
         Assert.IsTrue(attractions.Any(a => a.Name == "Roller Coaster"));
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void AddAttraction_WithAnExistingName_ShouldNotAdd()
+    {
+        _attractionService.AddAttraction(new AttractionCreationDto()
+        {
+            Name = "Roller Coaster",
+            Description = "A thrilling ride with twists and turns.",
+            Capacity = 120,
+            MinimumAge = 5,
+            Type = "Show"
+        });
+        _attractionService.AddAttraction(new AttractionCreationDto()
+        {
+            Name = "Roller Coaster",
+            Description = "The second ones.",
+            Capacity = 13,
+            MinimumAge = 22,
+            Type = "Show"
+        });
+        var attractions = _attractionService.GetAttractionSummaries();
+    }
 }
