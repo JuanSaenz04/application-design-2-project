@@ -194,4 +194,24 @@ public class AttractionServiceTests
         var all = _attractionService.GetAttractionSummaries();
         Assert.AreEqual(0, all.Count());
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void DeleteAttraction_ThatNotExists_ShouldThrowError()
+    {
+        _attractionService.AddAttraction(new AttractionCreationDto
+        {
+            Name = "Train",
+            Description = "A giant train",
+            Capacity = 83,
+            MinimumAge = 0,
+            Type = AttractionType.Show
+        });
+        var created = _attractionService.GetAttractionSummaries().First();
+
+        _attractionService.DeleteAttraction(Guid.Empty);
+
+        var all = _attractionService.GetAttractionSummaries();
+        Assert.AreEqual(0, all.Count());
+    }
 }

@@ -53,6 +53,12 @@ public class AttractionService(IRepository<Attraction> attractionRepository, IMa
 
     public void DeleteAttraction(Guid id)
     {
+        var attraction = _attractionRepository.GetById(id);
+        if (attraction == null)
+        {
+            throw new ArgumentException($"Attraction with id {id} not found");
+        }
+
         _attractionRepository.Delete(id);
         _attractionRepository.Save();
     }
