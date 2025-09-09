@@ -109,14 +109,14 @@ public class AttractionServiceTests
             Type = AttractionType.Show
         });
         var attractions = _attractionService.GetAttractionSummaries();
-        var id = attractions.FirstOrDefault().AttractionId;
-        var GivenAttraction = _attractionService.GetAttractionById(id);
+        var id = attractions.FirstOrDefault()!.AttractionId;
+        var givenAttraction = _attractionService.GetAttractionById(id);
 
-        Assert.IsTrue(GivenAttraction.Name == "Roller Coaster");
-        Assert.IsTrue(GivenAttraction.Description == "A thrilling ride with twists and turns.");
-        Assert.IsTrue(GivenAttraction.Capacity == 120);
-        Assert.IsTrue(GivenAttraction.MinimumAge == 5);
-        Assert.IsTrue(GivenAttraction.Type == AttractionType.Show);
+        Assert.IsTrue(givenAttraction.Name == "Roller Coaster");
+        Assert.IsTrue(givenAttraction.Description == "A thrilling ride with twists and turns.");
+        Assert.IsTrue(givenAttraction.Capacity == 120);
+        Assert.IsTrue(givenAttraction.MinimumAge == 5);
+        Assert.IsTrue(givenAttraction.Type == AttractionType.Show);
     }
 
     [TestMethod]
