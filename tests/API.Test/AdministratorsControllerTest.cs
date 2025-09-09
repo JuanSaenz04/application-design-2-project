@@ -1,4 +1,5 @@
 using API.Controllers;
+using DTOs.Request.User;
 using Microsoft.AspNetCore.Mvc;
 using Moq;
 using Services.Interfaces;
@@ -26,5 +27,22 @@ public class AdministratorsControllerTest
         Assert.IsInstanceOfType<OkObjectResult>(result.Result);
 
         _mockUserService.Verify(s => s.GetAdministrators(), Times.Once);
+    }
+
+    [TestMethod]
+    public void AddAdministrator_CallsAddAdministrator()
+    {
+        var dto = new UserCreationDTO
+        {
+            FirstName = "Admin",
+            LastName = "User",
+            Email = "admin@mail.com",
+            Password = "password"
+        };
+
+        var result = _controller.AddAdministrator(dto);
+
+        Assert.IsInstanceOfType<CreatedResult>(result);
+        _mockUserService.Verify(s => s.AddAdministrator(dto), Times.Once);
     }
 }

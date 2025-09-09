@@ -1,3 +1,4 @@
+using DTOs.Request.User;
 using DTOs.Response.User;
 using Microsoft.AspNetCore.Mvc;
 using Services.Interfaces;
@@ -15,5 +16,12 @@ public class AdministratorsController(IUserService userService) : ControllerBase
     {
         var admins = _userService.GetAdministrators();
         return Ok(admins);
+    }
+
+    [HttpPost]
+    public ActionResult AddAdministrator([FromBody] UserCreationDTO dto)
+    {
+        _userService.AddAdministrator(dto);
+        return Created();
     }
 }
