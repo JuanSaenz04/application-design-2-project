@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DataAccess.Repositories;
 
-public class EventRepository(SqlContext context) : IRepository<Event>
+public class EventRepository(SqlContext context) : IEventRepository
 {
     private readonly SqlContext _context = context;
 

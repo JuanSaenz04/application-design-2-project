@@ -1,14 +1,42 @@
-﻿namespace Services.Test;
+﻿using AutoMapper;
+using DataAccess;
+using DataAccess.Helpers;
+using DataAccess.Repositories;
+using Microsoft.Extensions.Logging.Abstractions;
+using Services.Interfaces;
+using Services.Mapping;
+
+namespace Services.Test;
 
 [TestClass]
 public class EventServiceTests
 {
-    private EventService _eventService = new EventService();
+    private TestDbContextFactory _factory = null!;
+    private SqlContext _context = null!;
+    private IEventService _eventService = null!;
 
     [TestInitialize]
     public void Setup()
     {
-        _eventService = new EventService();
+        _factory = new TestDbContextFactory();
+        _context = _factory.CreateDbContext();
+        var eventRepository = new EventRepository(_context);
+
+        var mapperConfig = new MapperConfiguration(cfg =>
+        {
+            cfg.AddProfile<EventProfile>();
+        }, NullLoggerFactory.Instance);
+
+        var mapper = mapperConfig.CreateMapper();
+
+        _eventService = new EventService(eventRepository, mapper);
+    }
+
+    [TestCleanup]
+    public void Cleanup()
+    {
+        _context.Dispose();
+        _factory.Dispose();
     }
 
     [TestMethod]
