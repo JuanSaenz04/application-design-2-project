@@ -18,7 +18,7 @@ public class AttractionService(IRepository<Attraction> attractionRepository, IMa
 
     public AttractionDetailDto? GetAttractionById(Guid id)
     {
-        throw new NotImplementedException();
+        return _mapper.Map<AttractionDetailDto>(_attractionRepository.GetById(id));
     }
 
     public void AddAttraction(AttractionCreationDto dto)
