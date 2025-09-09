@@ -175,4 +175,23 @@ public class AttractionServiceTests
         };
         _attractionService.UpdateAttraction(Guid.Empty, updatedDto);
     }
+
+    [TestMethod]
+    public void DeleteAttraction_ShouldRemoveCorrectly()
+    {
+        _attractionService.AddAttraction(new AttractionCreationDto
+        {
+            Name = "Train",
+            Description = "A giant train",
+            Capacity = 80,
+            MinimumAge = 0,
+            Type = AttractionType.Show
+        });
+        var created = _attractionService.GetAttractionSummaries().First();
+
+        _attractionService.DeleteAttraction(created.AttractionId);
+
+        var all = _attractionService.GetAttractionSummaries();
+        Assert.AreEqual(0, all.Count());
+    }
 }
