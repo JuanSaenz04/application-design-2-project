@@ -18,10 +18,10 @@ public class EventService(IEventRepository eventRepository, IMapper mapper) : IE
 
     public Guid RegisterEvent(string name, DateTime date, TimeSpan time, int capacity, int adittionalCost)
     {
-        var _event = new Event(name, date, time, capacity, adittionalCost);
-        _eventRepository.Add(_event);
+        var @event = new Event(name, date, time, capacity, adittionalCost);
+        _eventRepository.Add(@event);
         _eventRepository.Save();
-        return _event.Id;
+        return @event.Id;
     }
 
     public EventSummaryDTO GetEventSummaryById(Guid eventId)
