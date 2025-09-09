@@ -46,4 +46,13 @@ public class AttractionServiceTests
     {
         Assert.IsInstanceOfType<AttractionService>(_attractionService);
     }
+
+    [TestMethod]
+    public void GetAttractionsSummariesList_ShouldReturnEmptyList_WhenNoAttractions()
+    {
+        var attractions = _attractionService.GetAttractionSummaries();
+
+        Assert.IsNotNull(attractions);
+        Assert.AreEqual(0, attractions.Count());
+    }
 }
