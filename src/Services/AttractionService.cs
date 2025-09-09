@@ -23,7 +23,9 @@ public class AttractionService(IRepository<Attraction> attractionRepository, IMa
 
     public void AddAttraction(AttractionCreationDto dto)
     {
-        throw new NotImplementedException();
+        var attraction = _mapper.Map<Attraction>(dto);
+        _attractionRepository.Add(attraction);
+        _attractionRepository.Save();
     }
 
     public void UpdateAttraction(Guid id, AttractionCreationDto dto)
