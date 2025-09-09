@@ -122,7 +122,6 @@ public class AttractionServiceTests
     [TestMethod]
     public void UpdateAttraction_ShouldUpdateCorrectly()
     {
-        // Arrange
         var dto = new AttractionCreationDto
         {
             Name = "House",
@@ -149,5 +148,30 @@ public class AttractionServiceTests
         Assert.AreEqual("Even scarier!", updated.Description);
         Assert.AreEqual(60, updated.Capacity);
         Assert.AreEqual(15, updated.MinimumAge);
+    }
+
+    [TestMethod]
+    public void UpdateAttraction_WithAnUnexistingId_ShouldThrowError()
+    {
+        var dto = new AttractionCreationDto
+        {
+            Name = "House",
+            Description = "Scary",
+            Capacity = 50,
+            MinimumAge = 12,
+            Type = AttractionType.Show
+        };
+        _attractionService.AddAttraction(dto);
+
+        var created = _attractionService.GetAttractionSummaries().First();
+        var updatedDto = new AttractionCreationDto
+        {
+            Name = "House Deluxe",
+            Description = "Even scarier!",
+            Capacity = 60,
+            MinimumAge = 15,
+            Type = AttractionType.Show
+        };
+        _attractionService.UpdateAttraction(Guid.Empty, updatedDto);
     }
 }
