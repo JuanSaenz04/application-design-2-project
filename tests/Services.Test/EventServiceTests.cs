@@ -64,4 +64,13 @@ public class EventServiceTests
         Assert.AreEqual(1, events.Count());
         Assert.IsTrue(events.Any(u => u.Name == "Example"));
     }
+
+    [TestMethod]
+    public void GetEventSummaryById_ShouldReturnEventSummary()
+    {
+        var eventId = _eventService.RegisterEvent("Ejemplo", DateTime.Today, TimeSpan.Zero, 100, 1000);
+        var result = _eventService.GetEventSummaryById(eventId);
+
+        Assert.AreEqual("Ejemplo", result.Name);
+    }
 }
