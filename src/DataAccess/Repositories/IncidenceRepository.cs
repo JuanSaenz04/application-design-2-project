@@ -3,26 +3,26 @@ using Domain;
 
 namespace DataAccess.Repositories;
 
-public class IncidenceRepository(SqlContext context) : IRepository<Incidence>
+public class IncidenceRepository(SqlContext context) : IRepository<Incident>
 {
     private readonly SqlContext _context = context;
-    public IEnumerable<Incidence> GetAll()
+    public IEnumerable<Incident> GetAll()
     {
         return _context.Incidences.ToList();
     }
 
-    public Incidence? GetById(Guid id)
+    public Incident? GetById(Guid id)
     {
         return _context.Incidences.Find(id);
     }
 
-    public void Add(Incidence entity)
+    public void Add(Incident entity)
     {
         _context.Incidences.Add(entity);
         _context.SaveChanges();
     }
 
-    public void Update(Incidence entity)
+    public void Update(Incident entity)
     {
         _context.Incidences.Update(entity);
         _context.SaveChanges();

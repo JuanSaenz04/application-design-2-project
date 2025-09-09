@@ -290,33 +290,33 @@ public class AttractionTests
     }
 
     [TestMethod]
-    public void Incidences_Default_ShouldBeEmpty()
+    public void Incidents_Default_ShouldBeEmpty()
     {
-        Assert.IsNotNull(_attraction.Incidences);
-        Assert.AreEqual(0, _attraction.Incidences.Count);
+        Assert.IsNotNull(_attraction.Incidents);
+        Assert.AreEqual(0, _attraction.Incidents.Count);
     }
 
     [TestMethod]
-    public void HasActiveIncidence_WithNoIncidences_ShouldBeFalse()
+    public void HasActiveIncident_WithNoIncidents_ShouldBeFalse()
     {
-        Assert.IsFalse(_attraction.HasActiveIncidence);
+        Assert.IsFalse(_attraction.HasActiveIncident);
     }
 
     [TestMethod]
-    public void HasActiveIncidence_WithOneActive_ShouldBeTrue()
+    public void HasActiveIncident_WithOneActive_ShouldBeTrue()
     {
-        _attraction.Incidences.Add(new Incidence("X"));
+        _attraction.Incidents.Add(new Incident("X"));
 
-        Assert.IsTrue(_attraction.HasActiveIncidence);
+        Assert.IsTrue(_attraction.HasActiveIncident);
     }
 
     [TestMethod]
-    public void HasActiveIncidence_WithOnlyInactive_ShouldBeFalse()
+    public void HasActiveIncident_WithOnlyInactive_ShouldBeFalse()
     {
-        _attraction.Incidences.Add(new Incidence("X") { IsActive = false });
-        _attraction.Incidences.Add(new Incidence("Y") { IsActive = false });
+        _attraction.Incidents.Add(new Incident("X") { IsActive = false });
+        _attraction.Incidents.Add(new Incident("Y") { IsActive = false });
 
-        Assert.IsFalse(_attraction.HasActiveIncidence);
+        Assert.IsFalse(_attraction.HasActiveIncident);
     }
 
     [TestMethod]
@@ -333,11 +333,11 @@ public class AttractionTests
     }
 
     [TestMethod]
-    public void TryEntry_WhenAttractionHasAnActiveIncidence_ShouldReturnFalseAndNotChangeOccupancy()
+    public void TryEntry_WhenAttractionHasAnActiveIncident_ShouldReturnFalseAndNotChangeOccupancy()
     {
         _attraction.Capacity = 5;
         _attraction.IsActive = true;
-        _attraction.Incidences.Add(new Incidence("X"));
+        _attraction.Incidents.Add(new Incident("X"));
 
         var ok = _attraction.TryEnter();
 
@@ -373,13 +373,13 @@ public class AttractionTests
     }
 
     [TestMethod]
-    public void ReportIncidence_WhenCalled_ShouldAddToList()
+    public void ReportIncident_WhenCalled_ShouldAddToList()
     {
-        var incidence = new Incidence("Broken");
-        _attraction.Incidences.Add(incidence);
+        var incident = new Incident("Broken");
+        _attraction.Incidents.Add(incident);
 
-        Assert.AreEqual(1, _attraction.Incidences.Count);
-        Assert.AreEqual("Broken", _attraction.Incidences[0].Reason);
+        Assert.AreEqual(1, _attraction.Incidents.Count);
+        Assert.AreEqual("Broken", _attraction.Incidents[0].Reason);
     }
 
     [TestMethod]
@@ -394,5 +394,31 @@ public class AttractionTests
         var newId = Guid.NewGuid();
         _attraction.AttractionId = newId;
         Assert.AreEqual(newId, _attraction.AttractionId);
+    }
+
+    [TestMethod]
+    public void Incidents_WhenAddingAnIncident_UpdatesCorrectly()
+    {
+        _attraction.AddIncident(new Incident("Test Incident"));
+        Assert.AreEqual(1, _attraction.Incidents.Count);
+        Assert.AreEqual("Test Incident", _attraction.Incidents[0].Reason);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void Incidents_WhenAddingAnIncidentWithAnExistingName_DoesntUpdates()
+    {
+        _attraction.AddIncident(new Incident("Test Incident"));
+        _attraction.AddIncident(new Incident("Test Incident"));
+    }
+
+    [TestMethod]
+    public void Incidents_WhenRemovingAnIncident_UpdatesCorrectly()
+    {
+        var incident = new Incident("Test Incident");
+        _attraction.AddIncident(incident);
+        _attraction.RemoveIncident(incident);
+
+        Assert.AreEqual(0, _attraction.Incidents.Count);
     }
 }

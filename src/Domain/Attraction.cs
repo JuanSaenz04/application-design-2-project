@@ -79,8 +79,8 @@ public class Attraction
 
     public int RemainingCapacity => Math.Max(0, Capacity - Occupancy);
     public bool IsActive { get; set; } = true;
-    public List<Incidence> Incidences { get; } = [];
-    public bool HasActiveIncidence => Incidences.Any(i => i.IsActive);
+    public List<Incident> Incidents { get; } = [];
+    public bool HasActiveIncident => Incidents.Any(i => i.IsActive);
     public Guid AttractionId { get; set; } = Guid.Empty;
 
     public Attraction()
@@ -98,17 +98,7 @@ public class Attraction
 
     public bool TryEnter()
     {
-        if(!IsActive)
-        {
-            return false;
-        }
-
-        if(HasActiveIncidence)
-        {
-            return false;
-        }
-
-        if(RemainingCapacity == 0)
+        if(!IsActive || HasActiveIncident || RemainingCapacity == 0)
         {
             return false;
         }
@@ -123,5 +113,20 @@ public class Attraction
         {
             Occupancy--;
         }
+    }
+
+    public void AddIncident(Incident incident)
+    {
+        if(Incidents.Any(i => i.Reason == incident.Reason))
+        {
+            throw new ArgumentException("Incident already exists.");
+        }
+
+        Incidents.Add(incident);
+    }
+
+    public void RemoveIncident(Incident incident)
+    {
+        Incidents.Remove(incident);
     }
 }
