@@ -45,4 +45,14 @@ public class AdministratorsControllerTest
         Assert.IsInstanceOfType<CreatedResult>(result);
         _mockUserService.Verify(s => s.AddAdministrator(dto), Times.Once);
     }
+
+    [TestMethod]
+    public void GetAdministratorById_ReturnsAdminDetail()
+    {
+        var adminId = Guid.NewGuid();
+        var result = _controller.GetAdministratorById(adminId);
+
+        Assert.IsInstanceOfType<OkObjectResult>(result.Result);
+        _mockUserService.Verify(s => s.GetAdministratorById(adminId), Times.Once);
+    }
 }

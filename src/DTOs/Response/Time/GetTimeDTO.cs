@@ -1,4 +1,4 @@
-namespace DTOs.Time;
+namespace DTOs.Response.Time;
 
 public class GetTimeDTO
 {

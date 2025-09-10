@@ -1,4 +1,5 @@
 ﻿using Domain;
+using DTOs.Request.Attraction;
 using DTOs.Response.Attraction;
 
 namespace Services.Mapping;
@@ -9,7 +10,8 @@ public class AttractionProfile : AutoMapper.Profile
     {
         CreateMap<Attraction, AttractionSummaryDto>();
         CreateMap<Attraction, AttractionDetailDto>();
-
-        CreateMap<AttractionCreationDto, Attraction>();
+        CreateMap<AttractionCreationDto, Attraction>()
+            .ForMember(d => d.Type,
+                opt => opt.MapFrom(s => Enum.Parse<AttractionType>(s.Type, true)));
     }
 }

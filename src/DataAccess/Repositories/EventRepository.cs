@@ -4,15 +4,14 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DataAccess.Repositories;
 
-public class EventRepository(SqlContext context) : IEventRepository
+public class EventRepository(SqlContext context) : IRepository<Event>
 {
     private readonly SqlContext _context = context;
 
     public IEnumerable<Event> GetAll()
     {
         return _context.Events
-            .Include(a => a.Attractions)
-            .ToList();
+            .Include(a => a.Attractions);
     }
 
     public Event? GetById(Guid id)
