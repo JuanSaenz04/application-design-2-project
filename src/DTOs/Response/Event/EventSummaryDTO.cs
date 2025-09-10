@@ -2,6 +2,6 @@
 
 public class EventSummaryDTO
 {
-    public Guid UserId { get; set; }
+    public Guid EventId { get; set; } = Guid.Empty;
     public string Name { get; set; } = string.Empty;
 }

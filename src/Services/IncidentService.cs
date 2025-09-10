@@ -8,28 +8,27 @@ namespace Services;
 
 public class IncidentService(IRepository<Incident> incidentRepository, IMapper mapper) : IIncidentService
 {
-    private readonly IRepository<Incident> _incidentRepository = incidentRepository;
     private readonly IMapper _mapper = mapper;
     public IEnumerable<IncidentDto> GetIncidents()
     {
-        return _mapper.Map<IEnumerable<IncidentDto>>(_incidentRepository.GetAll());
+        return _mapper.Map<IEnumerable<IncidentDto>>(incidentRepository.GetAll());
     }
 
     public IncidentDto? GetIncidentById(Guid id)
     {
-        return _mapper.Map<IncidentDto>(_incidentRepository.GetById(id));
+        return _mapper.Map<IncidentDto>(incidentRepository.GetById(id));
     }
 
     public void AddIncident(IncidentDto dto)
     {
         var incident = new Incident(dto.Reason);
-        _incidentRepository.Add(incident);
-        _incidentRepository.Save();
+        incidentRepository.Add(incident);
+        incidentRepository.Save();
     }
 
     public void UpdateIncident(Guid id, IncidentDto dto)
     {
-        var incident = _incidentRepository.GetById(id);
+        var incident = incidentRepository.GetById(id);
         if(incident == null)
         {
             throw new ArgumentException($"Incident with id {id} not found");
@@ -37,8 +36,8 @@ public class IncidentService(IRepository<Incident> incidentRepository, IMapper m
 
         incident.Reason = dto.Reason;
         incident.IsActive = dto.IsActive;
-        _incidentRepository.Update(incident);
-        _incidentRepository.Save();
+        incidentRepository.Update(incident);
+        incidentRepository.Save();
     }
 
     public void DeleteIncident(Guid id)

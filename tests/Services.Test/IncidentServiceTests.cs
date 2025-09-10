@@ -75,6 +75,7 @@ public class IncidentServiceTests
         var id = incidents.FirstOrDefault()!.IncidentId;
         var givenIncident = _incidentService.GetIncidentById(id);
 
+        Assert.IsNotNull(givenIncident);
         Assert.IsTrue(givenIncident.Reason.Equals("Example"));
     }
 
