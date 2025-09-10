@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using DTOs.Response.Event;
+using Microsoft.AspNetCore.Mvc;
 using Services.Interfaces;
 
 namespace API.Controllers;
@@ -10,5 +11,12 @@ public class EventsController : ControllerBase
     public EventsController(IEventService eventService)
     {
         _eventService = eventService;
+    }
+
+    [HttpGet]
+    public ActionResult<IEnumerable<EventSummaryDTO>> GetEvents()
+    {
+        var admins = _eventService.GetEventSummariesList();
+        return Ok(admins);
     }
 }
