@@ -45,4 +45,14 @@ public class EventControllerTest
         Assert.IsInstanceOfType<CreatedResult>(result);
         _mockEventService.Verify(s => s.RegisterEvent(dto), Times.Once);
     }
+
+    [TestMethod]
+    public void GetEventById_ReturnsEventDetail()
+    {
+        var eventId = Guid.NewGuid();
+        var result = _controller.GetEventById(eventId);
+
+        Assert.IsInstanceOfType<OkObjectResult>(result.Result);
+        _mockEventService.Verify(s => s.GetEventSummaryById(eventId), Times.Once);
+    }
 }
