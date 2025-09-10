@@ -41,11 +41,7 @@ public class AttractionService(IRepository<Attraction> attractionRepository, IMa
             throw new ArgumentException($"Attraction with id {id} not found");
         }
 
-        attraction.Name = dto.Name;
-        attraction.Description = dto.Description;
-        attraction.Capacity = dto.Capacity;
-        attraction.MinimumAge = dto.MinimumAge;
-        attraction.Type = dto.Type;
+        _mapper.Map(dto, attraction);
 
         _attractionRepository.Update(attraction);
         _attractionRepository.Save();

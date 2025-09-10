@@ -2,7 +2,6 @@
 using DataAccess;
 using DataAccess.Helpers;
 using DataAccess.Repositories;
-using Domain;
 using DTOs.Request.Attraction;
 using Microsoft.Extensions.Logging.Abstractions;
 using Services.Interfaces;
@@ -65,7 +64,7 @@ public class AttractionServiceTests
             Description = "A thrilling ride with twists and turns.",
             Capacity = 120,
             MinimumAge = 5,
-            Type = AttractionType.Show
+            Type = "Show"
         });
         var attractions = _attractionService.GetAttractionSummaries();
 
@@ -83,7 +82,7 @@ public class AttractionServiceTests
             Description = "A thrilling ride with twists and turns.",
             Capacity = 120,
             MinimumAge = 5,
-            Type = AttractionType.Show
+            Type = "Show"
         });
         _attractionService.AddAttraction(new AttractionCreationDto()
         {
@@ -91,7 +90,7 @@ public class AttractionServiceTests
             Description = "The second ones.",
             Capacity = 13,
             MinimumAge = 22,
-            Type = AttractionType.Show
+            Type = "Show"
         });
         _ = _attractionService.GetAttractionSummaries();
     }
@@ -105,7 +104,7 @@ public class AttractionServiceTests
             Description = "A thrilling ride with twists and turns.",
             Capacity = 120,
             MinimumAge = 5,
-            Type = AttractionType.Show
+            Type = "Show"
         });
         var attractions = _attractionService.GetAttractionSummaries();
         var id = attractions.FirstOrDefault()!.AttractionId;
@@ -116,7 +115,7 @@ public class AttractionServiceTests
         Assert.IsTrue(givenAttraction.Description == "A thrilling ride with twists and turns.");
         Assert.IsTrue(givenAttraction.Capacity == 120);
         Assert.IsTrue(givenAttraction.MinimumAge == 5);
-        Assert.IsTrue(givenAttraction.Type == AttractionType.Show);
+        Assert.IsTrue(givenAttraction.Type == "Show");
     }
 
     [TestMethod]
@@ -128,7 +127,7 @@ public class AttractionServiceTests
             Description = "Scary",
             Capacity = 50,
             MinimumAge = 12,
-            Type = AttractionType.Show
+            Type = "Show"
         };
         _attractionService.AddAttraction(dto);
 
@@ -139,7 +138,7 @@ public class AttractionServiceTests
             Description = "Even scarier!",
             Capacity = 60,
             MinimumAge = 15,
-            Type = AttractionType.Show
+            Type = "Show"
         };
         _attractionService.UpdateAttraction(created.AttractionId, updatedDto);
         var updated = _attractionService.GetAttractionById(created.AttractionId);
@@ -160,7 +159,7 @@ public class AttractionServiceTests
             Description = "Scary",
             Capacity = 50,
             MinimumAge = 12,
-            Type = AttractionType.Show
+            Type = "Show"
         };
         _attractionService.AddAttraction(dto);
         _ = _attractionService.GetAttractionSummaries().First();
@@ -170,7 +169,7 @@ public class AttractionServiceTests
             Description = "Even scarier!",
             Capacity = 60,
             MinimumAge = 15,
-            Type = AttractionType.Show
+            Type = "Show"
         };
         _attractionService.UpdateAttraction(Guid.Empty, updatedDto);
     }
@@ -184,7 +183,7 @@ public class AttractionServiceTests
             Description = "A giant train",
             Capacity = 80,
             MinimumAge = 0,
-            Type = AttractionType.Show
+            Type = "Show"
         });
         var created = _attractionService.GetAttractionSummaries().First();
 
@@ -204,7 +203,7 @@ public class AttractionServiceTests
             Description = "A giant train",
             Capacity = 83,
             MinimumAge = 0,
-            Type = AttractionType.Show
+            Type = "Show"
         });
         _ = _attractionService.GetAttractionSummaries().First();
 
