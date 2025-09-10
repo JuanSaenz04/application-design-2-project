@@ -50,29 +50,29 @@ public class EventServiceTests
     }
 
     [TestMethod]
-    public void GetEventSummariesList_ShouldReturnEmptyList_WhenNoEvents()
+    public void GetEvents_ShouldReturnEmptyList_WhenNoEvents()
     {
-        var events = _eventService.GetEventSummariesList();
+        var events = _eventService.GetEvents();
 
         Assert.IsNotNull(events);
         Assert.AreEqual(0, events.Count());
     }
 
     [TestMethod]
-    public void RegisterEvent_ShouldAddEvent()
+    public void AddEvent_ShouldAddEvent()
     {
-        _eventService.RegisterEvent(_eventExample);
-        var events = _eventService.GetEventSummariesList();
+        _eventService.AddEvent(_eventExample);
+        var events = _eventService.GetEvents();
 
         Assert.AreEqual(1, events.Count());
         Assert.IsTrue(events.Any(u => u.Name == "Example"));
     }
 
     [TestMethod]
-    public void GetEventSummaryById_ShouldReturnEventSummary()
+    public void GetEventById_ShouldReturnEventSummary()
     {
-        var eventId = _eventService.RegisterEvent(_eventExample);
-        var result = _eventService.GetEventSummaryById(eventId);
+        var eventId = _eventService.AddEvent(_eventExample);
+        var result = _eventService.GetEventById(eventId);
 
         Assert.AreEqual("Example", result.Name);
     }
@@ -80,11 +80,11 @@ public class EventServiceTests
     [TestMethod]
     public void DeleteEvent_ShouldDeleteEvent()
     {
-        var eventId = _eventService.RegisterEvent(_eventExample);
+        var eventId = _eventService.AddEvent(_eventExample);
 
         _eventService.DeleteEvent(eventId);
 
-        var events = _eventService.GetEventSummariesList();
+        var events = _eventService.GetEvents();
 
         Assert.IsNotNull(events);
         Assert.AreEqual(0, events.Count());

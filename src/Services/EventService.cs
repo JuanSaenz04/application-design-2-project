@@ -11,12 +11,12 @@ public class EventService(IRepository<Event> eventRepository, IMapper mapper) : 
 {
     private readonly IMapper _mapper = mapper;
 
-    public IEnumerable<EventSummaryDTO> GetEventSummariesList()
+    public IEnumerable<EventSummaryDTO> GetEvents()
     {
         return _mapper.Map<IEnumerable<EventSummaryDTO>>(eventRepository.GetAll());
     }
 
-    public Guid RegisterEvent(EventCreationDTO dto)
+    public Guid AddEvent(EventCreationDTO dto)
     {
         var @event = _mapper.Map<Event>(dto);
         eventRepository.Add(@event);
@@ -24,7 +24,7 @@ public class EventService(IRepository<Event> eventRepository, IMapper mapper) : 
         return @event.EventId;
     }
 
-    public EventSummaryDTO GetEventSummaryById(Guid eventId)
+    public EventSummaryDTO GetEventById(Guid eventId)
     {
         return _mapper.Map<EventSummaryDTO>(eventRepository.GetById(eventId));
     }

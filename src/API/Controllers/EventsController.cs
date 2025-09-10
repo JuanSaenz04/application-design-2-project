@@ -17,21 +17,21 @@ public class EventsController : ControllerBase
     [HttpGet]
     public ActionResult<IEnumerable<EventSummaryDTO>> GetEvents()
     {
-        var events = _eventService.GetEventSummariesList();
+        var events = _eventService.GetEvents();
         return Ok(events);
     }
 
     [HttpPost]
     public ActionResult AddEvent([FromBody] EventCreationDTO dto)
     {
-        _eventService.RegisterEvent(dto);
+        _eventService.AddEvent(dto);
         return Created();
     }
 
     [HttpGet("{eventId}")]
     public ActionResult<EventDetailDTO> GetEventById([FromRoute] Guid eventId)
     {
-        var @event = _eventService.GetEventSummaryById(eventId);
+        var @event = _eventService.GetEventById(eventId);
         return Ok(@event);
     }
 }

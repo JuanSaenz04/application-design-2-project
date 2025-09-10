@@ -32,18 +32,18 @@ public class EventControllerTest
 
         Assert.IsInstanceOfType<OkObjectResult>(result.Result);
 
-        _mockEventService.Verify(s => s.GetEventSummariesList(), Times.Once);
+        _mockEventService.Verify(s => s.GetEvents(), Times.Once);
     }
 
     [TestMethod]
-    public void AddEvent_CallsRegisterEvent()
+    public void AddEvent_CallsAddEvent()
     {
         var dto = new EventCreationDTO("Admin", DateTime.Today, TimeSpan.Zero, 100, 1000);
 
         var result = _controller.AddEvent(dto);
 
         Assert.IsInstanceOfType<CreatedResult>(result);
-        _mockEventService.Verify(s => s.RegisterEvent(dto), Times.Once);
+        _mockEventService.Verify(s => s.AddEvent(dto), Times.Once);
     }
 
     [TestMethod]
@@ -53,6 +53,6 @@ public class EventControllerTest
         var result = _controller.GetEventById(eventId);
 
         Assert.IsInstanceOfType<OkObjectResult>(result.Result);
-        _mockEventService.Verify(s => s.GetEventSummaryById(eventId), Times.Once);
+        _mockEventService.Verify(s => s.GetEventById(eventId), Times.Once);
     }
 }
