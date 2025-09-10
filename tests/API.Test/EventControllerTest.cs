@@ -55,4 +55,15 @@ public class EventControllerTest
         Assert.IsInstanceOfType<OkObjectResult>(result.Result);
         _mockEventService.Verify(s => s.GetEventById(eventId), Times.Once);
     }
+
+    [TestMethod]
+    public void DeleteEvent_CallsDeleteEvent()
+    {
+        var eventId = Guid.NewGuid();
+
+        var result = _controller.DeleteEvent(eventId);
+
+        Assert.IsInstanceOfType<NoContentResult>(result);
+        _mockEventService.Verify(s => s.DeleteEvent(eventId), Times.Once);
+    }
 }
