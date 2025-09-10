@@ -1,4 +1,5 @@
-﻿using DTOs.Response.Event;
+﻿using DTOs.Request.Event;
+using DTOs.Response.Event;
 using Microsoft.AspNetCore.Mvc;
 using Services.Interfaces;
 
@@ -18,5 +19,12 @@ public class EventsController : ControllerBase
     {
         var admins = _eventService.GetEventSummariesList();
         return Ok(admins);
+    }
+
+    [HttpPost]
+    public ActionResult AddEvent([FromBody] EventCreationDTO dto)
+    {
+        _eventService.RegisterEvent(dto);
+        return Created();
     }
 }
