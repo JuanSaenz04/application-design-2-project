@@ -26,6 +26,7 @@ builder.Services.AddAutoMapper(cfg =>
 {
     cfg.AddProfile<UserProfile>();
     cfg.AddProfile<AttractionProfile>();
+    cfg.AddProfile<IncidentProfile>();
 });
 builder.Services.AddSingleton<ITimeService, TimeService>();
 builder.Services.AddScoped<IUserService, UserService>();

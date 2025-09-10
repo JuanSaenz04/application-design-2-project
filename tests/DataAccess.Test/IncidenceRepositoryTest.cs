@@ -33,7 +33,7 @@ public class IncidenceRepositoryTest
 
         _repository.Add(incidence);
 
-        Assert.AreNotEqual(Guid.Empty, incidence.Id);
+        Assert.AreNotEqual(Guid.Empty, incidence.IncidentId);
     }
 
     [TestMethod]
@@ -43,7 +43,7 @@ public class IncidenceRepositoryTest
 
         _repository.Add(incidence);
 
-        var stored = _repository.GetById(incidence.Id);
+        var stored = _repository.GetById(incidence.IncidentId);
         Assert.IsNotNull(stored);
         Assert.AreEqual(incidence.Reason, stored.Reason);
     }
@@ -80,10 +80,10 @@ public class IncidenceRepositoryTest
         var incidence = new Incident("Test Reason");
         _repository.Add(incidence);
 
-        var found = _repository.GetById(incidence.Id);
+        var found = _repository.GetById(incidence.IncidentId);
 
         Assert.IsNotNull(found);
-        Assert.AreEqual(incidence.Id, found.Id);
+        Assert.AreEqual(incidence.IncidentId, found.IncidentId);
     }
 
     [TestMethod]
@@ -105,7 +105,7 @@ public class IncidenceRepositoryTest
         a.Reason = "Updated";
         _repository.Update(a);
 
-        var stored = _repository.GetById(a.Id);
+        var stored = _repository.GetById(a.IncidentId);
         Assert.IsNotNull(stored);
         Assert.AreEqual("Updated", stored.Reason);
     }
@@ -116,10 +116,10 @@ public class IncidenceRepositoryTest
         var incidence = new Incident("To be deleted");
         _repository.Add(incidence);
 
-        _repository.Delete(incidence.Id);
+        _repository.Delete(incidence.IncidentId);
         _repository.Save();
 
-        var found = _repository.GetById(incidence.Id);
+        var found = _repository.GetById(incidence.IncidentId);
         Assert.IsNull(found);
         Assert.AreEqual(0, _repository.GetAll().Count());
     }
@@ -135,7 +135,7 @@ public class IncidenceRepositoryTest
         _repository.Save();
 
         Assert.AreEqual(1, _repository.GetAll().Count());
-        Assert.IsNotNull(_repository.GetById(existing.Id));
+        Assert.IsNotNull(_repository.GetById(existing.IncidentId));
     }
 
     [TestMethod]
@@ -146,7 +146,7 @@ public class IncidenceRepositoryTest
 
         _repository.Save();
 
-        var found = _repository.GetById(a.Id);
+        var found = _repository.GetById(a.IncidentId);
         Assert.IsNotNull(found);
     }
 }
