@@ -2,6 +2,7 @@ using AutoMapper;
 using DataAccess;
 using DataAccess.Helpers;
 using DataAccess.Repositories;
+using Domain;
 using DTOs.Request.User;
 using Microsoft.Extensions.Logging.Abstractions;
 using Services.Exceptions;
@@ -71,7 +72,7 @@ public class UserServiceTests
     {
         _userService.SignupVisitor("Test", "User", "test@example.com", "password", new DateTime(1990, 1, 1));
 
-        Assert.ThrowsException<Services.Exceptions.DuplicateEmailException>(() =>
+        Assert.ThrowsException<DuplicateEmailException>(() =>
         {
             _userService.SignupVisitor("Test2", "User2", "test@example.com", "another_password", new DateTime(1990, 1, 1));
         });
@@ -156,5 +157,35 @@ public class UserServiceTests
         Assert.AreEqual(2, admins.Count());
         Assert.IsTrue(admins.Any(a => a.Email == admin.Email));
         Assert.IsTrue(admins.Any(a => a.Email == admin2.Email));
+    }
+
+    [TestMethod]
+    public void GetAdministratorById_ShouldReturnAdmin_WhenExists()
+    {
+        var dto = new UserCreationDTO
+        {
+            FirstName = "Admin",
+            LastName = "One",
+            Email = "admin@mail.com",
+            Password = "password"
+        };
+
+        var adminId = _userService.AddAdministrator(dto);
+
+        var admin = _userService.GetAdministratorById(adminId);
+
+        Assert.IsNotNull(admin);
+        Assert.AreEqual(dto.Email, admin.Email);
+    }
+
+    [TestMethod]
+    public void GetAdministratorById_WhenNotExists_ShouldThrowNotFoundException()
+    {
+        var nonExistentId = Guid.NewGuid();
+
+        Assert.ThrowsException<NotFoundException<Administrator>>(() =>
+        {
+            _userService.GetAdministratorById(nonExistentId);
+        });
     }
 }

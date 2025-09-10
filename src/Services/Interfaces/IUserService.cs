@@ -8,5 +8,6 @@ public interface IUserService
     void SignupVisitor(string firstName, string lastName, string email, string password, DateTime birthDate);
     public IEnumerable<UserSummaryDTO> GetUserSummariesList();
     public IEnumerable<UserSummaryDTO> GetAdministrators();
-    public void AddAdministrator(UserCreationDTO dto);
+    public Guid AddAdministrator(UserCreationDTO dto);
+    public UserDetailDTO GetAdministratorById(Guid adminId);
 }

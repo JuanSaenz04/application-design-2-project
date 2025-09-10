@@ -24,4 +24,11 @@ public class AdministratorsController(IUserService userService) : ControllerBase
         _userService.AddAdministrator(dto);
         return Created();
     }
+
+    [HttpGet("{adminId}")]
+    public ActionResult<UserDetailDTO> GetAdministratorById([FromRoute] Guid adminId)
+    {
+        var admin = _userService.GetAdministratorById(adminId);
+        return Ok(admin);
+    }
 }
