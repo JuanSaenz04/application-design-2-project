@@ -36,7 +36,7 @@ public class UserService(IUserRepository userRepository, IMapper mapper) : IUser
         return _mapper.Map<IEnumerable<UserSummaryDTO>>(admins);
     }
 
-    public void AddAdministrator(UserCreationDTO dto)
+    public Guid AddAdministrator(UserCreationDTO dto)
     {
         if(_userRepository.GetAll().Any(u => u.Email == dto.Email))
         {
@@ -46,5 +46,15 @@ public class UserService(IUserRepository userRepository, IMapper mapper) : IUser
         var admin = _mapper.Map<Administrator>(dto);
         _userRepository.Add(admin);
         _userRepository.Save();
+
+        return admin.UserId;
+    }
+
+    public UserDetailDTO GetAdministratorById(Guid adminId)
+    {
+        var admin = _userRepository.GetAdminById(adminId) ??
+            throw new NotFoundException<Administrator>(adminId);
+
+        return _mapper.Map<UserDetailDTO>(admin);
     }
 }

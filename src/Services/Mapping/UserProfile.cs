@@ -10,6 +10,7 @@ public class UserProfile : AutoMapper.Profile
     {
         CreateMap<User, UserSummaryDTO>();
         CreateMap<Administrator, UserSummaryDTO>();
+        CreateMap<Administrator, UserDetailDTO>();
         CreateMap<UserCreationDTO, Administrator>();
     }
 }
