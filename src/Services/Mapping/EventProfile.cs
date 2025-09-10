@@ -1,9 +1,14 @@
-﻿namespace Services.Mapping;
+﻿using Domain;
+using DTOs.Request.Event;
+using DTOs.Response.Event;
+
+namespace Services.Mapping;
 
 public class EventProfile : AutoMapper.Profile
 {
     public EventProfile()
     {
-        CreateMap<Domain.Event, DTOs.Response.Event.EventSummaryDTO>();
+        CreateMap<Event, EventSummaryDTO>();
+        CreateMap<EventCreationDTO, Event>();
     }
 }

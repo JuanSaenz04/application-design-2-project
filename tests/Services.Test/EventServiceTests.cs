@@ -2,6 +2,7 @@
 using DataAccess;
 using DataAccess.Helpers;
 using DataAccess.Repositories;
+using DTOs.Request.Event;
 using Microsoft.Extensions.Logging.Abstractions;
 using Services.Interfaces;
 using Services.Mapping;
@@ -14,6 +15,7 @@ public class EventServiceTests
     private TestDbContextFactory _factory = null!;
     private SqlContext _context = null!;
     private IEventService _eventService = null!;
+    private EventCreationDTO _eventExample = null!;
 
     [TestInitialize]
     public void Setup()
@@ -30,6 +32,8 @@ public class EventServiceTests
         var mapper = mapperConfig.CreateMapper();
 
         _eventService = new EventService(eventRepository, mapper);
+
+        _eventExample = new EventCreationDTO("Example", DateTime.Today, TimeSpan.Zero, 100, 1000);
     }
 
     [TestCleanup]
@@ -57,7 +61,7 @@ public class EventServiceTests
     [TestMethod]
     public void RegisterEvent_ShouldAddEvent()
     {
-        _eventService.RegisterEvent("Example", DateTime.Today, TimeSpan.Zero, 100, 1000);
+        _eventService.RegisterEvent(_eventExample);
         var events = _eventService.GetEventSummariesList();
 
         Assert.AreEqual(1, events.Count());
@@ -67,16 +71,16 @@ public class EventServiceTests
     [TestMethod]
     public void GetEventSummaryById_ShouldReturnEventSummary()
     {
-        var eventId = _eventService.RegisterEvent("Ejemplo", DateTime.Today, TimeSpan.Zero, 100, 1000);
+        var eventId = _eventService.RegisterEvent(_eventExample);
         var result = _eventService.GetEventSummaryById(eventId);
 
-        Assert.AreEqual("Ejemplo", result.Name);
+        Assert.AreEqual("Example", result.Name);
     }
 
     [TestMethod]
     public void DeleteEvent_ShouldDeleteEvent()
     {
-        var eventId = _eventService.RegisterEvent("Ejemplo", DateTime.Today, TimeSpan.Zero, 100, 1000);
+        var eventId = _eventService.RegisterEvent(_eventExample);
 
         _eventService.DeleteEvent(eventId);
 

@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using DataAccess.Interfaces;
 using Domain;
+using DTOs.Request.Event;
 using DTOs.Response.Event;
 using Services.Interfaces;
 
@@ -16,12 +17,12 @@ public class EventService(IEventRepository eventRepository, IMapper mapper) : IE
         return _mapper.Map<IEnumerable<EventSummaryDTO>>(_eventRepository.GetAll());
     }
 
-    public Guid RegisterEvent(string name, DateTime date, TimeSpan time, int capacity, int adittionalCost)
+    public Guid RegisterEvent(EventCreationDTO dto)
     {
-        var @event = new Event(name, date, time, capacity, adittionalCost);
-        _eventRepository.Add(@event);
+        var _event = _mapper.Map<Event>(dto);
+        _eventRepository.Add(_event);
         _eventRepository.Save();
-        return @event.Id;
+        return _event.Id;
     }
 
     public EventSummaryDTO GetEventSummaryById(Guid eventId)
