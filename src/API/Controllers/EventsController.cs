@@ -5,14 +5,9 @@ using Services.Interfaces;
 
 namespace API.Controllers;
 
-public class EventsController : ControllerBase
+public class EventsController(IEventService eventService) : ControllerBase
 {
-    private readonly IEventService _eventService;
-
-    public EventsController(IEventService eventService)
-    {
-        _eventService = eventService;
-    }
+    private readonly IEventService _eventService = eventService;
 
     [HttpGet]
     public ActionResult<IEnumerable<EventSummaryDTO>> GetEvents()
