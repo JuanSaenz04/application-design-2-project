@@ -23,4 +23,14 @@ public class EventControllerTest
     {
         Assert.IsInstanceOfType<EventsController>(_controller);
     }
+
+    [TestMethod]
+    public void GetEvents_ReturnsListOfEvents()
+    {
+        var result = _controller.GetEvents();
+
+        Assert.IsInstanceOfType<OkObjectResult>(result.Result);
+
+        _mockEventService.Verify(s => s.GetEventSummariesList(), Times.Once);
+    }
 }
