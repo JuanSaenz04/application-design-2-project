@@ -27,4 +27,11 @@ public class EventsController : ControllerBase
         _eventService.RegisterEvent(dto);
         return Created();
     }
+
+    [HttpGet("{eventId}")]
+    public ActionResult<EventDetailDTO> GetEventById([FromRoute] Guid eventId)
+    {
+        var @event = _eventService.GetEventSummaryById(eventId);
+        return Ok(@event);
+    }
 }
