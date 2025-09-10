@@ -11,8 +11,7 @@ public class EventRepository(SqlContext context) : IRepository<Event>
     public IEnumerable<Event> GetAll()
     {
         return _context.Events
-            .Include(a => a.Attractions)
-            .ToList();
+            .Include(a => a.Attractions);
     }
 
     public Event? GetById(Guid id)
