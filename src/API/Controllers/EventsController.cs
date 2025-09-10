@@ -34,4 +34,11 @@ public class EventsController : ControllerBase
         var @event = _eventService.GetEventById(eventId);
         return Ok(@event);
     }
+
+    [HttpDelete("{eventId}")]
+    public ActionResult DeleteEvent([FromRoute] Guid eventId)
+    {
+        _eventService.DeleteEvent(eventId);
+        return NoContent();
+    }
 }
