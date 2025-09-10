@@ -2,10 +2,8 @@ using AutoMapper;
 using DataAccess;
 using DataAccess.Helpers;
 using DataAccess.Repositories;
-using DTOs.Request.User;
 using DTOs.Response.Incident;
 using Microsoft.Extensions.Logging.Abstractions;
-using Services.Exceptions;
 using Services.Interfaces;
 using Services.Mapping;
 
