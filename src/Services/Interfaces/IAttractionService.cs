@@ -1,4 +1,5 @@
-﻿using DTOs.Response.Attraction;
+﻿using DTOs.Request.Attraction;
+using DTOs.Response.Attraction;
 
 namespace Services.Interfaces;
 

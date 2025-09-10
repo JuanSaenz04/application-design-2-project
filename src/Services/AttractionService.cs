@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using DataAccess.Interfaces;
 using Domain;
+using DTOs.Request.Attraction;
 using DTOs.Response.Attraction;
 using Services.Interfaces;
 

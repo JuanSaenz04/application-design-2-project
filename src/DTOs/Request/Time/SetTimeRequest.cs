@@ -1,4 +1,4 @@
-namespace DTOs.Time;
+namespace DTOs.Request.Time;
 
 public class SetTimeRequest
 {

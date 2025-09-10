@@ -1,4 +1,5 @@
 ﻿using Domain;
+using DTOs.Request.Attraction;
 using DTOs.Response.Attraction;
 
 namespace Services.Mapping;

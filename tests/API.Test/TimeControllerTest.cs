@@ -1,4 +1,5 @@
 using API.Controllers;
+using DTOs.Request.Time;
 using Microsoft.AspNetCore.Mvc;
 using Moq;
 using Services.Interfaces;
@@ -34,7 +35,7 @@ public class TimeControllerTest
     [TestMethod]
     public void SetCustomTime_CallsSetCurrentTime()
     {
-        var request = new DTOs.Time.SetTimeRequest
+        var request = new SetTimeRequest
         {
             TimeValue = new DateTimeOffset(2023, 10, 27, 10, 0, 0, TimeSpan.FromHours(-3))
         };
