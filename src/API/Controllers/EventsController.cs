@@ -17,8 +17,8 @@ public class EventsController : ControllerBase
     [HttpGet]
     public ActionResult<IEnumerable<EventSummaryDTO>> GetEvents()
     {
-        var admins = _eventService.GetEventSummariesList();
-        return Ok(admins);
+        var events = _eventService.GetEventSummariesList();
+        return Ok(events);
     }
 
     [HttpPost]
