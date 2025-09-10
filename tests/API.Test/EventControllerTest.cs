@@ -1,4 +1,5 @@
 ﻿using API.Controllers;
+using DTOs.Request.Event;
 using Microsoft.AspNetCore.Mvc;
 using Moq;
 using Services.Interfaces;
@@ -32,5 +33,16 @@ public class EventControllerTest
         Assert.IsInstanceOfType<OkObjectResult>(result.Result);
 
         _mockEventService.Verify(s => s.GetEventSummariesList(), Times.Once);
+    }
+
+    [TestMethod]
+    public void AddEvent_CallsRegisterEvent()
+    {
+        var dto = new EventCreationDTO("Admin", DateTime.Today, TimeSpan.Zero, 100, 1000);
+
+        var result = _controller.AddEvent(dto);
+
+        Assert.IsInstanceOfType<CreatedResult>(result);
+        _mockEventService.Verify(s => s.RegisterEvent(dto), Times.Once);
     }
 }
