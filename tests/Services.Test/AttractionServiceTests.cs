@@ -3,7 +3,7 @@ using DataAccess;
 using DataAccess.Helpers;
 using DataAccess.Repositories;
 using Domain;
-using DTOs.Response.Attraction;
+using DTOs.Request.Attraction;
 using Microsoft.Extensions.Logging.Abstractions;
 using Services.Interfaces;
 using Services.Mapping;
@@ -111,6 +111,7 @@ public class AttractionServiceTests
         var id = attractions.FirstOrDefault()!.AttractionId;
         var givenAttraction = _attractionService.GetAttractionById(id);
 
+        Assert.IsNotNull(givenAttraction);
         Assert.IsTrue(givenAttraction.Name == "Roller Coaster");
         Assert.IsTrue(givenAttraction.Description == "A thrilling ride with twists and turns.");
         Assert.IsTrue(givenAttraction.Capacity == 120);

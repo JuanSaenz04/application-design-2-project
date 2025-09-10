@@ -1,6 +1,6 @@
 ﻿using Domain;
 
-namespace DTOs.Response.Attraction;
+namespace DTOs.Request.Attraction;
 
 public class AttractionCreationDto
 {

@@ -8,7 +8,7 @@ public class IncidenceRepository(SqlContext context) : IRepository<Incident>
     private readonly SqlContext _context = context;
     public IEnumerable<Incident> GetAll()
     {
-        return _context.Incidences.ToList();
+        return _context.Incidences;
     }
 
     public Incident? GetById(Guid id)
@@ -35,6 +35,8 @@ public class IncidenceRepository(SqlContext context) : IRepository<Incident>
         {
             _context.Incidences.Remove(incidence);
         }
+
+        _context.SaveChanges();
     }
 
     public void Save()

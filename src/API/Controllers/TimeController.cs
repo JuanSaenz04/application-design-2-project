@@ -1,4 +1,5 @@
-using DTOs.Time;
+using DTOs.Request.Time;
+using DTOs.Response.Time;
 using Microsoft.AspNetCore.Mvc;
 using Services.Interfaces;
 

@@ -96,15 +96,15 @@ public class EventTest
     [TestMethod]
     public void IdGetter_WhenNotSet_ShouldReturnDefaultValue()
     {
-        Assert.AreEqual(Guid.Empty, _event.Id);
+        Assert.AreEqual(Guid.Empty, _event.EventId);
     }
 
     [TestMethod]
     public void IdSetter_ShouldModifyTheValue()
     {
         var newId = Guid.NewGuid();
-        _event.Id = newId;
-        Assert.AreEqual(newId, _event.Id);
+        _event.EventId = newId;
+        Assert.AreEqual(newId, _event.EventId);
     }
 
     [TestMethod]

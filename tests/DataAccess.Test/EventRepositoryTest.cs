@@ -33,7 +33,7 @@ public class EventRepositoryTests
 
         _repository.Add(@event);
 
-        Assert.AreNotEqual(Guid.Empty, @event.Id);
+        Assert.AreNotEqual(Guid.Empty, @event.EventId);
     }
 
     [TestMethod]
@@ -43,7 +43,7 @@ public class EventRepositoryTests
 
         _repository.Add(@event);
 
-        var stored = _repository.GetById(@event.Id);
+        var stored = _repository.GetById(@event.EventId);
         Assert.IsNotNull(stored);
         Assert.AreEqual(@event.Name, stored.Name);
     }
@@ -80,10 +80,10 @@ public class EventRepositoryTests
         var e = new Event();
         _repository.Add(e);
 
-        var found = _repository.GetById(e.Id);
+        var found = _repository.GetById(e.EventId);
 
         Assert.IsNotNull(found);
-        Assert.AreEqual(e.Id, found.Id);
+        Assert.AreEqual(e.EventId, found.EventId);
     }
 
     [TestMethod]
@@ -105,7 +105,7 @@ public class EventRepositoryTests
         e.Name = "Updated";
         _repository.Update(e);
 
-        var stored = _repository.GetById(e.Id);
+        var stored = _repository.GetById(e.EventId);
         Assert.IsNotNull(stored);
         Assert.AreEqual("Updated", stored.Name);
     }
@@ -116,10 +116,10 @@ public class EventRepositoryTests
         var e = new Event();
         _repository.Add(e);
 
-        _repository.Delete(e.Id);
+        _repository.Delete(e.EventId);
         _repository.Save();
 
-        var found = _repository.GetById(e.Id);
+        var found = _repository.GetById(e.EventId);
         Assert.IsNull(found);
         Assert.AreEqual(0, _repository.GetAll().Count());
     }
@@ -135,7 +135,7 @@ public class EventRepositoryTests
         _repository.Save();
 
         Assert.AreEqual(1, _repository.GetAll().Count());
-        Assert.IsNotNull(_repository.GetById(existing.Id));
+        Assert.IsNotNull(_repository.GetById(existing.EventId));
     }
 
     [TestMethod]
@@ -146,7 +146,7 @@ public class EventRepositoryTests
 
         _repository.Save();
 
-        var found = _repository.GetById(e.Id);
+        var found = _repository.GetById(e.EventId);
         Assert.IsNotNull(found);
     }
 
@@ -159,7 +159,7 @@ public class EventRepositoryTests
         _context.Events.Add(@event);
         _context.SaveChanges();
 
-        var stored = _repository.GetById(@event.Id);
+        var stored = _repository.GetById(@event.EventId);
 
         Assert.IsNotNull(stored);
         Assert.AreEqual("Haunted House", stored.Name);

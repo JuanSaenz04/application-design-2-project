@@ -11,8 +11,7 @@ public class AttractionRepository(SqlContext context) : IRepository<Attraction>
     public IEnumerable<Attraction> GetAll()
     {
         return _context.Attractions
-            .Include(a => a.Incidents)
-            .ToList();
+            .Include(a => a.Incidents);
     }
 
     public Attraction? GetById(Guid id)
@@ -39,6 +38,8 @@ public class AttractionRepository(SqlContext context) : IRepository<Attraction>
         {
             _context.Attractions.Remove(attraction);
         }
+
+        _context.SaveChanges();
     }
 
     public void Save()

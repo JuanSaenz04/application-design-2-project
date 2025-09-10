@@ -20,6 +20,8 @@ public class UserRepository(SqlContext context) : IUserRepository
         {
             _context.Users.Remove(user);
         }
+
+        _context.SaveChanges();
     }
 
     public Administrator? GetAdminById(Guid id)
