@@ -83,6 +83,14 @@ public class VisitTest
     }
 
     [TestMethod]
+    public void IdSetter_ShouldModifyTheValue()
+    {
+        var newId = Guid.NewGuid();
+        _visit.UserId = newId;
+        Assert.AreEqual(newId, _visit.UserId);
+    }
+
+    [TestMethod]
     public void ConstructorWithParameters_ShouldCreateInstance()
     {
         var entryTime = DateTime.Today;
