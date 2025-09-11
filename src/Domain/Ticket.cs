@@ -6,7 +6,7 @@ public class Ticket
 {
     public Guid TicketId { get; set; } = Guid.Empty;
     public required Guid OwnerId { get; set; }
-    public required Visitor Owner { get; init; }
+    public required User Owner { get; init; }
     public DateTimeOffset VisitDate { get; init; } = DateTimeOffset.Now;
     public TicketType Type { get; set; } = TicketType.QR;
 

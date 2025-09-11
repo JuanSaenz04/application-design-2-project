@@ -8,7 +8,7 @@ public class EventRepository(SqlContext context) : IRepository<Event>
 {
     private readonly SqlContext _context = context;
 
-    public IEnumerable<Event> GetAll()
+    public IEnumerable<Event> GetAll(Func<Event, bool>? predicate = null)
     {
         return _context.Events
             .Include(a => a.Attractions);

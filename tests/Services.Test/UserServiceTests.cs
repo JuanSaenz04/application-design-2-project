@@ -24,15 +24,17 @@ public class UserServiceTests
         _factory = new TestDbContextFactory();
         _context = _factory.CreateDbContext();
         var userRepository = new UserRepository(_context);
+        var roleRepository = new RoleRepository(_context);
 
         var mapperConfig = new MapperConfiguration(cfg =>
         {
             cfg.AddProfile<UserProfile>();
+            cfg.AddProfile<RoleProfile>();
         }, NullLoggerFactory.Instance);
 
         var mapper = mapperConfig.CreateMapper();
 
-        _userService = new UserService(userRepository, mapper);
+        _userService = new UserService(userRepository, roleRepository, mapper);
     }
 
     [TestCleanup]
@@ -58,37 +60,34 @@ public class UserServiceTests
     }
 
     [TestMethod]
-    public void SignupVisitor_ShouldAddVisitor()
+    public void GetUserSummariesList_WhenUsersExist_ShouldReturnAllUsers()
     {
-        _userService.SignupVisitor("Test", "User", "test@example.com", "password", new DateTime(1990, 1, 1));
+        var dto1 = new UserCreationDTO
+        {
+            FirstName = "Admin",
+            LastName = "One",
+            Email = "admin1@mail.com",
+            Password = "password"
+        };
+        var dto2 = new UserCreationDTO
+        {
+            FirstName = "Admin",
+            LastName = "Two",
+            Email = "admin2@mail.com",
+            Password = "password"
+        };
+
+        _userService.AddAdministrator(dto1);
+        _userService.AddAdministrator(dto2);
         var users = _userService.GetUserSummariesList();
 
-        Assert.AreEqual(1, users.Count());
-        Assert.IsTrue(users.Any(u => u.Email == "test@example.com"));
+        Assert.IsNotNull(users);
+        Assert.AreEqual(2, users.Count());
+        CollectionAssert.AreEquivalent(new List<string> { dto1.Email, dto2.Email }, users.Select(u => u.Email).ToList());
     }
 
     [TestMethod]
-    public void SignupVisitor_ShouldThrowException_WhenEmailAlreadyExists()
-    {
-        _userService.SignupVisitor("Test", "User", "test@example.com", "password", new DateTime(1990, 1, 1));
-
-        Assert.ThrowsException<DuplicateEmailException>(() =>
-        {
-            _userService.SignupVisitor("Test2", "User2", "test@example.com", "another_password", new DateTime(1990, 1, 1));
-        });
-    }
-
-    [TestMethod]
-    public void GetAdministrators_WhenNoAdmins_ShouldReturnEmpty()
-    {
-        var admins = _userService.GetAdministrators();
-
-        Assert.IsNotNull(admins);
-        Assert.AreEqual(0, admins.Count());
-    }
-
-    [TestMethod]
-    public void AddAdministrator_ShouldAddAdmin()
+    public void AddAdministrator_ShouldAddUserAndReturnId()
     {
         var dto = new UserCreationDTO
         {
@@ -98,11 +97,60 @@ public class UserServiceTests
             Password = "password"
         };
 
-        _userService.AddAdministrator(dto);
-        var admins = _userService.GetAdministrators();
+        var userId = _userService.AddAdministrator(dto);
 
-        Assert.AreEqual(1, admins.Count());
-        Assert.IsTrue(admins.Any(a => a.Email == dto.Email));
+        var user = _userService.GetUserById(userId);
+
+        Assert.IsTrue(user.Roles.Any(r => r.Name == "Administrator"));
+    }
+
+    [TestMethod]
+    public void AssignRoleToUser_ShouldAssignRole()
+    {
+        var dto = new UserCreationDTO
+        {
+            FirstName = "Admin",
+            LastName = "One",
+            Email = "mail@example.com",
+            Password = "password"
+        };
+
+        var userId = _userService.AddAdministrator(dto);
+        _userService.AssignRoleToUser(userId, "Operator");
+
+        var user = _userService.GetUserById(userId);
+
+        Assert.IsTrue(user.Roles.Any(r => r.Name == "Operator"));
+    }
+
+    [TestMethod]
+    public void AssignRoleToUser_WhenUserDoesNotExist_ShouldThrowException()
+    {
+        var nonExistentUserId = Guid.NewGuid();
+        Assert.ThrowsException<NotFoundException<User>>(() =>
+        {
+            _userService.AssignRoleToUser(nonExistentUserId, "Operator");
+        });
+    }
+
+    [TestMethod]
+    public void AssignRoleToUser_WhenUserAlreadyHasRole_ShouldNotDuplicateRole()
+    {
+        var dto = new UserCreationDTO
+        {
+            FirstName = "Admin",
+            LastName = "One",
+            Email = "admin@mail.com",
+            Password = "password"
+        };
+
+        var userId = _userService.AddAdministrator(dto);
+        _userService.AssignRoleToUser(userId, "Administrator");
+
+        var user = _userService.GetUserById(userId);
+        var adminRoles = user.Roles.Where(r => r.Name == "Administrator").ToList();
+
+        Assert.AreEqual(1, adminRoles.Count);
     }
 
     [TestMethod]
@@ -132,60 +180,30 @@ public class UserServiceTests
     }
 
     [TestMethod]
-    public void GetAdministrators_ReturnsAllAdministrators()
-    {
-        var admin = new UserCreationDTO
-        {
-            FirstName = "Admin",
-            LastName = "One",
-            Email = "admin1@mail.com",
-            Password = "password"
-        };
-
-        var admin2 = new UserCreationDTO
-        {
-            FirstName = "Admin",
-            LastName = "Two",
-            Email = "admin2@mail.com",
-            Password = "password"
-        };
-
-        _userService.AddAdministrator(admin);
-        _userService.AddAdministrator(admin2);
-        var admins = _userService.GetAdministrators();
-
-        Assert.AreEqual(2, admins.Count());
-        Assert.IsTrue(admins.Any(a => a.Email == admin.Email));
-        Assert.IsTrue(admins.Any(a => a.Email == admin2.Email));
-    }
-
-    [TestMethod]
-    public void GetAdministratorById_ShouldReturnAdmin_WhenExists()
+    public void GetUserById_ShouldReturnCorrectUser()
     {
         var dto = new UserCreationDTO
         {
             FirstName = "Admin",
             LastName = "One",
-            Email = "admin@mail.com",
+            Email = "mail@example.com",
             Password = "password"
         };
 
-        var adminId = _userService.AddAdministrator(dto);
+        var userId = _userService.AddAdministrator(dto);
+        var user = _userService.GetUserById(userId);
 
-        var admin = _userService.GetAdministratorById(adminId);
-
-        Assert.IsNotNull(admin);
-        Assert.AreEqual(dto.Email, admin.Email);
+        Assert.IsNotNull(user);
+        Assert.AreEqual("mail@example.com", user.Email);
     }
 
     [TestMethod]
-    public void GetAdministratorById_WhenNotExists_ShouldThrowNotFoundException()
+    public void GetUserById_WhenUserDoesNotExist_ShouldThrowException()
     {
-        var nonExistentId = Guid.NewGuid();
-
-        Assert.ThrowsException<NotFoundException<Administrator>>(() =>
+        var nonExistentUserId = Guid.NewGuid();
+        Assert.ThrowsException<NotFoundException<User>>(() =>
         {
-            _userService.GetAdministratorById(nonExistentId);
+            _userService.GetUserById(nonExistentUserId);
         });
     }
 }

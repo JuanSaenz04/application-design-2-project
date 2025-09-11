@@ -14,7 +14,7 @@ public class TicketTest
         _ticket = new Ticket
         {
             OwnerId = _defaultOwnerId,
-            Owner = new Visitor("Test", "Visitor", "test@mail.com", "password", new DateTime(1990, 1, 1))
+            Owner = new User("Test", "Visitor", "test@mail.com", "password", new DateTime(1990, 1, 1))
             {
                 UserId = _defaultOwnerId,
             },

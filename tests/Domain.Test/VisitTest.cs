@@ -8,7 +8,7 @@ public class VisitTest
     [TestInitialize]
     public void Setup()
     {
-        var visitor = new Visitor("Juan", "Perez", "mail@test.com", "password", new DateTime(2000, 1, 1));
+        var visitor = new User("Juan", "Perez", "mail@test.com", "password", new DateTime(2000, 1, 1));
         _visit = new Visit(new Ticket { OwnerId = default, Owner = visitor });
     }
 
@@ -59,7 +59,7 @@ public class VisitTest
     [TestMethod]
     public void TicketUsedSetter_ShouldSetTheTicketUsed()
     {
-        var ticket = new Ticket { OwnerId = Guid.NewGuid(), Owner = new Visitor("Juan", "Perez", "juan@gmail.com", "hola", DateTime.Today) };
+        var ticket = new Ticket { OwnerId = Guid.NewGuid(), Owner = new User("Juan", "Perez", "juan@gmail.com", "hola", DateTime.Today) };
 
         _visit.TicketUsed = ticket;
 
@@ -72,7 +72,7 @@ public class VisitTest
         var entryTime = DateTime.Today;
         var exitTime = DateTime.Today;
         var attractionVisited = new Attraction();
-        var ticketUsed = new Ticket { OwnerId = Guid.NewGuid(), Owner = new Visitor("Juan", "Perez", "juan@gmail.com", "hola", DateTime.Today) };
+        var ticketUsed = new Ticket { OwnerId = Guid.NewGuid(), Owner = new User("Juan", "Perez", "juan@gmail.com", "hola", DateTime.Today) };
 
         _visit.EntryTime = entryTime;
         _visit.ExitTime = exitTime;

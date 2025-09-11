@@ -1,9 +1,11 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Text.RegularExpressions;
+using Domain.Enums;
 using Domain.Helpers;
 
 namespace Domain;
 
-public abstract class User
+public class User
 {
     private string _email = string.Empty;
     private byte[] _salt = [];
@@ -26,6 +28,10 @@ public abstract class User
         }
     }
 
+    public DateTimeOffset? BirthDate { get; set; }
+    public MembershipLevel? MembershipLevel { get; set; }
+    public ICollection<UserRole> UserRoles { get; set; } = [];
+
     protected User()
     {
     }
@@ -34,6 +40,25 @@ public abstract class User
         : this()
     {
         SetPassword(password);
+    }
+
+    [SetsRequiredMembers]
+    public User(string firstName, string lastName, string email, string password)
+        : this(password)
+    {
+        FirstName = firstName;
+        LastName = lastName;
+        Email = email;
+    }
+
+    [SetsRequiredMembers]
+    public User(string firstName, string lastName, string email, string password, DateTimeOffset birthDate)
+        : this(firstName, lastName, email, password)
+    {
+        FirstName = firstName;
+        LastName = lastName;
+        Email = email;
+        BirthDate = birthDate;
     }
 
     public bool CheckPassword(string password)
@@ -58,6 +83,16 @@ public abstract class User
         _hashedPassword = Crypto.HashPassword(newPassword, _salt);
     }
 
-    public virtual bool HasAdminPermissions => false;
-    public virtual bool HasOperatorPermissions => false;
+    public bool HasRoleWithName(string roleName)
+    {
+        return UserRoles.Any(ur => ur.Role.Name.Equals(roleName, StringComparison.OrdinalIgnoreCase));
+    }
+
+    public void AddRole(Role role)
+    {
+        if(!HasRoleWithName(role.Name))
+        {
+            UserRoles.Add(new UserRole { User = this, Role = role });
+        }
+    }
 }

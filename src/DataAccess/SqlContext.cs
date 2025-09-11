@@ -10,6 +10,7 @@ public class SqlContext(DbContextOptions<SqlContext> options) : DbContext(option
     public DbSet<Attraction> Attractions { get; set; }
     public DbSet<Event> Events { get; set; }
     public DbSet<Incident> Incidences { get; set; }
+    public DbSet<Role> Roles { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
