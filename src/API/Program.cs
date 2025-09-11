@@ -1,6 +1,7 @@
 using DataAccess;
 using DataAccess.Interfaces;
 using DataAccess.Repositories;
+using Domain;
 using Microsoft.EntityFrameworkCore;
 using Services;
 using Services.Interfaces;
@@ -19,7 +20,7 @@ builder.Services.AddSwaggerGen();
 // DataAccess
 builder.Services.AddDbContext<SqlContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
-builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IRepository<User>, UserRepository>();
 
 // Services
 builder.Services.AddAutoMapper(cfg =>

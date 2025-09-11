@@ -8,53 +8,30 @@ using Services.Interfaces;
 
 namespace Services;
 
-public class UserService(IUserRepository userRepository, IMapper mapper) : IUserService
+public class UserService(IRepository<User> userRepository, IMapper mapper) : IUserService
 {
-    private readonly IUserRepository _userRepository = userRepository;
-    private readonly IMapper _mapper = mapper;
-
-    public void SignupVisitor(string firstName, string lastName, string email, string password, DateTime birthDate)
-    {
-        if(_userRepository.GetAll().Any(u => u.Email == email))
-        {
-            throw new DuplicateEmailException(email);
-        }
-
-        var visitor = new Visitor(firstName, lastName, email, password, birthDate);
-        _userRepository.Add(visitor);
-        _userRepository.Save();
-    }
-
     public IEnumerable<UserSummaryDTO> GetUserSummariesList()
     {
-        return _mapper.Map<IEnumerable<UserSummaryDTO>>(_userRepository.GetAll());
-    }
-
-    public IEnumerable<UserSummaryDTO> GetAdministrators()
-    {
-        var admins = _userRepository.GetAllAdmins();
-        return _mapper.Map<IEnumerable<UserSummaryDTO>>(admins);
+        return mapper.Map<IEnumerable<UserSummaryDTO>>(userRepository.GetAll());
     }
 
     public Guid AddAdministrator(UserCreationDTO dto)
     {
-        if(_userRepository.GetAll().Any(u => u.Email == dto.Email))
+        if(userRepository.GetAll().Any(u => u.Email == dto.Email))
         {
             throw new DuplicateEmailException(dto.Email);
         }
 
-        var admin = _mapper.Map<Administrator>(dto);
-        _userRepository.Add(admin);
-        _userRepository.Save();
+        var admin = mapper.Map<User>(dto);
+        userRepository.Add(admin);
+        userRepository.Save();
 
         return admin.UserId;
     }
 
-    public UserDetailDTO GetAdministratorById(Guid adminId)
+    public UserDetailDTO GetUserById(Guid userId)
     {
-        var admin = _userRepository.GetAdminById(adminId) ??
-            throw new NotFoundException<Administrator>(adminId);
-
-        return _mapper.Map<UserDetailDTO>(admin);
+        var user = userRepository.GetById(userId) ?? throw new NotFoundException<User>(userId);
+        return mapper.Map<UserDetailDTO>(user);
     }
 }

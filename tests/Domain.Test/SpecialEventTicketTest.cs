@@ -8,7 +8,7 @@ public class SpecialEventTicketTest
     [TestInitialize]
     public void Setup()
     {
-        var owner = new Visitor("Test", "User", "test@mail.com", "password", DateTime.Now.AddYears(-20))
+        var owner = new User("Test", "User", "test@mail.com", "password", DateTime.Now.AddYears(-20))
         {
             UserId = Guid.NewGuid(),
             FirstName = "Test",
