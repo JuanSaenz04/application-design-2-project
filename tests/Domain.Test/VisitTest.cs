@@ -67,6 +67,16 @@ public class VisitTest
     }
 
     [TestMethod]
+    public void VisitorSetter_ShouldSetTheVisitor()
+    {
+        var vistor = new User("Juan", "Perez", "juan@gmail.com", "hola", DateTime.Today);
+
+        _visit.Visitor = vistor;
+
+        Assert.AreEqual(vistor, _visit.Visitor);
+    }
+
+    [TestMethod]
     public void ConstructorWithParameters_ShouldCreateInstance()
     {
         var entryTime = DateTime.Today;
