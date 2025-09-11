@@ -77,6 +77,12 @@ public class VisitTest
     }
 
     [TestMethod]
+    public void IdGetter_WhenNotSet_ShouldReturnDefaultValue()
+    {
+        Assert.AreEqual(Guid.Empty, _visit.UserId);
+    }
+
+    [TestMethod]
     public void ConstructorWithParameters_ShouldCreateInstance()
     {
         var entryTime = DateTime.Today;
