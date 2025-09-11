@@ -24,15 +24,17 @@ public class UserServiceTests
         _factory = new TestDbContextFactory();
         _context = _factory.CreateDbContext();
         var userRepository = new UserRepository(_context);
+        var roleRepository = new RoleRepository(_context);
 
         var mapperConfig = new MapperConfiguration(cfg =>
         {
             cfg.AddProfile<UserProfile>();
+            cfg.AddProfile<RoleProfile>();
         }, NullLoggerFactory.Instance);
 
         var mapper = mapperConfig.CreateMapper();
 
-        _userService = new UserService(userRepository, mapper);
+        _userService = new UserService(userRepository, roleRepository, mapper);
     }
 
     [TestCleanup]
@@ -82,6 +84,73 @@ public class UserServiceTests
         Assert.IsNotNull(users);
         Assert.AreEqual(2, users.Count());
         CollectionAssert.AreEquivalent(new List<string> { dto1.Email, dto2.Email }, users.Select(u => u.Email).ToList());
+    }
+
+    [TestMethod]
+    public void AddAdministrator_ShouldAddUserAndReturnId()
+    {
+        var dto = new UserCreationDTO
+        {
+            FirstName = "Admin",
+            LastName = "One",
+            Email = "admin@mail.com",
+            Password = "password"
+        };
+
+        var userId = _userService.AddAdministrator(dto);
+
+        var user = _userService.GetUserById(userId);
+
+        Assert.IsTrue(user.Roles.Any(r => r.Name == "Administrator"));
+    }
+
+    [TestMethod]
+    public void AssignRoleToUser_ShouldAssignRole()
+    {
+        var dto = new UserCreationDTO
+        {
+            FirstName = "Admin",
+            LastName = "One",
+            Email = "mail@example.com",
+            Password = "password"
+        };
+
+        var userId = _userService.AddAdministrator(dto);
+        _userService.AssignRoleToUser(userId, "Operator");
+
+        var user = _userService.GetUserById(userId);
+
+        Assert.IsTrue(user.Roles.Any(r => r.Name == "Operator"));
+    }
+
+    [TestMethod]
+    public void AssignRoleToUser_WhenUserDoesNotExist_ShouldThrowException()
+    {
+        var nonExistentUserId = Guid.NewGuid();
+        Assert.ThrowsException<NotFoundException<User>>(() =>
+        {
+            _userService.AssignRoleToUser(nonExistentUserId, "Operator");
+        });
+    }
+
+    [TestMethod]
+    public void AssignRoleToUser_WhenUserAlreadyHasRole_ShouldNotDuplicateRole()
+    {
+        var dto = new UserCreationDTO
+        {
+            FirstName = "Admin",
+            LastName = "One",
+            Email = "admin@mail.com",
+            Password = "password"
+        };
+
+        var userId = _userService.AddAdministrator(dto);
+        _userService.AssignRoleToUser(userId, "Administrator");
+
+        var user = _userService.GetUserById(userId);
+        var adminRoles = user.Roles.Where(r => r.Name == "Administrator").ToList();
+
+        Assert.AreEqual(1, adminRoles.Count);
     }
 
     [TestMethod]

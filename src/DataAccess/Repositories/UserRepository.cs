@@ -24,7 +24,7 @@ public class UserRepository(SqlContext context) : IRepository<User>
         _context.SaveChanges();
     }
 
-    public IEnumerable<User> GetAll()
+    public IEnumerable<User> GetAll(Func<User, bool>? predicate = null)
     {
         return _context.Users;
     }

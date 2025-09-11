@@ -8,4 +8,5 @@ public interface IUserService
     public IEnumerable<UserSummaryDTO> GetUserSummariesList();
     public Guid AddAdministrator(UserCreationDTO dto);
     public UserDetailDTO GetUserById(Guid userId);
+    public void AssignRoleToUser(Guid userId, string roleName);
 }

@@ -6,7 +6,7 @@ namespace DataAccess.Repositories;
 public class IncidenceRepository(SqlContext context) : IRepository<Incident>
 {
     private readonly SqlContext _context = context;
-    public IEnumerable<Incident> GetAll()
+    public IEnumerable<Incident> GetAll(Func<Incident, bool>? predicate = null)
     {
         return _context.Incidences;
     }

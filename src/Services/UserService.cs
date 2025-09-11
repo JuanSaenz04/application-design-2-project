@@ -8,7 +8,7 @@ using Services.Interfaces;
 
 namespace Services;
 
-public class UserService(IRepository<User> userRepository, IMapper mapper) : IUserService
+public class UserService(IRepository<User> userRepository, IRepository<Role> roleRepository, IMapper mapper) : IUserService
 {
     public IEnumerable<UserSummaryDTO> GetUserSummariesList()
     {
@@ -23,6 +23,7 @@ public class UserService(IRepository<User> userRepository, IMapper mapper) : IUs
         }
 
         var admin = mapper.Map<User>(dto);
+        AssignRoleToUser(admin, "Administrator");
         userRepository.Add(admin);
         userRepository.Save();
 
@@ -33,5 +34,35 @@ public class UserService(IRepository<User> userRepository, IMapper mapper) : IUs
     {
         var user = userRepository.GetById(userId) ?? throw new NotFoundException<User>(userId);
         return mapper.Map<UserDetailDTO>(user);
+    }
+
+    public void AssignRoleToUser(Guid userId, string roleName)
+    {
+        var user = userRepository.GetById(userId) ?? throw new NotFoundException<User>(userId);
+
+        var role = roleRepository.GetAll(r => r.Name.Equals(roleName, StringComparison.OrdinalIgnoreCase)).FirstOrDefault();
+
+        if(role is null)
+        {
+            role = new Role(roleName);
+            roleRepository.Add(role);
+        }
+
+        user.AddRole(role);
+        userRepository.Save();
+    }
+
+    private void AssignRoleToUser(User user, string roleName)
+    {
+        var role = roleRepository.GetAll(r => r.Name.Equals(roleName, StringComparison.OrdinalIgnoreCase)).FirstOrDefault();
+
+        if(role is null)
+        {
+            role = new Role(roleName);
+            roleRepository.Add(role);
+        }
+
+        user.AddRole(role);
+        userRepository.Save();
     }
 }
