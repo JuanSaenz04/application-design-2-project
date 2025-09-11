@@ -6,6 +6,7 @@ public class Visit
     public DateTime ExitTime { get; set; } = DateTime.Today;
     public Attraction AttractionVisited { get; set; } = new Attraction();
     public Ticket TicketUsed { get; set; }
+    public User Visitor { get; set; } = new User("Juan", "Perez", "juan@gmail.com", "hola", DateTime.Today);
 
     public Visit(Ticket ticketUsed)
     {
