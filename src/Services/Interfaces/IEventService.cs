@@ -7,6 +7,6 @@ public interface IEventService
 {
     public IEnumerable<EventSummaryDTO> GetEvents();
     public Guid AddEvent(EventCreationDTO dto);
-    public EventSummaryDTO GetEventById(Guid eventId);
+    public EventDetailDTO GetEventById(Guid eventId);
     public void DeleteEvent(Guid eventId);
 }

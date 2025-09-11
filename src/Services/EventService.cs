@@ -24,9 +24,9 @@ public class EventService(IRepository<Event> eventRepository, IMapper mapper) : 
         return @event.EventId;
     }
 
-    public EventSummaryDTO GetEventById(Guid eventId)
+    public EventDetailDTO GetEventById(Guid eventId)
     {
-        return _mapper.Map<EventSummaryDTO>(eventRepository.GetById(eventId));
+        return _mapper.Map<EventDetailDTO>(eventRepository.GetById(eventId));
     }
 
     public void DeleteEvent(Guid eventId)
