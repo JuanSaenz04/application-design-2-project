@@ -9,6 +9,7 @@ public class EventProfile : AutoMapper.Profile
     public EventProfile()
     {
         CreateMap<Event, EventSummaryDTO>();
+        CreateMap<Event, EventDetailDTO>();
         CreateMap<EventCreationDTO, Event>();
     }
 }
