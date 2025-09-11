@@ -8,3 +8,5 @@ services:
       MSSQL_PID: Express
     volumes:
       - './data:/var/opt/mssql'
+    ports:
+      - "1433:1433"

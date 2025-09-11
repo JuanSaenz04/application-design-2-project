@@ -38,7 +38,14 @@ public class EventControllerTest
     [TestMethod]
     public void AddEvent_CallsAddEvent()
     {
-        var dto = new EventCreationDTO("Admin", DateTime.Today, TimeSpan.Zero, 100, 1000);
+        var dto = new EventCreationDTO
+        {
+            Name = "Admin",
+            Date = DateTime.Today,
+            Time = TimeSpan.Zero,
+            Capacity = 100,
+            AdditionalCost = 1000
+        };
 
         var result = _controller.AddEvent(dto);
 

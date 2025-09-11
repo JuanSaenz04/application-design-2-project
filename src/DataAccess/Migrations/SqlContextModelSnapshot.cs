@@ -77,7 +77,7 @@ namespace DataAccess.Migrations
 
             modelBuilder.Entity("Domain.Event", b =>
                 {
-                    b.Property<Guid>("Id")
+                    b.Property<Guid>("EventId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
@@ -97,14 +97,14 @@ namespace DataAccess.Migrations
                     b.Property<TimeSpan>("Time")
                         .HasColumnType("time");
 
-                    b.HasKey("Id");
+                    b.HasKey("EventId");
 
                     b.ToTable("Events");
                 });
 
             modelBuilder.Entity("Domain.Incident", b =>
                 {
-                    b.Property<Guid>("Id")
+                    b.Property<Guid>("IncidentId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
@@ -118,7 +118,7 @@ namespace DataAccess.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("Id");
+                    b.HasKey("IncidentId");
 
                     b.HasIndex("AttractionId");
 

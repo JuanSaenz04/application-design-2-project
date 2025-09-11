@@ -33,7 +33,14 @@ public class EventServiceTests
 
         _eventService = new EventService(eventRepository, mapper);
 
-        _eventExample = new EventCreationDTO("Example", DateTime.Today, TimeSpan.Zero, 100, 1000);
+        _eventExample = new EventCreationDTO
+        {
+            Name = "Example",
+            Date = DateTime.Today,
+            Time = TimeSpan.Zero,
+            Capacity = 100,
+            AdditionalCost = 1000
+        };
     }
 
     [TestCleanup]

@@ -1,6 +1,7 @@
 using DataAccess;
 using DataAccess.Interfaces;
 using DataAccess.Repositories;
+using Domain;
 using Microsoft.EntityFrameworkCore;
 using Services;
 using Services.Interfaces;
@@ -20,6 +21,7 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddDbContext<SqlContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IRepository<Event>, EventRepository>();
 
 // Services
 builder.Services.AddAutoMapper(cfg =>
@@ -27,9 +29,11 @@ builder.Services.AddAutoMapper(cfg =>
     cfg.AddProfile<UserProfile>();
     cfg.AddProfile<AttractionProfile>();
     cfg.AddProfile<IncidentProfile>();
+    cfg.AddProfile<EventProfile>();
 });
 builder.Services.AddSingleton<ITimeService, TimeService>();
 builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IEventService, EventService>();
 
 var app = builder.Build();
 
