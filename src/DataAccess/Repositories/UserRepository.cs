@@ -3,7 +3,7 @@ using Domain;
 
 namespace DataAccess.Repositories;
 
-public class UserRepository(SqlContext context) : IUserRepository
+public class UserRepository(SqlContext context) : IRepository<User>
 {
     private readonly SqlContext _context = context;
 
@@ -24,34 +24,14 @@ public class UserRepository(SqlContext context) : IUserRepository
         _context.SaveChanges();
     }
 
-    public Administrator? GetAdminById(Guid id)
-    {
-        return _context.Users.OfType<Administrator>().FirstOrDefault(a => a.UserId == id);
-    }
-
-    public IEnumerable<User> GetAll()
+    public IEnumerable<User> GetAll(Func<User, bool>? predicate = null)
     {
         return _context.Users;
-    }
-
-    public IEnumerable<Administrator> GetAllAdmins()
-    {
-        return _context.Users.OfType<Administrator>();
     }
 
     public User? GetById(Guid id)
     {
         return _context.Users.Find(id);
-    }
-
-    public Operator? GetOperatorById(Guid id)
-    {
-        return _context.Users.OfType<Operator>().FirstOrDefault(o => o.UserId == id);
-    }
-
-    public Visitor? GetVisitorById(Guid id)
-    {
-        return _context.Users.OfType<Visitor>().FirstOrDefault(v => v.UserId == id);
     }
 
     public void Update(User entity)

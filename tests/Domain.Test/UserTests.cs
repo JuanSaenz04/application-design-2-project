@@ -1,16 +1,16 @@
-using Domain.Test.Doubles;
+using Domain.Enums;
 
 namespace Domain.Test;
 
 [TestClass]
 public class UserTests
 {
-    private User _user = new TestUser();
+    private User _user = null!;
 
     [TestInitialize]
     public void Setup()
     {
-        _user = new TestUser();
+        _user = new("Test", "User", "test@user.com", "password");
     }
 
     [TestMethod]
@@ -129,5 +129,32 @@ public class UserTests
     public void ChangePassword_WhenOldPasswordIsIncorrect_ShouldThrowArgumentException()
     {
         Assert.ThrowsException<ArgumentException>(() => _user.ChangePassword("wrongpassword", "newpassword"));
+    }
+
+    [TestMethod]
+    public void BirthDateGetter_WhenNotSet_ShouldReturnNull()
+    {
+        Assert.IsNull(_user.BirthDate);
+    }
+
+    [TestMethod]
+    public void BirthDateSetter_ShouldModifyTheValue()
+    {
+        var newBirthDate = new DateTimeOffset(new DateTime(1990, 1, 1));
+        _user.BirthDate = newBirthDate;
+        Assert.AreEqual(newBirthDate, _user.BirthDate);
+    }
+
+    [TestMethod]
+    public void MembershipLevelGetter_WhenNotSet_ShouldReturnNull()
+    {
+        Assert.IsNull(_user.MembershipLevel);
+    }
+
+    [TestMethod]
+    public void MembershipLevelSetter_ShouldModifyTheValue()
+    {
+        _user.MembershipLevel = MembershipLevel.Premium;
+        Assert.AreEqual(MembershipLevel.Premium, _user.MembershipLevel);
     }
 }

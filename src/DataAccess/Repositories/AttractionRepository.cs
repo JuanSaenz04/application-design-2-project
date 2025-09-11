@@ -8,7 +8,7 @@ public class AttractionRepository(SqlContext context) : IRepository<Attraction>
 {
     private readonly SqlContext _context = context;
 
-    public IEnumerable<Attraction> GetAll()
+    public IEnumerable<Attraction> GetAll(Func<Attraction, bool>? predicate = null)
     {
         return _context.Attractions
             .Include(a => a.Incidents);

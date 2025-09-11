@@ -3,7 +3,7 @@ namespace DataAccess.Interfaces;
 public interface IRepository<T>
     where T : class
 {
-    IEnumerable<T> GetAll();
+    IEnumerable<T> GetAll(Func<T, bool>? predicate = null);
     T? GetById(Guid id);
     void Add(T entity);
     void Update(T entity);

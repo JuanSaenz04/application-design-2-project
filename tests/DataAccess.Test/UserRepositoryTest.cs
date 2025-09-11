@@ -26,322 +26,116 @@ public class UserRepositoryTests
         _factory.Dispose();
     }
 
-    private static Administrator NewAdmin()
+    [TestMethod]
+    public void Add_ShouldPersistUser()
     {
-        return new("Admin", "One", "admin1@mail.com", "password")
-        {
-        };
+        var newUser = new User("Juani", "Perez", "juani@test.com", "password123");
+
+        _repository.Add(newUser);
+
+        var retrievedUser = _repository.GetAll().FirstOrDefault(u => u.Email == "juani@test.com");
+        Assert.IsNotNull(retrievedUser);
+        Assert.AreEqual("Juani", retrievedUser.FirstName);
     }
 
-    private static Operator NewOperator()
+    [TestMethod]
+    public void Add_DuplicateEmail_ShouldThrowException()
     {
-        return new("Operator", "One", "operator1@mail.com", "password")
-        {
-        };
-    }
-
-    private static Visitor NewVisitor()
-    {
-        return new("Visitor", "One", "visitor1@mail.com", "password", new DateTime(1990, 1, 1))
-        {
-        };
+        var user1 = new User("User", "One", "user@mail.com", "pass");
+        var user2 = new User("User", "Two", "user@mail.com", "pass");
+        _repository.Add(user1);
+        Assert.ThrowsException<Microsoft.EntityFrameworkCore.DbUpdateException>(() => _repository.Add(user2));
     }
 
     [TestMethod]
     public void Add_ShouldAssignId()
     {
-        var admin = NewAdmin();
+        var newUser = new User("Jane", "Doe", "user@mail.com", "password");
+        Assert.AreEqual(Guid.Empty, newUser.UserId);
 
-        _repository.Add(admin);
+        _repository.Add(newUser);
 
-        Assert.AreNotEqual(Guid.Empty, admin.UserId);
-    }
-
-    [TestMethod]
-    public void Add_ShouldPersistUser()
-    {
-        var visitor = NewVisitor();
-
-        _repository.Add(visitor);
-
-        var stored = _repository.GetById(visitor.UserId);
-        Assert.IsNotNull(stored);
-        Assert.AreEqual(visitor.Email, stored!.Email);
+        Assert.AreNotEqual(Guid.Empty, newUser.UserId);
     }
 
     [TestMethod]
     public void GetAll_WhenNoUsers_ShouldReturnEmpty()
     {
-        var all = _repository.GetAll();
+        var users = _repository.GetAll();
 
-        Assert.AreEqual(0, all.Count());
+        Assert.IsNotNull(users);
+        Assert.IsFalse(users.Any());
     }
 
     [TestMethod]
-    public void GetAll_WhenUsersExist_ShouldReturnAllUsers()
+    public void GetAll_WithMultipleUsers_ShouldReturnAll()
     {
-        var a = NewAdmin();
-        var o = NewOperator();
-        var v = NewVisitor();
-        _repository.Add(a);
-        _repository.Add(o);
-        _repository.Add(v);
+        var user1 = new User("User", "One", "user1@test.com", "pass");
+        var user2 = new User("User", "Two", "user2@test.com", "pass");
+        _repository.Add(user1);
+        _repository.Add(user2);
 
-        var all = _repository.GetAll();
+        var users = _repository.GetAll();
 
-        Assert.AreEqual(3, all.Count());
-        Assert.AreEqual(1, all.Count(x => x is Administrator));
-        Assert.AreEqual(1, all.Count(x => x is Operator));
-        Assert.AreEqual(1, all.Count(x => x is Visitor));
+        Assert.AreEqual(2, users.Count());
     }
 
     [TestMethod]
-    public void GetById_WhenExists_ShouldReturnUser()
+    public void GetById_WithExistingUser_ShouldReturnUser()
     {
-        var v = NewVisitor();
-        _repository.Add(v);
+        var userToAdd = new User("Test", "User", "findme@test.com", "pass");
+        _repository.Add(userToAdd);
+        var addedUser = _repository.GetAll().First(u => u.Email == "findme@test.com");
 
-        var found = _repository.GetById(v.UserId);
+        var foundUser = _repository.GetById(addedUser.UserId);
 
-        Assert.IsNotNull(found);
-        Assert.AreEqual(v.UserId, found!.UserId);
+        Assert.IsNotNull(foundUser);
+        Assert.AreEqual(addedUser.UserId, foundUser.UserId);
     }
 
     [TestMethod]
-    public void GetById_WhenNotExists_ShouldReturnNull()
+    public void GetById_WithNonExistentUser_ShouldReturnNull()
     {
-        var missingId = Guid.NewGuid();
+        var nonExistentId = Guid.NewGuid();
 
-        var found = _repository.GetById(missingId);
+        var foundUser = _repository.GetById(nonExistentId);
 
-        Assert.IsNull(found);
+        Assert.IsNull(foundUser);
     }
 
     [TestMethod]
-    public void GetAdminById_WhenAdminExists_ShouldReturnAdmin()
+    public void Update_ShouldModifyExistingUser()
     {
-        var admin = NewAdmin();
-        var visitor = NewVisitor();
-        _repository.Add(admin);
-        _repository.Add(visitor);
+        var originalUser = new User("Original", "Name", "update@test.com", "pass");
+        _repository.Add(originalUser);
+        var userToUpdate = _repository.GetAll().First(u => u.Email == "update@test.com");
 
-        var found = _repository.GetAdminById(admin.UserId);
+        userToUpdate.FirstName = "Updated";
+        _repository.Update(userToUpdate);
 
-        Assert.IsNotNull(found);
-        Assert.IsInstanceOfType<Administrator>(found);
-        Assert.AreEqual(admin.UserId, found!.UserId);
+        var userFromDb = _repository.GetById(userToUpdate.UserId);
+        Assert.IsNotNull(userFromDb);
+        Assert.AreEqual("Updated", userFromDb.FirstName);
     }
 
     [TestMethod]
-    public void GetAdminById_WhenIdBelongsToNonAdmin_ShouldReturnNull()
+    public void Delete_WithExistingUser_ShouldRemoveUser()
     {
-        var op = NewOperator();
-        _repository.Add(op);
+        var userToDelete = new User("Delete", "Me", "deleteme@test.com", "pass");
+        _repository.Add(userToDelete);
+        var addedUser = _repository.GetAll().First(u => u.Email == "deleteme@test.com");
 
-        var found = _repository.GetAdminById(op.UserId);
+        _repository.Delete(addedUser.UserId);
 
-        Assert.IsNull(found);
+        var userFromDb = _repository.GetById(addedUser.UserId);
+        Assert.IsNull(userFromDb);
     }
 
     [TestMethod]
-    public void GetAdminById_WhenNotExists_ShouldReturnNull()
+    public void Delete_WithNonExistentUser_ShouldNotThrowException()
     {
-        var missingId = Guid.NewGuid();
+        var nonExistentId = Guid.NewGuid();
 
-        var found = _repository.GetAdminById(missingId);
-
-        Assert.IsNull(found);
-    }
-
-    [TestMethod]
-    public void GetOperatorById_WhenExists_ShouldReturnOperator()
-    {
-        var op = NewOperator();
-        _repository.Add(op);
-
-        var found = _repository.GetOperatorById(op.UserId);
-
-        Assert.IsNotNull(found);
-        Assert.IsInstanceOfType<Operator>(found);
-        Assert.AreEqual(op.UserId, found!.UserId);
-    }
-
-    [TestMethod]
-    public void GetOperatorById_WhenIdBelongsToOtherType_ShouldReturnNull()
-    {
-        var admin = NewAdmin();
-        _repository.Add(admin);
-
-        var found = _repository.GetOperatorById(admin.UserId);
-
-        Assert.IsNull(found);
-    }
-
-    [TestMethod]
-    public void GetOperatorById_WhenNotExists_ShouldReturnNull()
-    {
-        var missingId = Guid.NewGuid();
-
-        var found = _repository.GetOperatorById(missingId);
-
-        Assert.IsNull(found);
-    }
-
-    [TestMethod]
-    public void GetVisitorById_WhenExists_ShouldReturnVisitor()
-    {
-        var v = NewVisitor();
-        _repository.Add(v);
-
-        var found = _repository.GetVisitorById(v.UserId);
-
-        Assert.IsNotNull(found);
-        Assert.IsInstanceOfType<Visitor>(found);
-        Assert.AreEqual(v.UserId, found!.UserId);
-    }
-
-    [TestMethod]
-    public void GetVisitorById_WhenIdBelongsToOtherType_ShouldReturnNull()
-    {
-        var op = NewOperator();
-        _repository.Add(op);
-
-        var found = _repository.GetVisitorById(op.UserId);
-
-        Assert.IsNull(found);
-    }
-
-    [TestMethod]
-    public void GetVisitorById_WhenNotExists_ShouldReturnNull()
-    {
-        var missingId = Guid.NewGuid();
-
-        var found = _repository.GetVisitorById(missingId);
-
-        Assert.IsNull(found);
-    }
-
-    [TestMethod]
-    public void Update_ShouldPersistModifiedValues()
-    {
-        var v = NewVisitor();
-        _repository.Add(v);
-
-        v.FirstName = "Updated";
-        _repository.Update(v);
-
-        var stored = _repository.GetById(v.UserId);
-        Assert.IsNotNull(stored);
-        Assert.AreEqual("Updated", stored.FirstName);
-    }
-
-    [TestMethod]
-    public void Delete_WhenUserExists_ShouldRemoveAfterSave()
-    {
-        var v = NewVisitor();
-        _repository.Add(v);
-
-        _repository.Delete(v.UserId);
-        _repository.Save();
-
-        var found = _repository.GetById(v.UserId);
-        Assert.IsNull(found);
-        Assert.AreEqual(0, _repository.GetAll().Count());
-    }
-
-    [TestMethod]
-    public void Delete_WhenUserDoesNotExist_ShouldNotAffectOthers()
-    {
-        var existing = NewVisitor();
-        _repository.Add(existing);
-        var missingId = Guid.NewGuid();
-
-        _repository.Delete(missingId);
-        _repository.Save();
-
-        Assert.AreEqual(1, _repository.GetAll().Count());
-        Assert.IsNotNull(_repository.GetById(existing.UserId));
-    }
-
-    [TestMethod]
-    public void Save_ShouldPersistPendingChanges()
-    {
-        var admin = NewAdmin();
-        _repository.Add(admin);
-
-        _repository.Save();
-
-        var found = _repository.GetById(admin.UserId);
-        Assert.IsNotNull(found);
-    }
-
-    [TestMethod]
-    public void CheckPassword_WhenCorrect_ShouldReturnTrue()
-    {
-        var v = NewVisitor();
-        _repository.Add(v);
-
-        var stored = _repository.GetById(v.UserId);
-        Assert.IsNotNull(stored);
-        Assert.IsTrue(stored!.CheckPassword("password"));
-    }
-
-    [TestMethod]
-    public void CheckPassword_WhenIncorrect_ShouldReturnFalse()
-    {
-        var v = NewVisitor();
-        _repository.Add(v);
-
-        var stored = _repository.GetById(v.UserId);
-        Assert.IsNotNull(stored);
-        Assert.IsFalse(stored!.CheckPassword("wrongpassword"));
-    }
-
-    [TestMethod]
-    public void ChangePassword_WhenOldPasswordCorrect_ShouldUpdatePassword()
-    {
-        var v = NewVisitor();
-        _repository.Add(v);
-
-        var stored = _repository.GetById(v.UserId);
-        Assert.IsNotNull(stored);
-        stored!.ChangePassword("password", "newpassword");
-        _repository.Update(stored);
-        _repository.Save();
-
-        var updated = _repository.GetById(v.UserId);
-
-        Assert.IsNotNull(updated);
-        Assert.IsTrue(updated!.CheckPassword("newpassword"));
-    }
-
-    [TestMethod]
-    public void GetAllAdmins_WhenAdminsExist_ShouldReturnAllAdmins()
-    {
-        var a1 = NewAdmin();
-        var a2 = new Administrator("Admin", "Two", "admin2@mail.com", "password");
-
-        _repository.Add(a1);
-        _repository.Add(a2);
-
-        var admins = _repository.GetAllAdmins();
-
-        Assert.AreEqual(2, admins.Count());
-        Assert.IsTrue(admins.Any(a => a.UserId == a1.UserId));
-        Assert.IsTrue(admins.Any(a => a.UserId == a2.UserId));
-    }
-
-    [TestMethod]
-    public void GetAllAdmins_WhenNoAdminsExist_ShouldReturnEmpty()
-    {
-        var o = NewOperator();
-        var v = NewVisitor();
-
-        _repository.Add(o);
-        _repository.Add(v);
-
-        var admins = _repository.GetAllAdmins();
-
-        Assert.AreEqual(0, admins.Count());
+        _repository.Delete(nonExistentId);
     }
 }

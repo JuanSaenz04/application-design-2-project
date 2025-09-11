@@ -1,3 +1,5 @@
+using DTOs.Response.Role;
+
 namespace DTOs.Response.User;
 
 public record UserDetailDTO
@@ -5,5 +7,6 @@ public record UserDetailDTO
     Guid UserId,
     string FirstName,
     string LastName,
-    string Email
+    string Email,
+    IEnumerable<RoleDTO> Roles
 );
