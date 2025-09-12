@@ -30,19 +30,18 @@ public class AttractionControllerTests
     }
 
     [TestMethod]
-    public void AddAttraction_ReturnsCreatedResult()
+    public void AddAttraction_ReturnsCreated()
     {
         var creationDto = new AttractionCreationDto
         {
             Name = "Montaña Rusa",
-            Description = "Atracción de alta velocidad",
+            Description = "alta velocidad",
             Capacity = 120,
             MinimumAge = 24,
             Type = "Show"
         };
         var result = _controller.AddAttraction(creationDto);
-
-        Assert.IsInstanceOfType<CreatedResult>(result);
+        Assert.IsInstanceOfType(result, typeof(CreatedResult));
         _mockAttractionService.Verify(s => s.AddAttraction(creationDto), Times.Once);
     }
 }

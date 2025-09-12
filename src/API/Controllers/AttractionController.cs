@@ -1,4 +1,5 @@
-﻿using DTOs.Response.Attraction;
+﻿using DTOs.Request.Attraction;
+using DTOs.Response.Attraction;
 using Microsoft.AspNetCore.Mvc;
 using Services.Interfaces;
 
@@ -15,5 +16,12 @@ public class AttractionController(IAttractionService attractionService) : Contro
     {
         var attractions = _attractionService.GetAttractionSummaries();
         return Ok(attractions);
+    }
+
+    [HttpPost]
+    public IActionResult AddAttraction([FromBody] AttractionCreationDto creationDto)
+    {
+        _attractionService.AddAttraction(creationDto);
+        return Created();
     }
 }
