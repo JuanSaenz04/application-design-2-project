@@ -36,8 +36,23 @@ public class AttractionController(IAttractionService attractionService) : Contro
     [HttpPost]
     public IActionResult AddAttraction([FromBody] AttractionCreationDto creationDto)
     {
-        _attractionService.AddAttraction(creationDto);
-        return Created();
+        try
+        {
+            _attractionService.AddAttraction(creationDto);
+            return Created();
+        }
+        catch (UnauthorizedAccessException)
+        {
+            return Unauthorized();
+        }
+        catch (System.Security.SecurityException)
+        {
+            return Forbid();
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, ex.Message);
+        }
     }
 
     [HttpGet("{attractionId}")]
