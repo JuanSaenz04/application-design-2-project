@@ -72,13 +72,51 @@ public class AttractionControllerTests
     }
 
     [TestMethod]
-    public void GetAttractionById_ReturnsEventDetail()
+    public void GetAttractionById_ReturnsAttractionDetail()
     {
         var attractionId = Guid.NewGuid();
         var result = _controller.GetAttractionById(attractionId);
 
         Assert.IsInstanceOfType<OkObjectResult>(result.Result);
         _mockAttractionService.Verify(s => s.GetAttractionById(attractionId), Times.Once);
+    }
+
+    [TestMethod]
+    public void GetAttractionById_ReturnsUnauthorized()
+    {
+        var attractionId = Guid.NewGuid();
+        _mockAttractionService.Setup(s => s.GetAttractionById(attractionId)).Throws(new UnauthorizedAccessException());
+        var result = _controller.GetAttractionById(attractionId);
+        Assert.IsInstanceOfType<UnauthorizedResult>(result.Result);
+    }
+
+    [TestMethod]
+    public void GetAttractionById_ReturnsForbidden()
+    {
+        var attractionId = Guid.NewGuid();
+        _mockAttractionService.Setup(s => s.GetAttractionById(attractionId)).Throws(new System.Security.SecurityException());
+        var result = _controller.GetAttractionById(attractionId);
+        Assert.IsInstanceOfType<ForbidResult>(result.Result);
+    }
+
+    [TestMethod]
+    public void GetAttractionById_ReturnsNotFound()
+    {
+        var attractionId = Guid.NewGuid();
+        _mockAttractionService.Setup(s => s.GetAttractionById(attractionId)).Returns((DTOs.Response.Attraction.AttractionDetailDto)null!);
+        var result = _controller.GetAttractionById(attractionId);
+        Assert.IsInstanceOfType<NotFoundResult>(result.Result);
+    }
+
+    [TestMethod]
+    public void GetAttractionById_ReturnsInternalServerError()
+    {
+        var attractionId = Guid.NewGuid();
+        _mockAttractionService.Setup(s => s.GetAttractionById(attractionId)).Throws(new Exception());
+        var result = _controller.GetAttractionById(attractionId);
+        Assert.IsInstanceOfType<ObjectResult>(result.Result);
+        var objectResult = result.Result as ObjectResult;
+        Assert.AreEqual(500, objectResult?.StatusCode);
     }
 
     [TestMethod]
