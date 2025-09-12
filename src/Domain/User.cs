@@ -52,12 +52,9 @@ public class User
     }
 
     [SetsRequiredMembers]
-    public User(string firstName, string lastName, string email, string password, DateTimeOffset birthDate)
+    public User(string firstName, string lastName, string email, string password, DateTimeOffset? birthDate)
         : this(firstName, lastName, email, password)
     {
-        FirstName = firstName;
-        LastName = lastName;
-        Email = email;
         BirthDate = birthDate;
     }
 

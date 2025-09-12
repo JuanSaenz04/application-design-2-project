@@ -1,6 +1,7 @@
 using AutoMapper;
 using DataAccess.Interfaces;
 using Domain;
+using Domain.Enums;
 using DTOs.Request.User;
 using DTOs.Response.User;
 using Services.Exceptions;
@@ -10,24 +11,49 @@ namespace Services;
 
 public class UserService(IRepository<User> userRepository, IRepository<Role> roleRepository, IMapper mapper) : IUserService
 {
+    private static readonly List<string> ValidRoles = ["Administrator", "Operator", "Visitor"];
     public IEnumerable<UserSummaryDTO> GetUserSummariesList()
     {
         return mapper.Map<IEnumerable<UserSummaryDTO>>(userRepository.GetAll());
     }
 
-    public Guid AddAdministrator(UserCreationDTO dto)
+    public Guid AddUserWithRoles(UserCreationDTO dto)
     {
-        if(userRepository.GetAll().Any(u => u.Email == dto.Email))
+        var existingUser = userRepository.GetAll(u => u.Email == dto.Email).FirstOrDefault();
+        if(existingUser is not null)
         {
             throw new DuplicateEmailException(dto.Email);
         }
 
-        var admin = mapper.Map<User>(dto);
-        AssignRoleToUser(admin, "Administrator");
-        userRepository.Add(admin);
+        User user;
+        try
+        {
+            user = mapper.Map<User>(dto);
+        }
+        catch(AutoMapperMappingException ex) when (ex.InnerException is ArgumentException argEx)
+        {
+            throw argEx;
+        }
+
+        if(dto.Roles.Contains("Visitor"))
+        {
+            if(dto.BirthDate is null)
+            {
+                throw new ArgumentException("BirthDate must be provided for Visitor role.");
+            }
+
+            user.MembershipLevel ??= MembershipLevel.Standard;
+        }
+
+        foreach(var role in dto.Roles)
+        {
+            AssignRoleToUser(user, role);
+        }
+
+        userRepository.Add(user);
         userRepository.Save();
 
-        return admin.UserId;
+        return user.UserId;
     }
 
     public UserDetailDTO GetUserById(Guid userId)
@@ -40,20 +66,18 @@ public class UserService(IRepository<User> userRepository, IRepository<Role> rol
     {
         var user = userRepository.GetById(userId) ?? throw new NotFoundException<User>(userId);
 
-        var role = roleRepository.GetAll(r => r.Name.Equals(roleName, StringComparison.OrdinalIgnoreCase)).FirstOrDefault();
+        AssignRoleToUser(user, roleName);
 
-        if(role is null)
-        {
-            role = new Role(roleName);
-            roleRepository.Add(role);
-        }
-
-        user.AddRole(role);
         userRepository.Save();
     }
 
     private void AssignRoleToUser(User user, string roleName)
     {
+        if(!ValidRoles.Contains(roleName, StringComparer.OrdinalIgnoreCase))
+        {
+            throw new ArgumentException($"Invalid role name: {roleName}. Valid roles are: {string.Join(", ", ValidRoles)}");
+        }
+
         var role = roleRepository.GetAll(r => r.Name.Equals(roleName, StringComparison.OrdinalIgnoreCase)).FirstOrDefault();
 
         if(role is null)
@@ -74,6 +98,7 @@ public class UserService(IRepository<User> userRepository, IRepository<Role> rol
         }
 
         var visitor = mapper.Map<User>(dto);
+        visitor.MembershipLevel = MembershipLevel.Standard;
 
         AssignRoleToUser(visitor, "Visitor");
         userRepository.Add(visitor);
