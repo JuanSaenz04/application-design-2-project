@@ -24,4 +24,11 @@ public class AttractionController(IAttractionService attractionService) : Contro
         _attractionService.AddAttraction(creationDto);
         return Created();
     }
+
+    [HttpGet("{attractionId}")]
+    public ActionResult<AttractionDetailDto> GetAttractionById([FromRoute] Guid attractionId)
+    {
+        var attraction = _attractionService.GetAttractionById(attractionId);
+        return Ok(attraction);
+    }
 }
