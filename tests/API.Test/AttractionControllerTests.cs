@@ -30,6 +30,32 @@ public class AttractionControllerTests
     }
 
     [TestMethod]
+    public void GetAttractions_ReturnsUnauthorized()
+    {
+        _mockAttractionService.Setup(s => s.GetAttractionSummaries()).Throws(new UnauthorizedAccessException());
+        var result = _controller.GetAttractions();
+        Assert.IsInstanceOfType<UnauthorizedResult>(result.Result);
+    }
+
+    [TestMethod]
+    public void GetAttractions_ReturnsForbidden()
+    {
+        _mockAttractionService.Setup(s => s.GetAttractionSummaries()).Throws(new System.Security.SecurityException());
+        var result = _controller.GetAttractions();
+        Assert.IsInstanceOfType<ForbidResult>(result.Result);
+    }
+
+    [TestMethod]
+    public void GetAttractions_ReturnsInternalServerError()
+    {
+        _mockAttractionService.Setup(s => s.GetAttractionSummaries()).Throws(new Exception());
+        var result = _controller.GetAttractions();
+        Assert.IsInstanceOfType<ObjectResult>(result.Result);
+        var objectResult = result.Result as ObjectResult;
+        Assert.AreEqual(500, objectResult?.StatusCode);
+    }
+
+    [TestMethod]
     public void AddAttraction_ReturnsCreated()
     {
         var creationDto = new AttractionCreationDto
