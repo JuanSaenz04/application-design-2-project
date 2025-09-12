@@ -11,11 +11,21 @@ public class UsersController(IUserService userService) : ControllerBase
 {
     private readonly IUserService _userService = userService;
 
-    [HttpPost("signup")]
-    public ActionResult SignupVisitor([FromBody] VisitorSignupDTO dto)
+    [HttpPost]
+    public ActionResult<UserCreatedResponseDTO> AddUserWithRoles([FromBody] UserCreationDTO dto)
     {
-        _userService.SignupVisitor(dto);
-        return Created();
+        var userId = _userService.AddUserWithRoles(dto);
+        var responseDto = new UserCreatedResponseDTO(userId);
+        return CreatedAtAction(nameof(GetUserById), new { userId }, responseDto);
+    }
+
+    [HttpPost("signup")]
+    public ActionResult<UserCreatedResponseDTO> SignupVisitor([FromBody] VisitorSignupDTO dto)
+    {
+        var userId = _userService.SignupVisitor(dto);
+        var responseDto = new UserCreatedResponseDTO(userId);
+
+        return CreatedAtAction(nameof(GetUserById), new { userId }, responseDto);
     }
 
     [HttpGet("{userId}")]

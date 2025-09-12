@@ -27,6 +27,22 @@ public class UsersControllerTest
     }
 
     [TestMethod]
+    public void AddUserWithRoles_ShouldCallServiceAndReturnCreated()
+    {
+        var dto = new UserCreationDTO(
+            FirstName: "Test",
+            LastName: "User",
+            Email: "test@mail.com",
+            Password: "password",
+            Roles: ["Operator"]);
+
+        var result = _controller.AddUserWithRoles(dto);
+
+        Assert.IsInstanceOfType<CreatedAtActionResult>(result.Result);
+        _userServiceMock.Verify(s => s.AddUserWithRoles(dto), Times.Once);
+    }
+
+    [TestMethod]
     public void SignupVisitor_ShouldCallServiceAndReturnCreated()
     {
         var dto = new VisitorSignupDTO(
@@ -38,7 +54,7 @@ public class UsersControllerTest
 
         var result = _controller.SignupVisitor(dto);
 
-        Assert.IsInstanceOfType<CreatedResult>(result);
+        Assert.IsInstanceOfType<CreatedAtActionResult>(result.Result);
         _userServiceMock.Verify(s => s.SignupVisitor(dto), Times.Once);
     }
 
