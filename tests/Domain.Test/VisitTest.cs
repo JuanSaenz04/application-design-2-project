@@ -8,8 +8,7 @@ public class VisitTest
     [TestInitialize]
     public void Setup()
     {
-        var visitor = new User("Juan", "Perez", "mail@test.com", "password", new DateTime(2000, 1, 1));
-        _visit = new Visit(new Ticket { OwnerId = default, Owner = visitor });
+        _visit = new Visit();
     }
 
     [TestMethod]

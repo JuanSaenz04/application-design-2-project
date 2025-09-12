@@ -16,7 +16,5 @@ public class SpecialEventTicketConfiguration : IEntityTypeConfiguration<SpecialE
             .Navigation(t => t.IncludedAttractions)
             .HasField("_includedAttractions")
             .UsePropertyAccessMode(PropertyAccessMode.Field);
-
-        builder.HasKey(t => t.TicketId);
     }
 }

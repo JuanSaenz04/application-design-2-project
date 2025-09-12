@@ -1,0 +1,45 @@
+﻿using DataAccess.Interfaces;
+using Domain;
+
+namespace DataAccess.Repositories;
+
+public class VisitRepository(SqlContext context) : IRepository<Visit>
+{
+    private readonly SqlContext _context = context;
+
+    public IEnumerable<Visit> GetAll(Func<Visit, bool>? predicate = null)
+    {
+        return _context.Visits;
+    }
+
+    public Visit? GetById(Guid id)
+    {
+        return _context.Visits.Find(id);
+    }
+
+    public void Add(Visit entity)
+    {
+        _context.Visits.Add(entity);
+        _context.SaveChanges();
+    }
+
+    public void Update(Visit entity)
+    {
+        _context.Visits.Update(entity);
+        _context.SaveChanges();
+    }
+
+    public void Delete(Guid id)
+    {
+        var visit = _context.Visits.Find(id);
+        if(visit is not null)
+        {
+            _context.Visits.Remove(visit);
+        }
+    }
+
+    public void Save()
+    {
+        _context.SaveChanges();
+    }
+}
