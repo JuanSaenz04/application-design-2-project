@@ -80,4 +80,54 @@ public class AttractionControllerTests
         Assert.IsInstanceOfType<OkObjectResult>(result.Result);
         _mockAttractionService.Verify(s => s.GetAttractionById(attractionId), Times.Once);
     }
+
+    [TestMethod]
+    public void AddAttraction_ReturnsUnauthorized()
+    {
+        var creationDto = new AttractionCreationDto
+        {
+            Name = "Montaña Rusa",
+            Description = "alta velocidad",
+            Capacity = 120,
+            MinimumAge = 24,
+            Type = "Show"
+        };
+        _mockAttractionService.Setup(s => s.AddAttraction(creationDto)).Throws(new UnauthorizedAccessException());
+        var result = _controller.AddAttraction(creationDto);
+        Assert.IsInstanceOfType<UnauthorizedResult>(result);
+    }
+
+    [TestMethod]
+    public void AddAttraction_ReturnsForbidden()
+    {
+        var creationDto = new AttractionCreationDto
+        {
+            Name = "Montaña Rusa",
+            Description = "alta velocidad",
+            Capacity = 120,
+            MinimumAge = 24,
+            Type = "Show"
+        };
+        _mockAttractionService.Setup(s => s.AddAttraction(creationDto)).Throws(new System.Security.SecurityException());
+        var result = _controller.AddAttraction(creationDto);
+        Assert.IsInstanceOfType<ForbidResult>(result);
+    }
+
+    [TestMethod]
+    public void AddAttraction_ReturnsInternalServerError()
+    {
+        var creationDto = new AttractionCreationDto
+        {
+            Name = "Montaña Rusa",
+            Description = "alta velocidad",
+            Capacity = 120,
+            MinimumAge = 24,
+            Type = "Show"
+        };
+        _mockAttractionService.Setup(s => s.AddAttraction(creationDto)).Throws(new Exception());
+        var result = _controller.AddAttraction(creationDto);
+        Assert.IsInstanceOfType<ObjectResult>(result);
+        var objectResult = result as ObjectResult;
+        Assert.AreEqual(500, objectResult?.StatusCode);
+    }
 }
