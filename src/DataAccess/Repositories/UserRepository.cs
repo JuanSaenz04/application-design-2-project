@@ -26,7 +26,12 @@ public class UserRepository(SqlContext context) : IRepository<User>
 
     public IEnumerable<User> GetAll(Func<User, bool>? predicate = null)
     {
-        return _context.Users;
+        if(predicate is null)
+        {
+            return _context.Users;
+        }
+
+        return _context.Users.Where(predicate);
     }
 
     public User? GetById(Guid id)

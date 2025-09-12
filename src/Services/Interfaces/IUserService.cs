@@ -9,4 +9,5 @@ public interface IUserService
     public Guid AddAdministrator(UserCreationDTO dto);
     public UserDetailDTO GetUserById(Guid userId);
     public void AssignRoleToUser(Guid userId, string roleName);
+    public Guid SignupVisitor(VisitorSignupDTO dto);
 }

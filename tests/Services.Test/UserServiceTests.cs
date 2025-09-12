@@ -206,4 +206,46 @@ public class UserServiceTests
             _userService.GetUserById(nonExistentUserId);
         });
     }
+
+    [TestMethod]
+    public void SignupVisitor_ShouldAddVisitorAndReturnId()
+    {
+        var dto = new VisitorSignupDTO(
+            FirstName: "Visitor",
+            LastName: "One",
+            Email: "visitor@mail.com",
+            Password: "password",
+            DateOfBirth: new DateTimeOffset(new DateTime(1990, 1, 1)));
+
+        var userId = _userService.SignupVisitor(dto);
+
+        var user = _userService.GetUserById(userId);
+        Assert.IsNotNull(user);
+        Assert.IsTrue(user.Roles.Any(r => r.Name == "Visitor"));
+    }
+
+    [TestMethod]
+    public void SignupVisitor_WhenEmailAlreadyExists_ShouldThrowException()
+    {
+        var dto = new VisitorSignupDTO(
+            FirstName: "Visitor",
+            LastName: "One",
+            Email: "mail@repeated.com",
+            Password: "password",
+            DateOfBirth: new DateTimeOffset(new DateTime(1990, 1, 1)));
+
+        var dto2 = new VisitorSignupDTO(
+            FirstName: "Visitor",
+            LastName: "Two",
+            Email: "mail@repeated.com",
+            Password: "password",
+            DateOfBirth: new DateTimeOffset(new DateTime(1992, 2, 2)));
+
+        _userService.SignupVisitor(dto);
+
+        Assert.ThrowsException<DuplicateEmailException>(() =>
+        {
+            _userService.SignupVisitor(dto2);
+        });
+    }
 }

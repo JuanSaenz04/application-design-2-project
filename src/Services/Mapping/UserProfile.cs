@@ -12,6 +12,9 @@ public class UserProfile : AutoMapper.Profile
         CreateMap<User, UserDetailDTO>()
             .ForCtorParam(nameof(UserDetailDTO.Roles),
                 opt => opt.MapFrom(src => src.UserRoles.Select(ur => ur.Role)));
-        CreateMap<UserCreationDTO, User>();
+        CreateMap<UserCreationDTO, User>()
+            .ConstructUsing(src => new User(src.FirstName, src.LastName, src.Email, src.Password));
+        CreateMap<VisitorSignupDTO, User>()
+            .ConstructUsing(src => new User(src.FirstName, src.LastName, src.Email, src.Password, src.DateOfBirth));
     }
 }

@@ -63,6 +63,22 @@ public class UserService(IRepository<User> userRepository, IRepository<Role> rol
         }
 
         user.AddRole(role);
+    }
+
+    public Guid SignupVisitor(VisitorSignupDTO dto)
+    {
+        var existingUser = userRepository.GetAll(u => u.Email == dto.Email).FirstOrDefault();
+        if(existingUser is not null)
+        {
+            throw new DuplicateEmailException(dto.Email);
+        }
+
+        var visitor = mapper.Map<User>(dto);
+
+        AssignRoleToUser(visitor, "Visitor");
+        userRepository.Add(visitor);
         userRepository.Save();
+
+        return visitor.UserId;
     }
 }
