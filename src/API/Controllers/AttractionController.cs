@@ -1,5 +1,4 @@
-﻿using DTOs.Request.Attraction;
-using DTOs.Response.Attraction;
+﻿using DTOs.Response.Attraction;
 using Microsoft.AspNetCore.Mvc;
 using Services.Interfaces;
 

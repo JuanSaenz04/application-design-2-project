@@ -23,6 +23,7 @@ builder.Services.AddDbContext<SqlContext>(options =>
 builder.Services.AddScoped<IRepository<User>, UserRepository>();
 builder.Services.AddScoped<IRepository<Event>, EventRepository>();
 builder.Services.AddScoped<IRepository<Role>, RoleRepository>();
+builder.Services.AddScoped<IRepository<Domain.Attraction>, AttractionRepository>();
 
 // Services
 builder.Services.AddAutoMapper(cfg =>
@@ -34,8 +35,10 @@ builder.Services.AddAutoMapper(cfg =>
 });
 builder.Services.AddSingleton<ITimeService, TimeService>();
 builder.Services.AddScoped<IUserService, UserService>();
+
 builder.Services.AddScoped<IEventService, EventService>();
 
+builder.Services.AddScoped<IAttractionService, AttractionService>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
