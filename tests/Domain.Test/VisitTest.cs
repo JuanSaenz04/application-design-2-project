@@ -8,7 +8,16 @@ public class VisitTest
     [TestInitialize]
     public void Setup()
     {
-        _visit = new Visit();
+        var testUser = new User("Test", "User", "test@mail.com", "password", DateTimeOffset.Now.AddYears(-20))
+        {
+            UserId = Guid.NewGuid()
+        };
+        var testTicket = new Ticket
+        {
+            OwnerId = testUser.UserId,
+            Owner = testUser
+        };
+        _visit = new Visit(DateTime.Today, DateTime.Today, new Attraction(), testTicket, testUser);
     }
 
     [TestMethod]
@@ -87,22 +96,5 @@ public class VisitTest
         var newId = Guid.NewGuid();
         _visit.UserId = newId;
         Assert.AreEqual(newId, _visit.UserId);
-    }
-
-    [TestMethod]
-    public void ConstructorWithParameters_ShouldCreateInstance()
-    {
-        var entryTime = DateTime.Today;
-        var exitTime = DateTime.Today;
-        var attractionVisited = new Attraction();
-        var ticketUsed = new Ticket { OwnerId = Guid.NewGuid(), Owner = new User("Juan", "Perez", "juan@gmail.com", "hola", DateTime.Today) };
-
-        _visit.EntryTime = entryTime;
-        _visit.ExitTime = exitTime;
-        _visit.AttractionVisited = attractionVisited;
-        _visit.TicketUsed = ticketUsed;
-
-        var visit2 = new Visit(entryTime, exitTime, attractionVisited, ticketUsed);
-        Assert.IsTrue(_visit.EntryTime == visit2.EntryTime && _visit.ExitTime == visit2.ExitTime && _visit.AttractionVisited == visit2.AttractionVisited && _visit.TicketUsed == visit2.TicketUsed);
     }
 }

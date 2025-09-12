@@ -1,27 +1,29 @@
-﻿namespace Domain;
+﻿using System.Diagnostics.CodeAnalysis;
+
+namespace Domain;
 
 public class Visit
 {
+    public Guid VisitId { get; set; }
     public DateTime EntryTime { get; set; } = DateTime.Today;
     public DateTime ExitTime { get; set; } = DateTime.Today;
     public Attraction AttractionVisited { get; set; } = new Attraction();
-    public Ticket TicketUsed { get; set; } = new Ticket
-    {
-        OwnerId = Guid.Empty,
-        Owner = null
-    };
-    public User Visitor { get; set; } = new User(default, default, "default@gmail.com", "default");
+    public required Ticket TicketUsed { get; set; }
+    public required User Visitor { get; set; }
     public Guid UserId { get; set; } = Guid.Empty;
 
-    public Visit()
+    private Visit()
     {
     }
 
-    public Visit(DateTime entryTime, DateTime exitTime, Attraction attractionVisited, Ticket ticketUsed)
+    [SetsRequiredMembers]
+    public Visit(DateTime entryTime, DateTime exitTime, Attraction attractionVisited, Ticket ticketUsed, User visitor)
+        : this()
     {
         EntryTime = entryTime;
         ExitTime = exitTime;
         AttractionVisited = attractionVisited;
         TicketUsed = ticketUsed;
+        Visitor = visitor;
     }
 }

@@ -18,23 +18,5 @@ public class SqlContext(DbContextOptions<SqlContext> options) : DbContext(option
         base.OnModelCreating(modelBuilder);
 
         modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
-
-        modelBuilder.Entity<Ticket>(entity =>
-        {
-            entity.HasKey(t => t.TicketId);
-
-            entity.HasDiscriminator<string>("TicketType")
-                .HasValue<Ticket>("Base")
-                .HasValue<SpecialEventTicket>("SpecialEvent");
-        });
-
-        modelBuilder.Entity<Visit>(entity =>
-        {
-            entity.HasKey(v => v.UserId);
-
-            entity.HasOne(v => v.TicketUsed)
-                .WithMany()
-                .HasForeignKey("TicketId");
-        });
     }
 }

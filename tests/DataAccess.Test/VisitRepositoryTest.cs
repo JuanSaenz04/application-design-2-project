@@ -26,14 +26,9 @@ public class VisitRepositoryTests
         _factory.Dispose();
     }
 
-    private Visit CreateValidVisit(User user)
+    private static Visit GetTestVisit(string email = "test@mail.com")
     {
-        _context.Users.Add(user);
-        _context.SaveChanges();
-
-        var attraction = new Attraction("RollerCoaster", AttractionType.RollerCoaster, 10, 10, "description");
-        _context.Attractions.Add(attraction);
-        _context.SaveChanges();
+        var user = new User("Test", "User", email, "password", DateTimeOffset.Now.AddYears(-20));
 
         var ticket = new SpecialEventTicket
         {
@@ -41,29 +36,18 @@ public class VisitRepositoryTests
             Owner = user
         };
 
-        var visit = new Visit
-        {
-            Visitor = user,
-            UserId = user.UserId,
-            TicketUsed = ticket,
-            AttractionVisited = attraction,
-            EntryTime = DateTime.Today,
-            ExitTime = DateTime.Today.AddHours(2)
-        };
-
-        return visit;
+        return new Visit(DateTime.Today, DateTime.Today, new Attraction(), ticket, user);
     }
 
     [TestMethod]
     public void Add_ShouldAssignIdAndPersist()
     {
-        var user = new User("John", "Doe", "john@example.com", "password123");
-        var visit = CreateValidVisit(user);
+        var visit = GetTestVisit();
 
         _repository.Add(visit);
 
-        Assert.AreNotEqual(Guid.Empty, visit.UserId);
-        var stored = _repository.GetById(visit.UserId);
+        Assert.AreNotEqual(Guid.Empty, visit.VisitId);
+        var stored = _repository.GetById(visit.VisitId);
         Assert.IsNotNull(stored);
         Assert.AreEqual(visit.EntryTime, stored!.EntryTime);
     }
@@ -78,12 +62,9 @@ public class VisitRepositoryTests
     [TestMethod]
     public void GetAll_WhenVisitsExist_ShouldReturnAllVisits()
     {
-        var user1 = new User("John", "Doe", "john1@example.com", "password123");
-        var user2 = new User("John", "Doe", "john2@example.com", "password123");
-        var user3 = new User("John", "Doe", "john3@example.com", "password123");
-        var v1 = CreateValidVisit(user1);
-        var v2 = CreateValidVisit(user2);
-        var v3 = CreateValidVisit(user3);
+        var v1 = GetTestVisit("test1@mail.com");
+        var v2 = GetTestVisit("test2@mail.com");
+        var v3 = GetTestVisit("test3@mail.com");
 
         _repository.Add(v1);
         _repository.Add(v2);
@@ -96,14 +77,13 @@ public class VisitRepositoryTests
     [TestMethod]
     public void GetById_WhenExists_ShouldReturnVisit()
     {
-        var user = new User("John", "Doe", "john@example.com", "password123");
-        var visit = CreateValidVisit(user);
+        var visit = GetTestVisit();
         _repository.Add(visit);
 
-        var found = _repository.GetById(visit.UserId);
+        var found = _repository.GetById(visit.VisitId);
 
         Assert.IsNotNull(found);
-        Assert.AreEqual(visit.UserId, found!.UserId);
+        Assert.AreEqual(visit.VisitId, found!.VisitId);
     }
 
     [TestMethod]
@@ -117,14 +97,13 @@ public class VisitRepositoryTests
     [TestMethod]
     public void Update_ShouldPersistChanges()
     {
-        var user = new User("John", "Doe", "john@example.com", "password123");
-        var visit = CreateValidVisit(user);
+        var visit = GetTestVisit();
         _repository.Add(visit);
 
         visit.EntryTime = DateTime.Today.AddDays(1);
         _repository.Update(visit);
 
-        var stored = _repository.GetById(visit.UserId);
+        var stored = _repository.GetById(visit.VisitId);
         Assert.IsNotNull(stored);
         Assert.AreEqual(DateTime.Today.AddDays(1), stored!.EntryTime);
     }
@@ -132,14 +111,13 @@ public class VisitRepositoryTests
     [TestMethod]
     public void Delete_WhenExists_ShouldRemoveVisit()
     {
-        var user = new User("John", "Doe", "john@example.com", "password123");
-        var visit = CreateValidVisit(user);
+        var visit = GetTestVisit();
         _repository.Add(visit);
 
-        _repository.Delete(visit.UserId);
+        _repository.Delete(visit.VisitId);
         _repository.Save();
 
-        var found = _repository.GetById(visit.UserId);
+        var found = _repository.GetById(visit.VisitId);
         Assert.IsNull(found);
         Assert.AreEqual(0, _repository.GetAll().Count());
     }
@@ -147,8 +125,7 @@ public class VisitRepositoryTests
     [TestMethod]
     public void Delete_WhenNotExists_ShouldNotAffectOthers()
     {
-        var user = new User("John", "Doe", "john@example.com", "password123");
-        var visit = CreateValidVisit(user);
+        var visit = GetTestVisit();
         _repository.Add(visit);
         var missingId = Guid.NewGuid();
 
@@ -156,6 +133,6 @@ public class VisitRepositoryTests
         _repository.Save();
 
         Assert.AreEqual(1, _repository.GetAll().Count());
-        Assert.IsNotNull(_repository.GetById(visit.UserId));
+        Assert.IsNotNull(_repository.GetById(visit.VisitId));
     }
 }
