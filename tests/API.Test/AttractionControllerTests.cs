@@ -44,4 +44,14 @@ public class AttractionControllerTests
         Assert.IsInstanceOfType(result, typeof(CreatedResult));
         _mockAttractionService.Verify(s => s.AddAttraction(creationDto), Times.Once);
     }
+
+    [TestMethod]
+    public void GetAttractionById_ReturnsEventDetail()
+    {
+        var attractionId = Guid.NewGuid();
+        var result = _controller.GetAttractionById(attractionId);
+
+        Assert.IsInstanceOfType<OkObjectResult>(result.Result);
+        _mockAttractionService.Verify(s => s.GetAttractionById(attractionId), Times.Once);
+    }
 }
