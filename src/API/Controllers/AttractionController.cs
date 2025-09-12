@@ -14,8 +14,23 @@ public class AttractionController(IAttractionService attractionService) : Contro
     [HttpGet]
     public ActionResult<IEnumerable<AttractionSummaryDto>> GetAttractions()
     {
-        var attractions = _attractionService.GetAttractionSummaries();
-        return Ok(attractions);
+        try
+        {
+            var attractions = _attractionService.GetAttractionSummaries();
+            return Ok(attractions);
+        }
+        catch (UnauthorizedAccessException)
+        {
+            return Unauthorized();
+        }
+        catch (System.Security.SecurityException)
+        {
+            return Forbid();
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, ex.Message);
+        }
     }
 
     [HttpPost]
