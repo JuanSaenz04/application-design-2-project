@@ -58,7 +58,22 @@ public class AttractionController(IAttractionService attractionService) : Contro
     [HttpGet("{attractionId}")]
     public ActionResult<AttractionDetailDto> GetAttractionById([FromRoute] Guid attractionId)
     {
-        var attraction = _attractionService.GetAttractionById(attractionId);
-        return Ok(attraction);
+        try
+        {
+            var attraction = _attractionService.GetAttractionById(attractionId);
+            return Ok(attraction);
+        }
+        catch(UnauthorizedAccessException)
+        {
+            return Unauthorized();
+        }
+        catch(System.Security.SecurityException)
+        {
+            return Forbid();
+        }
+        catch(Exception ex)
+        {
+            return StatusCode(500, ex.Message);
+        }
     }
 }

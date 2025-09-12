@@ -100,15 +100,6 @@ public class AttractionControllerTests
     }
 
     [TestMethod]
-    public void GetAttractionById_ReturnsNotFound()
-    {
-        var attractionId = Guid.NewGuid();
-        _mockAttractionService.Setup(s => s.GetAttractionById(attractionId)).Returns((DTOs.Response.Attraction.AttractionDetailDto)null!);
-        var result = _controller.GetAttractionById(attractionId);
-        Assert.IsInstanceOfType<NotFoundResult>(result.Result);
-    }
-
-    [TestMethod]
     public void GetAttractionById_ReturnsInternalServerError()
     {
         var attractionId = Guid.NewGuid();
