@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using DataAccess.Interfaces;
 using Domain;
+using DTOs.Request.Event;
 using DTOs.Response.Event;
 using Services.Interfaces;
 
@@ -10,22 +11,22 @@ public class EventService(IRepository<Event> eventRepository, IMapper mapper) : 
 {
     private readonly IMapper _mapper = mapper;
 
-    public IEnumerable<EventSummaryDTO> GetEventSummariesList()
+    public IEnumerable<EventSummaryDTO> GetEvents()
     {
         return _mapper.Map<IEnumerable<EventSummaryDTO>>(eventRepository.GetAll());
     }
 
-    public Guid RegisterEvent(string name, DateTime date, TimeSpan time, int capacity, int adittionalCost)
+    public Guid AddEvent(EventCreationDTO dto)
     {
-        var @event = new Event(name, date, time, capacity, adittionalCost);
+        var @event = _mapper.Map<Event>(dto);
         eventRepository.Add(@event);
         eventRepository.Save();
         return @event.EventId;
     }
 
-    public EventSummaryDTO GetEventSummaryById(Guid eventId)
+    public EventDetailDTO GetEventById(Guid eventId)
     {
-        return _mapper.Map<EventSummaryDTO>(eventRepository.GetById(eventId));
+        return _mapper.Map<EventDetailDTO>(eventRepository.GetById(eventId));
     }
 
     public void DeleteEvent(Guid eventId)

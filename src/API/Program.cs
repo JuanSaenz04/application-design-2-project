@@ -21,6 +21,8 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddDbContext<SqlContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 builder.Services.AddScoped<IRepository<User>, UserRepository>();
+builder.Services.AddScoped<IRepository<Event>, EventRepository>();
+builder.Services.AddScoped<IRepository<Role>, RoleRepository>();
 
 // Services
 builder.Services.AddAutoMapper(cfg =>
@@ -28,9 +30,11 @@ builder.Services.AddAutoMapper(cfg =>
     cfg.AddProfile<UserProfile>();
     cfg.AddProfile<AttractionProfile>();
     cfg.AddProfile<IncidentProfile>();
+    cfg.AddProfile<EventProfile>();
 });
 builder.Services.AddSingleton<ITimeService, TimeService>();
 builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IEventService, EventService>();
 
 var app = builder.Build();
 

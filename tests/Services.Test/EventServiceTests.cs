@@ -2,6 +2,7 @@
 using DataAccess;
 using DataAccess.Helpers;
 using DataAccess.Repositories;
+using DTOs.Request.Event;
 using Microsoft.Extensions.Logging.Abstractions;
 using Services.Interfaces;
 using Services.Mapping;
@@ -14,6 +15,7 @@ public class EventServiceTests
     private TestDbContextFactory _factory = null!;
     private SqlContext _context = null!;
     private IEventService _eventService = null!;
+    private EventCreationDTO _eventExample = null!;
 
     [TestInitialize]
     public void Setup()
@@ -30,6 +32,15 @@ public class EventServiceTests
         var mapper = mapperConfig.CreateMapper();
 
         _eventService = new EventService(eventRepository, mapper);
+
+        _eventExample = new EventCreationDTO
+        {
+            Name = "Example",
+            Date = DateTime.Today,
+            Time = TimeSpan.Zero,
+            Capacity = 100,
+            AdditionalCost = 1000
+        };
     }
 
     [TestCleanup]
@@ -46,41 +57,41 @@ public class EventServiceTests
     }
 
     [TestMethod]
-    public void GetEventSummariesList_ShouldReturnEmptyList_WhenNoEvents()
+    public void GetEvents_ShouldReturnEmptyList_WhenNoEvents()
     {
-        var events = _eventService.GetEventSummariesList();
+        var events = _eventService.GetEvents();
 
         Assert.IsNotNull(events);
         Assert.AreEqual(0, events.Count());
     }
 
     [TestMethod]
-    public void RegisterEvent_ShouldAddEvent()
+    public void AddEvent_ShouldAddEvent()
     {
-        _eventService.RegisterEvent("Example", DateTime.Today, TimeSpan.Zero, 100, 1000);
-        var events = _eventService.GetEventSummariesList();
+        _eventService.AddEvent(_eventExample);
+        var events = _eventService.GetEvents();
 
         Assert.AreEqual(1, events.Count());
         Assert.IsTrue(events.Any(u => u.Name == "Example"));
     }
 
     [TestMethod]
-    public void GetEventSummaryById_ShouldReturnEventSummary()
+    public void GetEventById_ShouldReturnEventSummary()
     {
-        var eventId = _eventService.RegisterEvent("Ejemplo", DateTime.Today, TimeSpan.Zero, 100, 1000);
-        var result = _eventService.GetEventSummaryById(eventId);
+        var eventId = _eventService.AddEvent(_eventExample);
+        var result = _eventService.GetEventById(eventId);
 
-        Assert.AreEqual("Ejemplo", result.Name);
+        Assert.AreEqual("Example", result.Name);
     }
 
     [TestMethod]
     public void DeleteEvent_ShouldDeleteEvent()
     {
-        var eventId = _eventService.RegisterEvent("Ejemplo", DateTime.Today, TimeSpan.Zero, 100, 1000);
+        var eventId = _eventService.AddEvent(_eventExample);
 
         _eventService.DeleteEvent(eventId);
 
-        var events = _eventService.GetEventSummariesList();
+        var events = _eventService.GetEvents();
 
         Assert.IsNotNull(events);
         Assert.AreEqual(0, events.Count());
