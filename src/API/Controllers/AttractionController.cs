@@ -1,5 +1,6 @@
 ﻿using DTOs.Request.Attraction;
 using DTOs.Response.Attraction;
+using DTOs.Response.Incident;
 using Microsoft.AspNetCore.Mvc;
 using Services.Interfaces;
 
@@ -30,6 +31,13 @@ public class AttractionController(IAttractionService attractionService) : Contro
     {
         var attraction = _attractionService.GetAttractionById(attractionId);
         return Ok(attraction);
+    }
+
+    [HttpGet("{attractionId}/incidents")]
+    public ActionResult<IEnumerable<IncidentDto>> GetIncidentsOfAttraction([FromRoute] Guid attractionId)
+    {
+        var incidents = _attractionService.GetIncidentsOfAttraction(attractionId);
+        return Ok(incidents);
     }
 
     [HttpPut("{attractionId}")]

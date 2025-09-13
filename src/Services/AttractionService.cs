@@ -68,6 +68,6 @@ public class AttractionService(IRepository<Attraction> attractionRepository, IMa
             throw new ArgumentException($"Attraction with id {attractionId} not found");
         }
 
-        return _mapper.Map<IEnumerable<DTOs.Response.Incident.IncidentDto>>(attraction.Incidents);
+        return _mapper.Map<IEnumerable<IncidentDto>>(attraction.Incidents);
     }
 }

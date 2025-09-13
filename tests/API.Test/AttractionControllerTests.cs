@@ -99,7 +99,8 @@ public class AttractionControllerTests
         var attractionId = Guid.NewGuid();
         var result = _controller.GetIncidentsOfAttraction(attractionId);
 
-        Assert.IsInstanceOfType<OkObjectResult>(result);
+        Assert.IsInstanceOfType<OkObjectResult>(result.Result);
+
         _mockAttractionService.Verify(s => s.GetIncidentsOfAttraction(attractionId), Times.Once);
     }
 }
