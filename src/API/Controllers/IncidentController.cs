@@ -1,0 +1,19 @@
+using DTOs.Response.Incident;
+using Microsoft.AspNetCore.Mvc;
+using Services.Interfaces;
+
+namespace API.Controllers;
+
+[ApiController]
+[Route("incidents")]
+public class IncidentController(IIncidentService incidentService) : ControllerBase
+{
+    private readonly IIncidentService _incidentService = incidentService;
+
+    [HttpGet]
+    public ActionResult<IEnumerable<IncidentDto>> GetIncidents()
+    {
+        var incidents = _incidentService.GetIncidents();
+        return Ok(incidents);
+    }
+}
