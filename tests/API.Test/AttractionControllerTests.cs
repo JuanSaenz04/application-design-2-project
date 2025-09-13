@@ -55,4 +55,29 @@ public class AttractionControllerTests
         Assert.IsInstanceOfType<OkObjectResult>(result.Result);
         _mockAttractionService.Verify(s => s.GetAttractionById(attractionId), Times.Once);
     }
+
+    [TestMethod]
+    public void UpdateAttraction_ReturnsUpdated()
+    {
+        var modifiedDto = new AttractionCreationDto
+        {
+            Name = "Piratas",
+            Description = "Peligroso",
+            Capacity = 100,
+            MinimumAge = 21,
+            Type = "Simulator"
+        };
+
+        var attractionId = Guid.NewGuid();
+        _mockAttractionService.Setup(s => s.GetAttractionById(attractionId)).Returns(new AttractionDetailDto {
+            Name = "Montaña Rusa",
+            Description = "alta velocidad",
+            Capacity = 120,
+            MinimumAge = 24,
+            Type = "Show"
+        });
+        var result = _controller.UpdateAttraction(attractionId, modifiedDto);
+        Assert.IsInstanceOfType(result, typeof(CreatedResult));
+        _mockAttractionService.Verify(s => s.UpdateAttraction(attractionId, modifiedDto), Times.Once);
+    }
 }
