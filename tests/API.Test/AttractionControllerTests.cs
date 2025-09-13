@@ -78,7 +78,7 @@ public class AttractionControllerTests
             Type = "Show"
         });
         var result = _controller.UpdateAttraction(attractionId, modifiedDto);
-        Assert.IsInstanceOfType(result, typeof(CreatedResult));
+        Assert.IsInstanceOfType(result, typeof(NoContentResult));
         _mockAttractionService.Verify(s => s.UpdateAttraction(attractionId, modifiedDto), Times.Once);
     }
 }

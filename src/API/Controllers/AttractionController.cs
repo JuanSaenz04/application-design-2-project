@@ -36,6 +36,6 @@ public class AttractionController(IAttractionService attractionService) : Contro
     public IActionResult UpdateAttraction([FromRoute] Guid attractionId, [FromBody] AttractionCreationDto dto)
     {
         _attractionService.UpdateAttraction(attractionId, dto);
-        return Created();
+        return NoContent();
     }
 }
