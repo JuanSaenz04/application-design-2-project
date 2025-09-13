@@ -20,10 +20,10 @@ public class RankingService : IRankingService
         ActiveStrategy = new PointsPerAttractionStrategy(_visitRepository, _mapper);
     }
 
-    public IEnumerable<UserSummaryDTO> GetTop10RankedVisitors()
+    public IEnumerable<UserSummaryDTO> GetTop10RankedVisitors(DateTimeOffset asOf)
     {
         // For now we'll call it with a fixed date,
         // but it should use the last time the rankings were calculated.
-        return ActiveStrategy.GetTop10RankedVisitors(DateTimeOffset.Now.AddMonths(-1));
+        return ActiveStrategy.GetTop10RankedVisitors(asOf);
     }
 }

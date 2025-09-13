@@ -168,8 +168,8 @@ public class PointsPerAttractionStrategyTests
             _testVisitors[6], // 30 points
             _testVisitors[9], // 30 points
             _testVisitors[1], // 20 points
-            _testVisitors[2], // 10 points
             _testVisitors[8], // 15 points
+            _testVisitors[2], // 10 points
             _testVisitors[3], // 5 points
         };
 

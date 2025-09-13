@@ -1,5 +1,6 @@
 using AutoMapper;
 using DataAccess.Interfaces;
+using Domain;
 using Moq;
 using Services.Interfaces;
 
@@ -14,7 +15,7 @@ public class RankingServiceTests
     public void Setup()
     {
         var mapperMock = new Mock<IMapper>();
-        var userRepositoryMock = new Mock<IUserRepository>();
+        var userRepositoryMock = new Mock<IRepository<Visit>>();
 
         _rankingService = new RankingService(userRepositoryMock.Object, mapperMock.Object);
     }
@@ -31,8 +32,10 @@ public class RankingServiceTests
         var strategyMock = new Mock<IRankingStrategy>();
         _rankingService.ActiveStrategy = strategyMock.Object;
 
-        _rankingService.GetTop10RankedVisitors();
+        var testDate = DateTimeOffset.Now.AddMonths(-1);
 
-        strategyMock.Verify(s => s.GetTop10RankedVisitors(), Times.Once);
+        _rankingService.GetTop10RankedVisitors(testDate);
+
+        strategyMock.Verify(s => s.GetTop10RankedVisitors(testDate), Times.Once);
     }
 }
