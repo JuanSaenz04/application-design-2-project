@@ -9,7 +9,12 @@ public class VisitRepository(SqlContext context) : IRepository<Visit>
 
     public IEnumerable<Visit> GetAll(Func<Visit, bool>? predicate = null)
     {
-        return _context.Visits;
+        if(predicate is null)
+        {
+            return _context.Visits;
+        }
+
+        return _context.Visits.Where(predicate);
     }
 
     public Visit? GetById(Guid id)
