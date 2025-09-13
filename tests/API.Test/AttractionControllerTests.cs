@@ -94,7 +94,7 @@ public class AttractionControllerTests
     }
 
     [TestMethod]
-    public void GetAttractionIncidences_ReturnsIncidences()
+    public void GetAttractionIncidents_ReturnsIncidents()
     {
         var attractionId = Guid.NewGuid();
         var result = _controller.GetIncidentsOfAttraction(attractionId);
