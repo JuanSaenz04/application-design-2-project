@@ -81,4 +81,15 @@ public class AttractionControllerTests
         Assert.IsInstanceOfType(result, typeof(NoContentResult));
         _mockAttractionService.Verify(s => s.UpdateAttraction(attractionId, modifiedDto), Times.Once);
     }
+
+    [TestMethod]
+    public void DeleteAttraction_ReturnsNoContent()
+    {
+        var attractionId = Guid.NewGuid();
+
+        var result = _controller.DeleteAttraction(attractionId);
+
+        Assert.IsInstanceOfType(result, typeof(NoContentResult));
+        _mockAttractionService.Verify(s => s.DeleteAttraction(attractionId), Times.Once);
+    }
 }
