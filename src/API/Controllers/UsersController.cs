@@ -11,6 +11,13 @@ public class UsersController(IUserService userService) : ControllerBase
 {
     private readonly IUserService _userService = userService;
 
+    [HttpGet]
+    public ActionResult<IEnumerable<UserSummaryDTO>> GetUserSummariesList()
+    {
+        var users = _userService.GetUserSummariesList();
+        return Ok(users);
+    }
+
     [HttpPost]
     public ActionResult<UserCreatedResponseDTO> AddUserWithRoles([FromBody] UserCreationDTO dto)
     {

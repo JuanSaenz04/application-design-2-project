@@ -27,6 +27,15 @@ public class UsersControllerTest
     }
 
     [TestMethod]
+    public void GetUserSummariesList_ShouldCallServiceAndReturnOkObject()
+    {
+        var result = _controller.GetUserSummariesList();
+
+        Assert.IsInstanceOfType<OkObjectResult>(result.Result);
+        _userServiceMock.Verify(s => s.GetUserSummariesList(), Times.Once);
+    }
+
+    [TestMethod]
     public void AddUserWithRoles_ShouldCallServiceAndReturnCreated()
     {
         var dto = new UserCreationDTO(
