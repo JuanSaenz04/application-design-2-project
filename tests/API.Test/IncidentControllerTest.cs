@@ -57,4 +57,12 @@ public class IncidentControllerTest
         _controller.UpdateIncident(incidentId, dto);
         _mockIncidentService.Verify(s => s.UpdateIncident(incidentId, dto), Times.Once);
     }
+
+    [TestMethod]
+    public void DeleteIncident_CallsDeleteIncident()
+    {
+        var incidentId = Guid.NewGuid();
+        _controller.DeleteIncident(incidentId, new IncidentDto());
+        _mockIncidentService.Verify(s => s.DeleteIncident(incidentId), Times.Once);
+    }
 }
