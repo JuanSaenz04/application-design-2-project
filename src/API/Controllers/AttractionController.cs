@@ -14,66 +14,21 @@ public class AttractionController(IAttractionService attractionService) : Contro
     [HttpGet]
     public ActionResult<IEnumerable<AttractionSummaryDto>> GetAttractions()
     {
-        try
-        {
-            var attractions = _attractionService.GetAttractionSummaries();
-            return Ok(attractions);
-        }
-        catch (UnauthorizedAccessException)
-        {
-            return Unauthorized();
-        }
-        catch (System.Security.SecurityException)
-        {
-            return Forbid();
-        }
-        catch (Exception ex)
-        {
-            return StatusCode(500, ex.Message);
-        }
+        var attractions = _attractionService.GetAttractionSummaries();
+        return Ok(attractions);
     }
 
     [HttpPost]
     public IActionResult AddAttraction([FromBody] AttractionCreationDto creationDto)
     {
-        try
-        {
-            _attractionService.AddAttraction(creationDto);
-            return Created();
-        }
-        catch (UnauthorizedAccessException)
-        {
-            return Unauthorized();
-        }
-        catch (System.Security.SecurityException)
-        {
-            return Forbid();
-        }
-        catch (Exception ex)
-        {
-            return StatusCode(500, ex.Message);
-        }
+        _attractionService.AddAttraction(creationDto);
+        return Created();
     }
 
     [HttpGet("{attractionId}")]
     public ActionResult<AttractionDetailDto> GetAttractionById([FromRoute] Guid attractionId)
     {
-        try
-        {
-            var attraction = _attractionService.GetAttractionById(attractionId);
-            return Ok(attraction);
-        }
-        catch(UnauthorizedAccessException)
-        {
-            return Unauthorized();
-        }
-        catch(System.Security.SecurityException)
-        {
-            return Forbid();
-        }
-        catch(Exception ex)
-        {
-            return StatusCode(500, ex.Message);
-        }
+        var attraction = _attractionService.GetAttractionById(attractionId);
+        return Ok(attraction);
     }
 }
