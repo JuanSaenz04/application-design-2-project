@@ -97,4 +97,32 @@ public class VisitTest
 
         Assert.AreEqual(vistor, _visit.Visitor);
     }
+
+    [TestMethod]
+    public void UserIdGetter_WhenNotSet_ShouldReturnDefaultValue()
+    {
+        Assert.AreEqual(Guid.Empty, _visit.UserId);
+    }
+
+    [TestMethod]
+    public void UserIdSetter_ShouldModifyTheValue()
+    {
+        var newUserId = Guid.NewGuid();
+        _visit.UserId = newUserId;
+        Assert.AreEqual(newUserId, _visit.UserId);
+    }
+
+    [TestMethod]
+    public void TicketIdGetter_WhenNotSet_ShouldReturnDefaultValue()
+    {
+        Assert.AreEqual(Guid.Empty, _visit.TicketId);
+    }
+
+    [TestMethod]
+    public void TicketIdSetter_ShouldModifyTheValue()
+    {
+        var newTicketId = Guid.NewGuid();
+        _visit.TicketId = newTicketId;
+        Assert.AreEqual(newTicketId, _visit.TicketId);
+    }
 }

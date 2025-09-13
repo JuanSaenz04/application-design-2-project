@@ -13,5 +13,10 @@ public class TicketConfiguration : IEntityTypeConfiguration<Ticket>
         builder.HasDiscriminator<string>("TicketType")
             .HasValue<Ticket>("Base")
             .HasValue<SpecialEventTicket>("SpecialEvent");
+
+        builder
+            .HasOne(t => t.Owner)
+            .WithMany()
+            .HasForeignKey(t => t.OwnerId);
     }
 }

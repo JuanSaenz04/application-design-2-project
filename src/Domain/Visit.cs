@@ -9,6 +9,7 @@ public class Visit
     public DateTime ExitTime { get; set; } = DateTime.Today;
     public Attraction AttractionVisited { get; set; } = new Attraction();
     public required Ticket TicketUsed { get; set; }
+    public Guid TicketId { get; set; }
     public required User Visitor { get; set; }
     public Guid UserId { get; set; } = Guid.Empty;
 
