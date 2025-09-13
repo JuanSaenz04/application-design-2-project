@@ -20,7 +20,7 @@ public class UserProfile : AutoMapper.Profile
                 dest => dest.MembershipLevel,
                 opt => opt.MapFrom(src => MapMembershipLevel(src.MembershipType)));
         CreateMap<VisitorSignupDTO, User>()
-            .ConstructUsing(src => new User(src.FirstName, src.LastName, src.Email, src.Password, src.DateOfBirth));
+            .ConstructUsing(src => new User(src.FirstName, src.LastName, src.Email, src.Password, src.BirthDate));
     }
 
     private static MembershipLevel? MapMembershipLevel(string? membershipLevel)

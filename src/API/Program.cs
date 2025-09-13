@@ -26,13 +26,7 @@ builder.Services.AddScoped<IRepository<Role>, RoleRepository>();
 builder.Services.AddScoped<IRepository<Domain.Attraction>, AttractionRepository>();
 
 // Services
-builder.Services.AddAutoMapper(cfg =>
-{
-    cfg.AddProfile<UserProfile>();
-    cfg.AddProfile<AttractionProfile>();
-    cfg.AddProfile<IncidentProfile>();
-    cfg.AddProfile<EventProfile>();
-});
+builder.Services.AddAutoMapper(cfg => { }, typeof(UserProfile).Assembly);
 builder.Services.AddSingleton<ITimeService, TimeService>();
 builder.Services.AddScoped<IUserService, UserService>();
 

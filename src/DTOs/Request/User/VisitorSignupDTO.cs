@@ -6,5 +6,5 @@ public record VisitorSignupDTO
     string LastName,
     string Email,
     string Password,
-    DateTimeOffset DateOfBirth
+    DateTimeOffset BirthDate
 );

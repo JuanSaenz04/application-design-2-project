@@ -59,7 +59,7 @@ public class UsersControllerTest
             LastName: "User",
             Email: "test@mail.com",
             Password: "password",
-            DateOfBirth: DateTimeOffset.Now.AddYears(-20));
+            BirthDate: DateTimeOffset.Now.AddYears(-20));
 
         var result = _controller.SignupVisitor(dto);
 

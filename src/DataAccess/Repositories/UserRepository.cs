@@ -1,5 +1,6 @@
 using DataAccess.Interfaces;
 using Domain;
+using Microsoft.EntityFrameworkCore;
 
 namespace DataAccess.Repositories;
 
@@ -28,15 +29,18 @@ public class UserRepository(SqlContext context) : IRepository<User>
     {
         if(predicate is null)
         {
-            return _context.Users;
+            return _context.Users
+                .Include(u => u.Roles);
         }
 
-        return _context.Users.Where(predicate);
+        return _context.Users
+            .Include(u => u.Roles)
+            .Where(predicate);
     }
 
     public User? GetById(Guid id)
     {
-        return _context.Users.Find(id);
+        return GetAll(u => u.UserId == id).FirstOrDefault();
     }
 
     public void Update(User entity)

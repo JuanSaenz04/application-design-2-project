@@ -223,7 +223,7 @@ public class UserServiceTests
             LastName: "One",
             Email: "visitor@mail.com",
             Password: "password",
-            DateOfBirth: new DateTimeOffset(new DateTime(1990, 1, 1)));
+            BirthDate: new DateTimeOffset(new DateTime(1990, 1, 1)));
 
         var userId = _userService.SignupVisitor(dto);
 
@@ -240,14 +240,14 @@ public class UserServiceTests
             LastName: "One",
             Email: "mail@repeated.com",
             Password: "password",
-            DateOfBirth: new DateTimeOffset(new DateTime(1990, 1, 1)));
+            BirthDate: new DateTimeOffset(new DateTime(1990, 1, 1)));
 
         var dto2 = new VisitorSignupDTO(
             FirstName: "Visitor",
             LastName: "Two",
             Email: "mail@repeated.com",
             Password: "password",
-            DateOfBirth: new DateTimeOffset(new DateTime(1992, 2, 2)));
+            BirthDate: new DateTimeOffset(new DateTime(1992, 2, 2)));
 
         _userService.SignupVisitor(dto);
 
@@ -265,7 +265,7 @@ public class UserServiceTests
             LastName: "One",
             Email: "mail@test.com",
             Password: "password",
-            DateOfBirth: new DateTimeOffset(new DateTime(1990, 1, 1)));
+            BirthDate: new DateTimeOffset(new DateTime(1990, 1, 1)));
 
         var userId = _userService.SignupVisitor(dto);
 
