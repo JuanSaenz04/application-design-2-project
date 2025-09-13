@@ -33,4 +33,15 @@ public class IncidentControllerTest
 
         _mockIncidentService.Verify(s => s.GetIncidents(), Times.Once);
     }
+
+    [TestMethod]
+    public void GetIncidentById_ReturnsIncident()
+    {
+        var incidentId = Guid.NewGuid();
+        var result = _controller.GetIncidentById(incidentId);
+
+        Assert.IsInstanceOfType<OkObjectResult>(result.Result);
+
+        _mockIncidentService.Verify(s => s.GetIncidentById(incidentId), Times.Once);
+    }
 }
