@@ -1,4 +1,5 @@
 using API.Controllers;
+using DTOs.Response.Incident;
 using Microsoft.AspNetCore.Mvc;
 using Moq;
 using Services.Interfaces;
@@ -43,5 +44,17 @@ public class IncidentControllerTest
         Assert.IsInstanceOfType<OkObjectResult>(result.Result);
 
         _mockIncidentService.Verify(s => s.GetIncidentById(incidentId), Times.Once);
+    }
+
+    [TestMethod]
+    public void UpdateIncident_CallsUpdateIncident()
+    {
+        var incidentId = Guid.NewGuid();
+        var dto = new IncidentDto
+        {
+            IsActive = false
+        };
+        _controller.UpdateIncident(incidentId, dto);
+        _mockIncidentService.Verify(s => s.UpdateIncident(incidentId, dto), Times.Once);
     }
 }
