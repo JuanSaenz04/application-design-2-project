@@ -16,4 +16,11 @@ public class IncidentController(IIncidentService incidentService) : ControllerBa
         var incidents = _incidentService.GetIncidents();
         return Ok(incidents);
     }
+
+    [HttpGet("{incidentId}")]
+    public ActionResult<IncidentDto> GetIncidentById([FromRoute] Guid incidentId)
+    {
+        var incident = _incidentService.GetIncidentById(incidentId);
+        return Ok(incident);
+    }
 }
