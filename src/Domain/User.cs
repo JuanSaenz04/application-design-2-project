@@ -30,7 +30,7 @@ public class User
 
     public DateTimeOffset? BirthDate { get; set; }
     public MembershipLevel? MembershipLevel { get; set; }
-    public ICollection<UserRole> UserRoles { get; set; } = [];
+    public ICollection<Role> Roles { get; set; } = [];
 
     protected User()
     {
@@ -82,14 +82,14 @@ public class User
 
     public bool HasRoleWithName(string roleName)
     {
-        return UserRoles.Any(ur => ur.Role.Name.Equals(roleName, StringComparison.OrdinalIgnoreCase));
+        return Roles.Any(r => r.Name.Equals(roleName, StringComparison.OrdinalIgnoreCase));
     }
 
     public void AddRole(Role role)
     {
         if(!HasRoleWithName(role.Name))
         {
-            UserRoles.Add(new UserRole { User = this, Role = role });
+            Roles.Add(role);
         }
     }
 }

@@ -18,5 +18,12 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
         builder.Property("_hashedPassword")
             .HasColumnName("PasswordHash")
             .IsRequired();
+
+        builder
+            .HasMany(u => u.Roles)
+            .WithMany()
+            .UsingEntity<UserRole>(
+                r => r.HasOne(ur => ur.Role).WithMany().HasForeignKey(ur => ur.RoleId),
+                l => l.HasOne(ur => ur.User).WithMany().HasForeignKey(ur => ur.UserId));
     }
 }
