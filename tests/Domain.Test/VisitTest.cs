@@ -8,14 +8,36 @@ public class VisitTest
     [TestInitialize]
     public void Setup()
     {
-        var visitor = new User("Juan", "Perez", "mail@test.com", "password", new DateTime(2000, 1, 1));
-        _visit = new Visit(new Ticket { OwnerId = default, Owner = visitor });
+        var testUser = new User("Test", "User", "test@mail.com", "password", DateTimeOffset.Now.AddYears(-20))
+        {
+            UserId = Guid.NewGuid()
+        };
+        var testTicket = new Ticket
+        {
+            OwnerId = testUser.UserId,
+            Owner = testUser
+        };
+        _visit = new Visit(DateTime.Today, DateTime.Today, new Attraction(), testTicket, testUser);
     }
 
     [TestMethod]
     public void Constructor_ShouldCreateInstance()
     {
         Assert.IsInstanceOfType<Visit>(_visit);
+    }
+
+    [TestMethod]
+    public void IdGetter_WhenNotSet_ShouldReturnDefaultValue()
+    {
+        Assert.AreEqual(Guid.Empty, _visit.VisitId);
+    }
+
+    [TestMethod]
+    public void IdSetter_ShouldModifyTheValue()
+    {
+        var newId = Guid.NewGuid();
+        _visit.VisitId = newId;
+        Assert.AreEqual(newId, _visit.VisitId);
     }
 
     [TestMethod]
@@ -67,19 +89,12 @@ public class VisitTest
     }
 
     [TestMethod]
-    public void ConstructorWithParameters_ShouldCreateInstance()
+    public void VisitorSetter_ShouldSetTheVisitor()
     {
-        var entryTime = DateTime.Today;
-        var exitTime = DateTime.Today;
-        var attractionVisited = new Attraction();
-        var ticketUsed = new Ticket { OwnerId = Guid.NewGuid(), Owner = new User("Juan", "Perez", "juan@gmail.com", "hola", DateTime.Today) };
+        var vistor = new User("Juan", "Perez", "juan@gmail.com", "hola", DateTime.Today);
 
-        _visit.EntryTime = entryTime;
-        _visit.ExitTime = exitTime;
-        _visit.AttractionVisited = attractionVisited;
-        _visit.TicketUsed = ticketUsed;
+        _visit.Visitor = vistor;
 
-        var visit2 = new Visit(entryTime, exitTime, attractionVisited, ticketUsed);
-        Assert.IsTrue(_visit.EntryTime == visit2.EntryTime && _visit.ExitTime == visit2.ExitTime && _visit.AttractionVisited == visit2.AttractionVisited && _visit.TicketUsed == visit2.TicketUsed);
+        Assert.AreEqual(vistor, _visit.Visitor);
     }
 }
