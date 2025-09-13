@@ -3,6 +3,7 @@ using DataAccess.Interfaces;
 using Domain;
 using DTOs.Request.Attraction;
 using DTOs.Response.Attraction;
+using DTOs.Response.Incident;
 using Services.Interfaces;
 
 namespace Services;
@@ -57,5 +58,16 @@ public class AttractionService(IRepository<Attraction> attractionRepository, IMa
 
         _attractionRepository.Delete(id);
         _attractionRepository.Save();
+    }
+
+    public IEnumerable<IncidentDto> GetIncidentsOfAttraction(Guid attractionId)
+    {
+        var attraction = _attractionRepository.GetById(attractionId);
+        if(attraction == null)
+        {
+            throw new ArgumentException($"Attraction with id {attractionId} not found");
+        }
+
+        return _mapper.Map<IEnumerable<DTOs.Response.Incident.IncidentDto>>(attraction.Incidents);
     }
 }

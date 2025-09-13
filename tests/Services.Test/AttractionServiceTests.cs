@@ -212,4 +212,30 @@ public class AttractionServiceTests
         var all = _attractionService.GetAttractionSummaries();
         Assert.AreEqual(0, all.Count());
     }
+
+    [TestMethod]
+    public void GetIncidentsOfAttraction_ShouldReturnEmptyList_WhenNoIncidents()
+    {
+        _attractionService.AddAttraction(new AttractionCreationDto
+        {
+            Name = "Train",
+            Description = "A giant train",
+            Capacity = 80,
+            MinimumAge = 0,
+            Type = "Show"
+        });
+        var created = _attractionService.GetAttractionSummaries().First();
+
+        var incidents = _attractionService.GetIncidentsOfAttraction(created.AttractionId);
+
+        Assert.IsNotNull(incidents);
+        Assert.AreEqual(0, incidents.Count());
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void GetIncidentsOfAttraction_WithAnUnexistingId_ShouldThrowError()
+    {
+        _attractionService.GetIncidentsOfAttraction(Guid.Empty);
+    }
 }
