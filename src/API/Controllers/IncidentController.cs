@@ -30,4 +30,11 @@ public class IncidentController(IIncidentService incidentService) : ControllerBa
         _incidentService.UpdateIncident(incidentId, dto);
         return NoContent();
     }
+
+    [HttpDelete("{incidentId}")]
+    public IActionResult DeleteIncident([FromRoute] Guid incidentId)
+    {
+        _incidentService.DeleteIncident(incidentId);
+        return NoContent();
+    }
 }

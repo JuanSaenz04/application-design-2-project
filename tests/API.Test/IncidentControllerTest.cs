@@ -62,7 +62,7 @@ public class IncidentControllerTest
     public void DeleteIncident_CallsDeleteIncident()
     {
         var incidentId = Guid.NewGuid();
-        _controller.DeleteIncident(incidentId, new IncidentDto());
+        _controller.DeleteIncident(incidentId);
         _mockIncidentService.Verify(s => s.DeleteIncident(incidentId), Times.Once);
     }
 }
