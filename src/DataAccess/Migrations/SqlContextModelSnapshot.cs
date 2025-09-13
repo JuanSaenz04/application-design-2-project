@@ -125,6 +125,24 @@ namespace DataAccess.Migrations
                     b.ToTable("Incidences");
                 });
 
+            modelBuilder.Entity("Domain.Role", b =>
+                {
+                    b.Property<Guid>("RoleId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("RoleId");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("Roles");
+                });
+
             modelBuilder.Entity("Domain.SpecialEventTicket", b =>
                 {
                     b.Property<Guid>("TicketId")
@@ -153,10 +171,8 @@ namespace DataAccess.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<string>("Discriminator")
-                        .IsRequired()
-                        .HasMaxLength(13)
-                        .HasColumnType("nvarchar(13)");
+                    b.Property<DateTimeOffset?>("BirthDate")
+                        .HasColumnType("datetimeoffset");
 
                     b.Property<string>("Email")
                         .IsRequired()
@@ -169,6 +185,9 @@ namespace DataAccess.Migrations
                     b.Property<string>("LastName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("MembershipLevel")
+                        .HasColumnType("int");
 
                     b.Property<byte[]>("_hashedPassword")
                         .IsRequired()
@@ -186,37 +205,21 @@ namespace DataAccess.Migrations
                         .IsUnique();
 
                     b.ToTable("Users");
-
-                    b.HasDiscriminator().HasValue("User");
-
-                    b.UseTphMappingStrategy();
                 });
 
-            modelBuilder.Entity("Domain.Administrator", b =>
+            modelBuilder.Entity("Domain.UserRole", b =>
                 {
-                    b.HasBaseType("Domain.User");
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
 
-                    b.HasDiscriminator().HasValue("Administrator");
-                });
+                    b.Property<Guid>("RoleId")
+                        .HasColumnType("uniqueidentifier");
 
-            modelBuilder.Entity("Domain.Operator", b =>
-                {
-                    b.HasBaseType("Domain.User");
+                    b.HasKey("UserId", "RoleId");
 
-                    b.HasDiscriminator().HasValue("Operator");
-                });
+                    b.HasIndex("RoleId");
 
-            modelBuilder.Entity("Domain.Visitor", b =>
-                {
-                    b.HasBaseType("Domain.User");
-
-                    b.Property<DateTime>("BirthDate")
-                        .HasColumnType("datetime2");
-
-                    b.Property<int>("MembershipLevel")
-                        .HasColumnType("int");
-
-                    b.HasDiscriminator().HasValue("Visitor");
+                    b.ToTable("UserRole");
                 });
 
             modelBuilder.Entity("AttractionSpecialEventTicket", b =>
@@ -250,13 +253,32 @@ namespace DataAccess.Migrations
 
             modelBuilder.Entity("Domain.SpecialEventTicket", b =>
                 {
-                    b.HasOne("Domain.Visitor", "Owner")
+                    b.HasOne("Domain.User", "Owner")
                         .WithMany()
                         .HasForeignKey("OwnerId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Owner");
+                });
+
+            modelBuilder.Entity("Domain.UserRole", b =>
+                {
+                    b.HasOne("Domain.Role", "Role")
+                        .WithMany()
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Domain.User", "User")
+                        .WithMany("UserRoles")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Role");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Domain.Attraction", b =>
@@ -267,6 +289,11 @@ namespace DataAccess.Migrations
             modelBuilder.Entity("Domain.Event", b =>
                 {
                     b.Navigation("Attractions");
+                });
+
+            modelBuilder.Entity("Domain.User", b =>
+                {
+                    b.Navigation("UserRoles");
                 });
 #pragma warning restore 612, 618
         }
