@@ -10,8 +10,16 @@ public class VisitConfiguration : IEntityTypeConfiguration<Visit>
     {
         builder.HasKey(v => v.VisitId);
 
-        builder.HasOne(v => v.TicketUsed)
+        builder
+            .HasOne(v => v.TicketUsed)
             .WithMany()
-            .HasForeignKey("TicketId");
+            .HasForeignKey(v => v.TicketId)
+            .OnDelete(DeleteBehavior.Restrict); // Prevent deleting a ticket if it's referenced by a visit
+
+        builder
+            .HasOne(v => v.Visitor)
+            .WithMany()
+            .HasForeignKey(v => v.UserId)
+            .OnDelete(DeleteBehavior.Cascade); // Deleting a user deletes their visits
     }
 }

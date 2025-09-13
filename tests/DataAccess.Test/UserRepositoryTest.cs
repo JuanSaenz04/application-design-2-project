@@ -138,4 +138,18 @@ public class UserRepositoryTests
 
         _repository.Delete(nonExistentId);
     }
+
+    [TestMethod]
+    public void GetAll_WithPredicate_ShouldReturnFilteredUsers()
+    {
+        var user1 = new User("User1", "Test", "test1@mail.com", "pass");
+        var user2 = new User("User2", "Test", "test2@mail.com", "pass");
+        _repository.Add(user1);
+        _repository.Add(user2);
+
+        var filteredUsers = _repository.GetAll(u => u.Email.StartsWith("test1"));
+
+        Assert.AreEqual(1, filteredUsers.Count());
+        Assert.IsTrue(filteredUsers.All(u => u.Email.StartsWith("test1")));
+    }
 }

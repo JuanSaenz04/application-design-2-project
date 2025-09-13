@@ -1,5 +1,6 @@
 using DataAccess.Interfaces;
 using Domain;
+using Microsoft.EntityFrameworkCore;
 
 namespace DataAccess.Repositories;
 
@@ -16,7 +17,7 @@ public class UserRepository(SqlContext context) : IRepository<User>
     public void Delete(Guid id)
     {
         var user = _context.Users.Find(id);
-        if(user is not null)
+        if (user is not null)
         {
             _context.Users.Remove(user);
         }
@@ -26,12 +27,20 @@ public class UserRepository(SqlContext context) : IRepository<User>
 
     public IEnumerable<User> GetAll(Func<User, bool>? predicate = null)
     {
-        return _context.Users;
+        if (predicate is null)
+        {
+            return _context.Users
+                .Include(u => u.Roles);
+        }
+
+        return _context.Users
+            .Include(u => u.Roles)
+            .Where(predicate);
     }
 
     public User? GetById(Guid id)
     {
-        return _context.Users.Find(id);
+        return GetAll(u => u.UserId == id).FirstOrDefault();
     }
 
     public void Update(User entity)

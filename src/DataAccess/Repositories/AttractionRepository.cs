@@ -34,7 +34,7 @@ public class AttractionRepository(SqlContext context) : IRepository<Attraction>
     public void Delete(Guid id)
     {
         var attraction = _context.Attractions.Find(id);
-        if(attraction is not null)
+        if (attraction is not null)
         {
             _context.Attractions.Remove(attraction);
         }

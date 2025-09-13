@@ -29,7 +29,7 @@ public class IncidentService(IRepository<Incident> incidentRepository, IMapper m
     public void UpdateIncident(Guid id, IncidentDto dto)
     {
         var incident = incidentRepository.GetById(id);
-        if(incident == null)
+        if (incident == null)
         {
             throw new ArgumentException($"Incident with id {id} not found");
         }
@@ -43,7 +43,7 @@ public class IncidentService(IRepository<Incident> incidentRepository, IMapper m
     public void DeleteIncident(Guid id)
     {
         var incident = incidentRepository.GetById(id);
-        if(incident == null)
+        if (incident == null)
         {
             throw new ArgumentException($"Incident with id {id} not found");
         }

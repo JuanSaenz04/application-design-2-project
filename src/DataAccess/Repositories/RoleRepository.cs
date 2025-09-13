@@ -13,7 +13,7 @@ public class RoleRepository(SqlContext context) : IRepository<Role>
     public void Delete(Guid id)
     {
         var role = context.Roles.Find(id);
-        if(role is not null)
+        if (role is not null)
         {
             context.Roles.Remove(role);
         }
@@ -21,7 +21,7 @@ public class RoleRepository(SqlContext context) : IRepository<Role>
 
     public IEnumerable<Role> GetAll(Func<Role, bool>? predicate = null)
     {
-        if(predicate is null)
+        if (predicate is null)
         {
             return context.Roles;
         }

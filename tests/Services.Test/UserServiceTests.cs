@@ -62,23 +62,37 @@ public class UserServiceTests
     [TestMethod]
     public void GetUserSummariesList_WhenUsersExist_ShouldReturnAllUsers()
     {
-        var dto1 = new UserCreationDTO
-        {
-            FirstName = "Admin",
-            LastName = "One",
-            Email = "admin1@mail.com",
-            Password = "password"
-        };
-        var dto2 = new UserCreationDTO
-        {
-            FirstName = "Admin",
-            LastName = "Two",
-            Email = "admin2@mail.com",
-            Password = "password"
-        };
+        // var dto1 = new UserCreationDTO
+        // {
+        //     FirstName = "Admin",
+        //     LastName = "One",
+        //     Email = "admin1@mail.com",
+        //     Password = "password"
+        // };
+        // var dto2 = new UserCreationDTO
+        // {
+        //     FirstName = "Admin",
+        //     LastName = "Two",
+        //     Email = "admin2@mail.com",
+        //     Password = "password"
+        // };
 
-        _userService.AddAdministrator(dto1);
-        _userService.AddAdministrator(dto2);
+        var dto1 = new UserCreationDTO(
+            FirstName: "Admin",
+            LastName: "One",
+            Email: "admin1@mail.com",
+            Password: "password",
+            Roles: ["Administrator"]);
+
+        var dto2 = new UserCreationDTO(
+            FirstName: "Admin",
+            LastName: "Two",
+            Email: "admin2@mail.com",
+            Password: "password",
+            Roles: ["Administrator"]);
+
+        _userService.AddUserWithRoles(dto1);
+        _userService.AddUserWithRoles(dto2);
         var users = _userService.GetUserSummariesList();
 
         Assert.IsNotNull(users);
@@ -89,15 +103,14 @@ public class UserServiceTests
     [TestMethod]
     public void AddAdministrator_ShouldAddUserAndReturnId()
     {
-        var dto = new UserCreationDTO
-        {
-            FirstName = "Admin",
-            LastName = "One",
-            Email = "admin@mail.com",
-            Password = "password"
-        };
+        var dto = new UserCreationDTO(
+            FirstName: "Admin",
+            LastName: "One",
+            Email: "admin@mail.com",
+            Password: "password",
+            Roles: ["Administrator"]);
 
-        var userId = _userService.AddAdministrator(dto);
+        var userId = _userService.AddUserWithRoles(dto);
 
         var user = _userService.GetUserById(userId);
 
@@ -107,15 +120,14 @@ public class UserServiceTests
     [TestMethod]
     public void AssignRoleToUser_ShouldAssignRole()
     {
-        var dto = new UserCreationDTO
-        {
-            FirstName = "Admin",
-            LastName = "One",
-            Email = "mail@example.com",
-            Password = "password"
-        };
+        var dto = new UserCreationDTO(
+            FirstName: "Admin",
+            LastName: "One",
+            Email: "mail@example.com",
+            Password: "password",
+            Roles: ["Administrator"]);
 
-        var userId = _userService.AddAdministrator(dto);
+        var userId = _userService.AddUserWithRoles(dto);
         _userService.AssignRoleToUser(userId, "Operator");
 
         var user = _userService.GetUserById(userId);
@@ -136,15 +148,14 @@ public class UserServiceTests
     [TestMethod]
     public void AssignRoleToUser_WhenUserAlreadyHasRole_ShouldNotDuplicateRole()
     {
-        var dto = new UserCreationDTO
-        {
-            FirstName = "Admin",
-            LastName = "One",
-            Email = "admin@mail.com",
-            Password = "password"
-        };
+        var dto = new UserCreationDTO(
+            FirstName: "Admin",
+            LastName: "One",
+            Email: "admin@mail.com",
+            Password: "password",
+            Roles: ["Administrator"]);
 
-        var userId = _userService.AddAdministrator(dto);
+        var userId = _userService.AddUserWithRoles(dto);
         _userService.AssignRoleToUser(userId, "Administrator");
 
         var user = _userService.GetUserById(userId);
@@ -156,41 +167,38 @@ public class UserServiceTests
     [TestMethod]
     public void AddAdministrator_WhenEmailAlreadyExists_ShouldThrowException()
     {
-        var dto = new UserCreationDTO
-        {
-            FirstName = "Admin",
-            LastName = "One",
-            Email = "admin@mail.com",
-            Password = "password"
-        };
+        var dto1 = new UserCreationDTO(
+            FirstName: "Admin",
+            LastName: "One",
+            Email: "admin@mail.com",
+            Password: "password",
+            Roles: ["Administrator"]);
 
-        var dto2 = new UserCreationDTO
-        {
-            FirstName = "Admin",
-            LastName = "Two",
-            Email = "admin2@mail.com",
-            Password = "password"
-        };
+        var dto2 = new UserCreationDTO(
+            FirstName: "Admin",
+            LastName: "Two",
+            Email: "admin@mail.com",
+            Password: "password",
+            Roles: ["Administrator"]);
 
-        _userService.AddAdministrator(dto);
+        _userService.AddUserWithRoles(dto1);
         Assert.ThrowsException<DuplicateEmailException>(() =>
         {
-            _userService.AddAdministrator(dto);
+            _userService.AddUserWithRoles(dto2);
         });
     }
 
     [TestMethod]
     public void GetUserById_ShouldReturnCorrectUser()
     {
-        var dto = new UserCreationDTO
-        {
-            FirstName = "Admin",
-            LastName = "One",
-            Email = "mail@example.com",
-            Password = "password"
-        };
+        var dto = new UserCreationDTO(
+            FirstName: "Admin",
+            LastName: "One",
+            Email: "mail@example.com",
+            Password: "password",
+            Roles: ["Administrator"]);
 
-        var userId = _userService.AddAdministrator(dto);
+        var userId = _userService.AddUserWithRoles(dto);
         var user = _userService.GetUserById(userId);
 
         Assert.IsNotNull(user);
@@ -205,5 +213,184 @@ public class UserServiceTests
         {
             _userService.GetUserById(nonExistentUserId);
         });
+    }
+
+    [TestMethod]
+    public void SignupVisitor_ShouldAddVisitorAndReturnId()
+    {
+        var dto = new VisitorSignupDTO(
+            FirstName: "Visitor",
+            LastName: "One",
+            Email: "visitor@mail.com",
+            Password: "password",
+            BirthDate: new DateTimeOffset(new DateTime(1990, 1, 1)));
+
+        var userId = _userService.SignupVisitor(dto);
+
+        var user = _userService.GetUserById(userId);
+        Assert.IsNotNull(user);
+        Assert.IsTrue(user.Roles.Any(r => r.Name == "Visitor"));
+    }
+
+    [TestMethod]
+    public void SignupVisitor_WhenEmailAlreadyExists_ShouldThrowException()
+    {
+        var dto = new VisitorSignupDTO(
+            FirstName: "Visitor",
+            LastName: "One",
+            Email: "mail@repeated.com",
+            Password: "password",
+            BirthDate: new DateTimeOffset(new DateTime(1990, 1, 1)));
+
+        var dto2 = new VisitorSignupDTO(
+            FirstName: "Visitor",
+            LastName: "Two",
+            Email: "mail@repeated.com",
+            Password: "password",
+            BirthDate: new DateTimeOffset(new DateTime(1992, 2, 2)));
+
+        _userService.SignupVisitor(dto);
+
+        Assert.ThrowsException<DuplicateEmailException>(() =>
+        {
+            _userService.SignupVisitor(dto2);
+        });
+    }
+
+    [TestMethod]
+    public void SignupVisitor_ShouldSetMembershipLevelToStandard()
+    {
+        var dto = new VisitorSignupDTO(
+            FirstName: "Visitor",
+            LastName: "One",
+            Email: "mail@test.com",
+            Password: "password",
+            BirthDate: new DateTimeOffset(new DateTime(1990, 1, 1)));
+
+        var userId = _userService.SignupVisitor(dto);
+
+        var user = _userService.GetUserById(userId);
+
+        Assert.IsTrue(user.MembershipLevel == "Standard");
+    }
+
+    [TestMethod]
+    public void AddUserWithRoles_WhenMultipleRoles_ShouldAssignAllRoles()
+    {
+        var dto = new UserCreationDTO(
+            FirstName: "MultiRole",
+            LastName: "User",
+            Email: "test@mail.com",
+            Password: "password",
+            Roles: ["Administrator", "Operator"]);
+
+        var userId = _userService.AddUserWithRoles(dto);
+        var user = _userService.GetUserById(userId);
+
+        Assert.IsTrue(user.Roles.Any(r => r.Name == "Administrator"));
+        Assert.IsTrue(user.Roles.Any(r => r.Name == "Operator"));
+    }
+
+    [TestMethod]
+    public void AddUserWithRoles_WhenVisitorRoleWithoutBirthDate_ShouldThrowException()
+    {
+        var dto = new UserCreationDTO(
+            FirstName: "Visitor",
+            LastName: "NoBirthDate",
+            Email: "test@mail.com",
+            Password: "password",
+            Roles: ["Visitor", "Operator"]);
+
+        Assert.ThrowsException<ArgumentException>(() =>
+        {
+            _userService.AddUserWithRoles(dto);
+        });
+    }
+
+    [TestMethod]
+    public void AddUserWithRoles_WhenVisitorRole_ShouldSetMembershipLevelIfNotProvided()
+    {
+        var dto = new UserCreationDTO(
+            FirstName: "Visitor",
+            LastName: "WithBirthDate",
+            Email: "test@mail.com",
+            Password: "password",
+            Roles: ["Visitor"],
+            BirthDate: new DateTimeOffset(new DateTime(1995, 5, 5)));
+
+        var userId = _userService.AddUserWithRoles(dto);
+        var user = _userService.GetUserById(userId);
+
+        Assert.IsTrue(user.MembershipLevel == "Standard");
+    }
+
+    [TestMethod]
+    public void AddUserWithRoles_WhenInvalidRole_ShouldThrowException()
+    {
+        var dto = new UserCreationDTO(
+            FirstName: "Invalid",
+            LastName: "RoleUser",
+            Email: "test@mail.com",
+            Password: "password",
+            Roles: ["InvalidRole"]);
+
+        Assert.ThrowsException<ArgumentException>(() =>
+        {
+            _userService.AddUserWithRoles(dto);
+        });
+    }
+
+    [TestMethod]
+    public void AddUserWithRoles_WhenInvalidMembershipLevel_ShouldThrowException()
+    {
+        var dto = new UserCreationDTO(
+            FirstName: "Visitor",
+            LastName: "WithInvalidMembership",
+            Email: "test@mail.com",
+            Password: "password",
+            Roles: ["Visitor"],
+            BirthDate: new DateTimeOffset(new DateTime(1995, 5, 5)),
+            MembershipType: "InvalidLevel");
+
+        Assert.ThrowsException<ArgumentException>(() =>
+        {
+            _userService.AddUserWithRoles(dto);
+        });
+    }
+
+    [TestMethod]
+    public void AddUserWithRoles_WhenValidMembershipLevel_ShouldSetMembershipLevel()
+    {
+        var dto = new UserCreationDTO(
+            FirstName: "Visitor",
+            LastName: "WithValidMembership",
+            Email: "test@mail.com",
+            Password: "password",
+            Roles: ["Visitor"],
+            BirthDate: new DateTimeOffset(new DateTime(1995, 5, 5)),
+            MembershipType: "Premium");
+
+        var userId = _userService.AddUserWithRoles(dto);
+        var user = _userService.GetUserById(userId);
+
+        Assert.IsTrue(user.MembershipLevel == "Premium");
+    }
+
+    [TestMethod]
+    public void AddUserWithRoles_WhenBirthDaySet_ShouldSetBirthDate()
+    {
+        var birthDate = new DateTimeOffset(new DateTime(1990, 1, 1));
+        var dto = new UserCreationDTO(
+            FirstName: "User",
+            LastName: "WithBirthDate",
+            Email: "test@mail.com",
+            Password: "password",
+            Roles: ["Visitor"],
+            BirthDate: birthDate);
+
+        var userId = _userService.AddUserWithRoles(dto);
+        var user = _userService.GetUserById(userId);
+
+        Assert.IsTrue(user.BirthDate == birthDate);
     }
 }

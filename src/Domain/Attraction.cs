@@ -12,7 +12,7 @@ public class Attraction
         get => _name;
         set
         {
-            if(string.IsNullOrWhiteSpace(value))
+            if (string.IsNullOrWhiteSpace(value))
             {
                 throw new ArgumentException("Name is required.");
             }
@@ -26,12 +26,12 @@ public class Attraction
         get => _capacity;
         set
         {
-            if(value < 0)
+            if (value < 0)
             {
                 throw new ArgumentOutOfRangeException(nameof(Capacity), "Capacity must be greater or equal than zero.");
             }
 
-            if(value < Occupancy)
+            if (value < Occupancy)
             {
                 throw new ArgumentOutOfRangeException(nameof(Capacity), "Capacity cannot be set below current occupancy.");
             }
@@ -45,7 +45,7 @@ public class Attraction
         get => _minimumAge;
         set
         {
-            if(value < 0)
+            if (value < 0)
             {
                 throw new ArgumentOutOfRangeException(nameof(MinimumAge), "Minimum age cannot be negative.");
             }
@@ -63,12 +63,12 @@ public class Attraction
         get => _occupancy;
         set
         {
-            if(value > Capacity)
+            if (value > Capacity)
             {
                 throw new ArgumentOutOfRangeException(nameof(Occupancy), "Occupancy cannot exceed capacity.");
             }
 
-            if(value < 0)
+            if (value < 0)
             {
                 throw new ArgumentOutOfRangeException(nameof(Occupancy), "Occupancy cannot be negative.");
             }
@@ -98,7 +98,7 @@ public class Attraction
 
     public bool TryEnter()
     {
-        if(!IsActive || HasActiveIncident || RemainingCapacity == 0)
+        if (!IsActive || HasActiveIncident || RemainingCapacity == 0)
         {
             return false;
         }
@@ -109,7 +109,7 @@ public class Attraction
 
     public void Exit()
     {
-        if(Occupancy > 0)
+        if (Occupancy > 0)
         {
             Occupancy--;
         }
@@ -117,7 +117,7 @@ public class Attraction
 
     public void AddIncident(Incident incident)
     {
-        if(Incidents.Any(i => i.Reason == incident.Reason))
+        if (Incidents.Any(i => i.Reason == incident.Reason))
         {
             throw new ArgumentException("Incident already exists.");
         }

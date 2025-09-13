@@ -19,7 +19,7 @@ public class User
         get => _email;
         set
         {
-            if(!Regex.IsMatch(value, @"^[^@\s]+@[^@\s]+\.[^@\s]+$") || value.EndsWith("."))
+            if (!Regex.IsMatch(value, @"^[^@\s]+@[^@\s]+\.[^@\s]+$") || value.EndsWith("."))
             {
                 throw new ArgumentException("The provided email address is not valid.");
             }
@@ -30,7 +30,7 @@ public class User
 
     public DateTimeOffset? BirthDate { get; set; }
     public MembershipLevel? MembershipLevel { get; set; }
-    public ICollection<UserRole> UserRoles { get; set; } = [];
+    public ICollection<Role> Roles { get; set; } = [];
 
     protected User()
     {
@@ -52,12 +52,9 @@ public class User
     }
 
     [SetsRequiredMembers]
-    public User(string firstName, string lastName, string email, string password, DateTimeOffset birthDate)
+    public User(string firstName, string lastName, string email, string password, DateTimeOffset? birthDate)
         : this(firstName, lastName, email, password)
     {
-        FirstName = firstName;
-        LastName = lastName;
-        Email = email;
         BirthDate = birthDate;
     }
 
@@ -69,7 +66,7 @@ public class User
 
     public void ChangePassword(string oldPassword, string newPassword)
     {
-        if(!CheckPassword(oldPassword))
+        if (!CheckPassword(oldPassword))
         {
             throw new ArgumentException("The provided old password is not correct.");
         }
@@ -85,14 +82,14 @@ public class User
 
     public bool HasRoleWithName(string roleName)
     {
-        return UserRoles.Any(ur => ur.Role.Name.Equals(roleName, StringComparison.OrdinalIgnoreCase));
+        return Roles.Any(r => r.Name.Equals(roleName, StringComparison.OrdinalIgnoreCase));
     }
 
     public void AddRole(Role role)
     {
-        if(!HasRoleWithName(role.Name))
+        if (!HasRoleWithName(role.Name))
         {
-            UserRoles.Add(new UserRole { User = this, Role = role });
+            Roles.Add(role);
         }
     }
 }

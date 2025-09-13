@@ -1,9 +1,11 @@
 namespace DTOs.Request.User;
 
-public class UserCreationDTO
-{
-    public string FirstName { get; set; } = string.Empty;
-    public string LastName { get; set; } = string.Empty;
-    public string Email { get; set; } = string.Empty;
-    public string Password { get; set; } = string.Empty;
-}
+public record UserCreationDTO(
+    string FirstName,
+    string LastName,
+    string Email,
+    string Password,
+    IEnumerable<string> Roles,
+    DateTimeOffset? BirthDate = null,
+    string? MembershipType = null
+);

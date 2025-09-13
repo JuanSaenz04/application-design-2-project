@@ -23,7 +23,7 @@ public class AttractionService(IRepository<Attraction> attractionRepository, IMa
 
     public void AddAttraction(AttractionCreationDto dto)
     {
-        if(_attractionRepository.GetAll().Any(a => a.Name == dto.Name))
+        if (_attractionRepository.GetAll().Any(a => a.Name == dto.Name))
         {
             throw new ArgumentException($"Attraction with name {dto.Name} already exists");
         }
@@ -36,7 +36,7 @@ public class AttractionService(IRepository<Attraction> attractionRepository, IMa
     public void UpdateAttraction(Guid id, AttractionCreationDto dto)
     {
         var attraction = _attractionRepository.GetById(id);
-        if(attraction == null)
+        if (attraction == null)
         {
             throw new ArgumentException($"Attraction with id {id} not found");
         }
@@ -50,7 +50,7 @@ public class AttractionService(IRepository<Attraction> attractionRepository, IMa
     public void DeleteAttraction(Guid id)
     {
         var attraction = _attractionRepository.GetById(id);
-        if(attraction == null)
+        if (attraction == null)
         {
             throw new ArgumentException($"Attraction with id {id} not found");
         }

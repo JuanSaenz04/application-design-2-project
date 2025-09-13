@@ -8,5 +8,7 @@ public record UserDetailDTO
     string FirstName,
     string LastName,
     string Email,
-    IEnumerable<RoleDTO> Roles
+    IEnumerable<RoleDTO> Roles,
+    DateTimeOffset? BirthDate = null,
+    string? MembershipLevel = null
 );
