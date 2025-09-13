@@ -69,7 +69,8 @@ public class AttractionControllerTests
         };
 
         var attractionId = Guid.NewGuid();
-        _mockAttractionService.Setup(s => s.GetAttractionById(attractionId)).Returns(new AttractionDetailDto {
+        _mockAttractionService.Setup(s => s.GetAttractionById(attractionId)).Returns(new AttractionDetailDto
+        {
             Name = "Montaña Rusa",
             Description = "alta velocidad",
             Capacity = 120,
