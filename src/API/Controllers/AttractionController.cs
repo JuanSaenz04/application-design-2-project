@@ -38,4 +38,11 @@ public class AttractionController(IAttractionService attractionService) : Contro
         _attractionService.UpdateAttraction(attractionId, dto);
         return NoContent();
     }
+
+    [HttpDelete("{attractionId}")]
+    public IActionResult DeleteAttraction([FromRoute] Guid attractionId)
+    {
+        _attractionService.DeleteAttraction(attractionId);
+        return NoContent();
+    }
 }
