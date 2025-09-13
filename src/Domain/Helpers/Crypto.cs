@@ -8,7 +8,7 @@ public static class Crypto
     public static byte[] GenerateSalt()
     {
         var salt = new byte[16];
-        using(var rng = RandomNumberGenerator.Create())
+        using (var rng = RandomNumberGenerator.Create())
         {
             rng.GetBytes(salt);
         }

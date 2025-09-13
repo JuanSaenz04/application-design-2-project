@@ -31,7 +31,7 @@ public class IncidenceRepository(SqlContext context) : IRepository<Incident>
     public void Delete(Guid id)
     {
         var incidence = _context.Incidences.Find(id);
-        if(incidence is not null)
+        if (incidence is not null)
         {
             _context.Incidences.Remove(incidence);
         }

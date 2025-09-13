@@ -17,7 +17,7 @@ public class UserRepository(SqlContext context) : IRepository<User>
     public void Delete(Guid id)
     {
         var user = _context.Users.Find(id);
-        if(user is not null)
+        if (user is not null)
         {
             _context.Users.Remove(user);
         }
@@ -27,7 +27,7 @@ public class UserRepository(SqlContext context) : IRepository<User>
 
     public IEnumerable<User> GetAll(Func<User, bool>? predicate = null)
     {
-        if(predicate is null)
+        if (predicate is null)
         {
             return _context.Users
                 .Include(u => u.Roles);

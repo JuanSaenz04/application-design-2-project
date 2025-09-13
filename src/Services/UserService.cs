@@ -20,7 +20,7 @@ public class UserService(IRepository<User> userRepository, IRepository<Role> rol
     public Guid AddUserWithRoles(UserCreationDTO dto)
     {
         var existingUser = userRepository.GetAll(u => u.Email == dto.Email).FirstOrDefault();
-        if(existingUser is not null)
+        if (existingUser is not null)
         {
             throw new DuplicateEmailException(dto.Email);
         }
@@ -30,14 +30,14 @@ public class UserService(IRepository<User> userRepository, IRepository<Role> rol
         {
             user = mapper.Map<User>(dto);
         }
-        catch(AutoMapperMappingException ex) when (ex.InnerException is ArgumentException argEx)
+        catch (AutoMapperMappingException ex) when (ex.InnerException is ArgumentException argEx)
         {
             throw argEx;
         }
 
-        if(dto.Roles.Contains("Visitor"))
+        if (dto.Roles.Contains("Visitor"))
         {
-            if(dto.BirthDate is null)
+            if (dto.BirthDate is null)
             {
                 throw new ArgumentException("BirthDate must be provided for Visitor role.");
             }
@@ -45,7 +45,7 @@ public class UserService(IRepository<User> userRepository, IRepository<Role> rol
             user.MembershipLevel ??= MembershipLevel.Standard;
         }
 
-        foreach(var role in dto.Roles)
+        foreach (var role in dto.Roles)
         {
             AssignRoleToUser(user, role);
         }
@@ -73,14 +73,14 @@ public class UserService(IRepository<User> userRepository, IRepository<Role> rol
 
     private void AssignRoleToUser(User user, string roleName)
     {
-        if(!ValidRoles.Contains(roleName, StringComparer.OrdinalIgnoreCase))
+        if (!ValidRoles.Contains(roleName, StringComparer.OrdinalIgnoreCase))
         {
             throw new ArgumentException($"Invalid role name: {roleName}. Valid roles are: {string.Join(", ", ValidRoles)}");
         }
 
         var role = roleRepository.GetAll(r => r.Name.Equals(roleName, StringComparison.OrdinalIgnoreCase)).FirstOrDefault();
 
-        if(role is null)
+        if (role is null)
         {
             role = new Role(roleName);
             roleRepository.Add(role);
@@ -92,7 +92,7 @@ public class UserService(IRepository<User> userRepository, IRepository<Role> rol
     public Guid SignupVisitor(VisitorSignupDTO dto)
     {
         var existingUser = userRepository.GetAll(u => u.Email == dto.Email).FirstOrDefault();
-        if(existingUser is not null)
+        if (existingUser is not null)
         {
             throw new DuplicateEmailException(dto.Email);
         }

@@ -32,7 +32,7 @@ public class VisitRepository(SqlContext context) : IRepository<Visit>
     public void Delete(Guid id)
     {
         var visit = _context.Visits.Find(id);
-        if(visit is not null)
+        if (visit is not null)
         {
             _context.Visits.Remove(visit);
         }

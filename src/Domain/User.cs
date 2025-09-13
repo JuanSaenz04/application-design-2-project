@@ -19,7 +19,7 @@ public class User
         get => _email;
         set
         {
-            if(!Regex.IsMatch(value, @"^[^@\s]+@[^@\s]+\.[^@\s]+$") || value.EndsWith("."))
+            if (!Regex.IsMatch(value, @"^[^@\s]+@[^@\s]+\.[^@\s]+$") || value.EndsWith("."))
             {
                 throw new ArgumentException("The provided email address is not valid.");
             }
@@ -66,7 +66,7 @@ public class User
 
     public void ChangePassword(string oldPassword, string newPassword)
     {
-        if(!CheckPassword(oldPassword))
+        if (!CheckPassword(oldPassword))
         {
             throw new ArgumentException("The provided old password is not correct.");
         }
@@ -87,7 +87,7 @@ public class User
 
     public void AddRole(Role role)
     {
-        if(!HasRoleWithName(role.Name))
+        if (!HasRoleWithName(role.Name))
         {
             Roles.Add(role);
         }

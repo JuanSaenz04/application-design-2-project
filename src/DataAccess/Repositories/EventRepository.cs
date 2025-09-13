@@ -34,7 +34,7 @@ public class EventRepository(SqlContext context) : IRepository<Event>
     public void Delete(Guid id)
     {
         var @event = _context.Events.Find(id);
-        if(@event is not null)
+        if (@event is not null)
         {
             _context.Events.Remove(@event);
         }

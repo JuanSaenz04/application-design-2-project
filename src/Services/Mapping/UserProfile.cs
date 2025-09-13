@@ -25,12 +25,12 @@ public class UserProfile : AutoMapper.Profile
 
     private static MembershipLevel? MapMembershipLevel(string? membershipLevel)
     {
-        if(string.IsNullOrWhiteSpace(membershipLevel))
+        if (string.IsNullOrWhiteSpace(membershipLevel))
         {
             return null;
         }
 
-        if(Enum.TryParse<MembershipLevel>(membershipLevel, true, out var level))
+        if (Enum.TryParse<MembershipLevel>(membershipLevel, true, out var level))
         {
             return level;
         }
