@@ -27,6 +27,20 @@ public class VisitTest
     }
 
     [TestMethod]
+    public void IdGetter_WhenNotSet_ShouldReturnDefaultValue()
+    {
+        Assert.AreEqual(Guid.Empty, _visit.VisitId);
+    }
+
+    [TestMethod]
+    public void IdSetter_ShouldModifyTheValue()
+    {
+        var newId = Guid.NewGuid();
+        _visit.VisitId = newId;
+        Assert.AreEqual(newId, _visit.VisitId);
+    }
+
+    [TestMethod]
     public void EntryTime_Default_ReturnsTodaysDate()
     {
         Assert.AreEqual(DateTime.Today, _visit.EntryTime);
@@ -82,19 +96,5 @@ public class VisitTest
         _visit.Visitor = vistor;
 
         Assert.AreEqual(vistor, _visit.Visitor);
-    }
-
-    [TestMethod]
-    public void IdGetter_WhenNotSet_ShouldReturnDefaultValue()
-    {
-        Assert.AreEqual(Guid.Empty, _visit.UserId);
-    }
-
-    [TestMethod]
-    public void IdSetter_ShouldModifyTheValue()
-    {
-        var newId = Guid.NewGuid();
-        _visit.UserId = newId;
-        Assert.AreEqual(newId, _visit.UserId);
     }
 }
