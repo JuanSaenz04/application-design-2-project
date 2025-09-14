@@ -8,7 +8,12 @@ public class IncidenceRepository(SqlContext context) : IRepository<Incident>
     private readonly SqlContext _context = context;
     public IEnumerable<Incident> GetAll(Func<Incident, bool>? predicate = null)
     {
-        return _context.Incidences;
+        if (predicate is null)
+        {
+            return _context.Incidences;
+        }
+
+        return _context.Incidences.Where(predicate);
     }
 
     public Incident? GetById(Guid id)
