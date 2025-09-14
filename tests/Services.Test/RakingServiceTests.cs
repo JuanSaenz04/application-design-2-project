@@ -2,9 +2,11 @@ using DataAccess;
 using DataAccess.Helpers;
 using DataAccess.Interfaces;
 using DataAccess.Repositories;
+using DataAccess.Stores;
 using Domain;
 using Microsoft.Extensions.Time.Testing;
 using Services.Interfaces;
+using Services.RankingStrategies;
 
 namespace Services.Test;
 
@@ -19,6 +21,7 @@ public class RankingServiceTests
 
     private FakeTimeProvider _fakeTimeProvider = null!;
     private ITimeService _timeService = null!;
+    private IRankingStrategyProvider _strategyProvider = null!;
     private RankingService _rankingService = null!;
 
     private void Add10Users()
@@ -43,12 +46,15 @@ public class RankingServiceTests
 
         _fakeTimeProvider = new FakeTimeProvider(new DateTimeOffset(2024, 1, 1, 12, 0, 0, TimeSpan.Zero));
         _timeService = new TimeService(_fakeTimeProvider);
+        var rankingStrategyStore = new RankingStrategyStore(_context);
+        _strategyProvider = new RankingStrategyProvider(rankingStrategyStore);
 
         _rankingService = new RankingService(
             _scoreRepository,
             _visitRepository,
             _userRepository,
-            _timeService);
+            _timeService,
+            _strategyProvider);
     }
 
     [TestCleanup]
@@ -160,7 +166,7 @@ public class RankingServiceTests
         Assert.IsTrue(topVisitors1.All(u => u.TotalScore == 20));
 
         // Change strategy to PointsPerVisitStrategy
-        _rankingService.SetRankingStrategy("PointsPerSpecialEvent");
+        _strategyProvider.SetActiveStrategy("PointsPerSpecialEvent");
 
         _fakeTimeProvider.Advance(TimeSpan.FromHours(1));
         now = _timeService.CurrentTime;

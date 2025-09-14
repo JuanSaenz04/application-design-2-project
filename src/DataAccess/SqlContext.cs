@@ -13,6 +13,7 @@ public class SqlContext(DbContextOptions<SqlContext> options) : DbContext(option
     public DbSet<Role> Roles { get; set; }
     public DbSet<Visit> Visits { get; set; }
     public DbSet<Score> Scores { get; set; }
+    public DbSet<AppSetting> AppSettings { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

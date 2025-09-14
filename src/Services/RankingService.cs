@@ -2,7 +2,6 @@ using DataAccess.Interfaces;
 using Domain;
 using DTOs.Response.User;
 using Services.Interfaces;
-using Services.RankingStrategies;
 
 namespace Services;
 
@@ -10,12 +9,10 @@ public class RankingService(
     IRepository<Score> scoreRepository,
     IRepository<Visit> visitRepository,
     IRepository<User> userRepository,
-    ITimeService timeService) : IRankingService
+    ITimeService timeService,
+    IRankingStrategyProvider strategyProvider) : IRankingService
 {
-    // In the future the active strategy should be persisted in the database
-    // to comply with REST statelessness.
-    private static IRankingStrategy ActiveStrategy { get; set; } = new PointsPerAttractionStrategy();
-
+    private IRankingStrategy ActiveStrategy => strategyProvider.GetActiveStrategy();
     public IEnumerable<UserScoreDTO> GetTop10RankedVisitors()
     {
         UpdateUserRankings();
@@ -103,14 +100,5 @@ public class RankingService(
 
         return lastScore?.LastUpdated
             ?? new DateTimeOffset(now.Date, now.Offset); // today 00:00
-    }
-
-    public void SetRankingStrategy(string strategyName)
-    {
-        // Update rankings with the current strategy before changing it
-        UpdateUserRankings();
-
-        var newStrategy = RankingStrategiesFactory.GetStrategy(strategyName);
-        ActiveStrategy = newStrategy;
     }
 }
