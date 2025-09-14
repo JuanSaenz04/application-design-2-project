@@ -12,7 +12,9 @@ public class RankingService(
     IRepository<User> userRepository,
     ITimeService timeService) : IRankingService
 {
-    public IRankingStrategy ActiveStrategy { get; set; } = new PointsPerAttractionStrategy();
+    // In the future the active strategy should be persisted in the database
+    // to comply with REST statelessness.
+    private static IRankingStrategy ActiveStrategy { get; set; } = new PointsPerAttractionStrategy();
 
     public IEnumerable<UserScoreDTO> GetTop10RankedVisitors()
     {
@@ -101,5 +103,14 @@ public class RankingService(
 
         return lastScore?.LastUpdated
             ?? new DateTimeOffset(now.Date, now.Offset); // today 00:00
+    }
+
+    public void SetRankingStrategy(string strategyName)
+    {
+        // Update rankings with the current strategy before changing it
+        UpdateUserRankings();
+
+        var newStrategy = RankingStrategiesFactory.GetStrategy(strategyName);
+        ActiveStrategy = newStrategy;
     }
 }

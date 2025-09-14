@@ -134,4 +134,53 @@ public class RankingServiceTests
         Assert.AreEqual(10, topVisitors2.Count());
         Assert.IsTrue(topVisitors2.All(u => u.TotalScore == 35));
     }
+
+    [TestMethod]
+    public void SetRankingStrategy_ShouldUpdatePointsWithOldStrategy()
+    {
+        Add10Users();
+        var users = _userRepository.GetAll().ToList();
+
+        var now = _timeService.CurrentTime;
+        foreach (var user in users)
+        {
+            var ticket = new Ticket() { Owner = user, OwnerId = user.UserId, VisitDate = now };
+            var visit = new Visit(now.AddMinutes(-30), now, new Attraction() { Type = AttractionType.RollerCoaster }, ticket, user);
+            _visitRepository.Add(visit);
+        }
+
+        // Each user has one visit worth 20 points
+        _visitRepository.Save();
+
+        // First call to populate scores with initial strategy
+        var topVisitors1 = _rankingService.GetTop10RankedVisitors();
+
+        Assert.IsNotNull(topVisitors1);
+        Assert.AreEqual(10, topVisitors1.Count());
+        Assert.IsTrue(topVisitors1.All(u => u.TotalScore == 20));
+
+        // Change strategy to PointsPerVisitStrategy
+        _rankingService.SetRankingStrategy("PointsPerSpecialEvent");
+
+        _fakeTimeProvider.Advance(TimeSpan.FromHours(1));
+        now = _timeService.CurrentTime;
+
+        // Add more visits to update scores with new strategy
+        foreach (var user in users)
+        {
+            var ticket = new Ticket() { Owner = user, OwnerId = user.UserId, VisitDate = now };
+            var visit = new Visit(now.AddMinutes(-30), now, new Attraction() { Type = AttractionType.InteractiveZone }, ticket, user);
+            _visitRepository.Add(visit);
+        }
+
+        // Each user has another visit worth 1 point with the new strategy (total 21 points)
+        _visitRepository.Save();
+
+        // Second call to update scores with new strategy
+        var topVisitors2 = _rankingService.GetTop10RankedVisitors();
+
+        Assert.IsNotNull(topVisitors2);
+        Assert.AreEqual(10, topVisitors2.Count());
+        Assert.IsTrue(topVisitors2.All(u => u.TotalScore == 21));
+    }
 }
