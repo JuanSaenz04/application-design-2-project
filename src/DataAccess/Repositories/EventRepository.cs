@@ -10,8 +10,14 @@ public class EventRepository(SqlContext context) : IRepository<Event>
 
     public IEnumerable<Event> GetAll(Func<Event, bool>? predicate = null)
     {
+        if (predicate is null)
+        {
+            return _context.Events
+                .Include(a => a.Attractions);
+        }
+
         return _context.Events
-            .Include(a => a.Attractions);
+            .Include(a => a.Attractions).Where(predicate);
     }
 
     public Event? GetById(Guid id)

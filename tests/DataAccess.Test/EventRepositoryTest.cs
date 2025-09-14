@@ -75,6 +75,21 @@ public class EventRepositoryTests
     }
 
     [TestMethod]
+    public void GetAll_WhenPredicate_ShouldReturnFilteredEvents()
+    {
+        var a = new Event { Name = "Event A", Capacity = 99};
+        var b = new Event() { Name = "Event B", Capacity = 100};
+        var c = new Event() { Name = "Event C", Capacity = 101 };
+        _repository.Add(a);
+        _repository.Add(b);
+        _repository.Add(c);
+
+        var filtered = _repository.GetAll(e => e.Capacity >= 100);
+        Assert.AreEqual(2, filtered.Count());
+        Assert.IsTrue(filtered.All(e => e.Capacity >= 100));
+    }
+
+    [TestMethod]
     public void GetById_WhenExists_ShouldReturnEvent()
     {
         var e = new Event();
@@ -151,7 +166,7 @@ public class EventRepositoryTests
     }
 
     [TestMethod]
-    public void GetById_WhenEventHasIncidences_ShouldReturnEventWithIncidences()
+    public void GetById_WhenEventHasAttractions_ShouldReturnEventWithAttractions()
     {
         var @event = new Event { Name = "Haunted House" };
         var attraction = new Attraction("Lights failure", AttractionType.Show, 2, 2, "description");
