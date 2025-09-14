@@ -75,6 +75,22 @@ public class VisitRepositoryTests
     }
 
     [TestMethod]
+    public void GetAll_WhenPredicate_ShouldReturnFilteredVisits()
+    {
+        var v1 = GetTestVisit("test1@mail.com");
+        var v2 = GetTestVisit("test2@mail.com");
+        v1.EntryTime = DateTime.Today.AddDays(-1);
+
+        _repository.Add(v1);
+        _repository.Add(v2);
+        _repository.Save();
+
+        var filtered = _repository.GetAll(v => v.EntryTime >= DateTime.Today);
+        Assert.AreEqual(1, filtered.Count());
+        Assert.IsTrue(filtered.All(v => v.EntryTime >= DateTime.Today));
+    }
+
+    [TestMethod]
     public void GetById_WhenExists_ShouldReturnVisit()
     {
         var visit = GetTestVisit();

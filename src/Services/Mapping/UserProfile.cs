@@ -10,7 +10,9 @@ public class UserProfile : AutoMapper.Profile
     public UserProfile()
     {
         CreateMap<User, UserSummaryDTO>();
+
         CreateMap<User, UserDetailDTO>();
+
         CreateMap<UserCreationDTO, User>()
             .ConstructUsing(src => new User(src.FirstName, src.LastName, src.Email, src.Password, src.BirthDate))
             .ForMember(
@@ -19,6 +21,7 @@ public class UserProfile : AutoMapper.Profile
             .ForMember(
                 dest => dest.MembershipLevel,
                 opt => opt.MapFrom(src => MapMembershipLevel(src.MembershipType)));
+
         CreateMap<VisitorSignupDTO, User>()
             .ConstructUsing(src => new User(src.FirstName, src.LastName, src.Email, src.Password, src.BirthDate));
     }

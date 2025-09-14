@@ -27,4 +27,6 @@ public class SpecialEventTicket : Ticket
     {
         return IncludesAttraction(attraction);
     }
+
+    public override int PointMultipler => 3;
 }

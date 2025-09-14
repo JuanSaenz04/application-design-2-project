@@ -11,4 +11,5 @@ public class Ticket
     public TicketType Type { get; set; } = TicketType.QR;
 
     public virtual bool ProvidesAccessToAttraction(Attraction attraction) => true;
+    public virtual int PointMultipler => 1;
 }

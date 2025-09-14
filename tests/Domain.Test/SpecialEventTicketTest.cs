@@ -105,4 +105,10 @@ public class SpecialEventTicketTest
 
         Assert.IsTrue(_ticket.ProvidesAccessToAttraction(attraction));
     }
+
+    [TestMethod]
+    public void PointMultipler_ShouldReturn3()
+    {
+        Assert.AreEqual(3, _ticket.PointMultipler);
+    }
 }
