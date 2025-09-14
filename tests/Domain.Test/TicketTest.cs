@@ -97,4 +97,10 @@ public class TicketTest
         var result = _ticket.ProvidesAccessToAttraction(attraction);
         Assert.IsTrue(result);
     }
+
+    [TestMethod]
+    public void PointMultipler_ShouldReturn1()
+    {
+        Assert.AreEqual(1, _ticket.PointMultipler);
+    }
 }
