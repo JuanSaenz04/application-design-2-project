@@ -75,6 +75,21 @@ public class AttractionRepositoryTests
     }
 
     [TestMethod]
+    public void GetAll_WhenPredicate_ShouldReturnFilteredVisits()
+    {
+        var a = new Attraction { Name = "Attraction A", Capacity = 19};
+        var b = new Attraction() { Name = "Attraction B", Capacity = 20};
+        var c = new Attraction() { Name = "Attraction C", Capacity = 21};
+        _repository.Add(a);
+        _repository.Add(b);
+        _repository.Add(c);
+
+        var filtered = _repository.GetAll(a => a.Capacity >= 20);
+        Assert.AreEqual(2, filtered.Count());
+        Assert.IsTrue(filtered.All(a => a.Capacity >= 20));
+    }
+
+    [TestMethod]
     public void GetById_WhenExists_ShouldReturnAttraction()
     {
         var a = new Attraction();
