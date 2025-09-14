@@ -77,7 +77,7 @@ public class IncidenceRepositoryTest
     [TestMethod]
     public void GetAll_WhenPredicate_ShouldReturnFilteredIncidences()
     {
-        var a = new Incident("A") { IsActive = true };;
+        var a = new Incident("A") { IsActive = true };
         var b = new Incident("B") { IsActive = true };
         var c = new Incident("C") { IsActive = false };
         _repository.Add(a);

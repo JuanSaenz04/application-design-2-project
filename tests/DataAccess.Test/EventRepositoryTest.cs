@@ -77,8 +77,8 @@ public class EventRepositoryTests
     [TestMethod]
     public void GetAll_WhenPredicate_ShouldReturnFilteredEvents()
     {
-        var a = new Event { Name = "Event A", Capacity = 99};
-        var b = new Event() { Name = "Event B", Capacity = 100};
+        var a = new Event { Name = "Event A", Capacity = 99 };
+        var b = new Event() { Name = "Event B", Capacity = 100 };
         var c = new Event() { Name = "Event C", Capacity = 101 };
         _repository.Add(a);
         _repository.Add(b);

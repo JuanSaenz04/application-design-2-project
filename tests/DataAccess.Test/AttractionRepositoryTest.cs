@@ -77,9 +77,9 @@ public class AttractionRepositoryTests
     [TestMethod]
     public void GetAll_WhenPredicate_ShouldReturnFilteredVisits()
     {
-        var a = new Attraction { Name = "Attraction A", Capacity = 19};
-        var b = new Attraction() { Name = "Attraction B", Capacity = 20};
-        var c = new Attraction() { Name = "Attraction C", Capacity = 21};
+        var a = new Attraction { Name = "Attraction A", Capacity = 19 };
+        var b = new Attraction() { Name = "Attraction B", Capacity = 20 };
+        var c = new Attraction() { Name = "Attraction C", Capacity = 21 };
         _repository.Add(a);
         _repository.Add(b);
         _repository.Add(c);
