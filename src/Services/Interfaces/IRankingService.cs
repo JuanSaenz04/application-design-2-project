@@ -5,5 +5,5 @@ namespace Services.Interfaces;
 public interface IRankingService
 {
     IRankingStrategy ActiveStrategy { get; set; }
-    IEnumerable<UserSummaryDTO> GetTop10RankedVisitors(DateTimeOffset asOf);
+    IEnumerable<UserScoreDTO> GetTop10RankedVisitors();
 }

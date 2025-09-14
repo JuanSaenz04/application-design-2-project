@@ -9,7 +9,7 @@ public class VisitRepository(SqlContext context) : IRepository<Visit>
 
     public IEnumerable<Visit> GetAll(Func<Visit, bool>? predicate = null)
     {
-        if(predicate is null)
+        if (predicate is null)
         {
             return _context.Visits;
         }

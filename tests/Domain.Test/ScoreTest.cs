@@ -72,4 +72,18 @@ public class ScoreTest
         _score.AccumulatedPoints = points;
         Assert.AreEqual(points, _score.AccumulatedPoints);
     }
+
+    [TestMethod]
+    public void DateGetter_ShouldReturnDefaultValue()
+    {
+        Assert.AreEqual(default, _score.Date);
+    }
+
+    [TestMethod]
+    public void DateSetter_ShouldSetValue()
+    {
+        var date = DateOnly.FromDateTime(DateTime.Now);
+        _score.Date = date;
+        Assert.AreEqual(date, _score.Date);
+    }
 }

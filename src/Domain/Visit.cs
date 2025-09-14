@@ -5,8 +5,8 @@ namespace Domain;
 public class Visit
 {
     public Guid VisitId { get; set; }
-    public DateTime EntryTime { get; set; } = DateTime.Today;
-    public DateTime ExitTime { get; set; } = DateTime.Today;
+    public DateTimeOffset EntryTime { get; set; } = DateTime.Today;
+    public DateTimeOffset ExitTime { get; set; } = DateTime.Today;
     public Attraction AttractionVisited { get; set; } = new Attraction();
     public required Ticket TicketUsed { get; set; }
     public Guid TicketId { get; set; }
@@ -18,7 +18,7 @@ public class Visit
     }
 
     [SetsRequiredMembers]
-    public Visit(DateTime entryTime, DateTime exitTime, Attraction attractionVisited, Ticket ticketUsed, User visitor)
+    public Visit(DateTimeOffset entryTime, DateTimeOffset exitTime, Attraction attractionVisited, Ticket ticketUsed, User visitor)
         : this()
     {
         EntryTime = entryTime;

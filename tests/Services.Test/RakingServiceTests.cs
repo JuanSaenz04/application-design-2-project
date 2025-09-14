@@ -1,7 +1,9 @@
-using AutoMapper;
+using DataAccess;
+using DataAccess.Helpers;
 using DataAccess.Interfaces;
+using DataAccess.Repositories;
 using Domain;
-using Moq;
+using Microsoft.Extensions.Time.Testing;
 using Services.Interfaces;
 
 namespace Services.Test;
@@ -9,15 +11,51 @@ namespace Services.Test;
 [TestClass]
 public class RankingServiceTests
 {
+    private TestDbContextFactory _dbContextFactory = null!;
+    private SqlContext _context = null!;
+    private IRepository<Visit> _visitRepository = null!;
+    private IRepository<User> _userRepository = null!;
+    private IRepository<Score> _scoreRepository = null!;
+
+    private FakeTimeProvider _fakeTimeProvider = null!;
+    private ITimeService _timeService = null!;
     private RankingService _rankingService = null!;
+
+    private void Add10Users()
+    {
+        for (var i = 1; i <= 10; i++)
+        {
+            var user = new User("Test" + i, "User" + i, $"test{i}@mail.com", "password");
+            _userRepository.Add(user);
+        }
+
+        _userRepository.Save();
+    }
 
     [TestInitialize]
     public void Setup()
     {
-        var mapperMock = new Mock<IMapper>();
-        var userRepositoryMock = new Mock<IRepository<Visit>>();
+        _dbContextFactory = new TestDbContextFactory();
+        _context = _dbContextFactory.CreateDbContext();
+        _visitRepository = new VisitRepository(_context);
+        _userRepository = new UserRepository(_context);
+        _scoreRepository = new ScoreRepository(_context);
 
-        _rankingService = new RankingService(userRepositoryMock.Object, mapperMock.Object);
+        _fakeTimeProvider = new FakeTimeProvider(new DateTimeOffset(2024, 1, 1, 12, 0, 0, TimeSpan.Zero));
+        _timeService = new TimeService(_fakeTimeProvider);
+
+        _rankingService = new RankingService(
+            _scoreRepository,
+            _visitRepository,
+            _userRepository,
+            _timeService);
+    }
+
+    [TestCleanup]
+    public void Cleanup()
+    {
+        _context.Dispose();
+        _dbContextFactory.Dispose();
     }
 
     [TestMethod]
@@ -27,15 +65,73 @@ public class RankingServiceTests
     }
 
     [TestMethod]
-    public void GetTop10RankedVisitors_ShouldCallActiveStrategy()
+    public void GetTop10RankedVisitors_ShouldReturnEmptyList_WhenNoVisits()
     {
-        var strategyMock = new Mock<IRankingStrategy>();
-        _rankingService.ActiveStrategy = strategyMock.Object;
+        var topVisitors = _rankingService.GetTop10RankedVisitors();
+        Assert.IsNotNull(topVisitors);
+        Assert.AreEqual(0, topVisitors.Count());
+    }
 
-        var testDate = DateTimeOffset.Now.AddMonths(-1);
+    [TestMethod]
+    public void GetTop10RankedVisitors_ShouldReturn10Users_When10UsersWithVisits()
+    {
+        Add10Users();
+        var users = _userRepository.GetAll();
 
-        _rankingService.GetTop10RankedVisitors(testDate);
+        var now = _timeService.CurrentTime;
+        foreach (var user in users)
+        {
+            var ticket = new Ticket() { Owner = user, OwnerId = user.UserId, VisitDate = now };
+            var visit = new Visit(now.AddMinutes(-30), now, new Attraction() { Type = AttractionType.RollerCoaster }, ticket, user);
+            _visitRepository.Add(visit);
+        }
 
-        strategyMock.Verify(s => s.GetTop10RankedVisitors(testDate), Times.Once);
+        _visitRepository.Save();
+
+        var topVisitors = _rankingService.GetTop10RankedVisitors();
+        Assert.IsNotNull(topVisitors);
+        Assert.AreEqual(10, topVisitors.Count());
+    }
+
+    [TestMethod]
+    public void GetTop10RankedVisitors_WhenScoresExist_ShouldUpdateScores()
+    {
+        Add10Users();
+        var users = _userRepository.GetAll().ToList();
+
+        var now = _timeService.CurrentTime;
+        foreach (var user in users)
+        {
+            var ticket = new Ticket() { Owner = user, OwnerId = user.UserId, VisitDate = now };
+            var visit = new Visit(now.AddMinutes(-30), now, new Attraction() { Type = AttractionType.RollerCoaster }, ticket, user);
+            _visitRepository.Add(visit);
+        }
+
+        // Each user has one visit worth 20 points
+        _visitRepository.Save();
+
+        // First call to populate scores
+        _rankingService.GetTop10RankedVisitors();
+
+        _fakeTimeProvider.Advance(TimeSpan.FromHours(1));
+        now = _timeService.CurrentTime;
+
+        // Add more visits to update scores
+        foreach (var user in users)
+        {
+            var ticket = new Ticket() { Owner = user, OwnerId = user.UserId, VisitDate = now };
+            var visit = new Visit(now.AddMinutes(-30), now, new Attraction() { Type = AttractionType.InteractiveZone }, ticket, user);
+            _visitRepository.Add(visit);
+        }
+
+        // Each user has another visit worth 15 points (total 35 points)
+        _visitRepository.Save();
+
+        // Second call to update scores
+        var topVisitors2 = _rankingService.GetTop10RankedVisitors();
+
+        Assert.IsNotNull(topVisitors2);
+        Assert.AreEqual(10, topVisitors2.Count());
+        Assert.IsTrue(topVisitors2.All(u => u.TotalScore == 35));
     }
 }

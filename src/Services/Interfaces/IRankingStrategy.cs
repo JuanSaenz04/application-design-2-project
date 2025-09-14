@@ -1,8 +1,8 @@
-using DTOs.Response.User;
+using Domain;
 
 namespace Services.Interfaces;
 
 public interface IRankingStrategy
 {
-    IEnumerable<UserSummaryDTO> GetTop10RankedVisitors(DateTimeOffset since);
+    IDictionary<Guid, int> ComputePoints(IEnumerable<Visit> visits);
 }
