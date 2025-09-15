@@ -92,4 +92,20 @@ public class User
             Roles.Add(role);
         }
     }
+
+    public int GetAge()
+    {
+        if (BirthDate.HasValue)
+        {
+            var age = DateTimeOffset.Now.Year - BirthDate.Value.Year;
+            if (DateTimeOffset.Now < BirthDate.Value.AddYears(age))
+            {
+                age--;
+            }
+
+            return age;
+        }
+
+        return 0;
+    }
 }

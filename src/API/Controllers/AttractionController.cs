@@ -26,6 +26,13 @@ public class AttractionController(IAttractionService attractionService) : Contro
         return Created();
     }
 
+    [HttpPost("{attractionId}/incidents")]
+    public IActionResult AddIncidentToAttraction([FromRoute] Guid attractionId, [FromBody] IncidentDto dto)
+    {
+        _attractionService.AddIncidentToAttraction(attractionId, dto);
+        return Created();
+    }
+
     [HttpGet("{attractionId}")]
     public ActionResult<AttractionDetailDto> GetAttractionById([FromRoute] Guid attractionId)
     {
@@ -52,12 +59,5 @@ public class AttractionController(IAttractionService attractionService) : Contro
     {
         _attractionService.DeleteAttraction(attractionId);
         return NoContent();
-    }
-
-    [HttpPost("{attractionId}/incidents")]
-    public IActionResult AddIncidentToAttraction([FromRoute] Guid attractionId, [FromBody] IncidentDto dto)
-    {
-        _attractionService.AddIncidentToAttraction(attractionId, dto);
-        return Created();
     }
 }
