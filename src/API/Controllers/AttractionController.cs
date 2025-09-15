@@ -1,5 +1,6 @@
 ﻿using DTOs.Request.Attraction;
 using DTOs.Response.Attraction;
+using DTOs.Response.Incident;
 using Microsoft.AspNetCore.Mvc;
 using Services.Interfaces;
 
@@ -32,6 +33,13 @@ public class AttractionController(IAttractionService attractionService) : Contro
         return Ok(attraction);
     }
 
+    [HttpGet("{attractionId}/incidents")]
+    public ActionResult<IEnumerable<IncidentDto>> GetIncidentsOfAttraction([FromRoute] Guid attractionId)
+    {
+        var incidents = _attractionService.GetIncidentsOfAttraction(attractionId);
+        return Ok(incidents);
+    }
+
     [HttpPut("{attractionId}")]
     public IActionResult UpdateAttraction([FromRoute] Guid attractionId, [FromBody] AttractionCreationDto dto)
     {
@@ -44,5 +52,12 @@ public class AttractionController(IAttractionService attractionService) : Contro
     {
         _attractionService.DeleteAttraction(attractionId);
         return NoContent();
+    }
+
+    [HttpPost("{attractionId}/incidents")]
+    public IActionResult AddIncidentToAttraction([FromRoute] Guid attractionId, [FromBody] IncidentDto dto)
+    {
+        _attractionService.AddIncidentToAttraction(attractionId, dto);
+        return Created();
     }
 }

@@ -379,7 +379,7 @@ public class AttractionTests
         _attraction.Incidents.Add(incident);
 
         Assert.AreEqual(1, _attraction.Incidents.Count);
-        Assert.AreEqual("Broken", _attraction.Incidents[0].Reason);
+        Assert.AreEqual("Broken", _attraction.Incidents.First().Reason);
     }
 
     [TestMethod]
@@ -401,7 +401,7 @@ public class AttractionTests
     {
         _attraction.AddIncident(new Incident("Test Incident"));
         Assert.AreEqual(1, _attraction.Incidents.Count);
-        Assert.AreEqual("Test Incident", _attraction.Incidents[0].Reason);
+        Assert.AreEqual("Test Incident", _attraction.Incidents.First().Reason);
     }
 
     [TestMethod]

@@ -8,5 +8,6 @@ public class IncidentProfile : AutoMapper.Profile
     public IncidentProfile()
     {
         CreateMap<Incident, IncidentDto>();
+        CreateMap<IncidentDto, Incident>();
     }
 }

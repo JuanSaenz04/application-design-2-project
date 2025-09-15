@@ -5,18 +5,18 @@ using Domain;
 namespace DataAccess.Test;
 
 [TestClass]
-public class IncidenceRepositoryTest
+public class IncidentRepositoryTest
 {
     private TestDbContextFactory _factory = null!;
     private SqlContext _context = null!;
-    private IncidenceRepository _repository = null!;
+    private IncidentRepository _repository = null!;
 
     [TestInitialize]
     public void Setup()
     {
         _factory = new TestDbContextFactory();
         _context = _factory.CreateDbContext();
-        _repository = new IncidenceRepository(_context);
+        _repository = new IncidentRepository(_context);
     }
 
     [TestCleanup]

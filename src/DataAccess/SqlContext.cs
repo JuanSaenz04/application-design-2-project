@@ -9,7 +9,7 @@ public class SqlContext(DbContextOptions<SqlContext> options) : DbContext(option
     public DbSet<User> Users { get; set; }
     public DbSet<Attraction> Attractions { get; set; }
     public DbSet<Event> Events { get; set; }
-    public DbSet<Incident> Incidences { get; set; }
+    public DbSet<Incident> Incidents { get; set; }
     public DbSet<Role> Roles { get; set; }
     public DbSet<Visit> Visits { get; set; }
     public DbSet<Score> Scores { get; set; }

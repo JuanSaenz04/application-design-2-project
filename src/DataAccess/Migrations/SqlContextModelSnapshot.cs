@@ -37,6 +37,27 @@ namespace DataAccess.Migrations
                     b.ToTable("AttractionSpecialEventTicket");
                 });
 
+            modelBuilder.Entity("Domain.AppSetting", b =>
+                {
+                    b.Property<Guid>("AppSettingId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Key")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Value")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("AppSettingId");
+
+                    b.HasIndex("Key")
+                        .IsUnique();
+
+                    b.ToTable("AppSettings");
+                });
+
             modelBuilder.Entity("Domain.Attraction", b =>
                 {
                     b.Property<Guid>("AttractionId")
@@ -122,7 +143,7 @@ namespace DataAccess.Migrations
 
                     b.HasIndex("AttractionId");
 
-                    b.ToTable("Incidences");
+                    b.ToTable("Incidents");
                 });
 
             modelBuilder.Entity("Domain.Role", b =>
@@ -141,6 +162,31 @@ namespace DataAccess.Migrations
                         .IsUnique();
 
                     b.ToTable("Roles");
+                });
+
+            modelBuilder.Entity("Domain.Score", b =>
+                {
+                    b.Property<Guid>("ScoreId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("AccumulatedPoints")
+                        .HasColumnType("int");
+
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("date");
+
+                    b.Property<DateTimeOffset>("LastUpdated")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("ScoreId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Scores");
                 });
 
             modelBuilder.Entity("Domain.Ticket", b =>
@@ -240,11 +286,11 @@ namespace DataAccess.Migrations
                     b.Property<Guid>("AttractionVisitedAttractionId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<DateTime>("EntryTime")
-                        .HasColumnType("datetime2");
+                    b.Property<DateTimeOffset>("EntryTime")
+                        .HasColumnType("datetimeoffset");
 
-                    b.Property<DateTime>("ExitTime")
-                        .HasColumnType("datetime2");
+                    b.Property<DateTimeOffset>("ExitTime")
+                        .HasColumnType("datetimeoffset");
 
                     b.Property<Guid>("TicketId")
                         .HasColumnType("uniqueidentifier");
@@ -297,6 +343,15 @@ namespace DataAccess.Migrations
                     b.HasOne("Domain.Attraction", null)
                         .WithMany("Incidents")
                         .HasForeignKey("AttractionId");
+                });
+
+            modelBuilder.Entity("Domain.Score", b =>
+                {
+                    b.HasOne("Domain.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Domain.Ticket", b =>
