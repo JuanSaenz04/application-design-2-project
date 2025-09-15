@@ -53,4 +53,11 @@ public class AttractionController(IAttractionService attractionService) : Contro
         _attractionService.DeleteAttraction(attractionId);
         return NoContent();
     }
+
+    [HttpPut("{attractionId}/incidents")]
+    public IActionResult AddIncidentToAttraction([FromRoute] Guid attractionId, [FromBody] IncidentDto dto)
+    {
+        _attractionService.AddIncidentToAttraction(attractionId, dto);
+        return Created();
+    }
 }
