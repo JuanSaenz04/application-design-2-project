@@ -112,6 +112,6 @@ public class AttractionControllerTests
         var incidentDto = new IncidentDto() { Reason = "test", IsActive = true };
         var result = _controller.AddIncidentToAttraction(attractionId, incidentDto);
         Assert.IsInstanceOfType(result, typeof(CreatedResult));
-        _mockAttractionService.Verify(s=> s.AddIncidentToAttraction(attractionId, incidentDto), Times.Once);
+        _mockAttractionService.Verify(s => s.AddIncidentToAttraction(attractionId, incidentDto), Times.Once);
     }
 }

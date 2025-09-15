@@ -35,10 +35,10 @@ public class IncidentRepository(SqlContext context) : IRepository<Incident>
 
     public void Delete(Guid id)
     {
-        var incidence = _context.Incidents.Find(id);
-        if (incidence is not null)
+        var incident = _context.Incidents.Find(id);
+        if(incident is not null)
         {
-            _context.Incidents.Remove(incidence);
+            _context.Incidents.Remove(incident);
         }
 
         _context.SaveChanges();
