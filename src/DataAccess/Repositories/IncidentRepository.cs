@@ -36,7 +36,7 @@ public class IncidentRepository(SqlContext context) : IRepository<Incident>
     public void Delete(Guid id)
     {
         var incident = _context.Incidents.Find(id);
-        if(incident is not null)
+        if (incident is not null)
         {
             _context.Incidents.Remove(incident);
         }
