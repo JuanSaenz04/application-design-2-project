@@ -1,4 +1,5 @@
-﻿using DTOs.Request.Attraction;
+﻿using Domain;
+using DTOs.Request.Attraction;
 using DTOs.Response.Attraction;
 using DTOs.Response.Incident;
 
@@ -12,4 +13,5 @@ public interface IAttractionService
     void UpdateAttraction(Guid id, AttractionCreationDto dto);
     void DeleteAttraction(Guid id);
     IEnumerable<IncidentDto> GetIncidentsOfAttraction(Guid attractionId);
+    void AddIncidentToAttraction(Guid attractionId, IncidentDto dto);
 }

@@ -3,6 +3,7 @@ using DataAccess;
 using DataAccess.Helpers;
 using DataAccess.Repositories;
 using DTOs.Request.Attraction;
+using DTOs.Response.Incident;
 using Microsoft.Extensions.Logging.Abstractions;
 using Services.Interfaces;
 using Services.Mapping;
@@ -26,6 +27,7 @@ public class AttractionServiceTests
         var mapperConfig = new MapperConfiguration(cfg =>
         {
             cfg.AddProfile<AttractionProfile>();
+            cfg.AddProfile<IncidentProfile>();
         }, NullLoggerFactory.Instance);
 
         var mapper = mapperConfig.CreateMapper();
@@ -237,5 +239,43 @@ public class AttractionServiceTests
     public void GetIncidentsOfAttraction_WithAnUnexistingId_ShouldThrowError()
     {
         _attractionService.GetIncidentsOfAttraction(Guid.Empty);
+    }
+
+    [TestMethod]
+    public void AddIncidentToAttraction_ShouldAddCorrectly()
+    {
+        _attractionService.AddAttraction(new AttractionCreationDto
+        {
+            Name = "Train",
+            Description = "A giant train",
+            Capacity = 80,
+            MinimumAge = 0,
+            Type = "Show"
+        });
+        var created = _attractionService.GetAttractionSummaries().First();
+        var incident = new IncidentDto
+        {
+            Reason = "test",
+            IsActive = true
+        };
+        _attractionService.AddIncidentToAttraction(created.AttractionId, incident);
+
+        var incidents = _attractionService.GetIncidentsOfAttraction(created.AttractionId);
+
+        Assert.IsNotNull(incidents);
+        Assert.AreEqual(1, incidents.Count());
+        Assert.IsTrue(incidents.Any(i => i.Reason == "test"));
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void AddIncidentToAttraction_WithAnUnexistingAttraction_ShouldThrowArgumentException()
+    {
+        var incident = new IncidentDto
+        {
+            Reason = "test",
+            IsActive = true
+        };
+        _attractionService.AddIncidentToAttraction(Guid.Empty, incident);
     }
 }

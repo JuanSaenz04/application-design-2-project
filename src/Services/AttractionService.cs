@@ -70,4 +70,19 @@ public class AttractionService(IRepository<Attraction> attractionRepository, IMa
 
         return _mapper.Map<IEnumerable<IncidentDto>>(attraction.Incidents);
     }
+
+    public void AddIncidentToAttraction(Guid attractionId, IncidentDto dto)
+    {
+        var attraction = _attractionRepository.GetById(attractionId);
+        if(attraction == null)
+        {
+            throw new ArgumentException($"Attraction with id {attractionId} not found");
+        }
+
+        var incident = _mapper.Map<Incident>(dto);
+        attraction.Incidents.Add(incident);
+
+        _attractionRepository.Update(attraction);
+        _attractionRepository.Save();
+    }
 }

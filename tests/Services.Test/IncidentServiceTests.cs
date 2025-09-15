@@ -20,7 +20,7 @@ public class IncidentServiceTests
     {
         _factory = new TestDbContextFactory();
         _context = _factory.CreateDbContext();
-        var incidentRepository = new IncidenceRepository(_context);
+        var incidentRepository = new IncidentRepository(_context);
 
         var mapperConfig = new MapperConfiguration(cfg =>
         {
