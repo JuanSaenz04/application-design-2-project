@@ -24,13 +24,11 @@ public class IncidentRepository(SqlContext context) : IRepository<Incident>
     public void Add(Incident entity)
     {
         _context.Incidents.Add(entity);
-        _context.SaveChanges();
     }
 
     public void Update(Incident entity)
     {
         _context.Incidents.Update(entity);
-        _context.SaveChanges();
     }
 
     public void Delete(Guid id)
@@ -40,8 +38,6 @@ public class IncidentRepository(SqlContext context) : IRepository<Incident>
         {
             _context.Incidents.Remove(incident);
         }
-
-        _context.SaveChanges();
     }
 
     public void Save()

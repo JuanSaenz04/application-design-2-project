@@ -25,13 +25,11 @@ public class VisitRepository(SqlContext context) : IRepository<Visit>
     public void Add(Visit entity)
     {
         _context.Visits.Add(entity);
-        _context.SaveChanges();
     }
 
     public void Update(Visit entity)
     {
         _context.Visits.Update(entity);
-        _context.SaveChanges();
     }
 
     public void Delete(Guid id)

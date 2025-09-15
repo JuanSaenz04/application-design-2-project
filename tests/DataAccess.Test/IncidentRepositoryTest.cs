@@ -65,6 +65,7 @@ public class IncidentRepositoryTest
         _repository.Add(a);
         _repository.Add(b);
         _repository.Add(c);
+        _repository.Save();
 
         var all = _repository.GetAll();
 
@@ -83,6 +84,7 @@ public class IncidentRepositoryTest
         _repository.Add(a);
         _repository.Add(b);
         _repository.Add(c);
+        _repository.Save();
 
         var filtered = _repository.GetAll(i => i.IsActive == true);
         Assert.AreEqual(2, filtered.Count());
@@ -116,9 +118,11 @@ public class IncidentRepositoryTest
     {
         var a = new Incident("Initial");
         _repository.Add(a);
+        _repository.Save();
 
         a.Reason = "Updated";
         _repository.Update(a);
+        _repository.Save();
 
         var stored = _repository.GetById(a.IncidentId);
         Assert.IsNotNull(stored);

@@ -27,13 +27,11 @@ public class AttractionRepository(SqlContext context) : IRepository<Attraction>
     public void Add(Attraction entity)
     {
         _context.Attractions.Add(entity);
-        _context.SaveChanges();
     }
 
     public void Update(Attraction entity)
     {
         _context.Attractions.Update(entity);
-        _context.SaveChanges();
     }
 
     public void Delete(Guid id)
@@ -43,8 +41,6 @@ public class AttractionRepository(SqlContext context) : IRepository<Attraction>
         {
             _context.Attractions.Remove(attraction);
         }
-
-        _context.SaveChanges();
     }
 
     public void Save()

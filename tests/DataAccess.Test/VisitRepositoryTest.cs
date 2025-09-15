@@ -69,6 +69,7 @@ public class VisitRepositoryTests
         _repository.Add(v1);
         _repository.Add(v2);
         _repository.Add(v3);
+        _repository.Save();
 
         var all = _repository.GetAll();
         Assert.AreEqual(3, all.Count());

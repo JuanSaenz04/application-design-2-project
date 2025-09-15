@@ -32,6 +32,7 @@ public class UserRepositoryTests
         var newUser = new User("Juani", "Perez", "juani@test.com", "password123");
 
         _repository.Add(newUser);
+        _repository.Save();
 
         var retrievedUser = _repository.GetAll().FirstOrDefault(u => u.Email == "juani@test.com");
         Assert.IsNotNull(retrievedUser);
@@ -44,7 +45,8 @@ public class UserRepositoryTests
         var user1 = new User("User", "One", "user@mail.com", "pass");
         var user2 = new User("User", "Two", "user@mail.com", "pass");
         _repository.Add(user1);
-        Assert.ThrowsException<Microsoft.EntityFrameworkCore.DbUpdateException>(() => _repository.Add(user2));
+        _repository.Add(user2);
+        Assert.ThrowsException<Microsoft.EntityFrameworkCore.DbUpdateException>(_repository.Save);
     }
 
     [TestMethod]
@@ -54,6 +56,7 @@ public class UserRepositoryTests
         Assert.AreEqual(Guid.Empty, newUser.UserId);
 
         _repository.Add(newUser);
+        _repository.Save();
 
         Assert.AreNotEqual(Guid.Empty, newUser.UserId);
     }
@@ -74,6 +77,7 @@ public class UserRepositoryTests
         var user2 = new User("User", "Two", "user2@test.com", "pass");
         _repository.Add(user1);
         _repository.Add(user2);
+        _repository.Save();
 
         var users = _repository.GetAll();
 
@@ -85,12 +89,12 @@ public class UserRepositoryTests
     {
         var userToAdd = new User("Test", "User", "findme@test.com", "pass");
         _repository.Add(userToAdd);
-        var addedUser = _repository.GetAll().First(u => u.Email == "findme@test.com");
+        _repository.Save();
 
-        var foundUser = _repository.GetById(addedUser.UserId);
+        var foundUser = _repository.GetById(userToAdd.UserId);
 
         Assert.IsNotNull(foundUser);
-        Assert.AreEqual(addedUser.UserId, foundUser.UserId);
+        Assert.AreEqual(userToAdd.Email, foundUser.Email);
     }
 
     [TestMethod]
@@ -108,12 +112,12 @@ public class UserRepositoryTests
     {
         var originalUser = new User("Original", "Name", "update@test.com", "pass");
         _repository.Add(originalUser);
-        var userToUpdate = _repository.GetAll().First(u => u.Email == "update@test.com");
+        _repository.Save();
 
-        userToUpdate.FirstName = "Updated";
-        _repository.Update(userToUpdate);
+        originalUser.FirstName = "Updated";
+        _repository.Update(originalUser);
 
-        var userFromDb = _repository.GetById(userToUpdate.UserId);
+        var userFromDb = _repository.GetById(originalUser.UserId);
         Assert.IsNotNull(userFromDb);
         Assert.AreEqual("Updated", userFromDb.FirstName);
     }
@@ -123,11 +127,12 @@ public class UserRepositoryTests
     {
         var userToDelete = new User("Delete", "Me", "deleteme@test.com", "pass");
         _repository.Add(userToDelete);
-        var addedUser = _repository.GetAll().First(u => u.Email == "deleteme@test.com");
+        _repository.Save();
 
-        _repository.Delete(addedUser.UserId);
+        _repository.Delete(userToDelete.UserId);
+        _repository.Save();
 
-        var userFromDb = _repository.GetById(addedUser.UserId);
+        var userFromDb = _repository.GetById(userToDelete.UserId);
         Assert.IsNull(userFromDb);
     }
 
@@ -146,6 +151,7 @@ public class UserRepositoryTests
         var user2 = new User("User2", "Test", "test2@mail.com", "pass");
         _repository.Add(user1);
         _repository.Add(user2);
+        _repository.Save();
 
         var filteredUsers = _repository.GetAll(u => u.Email.StartsWith("test1"));
 

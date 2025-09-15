@@ -182,7 +182,7 @@ public class UserServiceTests
             Roles: ["Administrator"]);
 
         _userService.AddUserWithRoles(dto1);
-        Assert.ThrowsException<DuplicateEmailException>(() =>
+        Assert.ThrowsException<UniqueConstraintViolatedException<User>>(() =>
         {
             _userService.AddUserWithRoles(dto2);
         });
@@ -251,7 +251,7 @@ public class UserServiceTests
 
         _userService.SignupVisitor(dto);
 
-        Assert.ThrowsException<DuplicateEmailException>(() =>
+        Assert.ThrowsException<UniqueConstraintViolatedException<User>>(() =>
         {
             _userService.SignupVisitor(dto2);
         });
