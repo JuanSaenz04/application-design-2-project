@@ -42,6 +42,7 @@ public class AttractionRepositoryTests
         var attraction = new Attraction();
 
         _repository.Add(attraction);
+        _repository.Save();
 
         var stored = _repository.GetById(attraction.AttractionId);
         Assert.IsNotNull(stored);
