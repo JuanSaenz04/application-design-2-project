@@ -54,7 +54,7 @@ public class AttractionController(IAttractionService attractionService) : Contro
         return NoContent();
     }
 
-    [HttpPut("{attractionId}/incidents")]
+    [HttpPost("{attractionId}/incidents")]
     public IActionResult AddIncidentToAttraction([FromRoute] Guid attractionId, [FromBody] IncidentDto dto)
     {
         _attractionService.AddIncidentToAttraction(attractionId, dto);
