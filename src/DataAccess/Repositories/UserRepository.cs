@@ -11,7 +11,6 @@ public class UserRepository(SqlContext context) : IRepository<User>
     public void Add(User entity)
     {
         _context.Users.Add(entity);
-        _context.SaveChanges();
     }
 
     public void Delete(Guid id)
@@ -21,8 +20,6 @@ public class UserRepository(SqlContext context) : IRepository<User>
         {
             _context.Users.Remove(user);
         }
-
-        _context.SaveChanges();
     }
 
     public IEnumerable<User> GetAll(Func<User, bool>? predicate = null)
@@ -46,7 +43,6 @@ public class UserRepository(SqlContext context) : IRepository<User>
     public void Update(User entity)
     {
         _context.Users.Update(entity);
-        _context.SaveChanges();
     }
 
     public void Save()

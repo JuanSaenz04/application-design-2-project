@@ -2,9 +2,11 @@
 using DataAccess;
 using DataAccess.Helpers;
 using DataAccess.Repositories;
+using Domain;
 using DTOs.Request.Attraction;
 using DTOs.Response.Incident;
 using Microsoft.Extensions.Logging.Abstractions;
+using Services.Exceptions;
 using Services.Interfaces;
 using Services.Mapping;
 
@@ -75,7 +77,7 @@ public class AttractionServiceTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentException))]
+    [ExpectedException(typeof(UniqueConstraintViolatedException<Attraction>))]
     public void AddAttraction_WithAnExistingName_ShouldNotAdd()
     {
         _attractionService.AddAttraction(new AttractionCreationDto()
@@ -152,7 +154,7 @@ public class AttractionServiceTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentException))]
+    [ExpectedException(typeof(NotFoundException<Attraction>))]
     public void UpdateAttraction_WithAnUnexistingId_ShouldThrowError()
     {
         var dto = new AttractionCreationDto
@@ -196,7 +198,7 @@ public class AttractionServiceTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentException))]
+    [ExpectedException(typeof(NotFoundException<Attraction>))]
     public void DeleteAttraction_ThatNotExists_ShouldThrowError()
     {
         _attractionService.AddAttraction(new AttractionCreationDto
@@ -235,7 +237,7 @@ public class AttractionServiceTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentException))]
+    [ExpectedException(typeof(NotFoundException<Attraction>))]
     public void GetIncidentsOfAttraction_WithAnUnexistingId_ShouldThrowError()
     {
         _attractionService.GetIncidentsOfAttraction(Guid.Empty);
@@ -268,8 +270,8 @@ public class AttractionServiceTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentException))]
-    public void AddIncidentToAttraction_WithAnUnexistingAttraction_ShouldThrowArgumentException()
+    [ExpectedException(typeof(NotFoundException<Attraction>))]
+    public void AddIncidentToAttraction_WithAnUnexistingAttraction_ShouldThrowNotFoundException()
     {
         var incident = new IncidentDto
         {

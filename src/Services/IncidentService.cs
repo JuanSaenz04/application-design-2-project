@@ -2,6 +2,7 @@ using AutoMapper;
 using DataAccess.Interfaces;
 using Domain;
 using DTOs.Response.Incident;
+using Services.Exceptions;
 using Services.Interfaces;
 
 namespace Services;
@@ -28,12 +29,7 @@ public class IncidentService(IRepository<Incident> incidentRepository, IMapper m
 
     public void UpdateIncident(Guid id, IncidentDto dto)
     {
-        var incident = incidentRepository.GetById(id);
-        if (incident == null)
-        {
-            throw new ArgumentException($"Incident with id {id} not found");
-        }
-
+        var incident = incidentRepository.GetById(id) ?? throw new NotFoundException<Incident>(id);
         incident.Reason = dto.Reason;
         incident.IsActive = dto.IsActive;
         incidentRepository.Update(incident);
@@ -45,7 +41,7 @@ public class IncidentService(IRepository<Incident> incidentRepository, IMapper m
         var incident = incidentRepository.GetById(id);
         if (incident == null)
         {
-            throw new ArgumentException($"Incident with id {id} not found");
+            throw new NotFoundException<Incident>(id);
         }
 
         incidentRepository.Delete(id);

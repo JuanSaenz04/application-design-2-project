@@ -4,6 +4,7 @@ using Domain;
 using DTOs.Request.Attraction;
 using DTOs.Response.Attraction;
 using DTOs.Response.Incident;
+using Services.Exceptions;
 using Services.Interfaces;
 
 namespace Services;
@@ -26,7 +27,7 @@ public class AttractionService(IRepository<Attraction> attractionRepository, IMa
     {
         if (_attractionRepository.GetAll().Any(a => a.Name == dto.Name))
         {
-            throw new ArgumentException($"Attraction with name {dto.Name} already exists");
+            throw new UniqueConstraintViolatedException<Attraction>(dto.Name);
         }
 
         var attraction = _mapper.Map<Attraction>(dto);
@@ -36,12 +37,7 @@ public class AttractionService(IRepository<Attraction> attractionRepository, IMa
 
     public void UpdateAttraction(Guid id, AttractionCreationDto dto)
     {
-        var attraction = _attractionRepository.GetById(id);
-        if (attraction == null)
-        {
-            throw new ArgumentException($"Attraction with id {id} not found");
-        }
-
+        var attraction = _attractionRepository.GetById(id) ?? throw new NotFoundException<Attraction>(id);
         _mapper.Map(dto, attraction);
 
         _attractionRepository.Update(attraction);
@@ -51,9 +47,9 @@ public class AttractionService(IRepository<Attraction> attractionRepository, IMa
     public void DeleteAttraction(Guid id)
     {
         var attraction = _attractionRepository.GetById(id);
-        if (attraction == null)
+        if (attraction is null)
         {
-            throw new ArgumentException($"Attraction with id {id} not found");
+            throw new NotFoundException<Attraction>(id);
         }
 
         _attractionRepository.Delete(id);
@@ -62,23 +58,13 @@ public class AttractionService(IRepository<Attraction> attractionRepository, IMa
 
     public IEnumerable<IncidentDto> GetIncidentsOfAttraction(Guid attractionId)
     {
-        var attraction = _attractionRepository.GetById(attractionId);
-        if (attraction == null)
-        {
-            throw new ArgumentException($"Attraction with id {attractionId} not found");
-        }
-
+        var attraction = _attractionRepository.GetById(attractionId) ?? throw new NotFoundException<Attraction>(attractionId);
         return _mapper.Map<IEnumerable<IncidentDto>>(attraction.Incidents);
     }
 
     public void AddIncidentToAttraction(Guid attractionId, IncidentDto dto)
     {
-        var attraction = _attractionRepository.GetById(attractionId);
-        if (attraction == null)
-        {
-            throw new ArgumentException($"Attraction with id {attractionId} not found");
-        }
-
+        var attraction = _attractionRepository.GetById(attractionId) ?? throw new NotFoundException<Attraction>(attractionId);
         var incident = _mapper.Map<Incident>(dto);
         attraction.Incidents.Add(incident);
 

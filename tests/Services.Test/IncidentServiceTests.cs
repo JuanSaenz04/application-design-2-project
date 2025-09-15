@@ -2,8 +2,10 @@ using AutoMapper;
 using DataAccess;
 using DataAccess.Helpers;
 using DataAccess.Repositories;
+using Domain;
 using DTOs.Response.Incident;
 using Microsoft.Extensions.Logging.Abstractions;
+using Services.Exceptions;
 using Services.Interfaces;
 using Services.Mapping;
 
@@ -100,7 +102,7 @@ public class IncidentServiceTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentException))]
+    [ExpectedException(typeof(NotFoundException<Incident>))]
     public void UpdateIncident_WithAnUnexistingId_ShouldThrowError()
     {
         var dto = new IncidentDto() { Reason = "House", IsActive = true };
@@ -121,7 +123,7 @@ public class IncidentServiceTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(ArgumentException))]
+    [ExpectedException(typeof(NotFoundException<Incident>))]
     public void DeleteIncident_ThatNotExists_ShouldThrowError()
     {
         var dto = new IncidentDto() { Reason = "House", IsActive = true };

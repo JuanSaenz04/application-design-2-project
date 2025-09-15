@@ -22,7 +22,7 @@ public class UserService(IRepository<User> userRepository, IRepository<Role> rol
         var existingUser = userRepository.GetAll(u => u.Email == dto.Email).FirstOrDefault();
         if (existingUser is not null)
         {
-            throw new DuplicateEmailException(dto.Email);
+            throw new UniqueConstraintViolatedException<User>(dto.Email);
         }
 
         User user;
@@ -94,7 +94,7 @@ public class UserService(IRepository<User> userRepository, IRepository<Role> rol
         var existingUser = userRepository.GetAll(u => u.Email == dto.Email).FirstOrDefault();
         if (existingUser is not null)
         {
-            throw new DuplicateEmailException(dto.Email);
+            throw new UniqueConstraintViolatedException<User>(dto.Email);
         }
 
         var visitor = mapper.Map<User>(dto);

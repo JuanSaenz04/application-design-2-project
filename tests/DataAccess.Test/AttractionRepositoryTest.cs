@@ -65,6 +65,7 @@ public class AttractionRepositoryTests
         _repository.Add(a);
         _repository.Add(b);
         _repository.Add(c);
+        _repository.Save();
 
         var all = _repository.GetAll();
 
@@ -83,6 +84,7 @@ public class AttractionRepositoryTests
         _repository.Add(a);
         _repository.Add(b);
         _repository.Add(c);
+        _repository.Save();
 
         var filtered = _repository.GetAll(a => a.Capacity >= 20);
         Assert.AreEqual(2, filtered.Count());
@@ -94,6 +96,7 @@ public class AttractionRepositoryTests
     {
         var a = new Attraction();
         _repository.Add(a);
+        _repository.Save();
 
         var found = _repository.GetById(a.AttractionId);
 
@@ -116,9 +119,11 @@ public class AttractionRepositoryTests
     {
         var a = new Attraction();
         _repository.Add(a);
+        _repository.Save();
 
         a.Name = "Updated";
         _repository.Update(a);
+        _repository.Save();
 
         var stored = _repository.GetById(a.AttractionId);
         Assert.IsNotNull(stored);
@@ -171,8 +176,8 @@ public class AttractionRepositoryTests
         var attraction = new Attraction { Name = "Haunted House" };
         var incidence = new Incident("Lights failure");
         attraction.Incidents.Add(incidence);
-        _context.Attractions.Add(attraction);
-        _context.SaveChanges();
+        _repository.Add(attraction);
+        _repository.Save();
 
         var stored = _repository.GetById(attraction.AttractionId);
 

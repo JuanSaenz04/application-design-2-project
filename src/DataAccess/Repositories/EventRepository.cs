@@ -28,13 +28,11 @@ public class EventRepository(SqlContext context) : IRepository<Event>
     public void Add(Event entity)
     {
         _context.Events.Add(entity);
-        _context.SaveChanges();
     }
 
     public void Update(Event entity)
     {
         _context.Events.Update(entity);
-        _context.SaveChanges();
     }
 
     public void Delete(Guid id)
