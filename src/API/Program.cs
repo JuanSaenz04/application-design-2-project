@@ -34,6 +34,8 @@ builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IEventService, EventService>();
 
 builder.Services.AddScoped<IAttractionService, AttractionService>();
+
+builder.Services.AddScoped<IIncidentService, IncidentService>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
