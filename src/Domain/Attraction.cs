@@ -79,7 +79,7 @@ public class Attraction
 
     public int RemainingCapacity => Math.Max(0, Capacity - Occupancy);
     public bool IsActive { get; set; } = true;
-    public ICollection<Incident> Incidents { get; } = new List<Incident>();
+    public ICollection<Incident> Incidents { get; } = [];
 
     public bool HasActiveIncident => Incidents.Any(i => i.IsActive);
     public Guid AttractionId { get; set; } = Guid.Empty;

@@ -63,7 +63,7 @@ public class AttractionService(IRepository<Attraction> attractionRepository, IMa
     public IEnumerable<IncidentDto> GetIncidentsOfAttraction(Guid attractionId)
     {
         var attraction = _attractionRepository.GetById(attractionId);
-        if(attraction == null)
+        if (attraction == null)
         {
             throw new ArgumentException($"Attraction with id {attractionId} not found");
         }
@@ -74,7 +74,7 @@ public class AttractionService(IRepository<Attraction> attractionRepository, IMa
     public void AddIncidentToAttraction(Guid attractionId, IncidentDto dto)
     {
         var attraction = _attractionRepository.GetById(attractionId);
-        if(attraction == null)
+        if (attraction == null)
         {
             throw new ArgumentException($"Attraction with id {attractionId} not found");
         }
