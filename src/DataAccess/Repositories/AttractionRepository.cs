@@ -10,8 +10,13 @@ public class AttractionRepository(SqlContext context) : IRepository<Attraction>
 
     public IEnumerable<Attraction> GetAll(Func<Attraction, bool>? predicate = null)
     {
+        if (predicate is null)
+        {
+            return _context.Attractions.Include(a => a.Incidents);
+        }
+
         return _context.Attractions
-            .Include(a => a.Incidents);
+            .Include(a => a.Incidents).Where(predicate);
     }
 
     public Attraction? GetById(Guid id)

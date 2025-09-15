@@ -75,6 +75,21 @@ public class IncidenceRepositoryTest
     }
 
     [TestMethod]
+    public void GetAll_WhenPredicate_ShouldReturnFilteredIncidences()
+    {
+        var a = new Incident("A") { IsActive = true };
+        var b = new Incident("B") { IsActive = true };
+        var c = new Incident("C") { IsActive = false };
+        _repository.Add(a);
+        _repository.Add(b);
+        _repository.Add(c);
+
+        var filtered = _repository.GetAll(i => i.IsActive == true);
+        Assert.AreEqual(2, filtered.Count());
+        Assert.IsTrue(filtered.All(i => i.IsActive == true));
+    }
+
+    [TestMethod]
     public void GetById_WhenExists_ShouldReturnIncidences()
     {
         var incidence = new Incident("Test Reason");
