@@ -12,16 +12,18 @@ public class AttractionRepository(SqlContext context) : IRepository<Attraction>
     {
         if (predicate is null)
         {
-            return _context.Attractions.Include(a => a.Incidents);
+            return _context.Attractions;
         }
 
         return _context.Attractions
-            .Include(a => a.Incidents).Where(predicate);
+            .Where(predicate);
     }
 
     public Attraction? GetById(Guid id)
     {
-        return _context.Attractions.Find(id);
+        return _context.Attractions
+            .Include(a => a.Incidents)
+            .FirstOrDefault(a => a.AttractionId == id);
     }
 
     public void Add(Attraction entity)
