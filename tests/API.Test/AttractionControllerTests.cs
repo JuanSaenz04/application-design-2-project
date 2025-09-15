@@ -1,6 +1,7 @@
 ﻿using API.Controllers;
 using DTOs.Request.Attraction;
 using DTOs.Response.Attraction;
+using DTOs.Response.Incident;
 using Microsoft.AspNetCore.Mvc;
 using Moq;
 using Services.Interfaces;
@@ -102,5 +103,15 @@ public class AttractionControllerTests
         Assert.IsInstanceOfType<OkObjectResult>(result.Result);
 
         _mockAttractionService.Verify(s => s.GetIncidentsOfAttraction(attractionId), Times.Once);
+    }
+
+    [TestMethod]
+    public void AddIncidentToAttraction_DelegatesCorrectly()
+    {
+        var attractionId = Guid.NewGuid();
+        var incidentDto = new IncidentDto() { Reason = "test", IsActive = true };
+        var result = _controller.AddIncidentToAttraction(attractionId, incidentDto);
+        Assert.IsInstanceOfType(typeof(CreatedResult), result.CreatedAtActionResult);
+        _mockAttractionService.Verify(s=> s.AddIncidentToAttraction(attractionId, incidentDto), Times.Once);
     }
 }
