@@ -33,6 +33,12 @@ public class EventService(IRepository<Event> eventRepository, IMapper mapper) : 
 
     public void DeleteEvent(Guid eventId)
     {
+        var @event = eventRepository.GetById(eventId);
+        if (@event is null)
+        {
+            throw new NotFoundException<Event>(eventId);
+        }
+
         eventRepository.Delete(eventId);
         eventRepository.Save();
     }
