@@ -108,4 +108,14 @@ public class EventServiceTests
         Assert.IsNotNull(events);
         Assert.AreEqual(0, events.Count());
     }
+
+    [TestMethod]
+    public void DeleteEvent_WhenEventDoesNotExist_ShouldThrowException()
+    {
+        var nonExistentUserId = Guid.NewGuid();
+        Assert.ThrowsException<NotFoundException<Event>>(() =>
+        {
+            _eventService.DeleteEvent(nonExistentUserId);
+        });
+    }
 }
