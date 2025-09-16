@@ -1,0 +1,331 @@
+using DataAccess;
+using DataAccess.Helpers;
+using DataAccess.Interfaces;
+using DataAccess.Repositories;
+using Domain;
+using Microsoft.Extensions.Time.Testing;
+using Services.Exceptions;
+using Services.Interfaces;
+
+namespace Services.Test;
+
+[TestClass]
+public class AccessServiceTests
+{
+    private TestDbContextFactory _dbContextFactory = null!;
+    private SqlContext _context = null!;
+    private IRepository<Visit> _visitRepository = null!;
+    private IRepository<Attraction> _attractionRepository = null!;
+    private IRepository<User> _userRepository = null!;
+    private IRepository<Ticket> _ticketRepository = null!;
+
+    private FakeTimeProvider _fakeTimeProvider = null!;
+    private ITimeService _timeService = null!;
+    private IAccessService _accessService = null!;
+
+    [TestInitialize]
+    public void Setup()
+    {
+        _dbContextFactory = new TestDbContextFactory();
+        _context = _dbContextFactory.CreateDbContext();
+        _visitRepository = new VisitRepository(_context);
+        _userRepository = new UserRepository(_context);
+        _attractionRepository = new AttractionRepository(_context);
+        _ticketRepository = new TicketRepository(_context);
+        _fakeTimeProvider = new FakeTimeProvider(new DateTimeOffset(2024, 1, 1, 12, 0, 0, TimeSpan.Zero));
+        _timeService = new TimeService(_fakeTimeProvider);
+        _accessService = new AccessService(_attractionRepository, _ticketRepository, _visitRepository, _timeService);
+    }
+
+    [TestCleanup]
+    public void Cleanup()
+    {
+        _context.Dispose();
+        _dbContextFactory.Dispose();
+    }
+
+    private static Attraction BuildAttraction(
+        Guid? id = null, int capacity = 10, int occupancy = 0, int minAge = 0,
+        bool isActive = true, bool hasActiveIncident = false)
+    {
+        var a = new Attraction
+        {
+            AttractionId = id ?? Guid.NewGuid(),
+            Name = "Coaster",
+            Description = "Fast!",
+            Capacity = capacity,
+            MinimumAge = minAge,
+            Type = AttractionType.RollerCoaster,
+            IsActive = isActive,
+            Occupancy = occupancy
+        };
+        if (hasActiveIncident)
+        {
+            a.Incidents.Add(new Incident("Broken") { IsActive = true });
+        }
+
+        return a;
+    }
+
+    private static Ticket BuildGeneralTicket(Guid? id = null, User? owner = null, DateTimeOffset? visitDate = null)
+    {
+        return new Ticket
+        {
+            TicketId = id ?? Guid.NewGuid(),
+            Owner = owner ?? new User("Pepe", "Le dsdsd", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() },
+            OwnerId = owner?.UserId ?? Guid.NewGuid(),
+            VisitDate = visitDate ?? DateTimeOffset.Now
+        };
+    }
+
+    [TestMethod]
+    public void EnterAttraction_ValidTicket_EntersAttraction()
+    {
+        // Arrange
+        var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
+        var attraction = BuildAttraction();
+        var visitDate = _fakeTimeProvider.GetUtcNow();
+        var ticket = BuildGeneralTicket(owner: user, visitDate: visitDate);
+
+        _userRepository.Add(user);
+        _attractionRepository.Add(attraction);
+        _attractionRepository.Save();
+        _ticketRepository.Add(ticket);
+        _ticketRepository.Save();
+
+        _accessService.EnterAttraction(attraction.AttractionId, ticket.TicketId);
+
+        // Buscar el Visit creado por el método
+        var createdVisit = _visitRepository
+            .GetAll()
+            .FirstOrDefault(v => v.TicketId == ticket.TicketId && v.UserId == user.UserId);
+
+        Assert.IsNotNull(createdVisit);
+        Assert.AreEqual(_fakeTimeProvider.GetUtcNow(), createdVisit.EntryTime);
+        Assert.AreEqual(1, attraction.Occupancy);
+    }
+
+    [TestMethod]
+    public void ExitAttraction_ValidVisit_ExitsAttraction()
+    {
+        // Arrange
+        var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
+        var attraction = BuildAttraction();
+        var visitDate = _fakeTimeProvider.GetUtcNow();
+        var ticket = BuildGeneralTicket(owner: user, visitDate: visitDate);
+
+        _userRepository.Add(user);
+        _attractionRepository.Add(attraction);
+        _attractionRepository.Save();
+        _ticketRepository.Add(ticket);
+        _ticketRepository.Save();
+
+        _accessService.EnterAttraction(attraction.AttractionId, ticket.TicketId);
+
+        var visit = _visitRepository
+            .GetAll()
+            .FirstOrDefault(v => v.TicketId == ticket.TicketId && v.UserId == user.UserId);
+
+        Assert.IsNotNull(visit);
+
+        _accessService.ExitAttraction(visit.VisitId);
+
+        var updatedVisit = _visitRepository.GetById(visit.VisitId);
+        Assert.IsNotNull(updatedVisit);
+        Assert.AreEqual(_fakeTimeProvider.GetUtcNow(), updatedVisit.ExitTime);
+    }
+
+    [TestMethod]
+    public void ExitAttraction_VisitAlreadyExited_DoesNothing()
+    {
+        var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
+        var attraction = BuildAttraction();
+        var visitDate = _fakeTimeProvider.GetUtcNow();
+        var ticket = BuildGeneralTicket(owner: user, visitDate: visitDate);
+
+        _userRepository.Add(user);
+        _attractionRepository.Add(attraction);
+        _attractionRepository.Save();
+        _ticketRepository.Add(ticket);
+        _ticketRepository.Save();
+
+        _accessService.EnterAttraction(attraction.AttractionId, ticket.TicketId);
+
+        var visit = _visitRepository
+            .GetAll()
+            .FirstOrDefault(v => v.TicketId == ticket.TicketId && v.UserId == user.UserId);
+
+        Assert.IsNotNull(visit);
+
+        visit.ExitTime = visit.EntryTime.AddMinutes(5);
+        _visitRepository.Update(visit);
+        _visitRepository.Save();
+
+        _accessService.ExitAttraction(visit.VisitId);
+
+        var updatedVisit = _visitRepository.GetById(visit.VisitId);
+        Assert.AreEqual(visit.EntryTime.AddMinutes(5), updatedVisit.ExitTime);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(NotFoundException<Attraction>))]
+    public void EnterAttraction_InvalidAttraction_ThrowsNotFoundException()
+    {
+        var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
+        var visitDate = _fakeTimeProvider.GetUtcNow();
+        var ticket = BuildGeneralTicket(owner: user, visitDate: visitDate);
+
+        _userRepository.Add(user);
+        _ticketRepository.Add(ticket);
+        _ticketRepository.Save();
+
+        var invalidAttractionId = Guid.NewGuid();
+
+        _accessService.EnterAttraction(invalidAttractionId, ticket.TicketId);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(NotFoundException<Ticket>))]
+    public void EnterAttraction_InvalidTicket_ThrowsNotFoundException()
+    {
+        var attraction = BuildAttraction();
+        _attractionRepository.Add(attraction);
+        _attractionRepository.Save();
+        var invalidTicketId = Guid.NewGuid();
+        _accessService.EnterAttraction(attraction.AttractionId, invalidTicketId);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(NotFoundException<Visit>))]
+    public void ExitAttraction_InvalidVisit_ThrowsNotFoundException()
+    {
+        var invalidVisitId = Guid.NewGuid();
+        _accessService.ExitAttraction(invalidVisitId);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(NotFoundException<Attraction>))]
+    public void ExitAttraction_VisitWithoutAttraction_ThrowsNotFoundException()
+    {
+        var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
+        var attraction = BuildAttraction();
+        var ticket = BuildGeneralTicket(owner: user, visitDate: _fakeTimeProvider.GetUtcNow());
+        _userRepository.Add(user);
+        _attractionRepository.Add(attraction);
+        _attractionRepository.Save();
+        _ticketRepository.Add(ticket);
+        _ticketRepository.Save();
+
+        var visit = new Visit(_fakeTimeProvider.GetUtcNow(), _fakeTimeProvider.GetUtcNow(), attraction, ticket, user)
+        {
+            VisitId = Guid.NewGuid(),
+            TicketId = ticket.TicketId,
+            UserId = user.UserId
+        };
+        _visitRepository.Add(visit);
+        _visitRepository.Save();
+
+        visit.AttractionVisited = null!;
+
+        _accessService.ExitAttraction(visit.VisitId);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentOutOfRangeException))]
+    public void EnterAttraction_UserBelowMinimumAge_ThrowsArgumentOutOfRangeException()
+    {
+        var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid(), BirthDate = _fakeTimeProvider.GetUtcNow().AddYears(-5) };
+        var attraction = BuildAttraction(minAge: 10);
+        var visitDate = _fakeTimeProvider.GetUtcNow();
+        var ticket = BuildGeneralTicket(owner: user, visitDate: visitDate);
+
+        _userRepository.Add(user);
+        _attractionRepository.Add(attraction);
+        _attractionRepository.Save();
+        _ticketRepository.Add(ticket);
+        _ticketRepository.Save();
+
+        _accessService.EnterAttraction(attraction.AttractionId, ticket.TicketId);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void EnterAttraction_AttractionFull_ThrowsArgumentException()
+    {
+        var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
+        var visitDate = _fakeTimeProvider.GetUtcNow();
+
+        var attraction = BuildAttraction(capacity: 1, occupancy: 1);
+        var ticket = BuildGeneralTicket(owner: user, visitDate: visitDate);
+
+        _userRepository.Add(user);
+        _attractionRepository.Add(attraction);
+        _attractionRepository.Save();
+        _ticketRepository.Add(ticket);
+        _ticketRepository.Save();
+
+        _accessService.EnterAttraction(attraction.AttractionId, ticket.TicketId);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void EnterAttraction_AttractionNotActiveOrWithIncident_ThrowsInvalidOperationException()
+    {
+        var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
+        var visitDate = _fakeTimeProvider.GetUtcNow();
+
+        var inactiveAttraction = BuildAttraction(isActive: false);
+        var ticket = BuildGeneralTicket(owner: user, visitDate: visitDate);
+
+        _userRepository.Add(user);
+        _attractionRepository.Add(inactiveAttraction);
+        _attractionRepository.Save();
+        _ticketRepository.Add(ticket);
+        _ticketRepository.Save();
+
+        _accessService.EnterAttraction(inactiveAttraction.AttractionId, ticket.TicketId);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentOutOfRangeException))]
+    public void EnterAttraction_TicketNotValidForToday_ThrowsArgumentOutOfRangeException()
+    {
+        var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
+        var attraction = BuildAttraction();
+        var invalidDate = _fakeTimeProvider.GetUtcNow().AddDays(-1);
+        var ticket = BuildGeneralTicket(owner: user, visitDate: invalidDate);
+
+        _userRepository.Add(user);
+        _attractionRepository.Add(attraction);
+        _attractionRepository.Save();
+        _ticketRepository.Add(ticket);
+        _ticketRepository.Save();
+
+        _accessService.EnterAttraction(attraction.AttractionId, ticket.TicketId);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void EnterAttraction_TicketWithoutAccess_ThrowsArgumentException()
+    {
+        var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
+        var attraction = BuildAttraction();
+        var visitDate = _fakeTimeProvider.GetUtcNow();
+
+        var ticket = new SpecialEventTicket
+        {
+            TicketId = Guid.NewGuid(),
+            Owner = user,
+            OwnerId = user.UserId,
+            VisitDate = visitDate
+        };
+
+        _userRepository.Add(user);
+        _attractionRepository.Add(attraction);
+        _attractionRepository.Save();
+        _ticketRepository.Add(ticket);
+        _ticketRepository.Save();
+
+        _accessService.EnterAttraction(attraction.AttractionId, ticket.TicketId);
+    }
+}
