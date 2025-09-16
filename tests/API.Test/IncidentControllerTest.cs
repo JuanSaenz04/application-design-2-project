@@ -47,14 +47,18 @@ public class IncidentControllerTest
     }
 
     [TestMethod]
-    public void UpdateIncident_CallsUpdateIncident()
+    public void UpdateIncident_WhenIncidentExists_ShouldReturnNoContent()
     {
         var incidentId = Guid.NewGuid();
-        var dto = new IncidentDto
-        {
-            IsActive = false
-        };
-        _controller.UpdateIncident(incidentId, dto);
+        var dto = new IncidentDto { IsActive = false };
+
+        _mockIncidentService
+            .Setup(s => s.UpdateIncident(incidentId, dto));
+
+        var result = _controller.UpdateIncident(incidentId, dto);
+
+        Assert.IsInstanceOfType(result, typeof(NoContentResult));
+
         _mockIncidentService.Verify(s => s.UpdateIncident(incidentId, dto), Times.Once);
     }
 

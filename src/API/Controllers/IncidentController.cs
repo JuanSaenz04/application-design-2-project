@@ -24,7 +24,7 @@ public class IncidentController(IIncidentService incidentService) : ControllerBa
         return Ok(incident);
     }
 
-    [HttpPatch("{incidentId}")]
+    [HttpPut("{incidentId}")]
     public IActionResult UpdateIncident([FromRoute] Guid incidentId, [FromBody] IncidentDto dto)
     {
         _incidentService.UpdateIncident(incidentId, dto);
