@@ -213,7 +213,7 @@ namespace DataAccess.Migrations
 
                     b.HasIndex("OwnerId");
 
-                    b.ToTable("Ticket");
+                    b.ToTable("Tickets");
 
                     b.HasDiscriminator<string>("TicketType").HasValue("Base");
 
