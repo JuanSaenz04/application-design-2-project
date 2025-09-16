@@ -19,10 +19,11 @@ public class EventsController(IEventService eventService) : ControllerBase
     }
 
     [HttpPost]
-    public ActionResult AddEvent([FromBody] EventCreationDTO dto)
+    public ActionResult<EventCreatedResponseDTO> AddEvent([FromBody] EventCreationDTO dto)
     {
-        _eventService.AddEvent(dto);
-        return Created();
+        var eventId = _eventService.AddEvent(dto);
+        var responseDto = new EventCreatedResponseDTO(eventId);
+        return CreatedAtAction(nameof(GetEventById), new { eventId }, responseDto);
     }
 
     [HttpGet("{eventId}")]
