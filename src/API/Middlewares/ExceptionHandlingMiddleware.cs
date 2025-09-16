@@ -34,8 +34,8 @@ public class ExceptionHandlingMiddleware(RequestDelegate next, ILogger<Exception
         return ex switch
         {
             ArgumentException => (StatusCodes.Status400BadRequest, ex.Message),
-            Exception e when e.GetType().IsGenericType && e.GetType().GetGenericTypeDefinition() == typeof(NotFoundException<>) => (StatusCodes.Status404NotFound, ex.Message),
-            Exception e when e.GetType().IsGenericType && e.GetType().GetGenericTypeDefinition() == typeof(UniqueConstraintViolatedException<>) => (StatusCodes.Status409Conflict, ex.Message),
+            INotFoundException => (StatusCodes.Status404NotFound, ex.Message),
+            IConflictException => (StatusCodes.Status409Conflict, ex.Message),
             _ => (StatusCodes.Status500InternalServerError, "Error interno del servidor")
         };
     }
