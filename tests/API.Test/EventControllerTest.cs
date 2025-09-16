@@ -49,7 +49,7 @@ public class EventControllerTest
 
         var result = _controller.AddEvent(dto);
 
-        Assert.IsInstanceOfType<CreatedResult>(result);
+        Assert.IsInstanceOfType<CreatedAtActionResult>(result.Result);
         _mockEventService.Verify(s => s.AddEvent(dto), Times.Once);
     }
 
