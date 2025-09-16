@@ -2,8 +2,10 @@
 using DataAccess;
 using DataAccess.Helpers;
 using DataAccess.Repositories;
+using Domain;
 using DTOs.Request.Event;
 using Microsoft.Extensions.Logging.Abstractions;
+using Services.Exceptions;
 using Services.Interfaces;
 using Services.Mapping;
 
@@ -82,6 +84,16 @@ public class EventServiceTests
         var result = _eventService.GetEventById(eventId);
 
         Assert.AreEqual("Example", result.Name);
+    }
+
+    [TestMethod]
+    public void GetEventById_WhenEventDoesNotExist_ShouldThrowException()
+    {
+        var nonExistentUserId = Guid.NewGuid();
+        Assert.ThrowsException<NotFoundException<Event>>(() =>
+        {
+            _eventService.GetEventById(nonExistentUserId);
+        });
     }
 
     [TestMethod]
