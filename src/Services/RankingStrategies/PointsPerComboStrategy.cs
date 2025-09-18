@@ -16,47 +16,55 @@ public class PointsPerComboStrategy : IRankingStrategy
 
     public IDictionary<Guid, int> ComputePoints(IEnumerable<Visit> visits)
     {
-        var result = new Dictionary<Guid, int>();
+        var pointsPerUser = new Dictionary<Guid, int>();
 
         var usersvisits = visits.GroupBy(v => v.Visitor.UserId);
 
         foreach (var visitsByUser in usersvisits)
         {
             var userId = visitsByUser.Key;
-
             var visitsByUserOrdered = visitsByUser.OrderBy(v => v.EntryTime).ToList();
-
             var totalBonus = 0;
-
             var firstVisitTime = visitsByUserOrdered[0].EntryTime;
+            var attractionsVisited = new Dictionary<Guid, int>();
 
-            var counts = new Dictionary<Guid, int>();
-
-            for (var visitEvaluatedIndex = 0; visitEvaluatedIndex < visitsByUserOrdered.Count; visitEvaluatedIndex++)
+            for (var visitIndex = 0; visitIndex < visitsByUserOrdered.Count; visitIndex++)
             {
-                if (visitsByUserOrdered[visitEvaluatedIndex].EntryTime - firstVisitTime > _window)
+                var currentVisit = visitsByUserOrdered[visitIndex];
+
+                if (!IsInComboWindow(firstVisitTime, currentVisit.EntryTime ))
                 {
-                    if (counts.Count >= 2)
+                    if (Combo(attractionsVisited.Count))
                     {
-                        totalBonus += (counts.Count - 1) * _bonusPoints;
+                        totalBonus += (attractionsVisited.Count - 1) * _bonusPoints;
                     }
 
-                    counts.Clear();
-                    firstVisitTime = visitsByUserOrdered[visitEvaluatedIndex].EntryTime;
+                    attractionsVisited.Clear();
+                    firstVisitTime = currentVisit.EntryTime;
                 }
 
-                var visitEvaluatedAttractionId = visitsByUserOrdered[visitEvaluatedIndex].AttractionVisited.AttractionId;
-                counts[visitEvaluatedAttractionId] = counts.GetValueOrDefault(visitEvaluatedAttractionId) + 1;
+                var visitEvaluatedAttractionId = currentVisit.AttractionVisited.AttractionId;
+                attractionsVisited[visitEvaluatedAttractionId] = attractionsVisited.GetValueOrDefault(visitEvaluatedAttractionId) + 1;
             }
 
-            if (counts.Count >= 2)
+            if (Combo(attractionsVisited.Count))
             {
-                totalBonus += (counts.Count - 1) * _bonusPoints;
+                totalBonus += (attractionsVisited.Count - 1) * _bonusPoints;
             }
 
-            result[userId] = totalBonus;
+            pointsPerUser[userId] = totalBonus;
         }
 
-        return result;
+        return pointsPerUser;
+    }
+
+    private bool IsInComboWindow(DateTimeOffset firstVisit, DateTimeOffset currentVisit)
+    {
+        return currentVisit - firstVisit <= _window;
+    }
+
+    private bool Combo(int amountOfAttractions)
+    {
+        return amountOfAttractions >= 2;
     }
 }
