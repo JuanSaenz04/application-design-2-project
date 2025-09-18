@@ -7,6 +7,6 @@ public class PointsPerComboStrategy : IRankingStrategy
 {
     public IDictionary<Guid, int> ComputePoints(IEnumerable<Visit> visits)
     {
-        throw new NotImplementedException();
+        return new Dictionary<Guid, int>();
     }
 }
