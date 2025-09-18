@@ -25,7 +25,7 @@ public class AccessService(IRepository<Attraction> attractions, IRepository<Tick
 
         var visit = new Visit(
             entryTime: _clock.CurrentTime,
-            exitTime: _clock.CurrentTime,
+            exitTime: null,
             attractionVisited: attraction,
             ticketUsed: ticket,
             visitor: ticket.Owner)
