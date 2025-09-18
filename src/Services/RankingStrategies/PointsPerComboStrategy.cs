@@ -32,7 +32,7 @@ public class PointsPerComboStrategy : IRankingStrategy
             {
                 var currentVisit = visitsByUserOrdered[visitIndex];
 
-                if (!IsInComboWindow(firstVisitTime, currentVisit.EntryTime ))
+                if (!IsInComboWindow(firstVisitTime, currentVisit.EntryTime))
                 {
                     if (Combo(attractionsVisited.Count))
                     {
