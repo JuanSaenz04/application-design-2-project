@@ -20,6 +20,13 @@ public class RankingStrategiesFactoryTests
     }
 
     [TestMethod]
+    public void GetStrategy_WhenCalledWithPointsPerCombo_ShouldReturnPointsPerComboStrategy()
+    {
+        var strategy = RankingStrategiesFactory.GetStrategy("PointsPerCombo");
+        Assert.IsInstanceOfType(strategy, typeof(PointsPerComboStrategy));
+    }
+
+    [TestMethod]
     public void GetStrategy_WhenCalledWithInvalidName_ShouldThrowArgumentException()
     {
         Assert.ThrowsException<ArgumentException>(() => RankingStrategiesFactory.GetStrategy("InvalidStrategy"));
