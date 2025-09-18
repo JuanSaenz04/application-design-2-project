@@ -289,7 +289,7 @@ namespace DataAccess.Migrations
                     b.Property<DateTimeOffset>("EntryTime")
                         .HasColumnType("datetimeoffset");
 
-                    b.Property<DateTimeOffset>("ExitTime")
+                    b.Property<DateTimeOffset?>("ExitTime")
                         .HasColumnType("datetimeoffset");
 
                     b.Property<Guid>("TicketId")

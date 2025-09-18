@@ -164,7 +164,7 @@ public class AccessServiceTests
         _accessService.ExitAttraction(visit.VisitId);
 
         var updatedVisit = _visitRepository.GetById(visit.VisitId);
-        Assert.AreEqual(visit.EntryTime.AddMinutes(5), updatedVisit.ExitTime);
+        Assert.AreEqual(visit.EntryTime.AddMinutes(5), updatedVisit!.ExitTime);
     }
 
     [TestMethod]
