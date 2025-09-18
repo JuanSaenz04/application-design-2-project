@@ -125,4 +125,11 @@ public class VisitTest
         _visit.TicketId = newTicketId;
         Assert.AreEqual(newTicketId, _visit.TicketId);
     }
+
+    [TestMethod]
+    public void VisitExitDate_ShouldBeNullable()
+    {
+        var visit = new Visit(DateTime.Today, null, new Attraction(), new Ticket { OwnerId = Guid.NewGuid(), Owner = new User("Juan", "Perez", "juan@gmail.com", "hola", DateTime.Today) }, new User("Juan", "Perez", "juan@gmail.com", "hola", DateTime.Today));
+        Assert.IsNull(visit.ExitTime);
+    }
 }
