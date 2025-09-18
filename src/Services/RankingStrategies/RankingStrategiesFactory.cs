@@ -9,6 +9,7 @@ public static class RankingStrategiesFactory
         {
             "pointsperattraction" => new PointsPerAttractionStrategy(),
             "pointsperspecialevent" => new PointsPerSpecialEventStrategy(),
+            "pointspercombo" => new PointsPerComboStrategy(),
             _ => throw new ArgumentException($"Strategy '{strategyName}' is not recognized.")
         };
 }
