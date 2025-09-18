@@ -47,13 +47,12 @@ public class AccessService(IRepository<Attraction> attractions, IRepository<Tick
         var visit = _visits.GetById(visitId) ?? throw new NotFoundException<Visit>(visitId);
         var attraction = visit.AttractionVisited ?? throw new NotFoundException<Attraction>(visitId);
 
-        if (visit.ExitTime > visit.EntryTime)
+        if (visit.ExitTime is not null)
         {
             return;
         }
 
         attraction.Exit();
-
         visit.ExitTime = _clock.CurrentTime;
 
         _attractions.Update(attraction);
