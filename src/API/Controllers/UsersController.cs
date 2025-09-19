@@ -1,5 +1,6 @@
 using DTOs.Request.User;
 using DTOs.Response.User;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Services.Interfaces;
 
@@ -7,6 +8,7 @@ namespace API.Controllers;
 
 [ApiController]
 [Route("users")]
+[Authorize(Roles = "Administrator")]
 public class UsersController(IUserService userService) : ControllerBase
 {
     private readonly IUserService _userService = userService;
@@ -27,6 +29,7 @@ public class UsersController(IUserService userService) : ControllerBase
     }
 
     [HttpPost("signup")]
+    [AllowAnonymous]
     public ActionResult<UserCreatedResponseDTO> SignupVisitor([FromBody] VisitorSignupDTO dto)
     {
         var userId = _userService.SignupVisitor(dto);
