@@ -10,4 +10,5 @@ public interface IUserService
     public Guid AddUserWithRoles(UserCreationDTO dto);
     public void AssignRoleToUser(Guid userId, string roleName);
     public Guid SignupVisitor(VisitorSignupDTO dto);
+    public UserDetailDTO GetUserByEmailIfPasswordIsCorrect(LoginRequestDTO dto);
 }

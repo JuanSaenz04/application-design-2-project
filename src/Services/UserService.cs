@@ -106,4 +106,17 @@ public class UserService(IRepository<User> userRepository, IRepository<Role> rol
 
         return visitor.UserId;
     }
+
+    public UserDetailDTO GetUserByEmailIfPasswordIsCorrect(LoginRequestDTO dto)
+    {
+        var user = userRepository.GetAll(u => u.Email == dto.Email).FirstOrDefault()
+            ?? throw new AuthenticationException();
+
+        if (!user.CheckPassword(dto.Password))
+        {
+            throw new AuthenticationException();
+        }
+
+        return mapper.Map<UserDetailDTO>(user);
+    }
 }
