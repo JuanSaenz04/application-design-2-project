@@ -1,8 +1,8 @@
-using Domain;
+using DTOs.Response.User;
 
 namespace Services.Interfaces;
 
 public interface ITokenService
 {
-    string GenerateToken(User user);
+    string GenerateToken(UserDetailDTO user);
 }

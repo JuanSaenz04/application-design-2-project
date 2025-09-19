@@ -1,6 +1,6 @@
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
-using Domain;
+using DTOs.Response.User;
 using Microsoft.Extensions.Configuration;
 using IConfiguration = Microsoft.Extensions.Configuration.IConfiguration;
 
@@ -40,15 +40,12 @@ public class TokenServiceTests
     [TestMethod]
     public void GenerateToken_WithValidUserAndRoles_ShouldContainCorrectClaims()
     {
-        var user = new User("Test", "user", "test@user.com", "password")
-        {
-            UserId = Guid.NewGuid(),
-            Roles =
-            [
-                new("Administrator"),
-                new("Operator")
-            ]
-        };
+        var user = new UserDetailDTO(
+            UserId: Guid.NewGuid(),
+            FirstName: "Test",
+            LastName: "user",
+            Email: "test@user.com",
+            Roles: [new(Guid.NewGuid(), "Administrator"), new(Guid.NewGuid(), "Operator")]);
 
         var tokenString = _tokenService.GenerateToken(user);
 
@@ -73,10 +70,12 @@ public class TokenServiceTests
     [TestMethod]
     public void GenerateToken_WithUserWithoutRoles_ShouldNotContainRoleClaims()
     {
-        var user = new User("Test", "user", "test@mail.com", "password")
-        {
-            UserId = Guid.NewGuid(),
-        };
+        var user = new UserDetailDTO(
+            UserId: Guid.NewGuid(),
+            FirstName: "Test",
+            LastName: "user",
+            Email: "test@user.com",
+            Roles: []);
 
         var tokenString = _tokenService.GenerateToken(user);
         Assert.IsFalse(string.IsNullOrEmpty(tokenString));

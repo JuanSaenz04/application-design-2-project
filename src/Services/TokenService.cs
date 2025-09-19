@@ -1,7 +1,7 @@
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
-using Domain;
+using DTOs.Response.User;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using Services.Interfaces;
@@ -36,7 +36,7 @@ public class TokenService : ITokenService
         _audience = config["Jwt:Audience"]!;
     }
 
-    public string GenerateToken(User user)
+    public string GenerateToken(UserDetailDTO user)
     {
         var claims = new List<Claim>
         {

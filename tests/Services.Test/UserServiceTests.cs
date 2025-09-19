@@ -3,6 +3,7 @@ using DataAccess;
 using DataAccess.Helpers;
 using DataAccess.Repositories;
 using Domain;
+using DTOs.Request.Auth;
 using DTOs.Request.User;
 using Microsoft.Extensions.Logging.Abstractions;
 using Services.Exceptions;

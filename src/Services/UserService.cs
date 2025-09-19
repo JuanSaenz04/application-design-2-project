@@ -2,6 +2,7 @@ using AutoMapper;
 using DataAccess.Interfaces;
 using Domain;
 using Domain.Enums;
+using DTOs.Request.Auth;
 using DTOs.Request.User;
 using DTOs.Response.User;
 using Services.Exceptions;
