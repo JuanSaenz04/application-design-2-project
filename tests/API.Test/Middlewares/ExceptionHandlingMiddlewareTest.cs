@@ -2,6 +2,7 @@ using API.Middlewares;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
 using Moq;
+using Services.Exceptions;
 
 namespace API.Test.Middlewares;
 
@@ -103,6 +104,30 @@ public class ExceptionHandlingMiddlewareTest
         await middleware.Invoke(context);
 
         Assert.AreEqual(StatusCodes.Status409Conflict, context.Response.StatusCode);
+
+        _loggerMock.Verify(
+            logger => logger.Log(
+                LogLevel.Error,
+                It.IsAny<EventId>(),
+                It.Is<It.IsAnyType>((v, t) => true),
+                It.IsAny<Exception>(),
+                It.IsAny<Func<It.IsAnyType, Exception?, string>>()),
+            Times.Once);
+    }
+
+    [TestMethod]
+    public async Task Invoke_WhenNextMiddlewareThrowsAuthenticationException_ReturnsUnauthorized()
+    {
+        var exceptionToThrow = new AuthenticationException();
+        RequestDelegate next = (context) => throw exceptionToThrow;
+
+        var middleware = new ExceptionHandlingMiddleware(next, _loggerMock.Object);
+
+        var context = new DefaultHttpContext();
+
+        await middleware.Invoke(context);
+
+        Assert.AreEqual(StatusCodes.Status401Unauthorized, context.Response.StatusCode);
 
         _loggerMock.Verify(
             logger => logger.Log(

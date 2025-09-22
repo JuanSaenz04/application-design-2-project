@@ -3,6 +3,7 @@ using DataAccess;
 using DataAccess.Helpers;
 using DataAccess.Repositories;
 using Domain;
+using DTOs.Request.Auth;
 using DTOs.Request.User;
 using Microsoft.Extensions.Logging.Abstractions;
 using Services.Exceptions;
@@ -392,5 +393,48 @@ public class UserServiceTests
         var user = _userService.GetUserById(userId);
 
         Assert.IsTrue(user.BirthDate == birthDate);
+    }
+
+    [TestMethod]
+    public void GetUserByEmailIfPasswordIsCorrect_WhenCredentialsAreValid_ShouldReturnUser()
+    {
+        var dto = new UserCreationDTO(
+            FirstName: "Admin",
+            LastName: "One",
+            Email: "admin@mail.com",
+            Password: "password",
+            Roles: ["Administrator"]);
+
+        _userService.AddUserWithRoles(dto);
+        var user = _userService.GetUserByEmailIfPasswordIsCorrect(new LoginRequestDTO("admin@mail.com", "password"));
+
+        Assert.IsNotNull(user);
+        Assert.AreEqual("admin@mail.com", user.Email);
+    }
+
+    [TestMethod]
+    public void GetUserByEmailIfPasswordIsCorrect_WhenEmailDoesNotExist_ShouldThrowException()
+    {
+        Assert.ThrowsException<AuthenticationException>(() =>
+        {
+            _userService.GetUserByEmailIfPasswordIsCorrect(new LoginRequestDTO("non-existant@mail.com", "password"));
+        });
+    }
+
+    [TestMethod]
+    public void GetUserByEmailIfPasswordIsCorrect_WhenPasswordIsIncorrect_ShouldThrowException()
+    {
+        var dto = new UserCreationDTO(
+            FirstName: "Admin",
+            LastName: "One",
+            Email: "admin@mail.com",
+            Password: "password",
+            Roles: ["Administrator"]);
+        _userService.AddUserWithRoles(dto);
+
+        Assert.ThrowsException<AuthenticationException>(() =>
+        {
+            _userService.GetUserByEmailIfPasswordIsCorrect(new LoginRequestDTO("admin@mail.com", "wrongpassword"));
+        });
     }
 }

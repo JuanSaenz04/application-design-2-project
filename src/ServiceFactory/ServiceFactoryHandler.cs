@@ -34,6 +34,7 @@ public static class ServiceFactoryHandler
         services.AddScoped<IAttractionService, AttractionService>();
 
         services.AddScoped<IIncidentService, IncidentService>();
+        services.AddScoped<ITokenService, TokenService>();
 
         return services;
     }

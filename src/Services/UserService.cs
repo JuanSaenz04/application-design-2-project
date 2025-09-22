@@ -2,6 +2,7 @@ using AutoMapper;
 using DataAccess.Interfaces;
 using Domain;
 using Domain.Enums;
+using DTOs.Request.Auth;
 using DTOs.Request.User;
 using DTOs.Response.User;
 using Services.Exceptions;
@@ -105,5 +106,18 @@ public class UserService(IRepository<User> userRepository, IRepository<Role> rol
         userRepository.Save();
 
         return visitor.UserId;
+    }
+
+    public UserDetailDTO GetUserByEmailIfPasswordIsCorrect(LoginRequestDTO dto)
+    {
+        var user = userRepository.GetAll(u => u.Email == dto.Email).FirstOrDefault()
+            ?? throw new AuthenticationException();
+
+        if (!user.CheckPassword(dto.Password))
+        {
+            throw new AuthenticationException();
+        }
+
+        return mapper.Map<UserDetailDTO>(user);
     }
 }
