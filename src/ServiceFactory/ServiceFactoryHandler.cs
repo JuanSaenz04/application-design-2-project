@@ -23,6 +23,8 @@ public static class ServiceFactoryHandler
         services.AddScoped<IRepository<Role>, RoleRepository>();
         services.AddScoped<IRepository<Domain.Attraction>, AttractionRepository>();
         services.AddScoped<IRepository<Domain.Incident>, IncidentRepository>();
+        services.AddScoped<IRepository<Ticket>, TicketRepository>();
+        services.AddScoped<IRepository<Visit>, VisitRepository>();
 
         // Services
         services.AddAutoMapper(cfg => { }, typeof(UserProfile).Assembly);
@@ -32,7 +34,7 @@ public static class ServiceFactoryHandler
         services.AddScoped<IEventService, EventService>();
 
         services.AddScoped<IAttractionService, AttractionService>();
-
+        services.AddScoped<IAccessService, AccessService>();
         services.AddScoped<IIncidentService, IncidentService>();
         services.AddScoped<ITokenService, TokenService>();
 
