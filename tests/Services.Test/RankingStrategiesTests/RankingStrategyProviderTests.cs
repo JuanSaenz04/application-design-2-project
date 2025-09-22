@@ -1,5 +1,6 @@
 using DataAccess;
 using DataAccess.Helpers;
+using DataAccess.Interfaces;
 using DataAccess.Stores;
 using Services.RankingStrategies;
 
@@ -10,7 +11,7 @@ public class RankingStrategyProviderTests
 {
     private TestDbContextFactory _factory = null!;
     private SqlContext _context = null!;
-    private RankingStrategyStore _store = null!;
+    private IAppSettingStore _store = null!;
     private RankingStrategyProvider _provider = null!;
 
     [TestInitialize]
@@ -18,7 +19,7 @@ public class RankingStrategyProviderTests
     {
         _factory = new TestDbContextFactory();
         _context = _factory.CreateDbContext();
-        _store = new(_context);
+        _store = new AppSettingStore(_context);
         _provider = new(_store);
     }
 
