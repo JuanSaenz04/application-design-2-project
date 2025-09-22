@@ -10,16 +10,14 @@ namespace Services;
 
 public class EventService(IRepository<Event> eventRepository, IMapper mapper) : IEventService
 {
-    private readonly IMapper _mapper = mapper;
-
     public IEnumerable<EventSummaryDTO> GetEvents()
     {
-        return _mapper.Map<IEnumerable<EventSummaryDTO>>(eventRepository.GetAll());
+        return mapper.Map<IEnumerable<EventSummaryDTO>>(eventRepository.GetAll());
     }
 
     public Guid AddEvent(EventCreationDTO dto)
     {
-        var @event = _mapper.Map<Event>(dto);
+        var @event = mapper.Map<Event>(dto);
         eventRepository.Add(@event);
         eventRepository.Save();
         return @event.EventId;
