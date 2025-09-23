@@ -6,7 +6,7 @@ using Services.Interfaces;
 namespace API.Controllers;
 
 [ApiController]
-[Route("api/ranking")]
+[Route("ranking")]
 public class RankingController(IRankingService rankingService) : ControllerBase
 {
     [HttpGet]
