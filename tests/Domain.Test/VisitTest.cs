@@ -132,4 +132,17 @@ public class VisitTest
         var visit = new Visit(DateTime.Today, null, new Attraction(), new Ticket { OwnerId = Guid.NewGuid(), Owner = new User("Juan", "Perez", "juan@gmail.com", "hola", DateTime.Today) }, new User("Juan", "Perez", "juan@gmail.com", "hola", DateTime.Today));
         Assert.IsNull(visit.ExitTime);
     }
+
+    [TestMethod]
+    public void AccountedForPoints_Default_ShouldBeFalse()
+    {
+        Assert.IsFalse(_visit.AccountedForPoints);
+    }
+
+    [TestMethod]
+    public void AccountedForPointsSetter_ShouldModifyTheValue()
+    {
+        _visit.AccountedForPoints = true;
+        Assert.IsTrue(_visit.AccountedForPoints);
+    }
 }
