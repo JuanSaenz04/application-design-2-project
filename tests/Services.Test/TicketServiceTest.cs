@@ -7,6 +7,7 @@ using Domain;
 using Domain.Enums;
 using DTOs.Request.Ticket;
 using Microsoft.Extensions.Logging.Abstractions;
+using Services.Interfaces;
 using Services.Mapping;
 
 namespace Services.Test;
@@ -20,7 +21,7 @@ public class TicketServiceTest
     private IRepository<Ticket> _ticketRepository = null!;
     private IRepository<User> _userRepository = null!;
 
-    private TicketService _ticketService = null!;
+    private ITicketService _ticketService = null!;
     private TicketCreationDTO _ticketExample = null!;
 
     [TestInitialize]
