@@ -5,7 +5,7 @@ namespace API.Controllers;
 
 [ApiController]
 [Route("access")]
-[Authorize(Roles = "Visitor,Operator")]
+[Authorize(Roles = "Administrator,Operator")]
 public class AccessController(IAccessService accessService) : ControllerBase
 {
     private readonly IAccessService _accessService = accessService;
