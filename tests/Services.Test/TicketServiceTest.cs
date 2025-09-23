@@ -111,4 +111,21 @@ public class TicketServiceTest
             _ticketService.GetTicketById(nonExistentTicketId, user.UserId);
         });
     }
+
+    [TestMethod]
+    public void GetTicketById_WhenTicketDoesNotBelongToUser_ShouldThrowException()
+    {
+        var user1 = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
+        _userRepository.Add(user1);
+
+        var user2 = new User("Pepe2", "Le dsdsds", "pepe2.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
+        _userRepository.Add(user2);
+
+        var ticketId = _ticketService.BuyTicket(_ticketExample, user1.UserId);
+
+        Assert.ThrowsException<NotFoundException<Ticket>>(() =>
+        {
+            _ticketService.GetTicketById(ticketId, user2.UserId);
+        });
+    }
 }
