@@ -1,4 +1,6 @@
 ﻿using API.Controllers;
+using Domain.Enums;
+using DTOs.Request.Ticket;
 using DTOs.Response.Ticket;
 using Microsoft.AspNetCore.Mvc;
 using Moq;
@@ -35,6 +37,22 @@ public class TicketControllerTest
         Assert.IsInstanceOfType<OkObjectResult>(result.Result);
 
         _mockTicketService.Verify(s => s.GetTickets(userId), Times.Once);
+    }
+
+    [TestMethod]
+    public void BuyTicket_CallsBuyTicket()
+    {
+        var userId = Guid.NewGuid();
+        var dto = new TicketCreationDTO
+        {
+            VisitDate = DateTimeOffset.Now,
+            Type = TicketType.QR
+        };
+
+        var result = _controller.BuyTicket(dto, userId);
+
+        Assert.IsInstanceOfType<CreatedAtActionResult>(result.Result);
+        _mockTicketService.Verify(s => s.BuyTicket(dto, userId), Times.Once);
     }
 
     [TestMethod]
