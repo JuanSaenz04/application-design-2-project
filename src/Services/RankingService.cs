@@ -54,7 +54,7 @@ public class RankingService(
         var date = DateOnly.FromDateTime(now.LocalDateTime);
 
         var visitsInWindow = visitRepository
-            .GetAll(v => !v.AccountedForPoints)
+            .GetAll(v => !v.AccountedForPoints && DateOnly.FromDateTime(now.LocalDateTime) == date)
             .ToList();
 
         var newPointsPerUser = ActiveStrategy.ComputePoints(visitsInWindow);
@@ -84,5 +84,22 @@ public class RankingService(
         }
 
         scoreRepository.Save();
+    }
+
+    public void SetRankingStrategy(string strategyName)
+    {
+        UpdateUserRankings();
+
+        var previousVisits = visitRepository
+            .GetAll(v => !v.AccountedForPoints
+                && DateOnly.FromDateTime(timeService.CurrentTime.LocalDateTime) == DateOnly.FromDateTime(v.EntryTime.LocalDateTime))
+            .ToList();
+
+        foreach (var visit in previousVisits)
+        {
+            visit.AccountedForPoints = true;
+        }
+
+        strategyProvider.SetActiveStrategy(strategyName);
     }
 }
