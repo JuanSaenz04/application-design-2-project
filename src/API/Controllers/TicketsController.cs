@@ -1,4 +1,5 @@
-﻿using DTOs.Response.Ticket;
+﻿using DTOs.Request.Ticket;
+using DTOs.Response.Ticket;
 using Microsoft.AspNetCore.Mvc;
 using Services.Interfaces;
 
@@ -15,6 +16,14 @@ public class TicketsController(ITicketService ticketService) : ControllerBase
     {
         var tickets = _ticketService.GetTickets(userId);
         return Ok(tickets);
+    }
+
+    [HttpPost]
+    public ActionResult<TicketCreatedResponseDTO> BuyTicket([FromBody] TicketCreationDTO dto, Guid userId)
+    {
+        var ticketId = _ticketService.BuyTicket(dto, userId);
+        var responseDto = new TicketCreatedResponseDTO(ticketId);
+        return CreatedAtAction(nameof(GetTicketById), new { ticketId }, responseDto);
     }
 
     [HttpGet("{ticketId}")]
