@@ -3,10 +3,17 @@
 [TestClass]
 public class TicketServiceTest
 {
+    private TicketService _ticketService = null!;
+
+    [TestInitialize]
+    public void Setup()
+    {
+        _ticketService = new TicketService();
+    }
+
     [TestMethod]
     public void Constructor_ShouldCreateInstance()
     {
-        var _ticketService = new TicketService();
         Assert.IsInstanceOfType<TicketService>(_ticketService);
     }
 }
