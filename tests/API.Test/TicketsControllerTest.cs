@@ -1,4 +1,5 @@
 ﻿using API.Controllers;
+using DTOs.Response.Ticket;
 using Microsoft.AspNetCore.Mvc;
 using Moq;
 using Services.Interfaces;
@@ -42,7 +43,7 @@ public class TicketControllerTest
         var userId = Guid.NewGuid();
 
         var ticketId = Guid.NewGuid();
-        var result = _controller.GetTicketById(ticketId);
+        var result = _controller.GetTicketById(ticketId, userId);
 
         Assert.IsInstanceOfType<OkObjectResult>(result.Result);
         _mockTicketService.Verify(s => s.GetTicketById(ticketId, userId), Times.Once);

@@ -16,4 +16,11 @@ public class TicketsController(ITicketService ticketService) : ControllerBase
         var tickets = _ticketService.GetTickets(userId);
         return Ok(tickets);
     }
+
+    [HttpGet("{ticketId}")]
+    public ActionResult<TicketDetailDTO> GetTicketById([FromRoute] Guid ticketId, Guid userId)
+    {
+        var ticket = _ticketService.GetTicketById(ticketId, userId);
+        return Ok(ticket);
+    }
 }
