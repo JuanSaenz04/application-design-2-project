@@ -14,4 +14,11 @@ public class AccessController(IAccessService accessService) : ControllerBase
         _accessService.EnterAttraction(dto.AttractionId, dto.TicketId);
         return CreatedAtAction(nameof(Create), new { id = dto.TicketId }, dto);
     }
+
+    [HttpPut("{ticketId}")]
+    public ActionResult Exit(Guid ticketId)
+    {
+        _accessService.ExitAttraction(ticketId);
+        return NoContent();
+    }
 }

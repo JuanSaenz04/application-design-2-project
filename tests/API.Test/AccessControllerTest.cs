@@ -37,4 +37,15 @@ public class AccessControllerTest
         Assert.IsInstanceOfType<CreatedAtActionResult>(result);
         _mockAccessService.Verify(s => s.EnterAttraction(dto.AttractionId, dto.TicketId), Times.Once);
     }
+
+    [TestMethod]
+    public void Exit_CallsExitAttraction()
+    {
+        var ticketId = Guid.NewGuid();
+
+        var result = _controller.Exit(ticketId);
+
+        Assert.IsInstanceOfType<NoContentResult>(result);
+        _mockAccessService.Verify(s => s.ExitAttraction(ticketId), Times.Once);
+    }
 }
