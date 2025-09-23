@@ -1,15 +1,20 @@
 ﻿using API.Controllers;
+using Microsoft.AspNetCore.Mvc;
+using Moq;
+using Services.Interfaces;
 
 namespace API.Test;
 
 [TestClass]
 public class TicketControllerTest
 {
+    private Mock<ITicketService> _mockTicketService = null!;
     private TicketsController _controller = null!;
 
     [TestInitialize]
     public void Setup()
     {
+        _mockTicketService = new Mock<ITicketService>();
         _controller = new TicketsController();
     }
 
@@ -17,5 +22,17 @@ public class TicketControllerTest
     public void Constructor_ShouldCreateInstance()
     {
         Assert.IsInstanceOfType<TicketsController>(_controller);
+    }
+
+    [TestMethod]
+    public void GetTickets_ReturnsListOfTickets()
+    {
+        var userId = Guid.NewGuid();
+
+        var result = _controller.GetTickets(userId);
+
+        Assert.IsInstanceOfType<OkObjectResult>(result.Result);
+
+        _mockTicketService.Verify(s => s.GetTickets(userId), Times.Once);
     }
 }
