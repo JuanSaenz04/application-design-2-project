@@ -16,7 +16,7 @@ public class AccessController(IAccessService accessService) : ControllerBase
     }
 
     [HttpPut("{ticketId}")]
-    public ActionResult Exit(Guid ticketId)
+    public ActionResult Exit([FromRoute] Guid ticketId)
     {
         _accessService.ExitAttraction(ticketId);
         return NoContent();
