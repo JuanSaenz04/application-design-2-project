@@ -1,9 +1,11 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace API.Controllers;
 
 [ApiController]
 [Route("access")]
+[Authorize(Roles = "Visitor,Operator")]
 public class AccessController(IAccessService accessService) : ControllerBase
 {
     private readonly IAccessService _accessService = accessService;
