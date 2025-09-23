@@ -1,4 +1,6 @@
-﻿namespace API.Test;
+﻿using API.Controllers;
+
+namespace API.Test;
 
 [TestClass]
 public class TicketControllerTest
