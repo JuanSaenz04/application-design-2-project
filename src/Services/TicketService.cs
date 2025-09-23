@@ -3,6 +3,7 @@ using DataAccess.Interfaces;
 using Domain;
 using DTOs.Request.Ticket;
 using DTOs.Response.Ticket;
+using Services.Exceptions;
 using Services.Interfaces;
 
 namespace Services;
@@ -21,5 +22,11 @@ public class TicketService(IRepository<Ticket> ticketRepository, IMapper mapper)
         ticketRepository.Add(@ticket);
         ticketRepository.Save();
         return ticket.TicketId;
+    }
+
+    public TicketDetailDTO GetTicketById(Guid ticketId, Guid userId)
+    {
+        var ticket = ticketRepository.GetById(ticketId);
+        return mapper.Map<TicketDetailDTO>(ticket);
     }
 }
