@@ -7,6 +7,11 @@ public class PointsPerSpecialEventStrategy : IRankingStrategy
 {
     public IDictionary<Guid, int> ComputePoints(IEnumerable<Visit> visits)
     {
+        foreach (var visit in visits)
+        {
+            visit.AccountedForPoints = true;
+        }
+
         return visits
             .GroupBy(v => v.Visitor.UserId)
             .ToDictionary(
