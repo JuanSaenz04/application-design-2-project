@@ -1,5 +1,15 @@
-﻿namespace Services;
+﻿using AutoMapper;
+using DataAccess.Interfaces;
+using Domain;
+using DTOs.Response.Ticket;
+using Services.Interfaces;
 
-public class TicketService
+namespace Services;
+
+public class TicketService(IRepository<Ticket> ticketRepository, IMapper mapper) : ITicketService
 {
+    public IEnumerable<TicketSummaryDTO> GetTickets(Guid userId)
+    {
+        return mapper.Map<IEnumerable<TicketSummaryDTO>>(ticketRepository.GetAll().Where(t => t.OwnerId == userId));
+    }
 }

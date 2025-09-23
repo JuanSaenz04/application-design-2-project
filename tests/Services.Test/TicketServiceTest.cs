@@ -1,9 +1,12 @@
-﻿using DataAccess;
+﻿using AutoMapper;
+using DataAccess;
 using DataAccess.Helpers;
 using DataAccess.Interfaces;
 using DataAccess.Repositories;
 using Domain;
 using DTOs.Request.User;
+using Microsoft.Extensions.Logging.Abstractions;
+using Services.Mapping;
 
 namespace Services.Test;
 
@@ -13,6 +16,7 @@ public class TicketServiceTest
     private TestDbContextFactory _dbContextFactory = null!;
     private SqlContext _context = null!;
 
+    private IRepository<Ticket> _ticketRepository = null!;
     private IRepository<User> _userRepository = null!;
 
     private TicketService _ticketService = null!;
@@ -22,9 +26,17 @@ public class TicketServiceTest
     {
         _dbContextFactory = new TestDbContextFactory();
         _context = _dbContextFactory.CreateDbContext();
-
-        _ticketService = new TicketService();
+        _ticketRepository = new TicketRepository(_context);
         _userRepository = new UserRepository(_context);
+
+        var mapperConfig = new MapperConfiguration(cfg =>
+        {
+            cfg.AddProfile<TicketProfile>();
+        }, NullLoggerFactory.Instance);
+
+        var mapper = mapperConfig.CreateMapper();
+
+        _ticketService = new TicketService(_ticketRepository, mapper);
     }
 
     [TestCleanup]
