@@ -4,7 +4,8 @@ using DataAccess.Helpers;
 using DataAccess.Interfaces;
 using DataAccess.Repositories;
 using Domain;
-using DTOs.Request.User;
+using Domain.Enums;
+using DTOs.Request.Ticket;
 using Microsoft.Extensions.Logging.Abstractions;
 using Services.Mapping;
 
@@ -20,6 +21,7 @@ public class TicketServiceTest
     private IRepository<User> _userRepository = null!;
 
     private TicketService _ticketService = null!;
+    private TicketCreationDTO _ticketExample = null!;
 
     [TestInitialize]
     public void Setup()
@@ -37,6 +39,12 @@ public class TicketServiceTest
         var mapper = mapperConfig.CreateMapper();
 
         _ticketService = new TicketService(_ticketRepository, mapper);
+
+        _ticketExample = new TicketCreationDTO
+        {
+            VisitDate = DateTimeOffset.MinValue,
+            Type = TicketType.QR
+        };
     }
 
     [TestCleanup]
@@ -62,5 +70,18 @@ public class TicketServiceTest
 
         Assert.IsNotNull(tickets);
         Assert.AreEqual(0, tickets.Count());
+    }
+
+    [TestMethod]
+    public void BuyTicket_ShouldAddTicket()
+    {
+        var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
+        _userRepository.Add(user);
+
+        _ticketService.BuyTicket(_ticketExample, user.UserId);
+        var tickets = _ticketService.GetTickets(user.UserId);
+
+        Assert.AreEqual(1, tickets.Count());
+        Assert.IsTrue(tickets.Any(t => t.VisitDate == DateTimeOffset.MinValue));
     }
 }
