@@ -7,6 +7,7 @@ using Domain;
 using Domain.Enums;
 using DTOs.Request.Ticket;
 using Microsoft.Extensions.Logging.Abstractions;
+using Services.Exceptions;
 using Services.Interfaces;
 using Services.Mapping;
 
@@ -96,5 +97,18 @@ public class TicketServiceTest
         var result = _ticketService.GetTicketById(ticketId, user.UserId);
 
         Assert.AreEqual(DateTimeOffset.MinValue, result.VisitDate);
+    }
+
+    [TestMethod]
+    public void GetTicketById_WhenTicketDoesNotExist_ShouldThrowException()
+    {
+        var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
+        _userRepository.Add(user);
+
+        var nonExistentTicketId = Guid.NewGuid();
+        Assert.ThrowsException<NotFoundException<Ticket>>(() =>
+        {
+            _ticketService.GetTicketById(nonExistentTicketId, user.UserId);
+        });
     }
 }
