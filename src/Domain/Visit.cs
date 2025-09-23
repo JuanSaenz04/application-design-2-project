@@ -12,6 +12,7 @@ public class Visit
     public Guid TicketId { get; set; }
     public required User Visitor { get; set; }
     public Guid UserId { get; set; } = Guid.Empty;
+    public bool AccountedForPoints { get; set; } = false;
 
     private Visit()
     {

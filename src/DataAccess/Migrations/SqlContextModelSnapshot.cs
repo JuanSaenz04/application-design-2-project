@@ -283,6 +283,9 @@ namespace DataAccess.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<bool>("AccountedForPoints")
+                        .HasColumnType("bit");
+
                     b.Property<Guid>("AttractionVisitedAttractionId")
                         .HasColumnType("uniqueidentifier");
 

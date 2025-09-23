@@ -108,4 +108,18 @@ public class PointsPerSpecialEventStrategyTests
         Assert.AreEqual(3, topVisitors.Count);
         Assert.IsTrue(topVisitors.All(tp => expectedPoints.ContainsKey(tp.Key) && expectedPoints[tp.Key] == tp.Value));
     }
+
+    [TestMethod]
+    public void ComputePoints_ShouldMarkVisitsAsAccountedForPoints()
+    {
+        var visits = new List<Visit>
+        {
+            CreateVisit(_testVisitors[0], AttractionType.RollerCoaster, DateTime.Now.AddDays(-1), true),
+            CreateVisit(_testVisitors[1], AttractionType.Show, DateTime.Now.AddDays(-2))
+        };
+
+        _strategy.ComputePoints(visits);
+
+        Assert.IsTrue(visits.All(v => v.AccountedForPoints));
+    }
 }

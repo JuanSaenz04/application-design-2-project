@@ -24,7 +24,7 @@ public class PointsPerComboStrategyTests
         return visitors;
     }
 
-    private static Visit CreateVisit(User visitor, AttractionType attractionType, DateTime entryTime, bool isSpecialEvent = false)
+    private static Visit CreateVisit(User visitor, AttractionType attractionType, DateTimeOffset entryTime, bool isSpecialEvent = false)
     {
         var attraction = new Attraction
         {
@@ -54,7 +54,12 @@ public class PointsPerComboStrategyTests
             };
         }
 
-        return new Visit(entryTime, entryTime.AddMinutes(1), attraction, ticket, visitor);
+        ticket.TicketId = Guid.NewGuid();
+
+        return new Visit(entryTime, entryTime.AddMinutes(1), attraction, ticket, visitor)
+        {
+            VisitId = Guid.NewGuid()
+        };
     }
 
     [TestInitialize]
@@ -80,18 +85,20 @@ public class PointsPerComboStrategyTests
     [TestMethod]
     public void ComputePoints_WhenVisits_ShouldComputeAccordingly()
     {
+        var now = DateTimeOffset.Now;
+
         var visits = new List<Visit>
         {
-            // Visitor 1: 2 visits in combo window--> 5 points
-            CreateVisit(_testVisitors[0], AttractionType.RollerCoaster, DateTime.Today, true),
-            CreateVisit(_testVisitors[0], AttractionType.InteractiveZone, DateTime.Today.AddMinutes(1)),
-            CreateVisit(_testVisitors[0], AttractionType.InteractiveZone, DateTime.Today.AddHours(1)),
+            // Visitor 1: 2 visits in combo window --> 5 points
+            CreateVisit(_testVisitors[0], AttractionType.RollerCoaster, now, true),
+            CreateVisit(_testVisitors[0], AttractionType.InteractiveZone, now.AddMinutes(1)),
+            CreateVisit(_testVisitors[0], AttractionType.InteractiveZone, now.AddHours(1)),
 
-            // Visitor 2: 3 visits in combo window--> 10 points
-            CreateVisit(_testVisitors[1], AttractionType.RollerCoaster, DateTime.Today),
-            CreateVisit(_testVisitors[1], AttractionType.Show, DateTime.Today.AddMinutes(1)),
-            CreateVisit(_testVisitors[1], AttractionType.Simulator, DateTime.Today.AddMinutes(21)),
-            CreateVisit(_testVisitors[1], AttractionType.Simulator, DateTime.Today.AddMinutes(20)),
+            // Visitor 2: 3 visits in combo window --> 10 points
+            CreateVisit(_testVisitors[1], AttractionType.RollerCoaster, now),
+            CreateVisit(_testVisitors[1], AttractionType.Show, now.AddMinutes(1)),
+            CreateVisit(_testVisitors[1], AttractionType.Simulator, now.AddMinutes(21)),
+            CreateVisit(_testVisitors[1], AttractionType.Simulator, now.AddMinutes(20)),
 
             // Visitor 3: 1 visit --> 0 points
             CreateVisit(_testVisitors[2], AttractionType.InteractiveZone, DateTime.Now.AddDays(-1), true)
@@ -110,5 +117,30 @@ public class PointsPerComboStrategyTests
 
         Assert.AreEqual(3, topVisitors.Count);
         Assert.IsTrue(topVisitors.All(tp => expectedPoints.ContainsKey(tp.Key) && expectedPoints[tp.Key] == tp.Value));
+    }
+
+    [TestMethod]
+    public void ComputePoints_ShouldMarkVisitsAsAccountedForPoints()
+    {
+        var now = DateTimeOffset.Now;
+
+        var visits = new List<Visit>
+        {
+            CreateVisit(_testVisitors[0], AttractionType.RollerCoaster, now, true),
+            CreateVisit(_testVisitors[0], AttractionType.RollerCoaster, now.AddMinutes(-40), true),
+            CreateVisit(_testVisitors[0], AttractionType.RollerCoaster, now.AddMinutes(-35), true),
+            CreateVisit(_testVisitors[0], AttractionType.InteractiveZone, now.AddDays(-2)),
+        };
+
+        _strategy.ComputePoints(visits);
+
+        // Visit 0 should not be marked as accounted for points since it can still form a combo with future visits
+        Assert.IsFalse(visits[0].AccountedForPoints);
+
+        // Visit 1 and 2 should be marked as accounted for points since they are part of a combo
+        Assert.IsTrue(visits[1].AccountedForPoints);
+
+        // Visit 3 should be marked as accounted for points since it can't form any combo
+        Assert.IsTrue(visits[2].AccountedForPoints);
     }
 }
