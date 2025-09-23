@@ -1,3 +1,5 @@
+using API.Controllers;
+using Microsoft.AspNetCore.Mvc;
 using Moq;
 
 namespace API.Test;
@@ -19,5 +21,20 @@ public class AccessControllerTest
     public void Constructor_ShouldCreateInstance()
     {
         Assert.IsInstanceOfType<AccessController>(_controller);
+    }
+
+    [TestMethod]
+    public void Create_CallsEnterAttraction()
+    {
+        var dto = new VisitCreationDto
+        {
+            AttractionId = Guid.NewGuid(),
+            TicketId = Guid.NewGuid()
+        };
+
+        var result = _controller.Create(dto);
+
+        Assert.IsInstanceOfType<CreatedAtActionResult>(result);
+        _mockAccessService.Verify(s => s.EnterAttraction(dto.AttractionId, dto.TicketId), Times.Once);
     }
 }
