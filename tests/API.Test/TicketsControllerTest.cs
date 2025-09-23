@@ -15,7 +15,7 @@ public class TicketControllerTest
     public void Setup()
     {
         _mockTicketService = new Mock<ITicketService>();
-        _controller = new TicketsController();
+        _controller = new TicketsController(_mockTicketService.Object);
     }
 
     [TestMethod]
