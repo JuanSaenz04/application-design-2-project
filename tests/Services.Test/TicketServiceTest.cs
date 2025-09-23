@@ -85,4 +85,16 @@ public class TicketServiceTest
         Assert.AreEqual(1, tickets.Count());
         Assert.IsTrue(tickets.Any(t => t.VisitDate == DateTimeOffset.MinValue));
     }
+
+    [TestMethod]
+    public void GetTicketById_ShouldReturnTicketDetail()
+    {
+        var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
+        _userRepository.Add(user);
+
+        var ticketId = _ticketService.BuyTicket(_ticketExample, user.UserId);
+        var result = _ticketService.GetTicketById(ticketId, user.UserId);
+
+        Assert.AreEqual(DateTimeOffset.MinValue, result.VisitDate);
+    }
 }
