@@ -1,6 +1,7 @@
 ﻿using DTOs.Request.Attraction;
 using DTOs.Response.Attraction;
 using DTOs.Response.Incident;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Services.Interfaces;
 
@@ -8,11 +9,13 @@ namespace API.Controllers;
 
 [ApiController]
 [Route("attractions")]
+[Authorize(Roles = "Administrator,Operator")]
 public class AttractionController(IAttractionService attractionService) : ControllerBase
 {
     private readonly IAttractionService _attractionService = attractionService;
 
     [HttpGet]
+    [AllowAnonymous]
     public ActionResult<IEnumerable<AttractionSummaryDto>> GetAttractions()
     {
         var attractions = _attractionService.GetAttractionSummaries();
@@ -20,6 +23,7 @@ public class AttractionController(IAttractionService attractionService) : Contro
     }
 
     [HttpPost]
+    [Authorize(Roles = "Administrator")]
     public IActionResult AddAttraction([FromBody] AttractionCreationDto creationDto)
     {
         _attractionService.AddAttraction(creationDto);
@@ -34,6 +38,7 @@ public class AttractionController(IAttractionService attractionService) : Contro
     }
 
     [HttpGet("{attractionId}")]
+    [AllowAnonymous]
     public ActionResult<AttractionDetailDto> GetAttractionById([FromRoute] Guid attractionId)
     {
         var attraction = _attractionService.GetAttractionById(attractionId);
@@ -55,6 +60,7 @@ public class AttractionController(IAttractionService attractionService) : Contro
     }
 
     [HttpDelete("{attractionId}")]
+    [Authorize(Roles = "Administrator")]
     public IActionResult DeleteAttraction([FromRoute] Guid attractionId)
     {
         _attractionService.DeleteAttraction(attractionId);
