@@ -53,10 +53,8 @@ public class RankingService(
         var now = timeService.CurrentTime;
         var date = DateOnly.FromDateTime(now.LocalDateTime);
 
-        var lastScoreUpdate = GetLastScoreUpdateDate();
-
         var visitsInWindow = visitRepository
-            .GetAll(v => v.EntryTime > lastScoreUpdate)
+            .GetAll(v => !v.AccountedForPoints)
             .ToList();
 
         var newPointsPerUser = ActiveStrategy.ComputePoints(visitsInWindow);
@@ -86,19 +84,5 @@ public class RankingService(
         }
 
         scoreRepository.Save();
-    }
-
-    private DateTimeOffset GetLastScoreUpdateDate()
-    {
-        var now = timeService.CurrentTime;
-        var date = DateOnly.FromDateTime(now.LocalDateTime);
-
-        var lastScore = scoreRepository
-            .GetAll(s => s.Date == date)
-            .OrderByDescending(s => s.LastUpdated)
-            .FirstOrDefault();
-
-        return lastScore?.LastUpdated
-            ?? new DateTimeOffset(now.Date, now.Offset); // today 00:00
     }
 }
