@@ -1,6 +1,5 @@
 using DataAccess.Interfaces;
 using Domain;
-using Microsoft.EntityFrameworkCore;
 
 namespace DataAccess.Repositories;
 
@@ -26,12 +25,10 @@ public class TicketRepository(SqlContext context) : IRepository<Ticket>
     {
         if (predicate is null)
         {
-            return _context.Tickets
-                .Include(t => t.Owner);
+            return _context.Tickets;
         }
 
         return _context.Tickets
-            .Include(t => t.Owner)
             .Where(predicate);
     }
 

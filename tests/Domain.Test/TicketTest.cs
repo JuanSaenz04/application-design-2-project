@@ -14,10 +14,6 @@ public class TicketTest
         _ticket = new Ticket
         {
             OwnerId = _defaultOwnerId,
-            Owner = new User("Test", "Visitor", "test@mail.com", "password", new DateTime(1990, 1, 1))
-            {
-                UserId = _defaultOwnerId,
-            },
         };
     }
 
@@ -53,13 +49,6 @@ public class TicketTest
         var newOwnerId = Guid.NewGuid();
         _ticket.OwnerId = newOwnerId;
         Assert.AreEqual(newOwnerId, _ticket.OwnerId);
-    }
-
-    [TestMethod]
-    public void OwnerGetter_ShouldReturnValueSetInInitializer()
-    {
-        Assert.IsNotNull(_ticket.Owner);
-        Assert.AreEqual("test@mail.com", _ticket.Owner.Email);
     }
 
     [TestMethod]

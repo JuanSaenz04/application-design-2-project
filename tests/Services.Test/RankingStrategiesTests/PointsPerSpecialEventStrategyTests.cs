@@ -37,7 +37,6 @@ public class PointsPerSpecialEventStrategyTests
         {
             var specialTicket = new SpecialEventTicket
             {
-                Owner = visitor,
                 OwnerId = visitor.UserId,
                 VisitDate = entryTime
             };
@@ -48,7 +47,6 @@ public class PointsPerSpecialEventStrategyTests
         {
             ticket = new Ticket
             {
-                Owner = visitor,
                 OwnerId = visitor.UserId
             };
         }
