@@ -35,4 +35,16 @@ public class TicketControllerTest
 
         _mockTicketService.Verify(s => s.GetTickets(userId), Times.Once);
     }
+
+    [TestMethod]
+    public void GetTicketById_ReturnsTicketDetail()
+    {
+        var userId = Guid.NewGuid();
+
+        var ticketId = Guid.NewGuid();
+        var result = _controller.GetTicketById(ticketId);
+
+        Assert.IsInstanceOfType<OkObjectResult>(result.Result);
+        _mockTicketService.Verify(s => s.GetTicketById(ticketId, userId), Times.Once);
+    }
 }
