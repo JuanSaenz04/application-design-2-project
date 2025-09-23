@@ -78,7 +78,7 @@ public class EventServiceTests
     }
 
     [TestMethod]
-    public void GetEventById_ShouldReturnEventSummary()
+    public void GetEventById_ShouldReturnEventDetail()
     {
         var eventId = _eventService.AddEvent(_eventExample);
         var result = _eventService.GetEventById(eventId);
@@ -112,10 +112,10 @@ public class EventServiceTests
     [TestMethod]
     public void DeleteEvent_WhenEventDoesNotExist_ShouldThrowException()
     {
-        var nonExistentUserId = Guid.NewGuid();
+        var nonExistentEventId = Guid.NewGuid();
         Assert.ThrowsException<NotFoundException<Event>>(() =>
         {
-            _eventService.DeleteEvent(nonExistentUserId);
+            _eventService.DeleteEvent(nonExistentEventId);
         });
     }
 }
