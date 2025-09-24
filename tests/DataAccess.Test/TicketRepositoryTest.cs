@@ -32,7 +32,6 @@ public class TicketRepositoryTest
         var newTicket = new Ticket()
         {
             OwnerId = Guid.NewGuid(),
-            Owner = new User("Owner", "User", "owner@example.com", "dsdsdsd22w21!"),
             Type = TicketType.QR
         };
 
@@ -59,13 +58,11 @@ public class TicketRepositoryTest
         var newTicket1 = new Ticket()
         {
             OwnerId = Guid.NewGuid(),
-            Owner = new User("Owner", "User", "owner@example.com", "dsdsdsd22w21!"),
             Type = TicketType.QR
         };
         var newTicket2 = new Ticket()
         {
             OwnerId = Guid.NewGuid(),
-            Owner = new User("Owner2", "User2", "owner2@example.com", "dsdsdsd22w21!"),
             Type = TicketType.QR
         };
         _repository.Add(newTicket1);
@@ -83,7 +80,6 @@ public class TicketRepositoryTest
         var ticketToAdd = new Ticket()
         {
             OwnerId = Guid.NewGuid(),
-            Owner = new User("Test", "User", "findme@test.com", "pass"),
             Type = TicketType.QR
         };
         _repository.Add(ticketToAdd);
@@ -92,7 +88,7 @@ public class TicketRepositoryTest
         var foundTicket = _repository.GetById(ticketToAdd.TicketId);
 
         Assert.IsNotNull(foundTicket);
-        Assert.AreEqual(ticketToAdd.Owner.Email, foundTicket.Owner.Email);
+        Assert.AreEqual(ticketToAdd.OwnerId, foundTicket.OwnerId);
     }
 
     [TestMethod]
@@ -111,7 +107,6 @@ public class TicketRepositoryTest
         var originalTicket = new Ticket()
         {
             OwnerId = Guid.NewGuid(),
-            Owner = new User("Original", "Name", "update@test.com", "pass"),
             Type = TicketType.QR
         };
         _repository.Add(originalTicket);
@@ -131,7 +126,6 @@ public class TicketRepositoryTest
         var ticketToDelete = new Ticket()
         {
             OwnerId = Guid.NewGuid(),
-            Owner = new User("Delete", "Me", "deleteme@test.com", "pass"),
             Type = TicketType.QR
         };
         _repository.Add(ticketToDelete);
@@ -158,22 +152,22 @@ public class TicketRepositoryTest
         var ticket1 = new Ticket()
         {
             OwnerId = Guid.NewGuid(),
-            Owner = new User("User1", "Test", "test1@mail.com", "pass"),
-            Type = TicketType.QR
+            Type = TicketType.QR,
+            VisitDate = DateTimeOffset.Now
         };
         var ticket2 = new Ticket()
         {
             OwnerId = Guid.NewGuid(),
-            Owner = new User("User2", "Test", "test2@mail.com", "pass"),
-            Type = TicketType.QR
+            Type = TicketType.QR,
+            VisitDate = DateTimeOffset.Now.AddDays(-1)
         };
         _repository.Add(ticket1);
         _repository.Add(ticket2);
         _repository.Save();
 
-        var filteredTickets = _repository.GetAll(t => t.Owner.Email.StartsWith("test1"));
+        var filteredTickets = _repository.GetAll(t => t.VisitDate >= DateTimeOffset.Now.AddMinutes(-1));
 
         Assert.AreEqual(1, filteredTickets.Count());
-        Assert.IsTrue(filteredTickets.All(t => t.Owner.Email.StartsWith("test1")));
+        Assert.IsTrue(filteredTickets.All(t => t.VisitDate >= DateTimeOffset.Now.AddMinutes(-1)));
     }
 }

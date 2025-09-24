@@ -2,11 +2,12 @@ using DataAccess.Interfaces;
 using Domain;
 using Services.Exceptions;
 using Services.Interfaces;
-public class AccessService(IRepository<Attraction> attractions, IRepository<Ticket> tickets, IRepository<Visit> visits, ITimeService clock) : IAccessService
+public class AccessService(IRepository<Attraction> attractions, IRepository<Ticket> tickets, IRepository<Visit> visits, IRepository<User> users, ITimeService clock) : IAccessService
 {
     private readonly IRepository<Attraction> _attractions = attractions;
     private readonly IRepository<Ticket> _tickets = tickets;
     private readonly IRepository<Visit> _visits = visits;
+    private readonly IRepository<User> _users = users;
     private readonly ITimeService _clock = clock;
     public void EnterAttraction(Guid attractionId, Guid ticketId)
     {
@@ -28,7 +29,7 @@ public class AccessService(IRepository<Attraction> attractions, IRepository<Tick
             exitTime: null,
             attractionVisited: attraction,
             ticketUsed: ticket,
-            visitor: ticket.Owner)
+            visitor: _users.GetById(ticket.OwnerId) ?? throw new NotFoundException<User>(ticket.OwnerId))
         {
             VisitId = Guid.NewGuid(),
             TicketId = ticket.TicketId,
@@ -80,7 +81,7 @@ public class AccessService(IRepository<Attraction> attractions, IRepository<Tick
 
     private void EnsureMinimumAge(Ticket t, Attraction a)
     {
-        var owner = t.Owner;
+        var owner = _users.GetById(t.OwnerId);
         var age = owner.GetAge();
         if (age < a.MinimumAge)
         {

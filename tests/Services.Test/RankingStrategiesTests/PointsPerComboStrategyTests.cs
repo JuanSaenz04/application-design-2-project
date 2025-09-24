@@ -38,7 +38,6 @@ public class PointsPerComboStrategyTests
         {
             var specialTicket = new SpecialEventTicket
             {
-                Owner = visitor,
                 OwnerId = visitor.UserId,
                 VisitDate = entryTime
             };
@@ -49,7 +48,6 @@ public class PointsPerComboStrategyTests
         {
             ticket = new Ticket
             {
-                Owner = visitor,
                 OwnerId = visitor.UserId
             };
         }

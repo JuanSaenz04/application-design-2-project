@@ -21,7 +21,6 @@ public class SpecialEventTicketTest
         {
             TicketId = Guid.NewGuid(),
             OwnerId = owner.UserId,
-            Owner = owner,
             VisitDate = DateTimeOffset.Now.AddDays(1),
             Type = Enums.TicketType.QR
         };
