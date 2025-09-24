@@ -2,6 +2,7 @@ using DataAccess;
 using DataAccess.Helpers;
 using DataAccess.Interfaces;
 using DataAccess.Repositories;
+using DataAccess.Stores;
 using Domain;
 using Microsoft.Extensions.Time.Testing;
 using Services.Exceptions;
@@ -31,10 +32,11 @@ public class AccessServiceTests
         _visitRepository = new VisitRepository(_context);
         _userRepository = new UserRepository(_context);
         _attractionRepository = new AttractionRepository(_context);
+        var appSettingStore = new AppSettingStore(_context);
         _ticketRepository = new TicketRepository(_context);
         _fakeTimeProvider = new FakeTimeProvider(new DateTimeOffset(2024, 1, 1, 12, 0, 0, TimeSpan.Zero));
-        _timeService = new TimeService(_fakeTimeProvider);
         _accessService = new AccessService(_attractionRepository, _ticketRepository, _visitRepository, _userRepository, _timeService);
+        _timeService = new TimeService(appSettingStore, _fakeTimeProvider);
     }
 
     [TestCleanup]
