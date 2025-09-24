@@ -1,10 +1,11 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Http;
 using Services.Exceptions;
+using Services.Interfaces;
 
 namespace Services;
 
-public class CurrentUserService(IHttpContextAccessor httpContextAccessor)
+public class CurrentUserService(IHttpContextAccessor httpContextAccessor) : ICurrentUserService
 {
     public Guid GetCurrentUserId()
     {
