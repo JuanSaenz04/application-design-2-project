@@ -17,6 +17,9 @@ public static class ServiceFactoryHandler
 {
     public static IServiceCollection AddServices(this IServiceCollection services, IConfiguration configuration)
     {
+        // ASP.NET
+        services.AddHttpContextAccessor();
+
         // DataAccess
         services.AddDbContext<SqlContext>(options =>
             options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
@@ -36,6 +39,7 @@ public static class ServiceFactoryHandler
         // Services
         services.AddAutoMapper(cfg => { }, typeof(UserProfile).Assembly);
         services.AddSingleton<ITimeService, TimeService>();
+        services.AddScoped<ICurrentUserService, CurrentUserService>();
         services.AddScoped<IUserService, UserService>();
 
         services.AddScoped<IEventService, EventService>();
