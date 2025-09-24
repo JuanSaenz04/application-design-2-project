@@ -101,6 +101,13 @@ public class TicketTest
     [TestMethod]
     public void PointMultipler_ShouldReturn1()
     {
-        Assert.AreEqual(1, _ticket.PointMultipler);
+        var attraction = new Attraction
+        {
+            AttractionId = Guid.NewGuid(),
+            Name = "Attraction name",
+            Description = "Attraction description",
+            IsActive = true
+        };
+        Assert.AreEqual(1, _ticket.PointMultipler(attraction));
     }
 }

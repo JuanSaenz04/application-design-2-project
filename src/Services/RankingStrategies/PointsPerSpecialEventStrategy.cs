@@ -16,6 +16,6 @@ public class PointsPerSpecialEventStrategy : IRankingStrategy
             .GroupBy(v => v.Visitor.UserId)
             .ToDictionary(
                 g => g.Key,
-                g => g.Sum(v => v.TicketUsed.PointMultipler));
+                g => g.Sum(v => v.TicketUsed.PointMultipler(v.AttractionVisited)));
     }
 }
