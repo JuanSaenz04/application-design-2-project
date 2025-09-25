@@ -199,7 +199,7 @@ public class RankingServiceTests
         var now = _timeService.CurrentTime;
         foreach (var user in users)
         {
-            var ticket = new Ticket() { Owner = user, OwnerId = user.UserId, VisitDate = now };
+            var ticket = new Ticket() { OwnerId = user.UserId, VisitDate = now };
             var visit = new Visit(now.AddMinutes(-30), now, new Attraction() { Type = AttractionType.RollerCoaster }, ticket, user);
             _visitRepository.Add(visit);
         }
@@ -215,7 +215,7 @@ public class RankingServiceTests
         // Add more visits to update scores with new strategy
         foreach (var user in users)
         {
-            var ticket = new Ticket() { Owner = user, OwnerId = user.UserId, VisitDate = now };
+            var ticket = new Ticket() { OwnerId = user.UserId, VisitDate = now };
             var visit = new Visit(now.AddMinutes(-30), now, new Attraction() { Type = AttractionType.InteractiveZone }, ticket, user);
             _visitRepository.Add(visit);
         }
@@ -240,7 +240,7 @@ public class RankingServiceTests
 
         var now = _timeService.CurrentTime;
         var user = users.First();
-        var ticket = new Ticket() { Owner = user, OwnerId = user.UserId, VisitDate = now };
+        var ticket = new Ticket() { OwnerId = user.UserId, VisitDate = now };
         var visit = new Visit(now.AddMinutes(-30), now, new Attraction() { Type = AttractionType.RollerCoaster }, ticket, user);
         var visit2 = new Visit(now.AddMinutes(-25), now, new Attraction() { Type = AttractionType.Simulator }, ticket, user);
         var visit3 = new Visit(now.AddMinutes(-1), now, new Attraction() { Type = AttractionType.Simulator }, ticket, user);

@@ -124,7 +124,6 @@ public class PointsPerSpecialEventStrategyTests
 
         var specialTicket = new SpecialEventTicket
         {
-            Owner = visitor,
             OwnerId = visitor.UserId,
             VisitDate = DateTime.Now.AddDays(-1)
         };
