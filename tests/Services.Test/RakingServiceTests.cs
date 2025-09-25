@@ -43,9 +43,10 @@ public class RankingServiceTests
         _visitRepository = new VisitRepository(_context);
         _userRepository = new UserRepository(_context);
         _scoreRepository = new ScoreRepository(_context);
+        var store = new AppSettingStore(_context);
 
         _fakeTimeProvider = new FakeTimeProvider(new DateTimeOffset(2024, 1, 1, 12, 0, 0, TimeSpan.Zero));
-        _timeService = new TimeService(_fakeTimeProvider);
+        _timeService = new TimeService(store, _fakeTimeProvider);
         var appSettingStore = new AppSettingStore(_context);
         _strategyProvider = new RankingStrategyProvider(appSettingStore);
 
