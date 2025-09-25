@@ -1,10 +1,8 @@
 ﻿using API.Controllers;
 using Domain.Enums;
 using DTOs.Request.Ticket;
-using DTOs.Response.Ticket;
 using Microsoft.AspNetCore.Mvc;
 using Moq;
-using Services;
 using Services.Interfaces;
 
 namespace API.Test;

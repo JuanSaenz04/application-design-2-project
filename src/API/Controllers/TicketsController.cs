@@ -1,7 +1,6 @@
 ﻿using DTOs.Request.Ticket;
 using DTOs.Response.Ticket;
 using Microsoft.AspNetCore.Mvc;
-using Services;
 using Services.Interfaces;
 
 namespace API.Controllers;
