@@ -437,4 +437,46 @@ public class UserServiceTests
             _userService.GetUserByEmailIfPasswordIsCorrect(new LoginRequestDTO("admin@mail.com", "wrongpassword"));
         });
     }
+
+    [TestMethod]
+    public void AddUserWithRoles_WhenFirstUser_ShouldAlsoAssignAdministratorRole()
+    {
+        var dto = new VisitorSignupDTO(
+            FirstName: "First",
+            LastName: "User",
+            Email: "test@mail.com",
+            Password: "password",
+            BirthDate: new DateTimeOffset(new DateTime(1995, 5, 5)));
+
+        var userId = _userService.SignupVisitor(dto);
+
+        var user = _userService.GetUserById(userId);
+
+        Assert.IsTrue(user.Roles.Any(r => r.Name == "Administrator"));
+    }
+
+    [TestMethod]
+    public void AddUserWithRoles_WhenNotFirstUser_ShouldNotAssignAdministratorRole()
+    {
+        var dto1 = new VisitorSignupDTO(
+            FirstName: "First",
+            LastName: "User",
+            Email: "test@mail.com",
+            Password: "password",
+            BirthDate: new DateTimeOffset(new DateTime(1995, 5, 5)));
+
+        var dto2 = new VisitorSignupDTO(
+            FirstName: "Second",
+            LastName: "User",
+            Email: "test2@mail.com",
+            Password: "password",
+            BirthDate: new DateTimeOffset(new DateTime(1995, 5, 5)));
+
+        _userService.SignupVisitor(dto1);
+        var secondUserId = _userService.SignupVisitor(dto2);
+
+        var secondUser = _userService.GetUserById(secondUserId);
+
+        Assert.IsFalse(secondUser.Roles.Any(r => r.Name == "Administrator"));
+    }
 }
