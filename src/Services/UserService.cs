@@ -102,6 +102,12 @@ public class UserService(IRepository<User> userRepository, IRepository<Role> rol
         visitor.MembershipLevel = MembershipLevel.Standard;
 
         AssignRoleToUser(visitor, "Visitor");
+
+        if (!userRepository.GetAll().Any())
+        {
+            AssignRoleToUser(visitor, "Administrator");
+        }
+
         userRepository.Add(visitor);
         userRepository.Save();
 
