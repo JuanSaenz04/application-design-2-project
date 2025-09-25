@@ -35,8 +35,8 @@ public class AccessServiceTests
         var appSettingStore = new AppSettingStore(_context);
         _ticketRepository = new TicketRepository(_context);
         _fakeTimeProvider = new FakeTimeProvider(new DateTimeOffset(2024, 1, 1, 12, 0, 0, TimeSpan.Zero));
-        _accessService = new AccessService(_attractionRepository, _ticketRepository, _visitRepository, _userRepository, _timeService);
         _timeService = new TimeService(appSettingStore, _fakeTimeProvider);
+        _accessService = new AccessService(_attractionRepository, _ticketRepository, _visitRepository, _userRepository, _timeService);
     }
 
     [TestCleanup]
