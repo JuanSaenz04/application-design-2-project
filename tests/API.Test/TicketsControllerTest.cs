@@ -4,6 +4,7 @@ using DTOs.Request.Ticket;
 using DTOs.Response.Ticket;
 using Microsoft.AspNetCore.Mvc;
 using Moq;
+using Services;
 using Services.Interfaces;
 
 namespace API.Test;
@@ -12,13 +13,20 @@ namespace API.Test;
 public class TicketControllerTest
 {
     private Mock<ITicketService> _mockTicketService = null!;
+    private Mock<ICurrentUserService> _mockCurrentUserService = null!;
     private TicketsController _controller = null!;
+    private Guid _testUserId;
 
     [TestInitialize]
     public void Setup()
     {
         _mockTicketService = new Mock<ITicketService>();
-        _controller = new TicketsController(_mockTicketService.Object);
+        _mockCurrentUserService = new Mock<ICurrentUserService>();
+
+        _testUserId = Guid.NewGuid();
+        _mockCurrentUserService.Setup(s => s.GetCurrentUserId()).Returns(_testUserId);
+
+        _controller = new TicketsController(_mockTicketService.Object, _mockCurrentUserService.Object);
     }
 
     [TestMethod]
@@ -30,40 +38,35 @@ public class TicketControllerTest
     [TestMethod]
     public void GetTickets_ReturnsListOfTickets()
     {
-        var userId = Guid.NewGuid();
-
-        var result = _controller.GetTickets(userId);
+        var result = _controller.GetTickets();
 
         Assert.IsInstanceOfType<OkObjectResult>(result.Result);
 
-        _mockTicketService.Verify(s => s.GetTickets(userId), Times.Once);
+        _mockTicketService.Verify(s => s.GetTickets(_testUserId), Times.Once);
     }
 
     [TestMethod]
     public void BuyTicket_CallsBuyTicket()
     {
-        var userId = Guid.NewGuid();
         var dto = new TicketCreationDTO
         {
             VisitDate = DateTimeOffset.Now,
             Type = TicketType.QR
         };
 
-        var result = _controller.BuyTicket(dto, userId);
+        var result = _controller.BuyTicket(dto);
 
         Assert.IsInstanceOfType<CreatedAtActionResult>(result.Result);
-        _mockTicketService.Verify(s => s.BuyTicket(dto, userId), Times.Once);
+        _mockTicketService.Verify(s => s.BuyTicket(dto, _testUserId), Times.Once);
     }
 
     [TestMethod]
     public void GetTicketById_ReturnsTicketDetail()
     {
-        var userId = Guid.NewGuid();
-
         var ticketId = Guid.NewGuid();
-        var result = _controller.GetTicketById(ticketId, userId);
+        var result = _controller.GetTicketById(ticketId);
 
         Assert.IsInstanceOfType<OkObjectResult>(result.Result);
-        _mockTicketService.Verify(s => s.GetTicketById(ticketId, userId), Times.Once);
+        _mockTicketService.Verify(s => s.GetTicketById(ticketId, _testUserId), Times.Once);
     }
 }
