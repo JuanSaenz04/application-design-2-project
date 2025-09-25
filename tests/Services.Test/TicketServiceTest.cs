@@ -4,7 +4,6 @@ using DataAccess.Helpers;
 using DataAccess.Interfaces;
 using DataAccess.Repositories;
 using Domain;
-using Domain.Enums;
 using DTOs.Request.Ticket;
 using Microsoft.Extensions.Logging.Abstractions;
 using Services.Exceptions;
@@ -45,7 +44,7 @@ public class TicketServiceTest
         _ticketExample = new TicketCreationDTO
         {
             VisitDate = DateTimeOffset.MinValue,
-            Type = TicketType.QR
+            Type = "QR"
         };
     }
 

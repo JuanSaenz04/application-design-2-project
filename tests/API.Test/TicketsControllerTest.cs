@@ -1,5 +1,4 @@
 ﻿using API.Controllers;
-using Domain.Enums;
 using DTOs.Request.Ticket;
 using Microsoft.AspNetCore.Mvc;
 using Moq;
@@ -49,7 +48,7 @@ public class TicketControllerTest
         var dto = new TicketCreationDTO
         {
             VisitDate = DateTimeOffset.Now,
-            Type = TicketType.QR
+            Type = "QR"
         };
 
         var result = _controller.BuyTicket(dto);

@@ -1,6 +1,4 @@
-﻿using Domain.Enums;
-
-namespace DTOs.Request.Ticket;
+﻿namespace DTOs.Request.Ticket;
 
 public class TicketCreationDTO
 {
