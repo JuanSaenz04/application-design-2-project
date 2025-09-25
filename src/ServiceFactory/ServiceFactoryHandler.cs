@@ -38,7 +38,7 @@ public static class ServiceFactoryHandler
 
         // Services
         services.AddAutoMapper(cfg => { }, typeof(UserProfile).Assembly);
-        services.AddSingleton<ITimeService, TimeService>();
+        services.AddScoped<ITimeService, TimeService>();
         services.AddScoped<ICurrentUserService, CurrentUserService>();
         services.AddScoped<IUserService, UserService>();
 
