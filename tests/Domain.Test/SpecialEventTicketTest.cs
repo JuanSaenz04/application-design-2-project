@@ -21,7 +21,6 @@ public class SpecialEventTicketTest
         {
             TicketId = Guid.NewGuid(),
             OwnerId = owner.UserId,
-            Owner = owner,
             VisitDate = DateTimeOffset.Now.AddDays(1),
             Type = Enums.TicketType.QR
         };
@@ -107,8 +106,31 @@ public class SpecialEventTicketTest
     }
 
     [TestMethod]
-    public void PointMultipler_ShouldReturn3()
+    public void PointMultipler_WhenIncludedAttraction_ShouldReturn3()
     {
-        Assert.AreEqual(3, _ticket.PointMultipler);
+        var attraction = new Attraction
+        {
+            AttractionId = Guid.NewGuid(),
+            Name = "Attraction name",
+            Description = "Attraction description",
+            IsActive = true
+        };
+
+        _ticket.AddAttraction(attraction);
+        Assert.AreEqual(3, _ticket.PointMultipler(attraction));
+    }
+
+    [TestMethod]
+    public void PointMultipler_WhenNotIncludedAttraction_ShouldReturn1()
+    {
+        var attraction = new Attraction
+        {
+            AttractionId = Guid.NewGuid(),
+            Name = "Attraction name",
+            Description = "Attraction description",
+            IsActive = true
+        };
+
+        Assert.AreEqual(1, _ticket.PointMultipler(attraction));
     }
 }

@@ -37,7 +37,6 @@ public class PointsPerSpecialEventStrategyTests
         {
             var specialTicket = new SpecialEventTicket
             {
-                Owner = visitor,
                 OwnerId = visitor.UserId,
                 VisitDate = entryTime
             };
@@ -48,7 +47,6 @@ public class PointsPerSpecialEventStrategyTests
         {
             ticket = new Ticket
             {
-                Owner = visitor,
                 OwnerId = visitor.UserId
             };
         }
@@ -107,6 +105,44 @@ public class PointsPerSpecialEventStrategyTests
 
         Assert.AreEqual(3, topVisitors.Count);
         Assert.IsTrue(topVisitors.All(tp => expectedPoints.ContainsKey(tp.Key) && expectedPoints[tp.Key] == tp.Value));
+    }
+
+    [TestMethod]
+    public void ComputePoints_WhenVisitWithSpecialEventTicketToNonIncludedAttraction_ShouldCountAs1Point()
+    {
+        var visitor = _testVisitors[0];
+        var attractionIncluded = new Attraction
+        {
+            Name = "Included Attraction",
+            Type = AttractionType.RollerCoaster
+        };
+        var attractionNotIncluded = new Attraction
+        {
+            Name = "Not Included Attraction",
+            Type = AttractionType.Show
+        };
+
+        var specialTicket = new SpecialEventTicket
+        {
+            OwnerId = visitor.UserId,
+            VisitDate = DateTime.Now.AddDays(-1)
+        };
+        specialTicket.AddAttraction(attractionIncluded);
+
+        var visits = new List<Visit>
+        {
+            // Visit to included attraction (3 points)
+            new Visit(DateTime.Now.AddDays(-1), DateTime.Now.AddDays(-1).AddHours(1), attractionIncluded, specialTicket, visitor),
+
+            // Visit to not included attraction (1 point)
+            new Visit(DateTime.Now.AddDays(-2), DateTime.Now.AddDays(-2).AddHours(1), attractionNotIncluded, specialTicket, visitor)
+        };
+
+        var topVisitors = _strategy.ComputePoints(visits);
+
+        Assert.AreEqual(1, topVisitors.Count);
+        Assert.IsTrue(topVisitors.ContainsKey(visitor.UserId));
+        Assert.AreEqual(4, topVisitors[visitor.UserId]); // 3 + 1 points
     }
 
     [TestMethod]

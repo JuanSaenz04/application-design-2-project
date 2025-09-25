@@ -33,7 +33,6 @@ public class VisitRepositoryTests
         var ticket = new SpecialEventTicket
         {
             OwnerId = user.UserId,
-            Owner = user
         };
 
         return new Visit(DateTime.Today, DateTime.Today, new Attraction(), ticket, user);

@@ -34,7 +34,6 @@ public class PointsPerAttractionStrategyTests
 
         var ticket = new Ticket
         {
-            Owner = visitor,
             OwnerId = visitor.UserId
         };
 

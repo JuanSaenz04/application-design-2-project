@@ -1,6 +1,7 @@
 ﻿using DataAccess;
 using DataAccess.Interfaces;
 using DataAccess.Repositories;
+using DataAccess.Stores;
 using Domain;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -8,6 +9,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Services;
 using Services.Interfaces;
 using Services.Mapping;
+using Services.RankingStrategies;
 
 namespace ServiceFactory;
 
@@ -15,20 +17,29 @@ public static class ServiceFactoryHandler
 {
     public static IServiceCollection AddServices(this IServiceCollection services, IConfiguration configuration)
     {
+        // ASP.NET
+        services.AddHttpContextAccessor();
+
         // DataAccess
         services.AddDbContext<SqlContext>(options =>
             options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
         services.AddScoped<IRepository<User>, UserRepository>();
         services.AddScoped<IRepository<Event>, EventRepository>();
         services.AddScoped<IRepository<Role>, RoleRepository>();
-        services.AddScoped<IRepository<Domain.Attraction>, AttractionRepository>();
-        services.AddScoped<IRepository<Domain.Incident>, IncidentRepository>();
+        services.AddScoped<IRepository<Attraction>, AttractionRepository>();
+        services.AddScoped<IRepository<Incident>, IncidentRepository>();
         services.AddScoped<IRepository<Ticket>, TicketRepository>();
         services.AddScoped<IRepository<Visit>, VisitRepository>();
+        services.AddScoped<IRepository<Score>, ScoreRepository>();
+        services.AddScoped<IAppSettingStore, AppSettingStore>();
+
+        // Providers
+        services.AddScoped<IRankingStrategyProvider, RankingStrategyProvider>();
 
         // Services
         services.AddAutoMapper(cfg => { }, typeof(UserProfile).Assembly);
         services.AddSingleton<ITimeService, TimeService>();
+        services.AddScoped<ICurrentUserService, CurrentUserService>();
         services.AddScoped<IUserService, UserService>();
 
         services.AddScoped<IEventService, EventService>();
@@ -37,6 +48,7 @@ public static class ServiceFactoryHandler
         services.AddScoped<IAccessService, AccessService>();
         services.AddScoped<IIncidentService, IncidentService>();
         services.AddScoped<ITokenService, TokenService>();
+        services.AddScoped<IRankingService, RankingService>();
 
         return services;
     }

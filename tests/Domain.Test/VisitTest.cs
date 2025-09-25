@@ -15,7 +15,6 @@ public class VisitTest
         var testTicket = new Ticket
         {
             OwnerId = testUser.UserId,
-            Owner = testUser
         };
         _visit = new Visit(DateTime.Today, DateTime.Today, new Attraction(), testTicket, testUser);
     }
@@ -81,7 +80,7 @@ public class VisitTest
     [TestMethod]
     public void TicketUsedSetter_ShouldSetTheTicketUsed()
     {
-        var ticket = new Ticket { OwnerId = Guid.NewGuid(), Owner = new User("Juan", "Perez", "juan@gmail.com", "hola", DateTime.Today) };
+        var ticket = new Ticket { OwnerId = Guid.NewGuid() };
 
         _visit.TicketUsed = ticket;
 
@@ -129,7 +128,7 @@ public class VisitTest
     [TestMethod]
     public void VisitExitDate_ShouldBeNullable()
     {
-        var visit = new Visit(DateTime.Today, null, new Attraction(), new Ticket { OwnerId = Guid.NewGuid(), Owner = new User("Juan", "Perez", "juan@gmail.com", "hola", DateTime.Today) }, new User("Juan", "Perez", "juan@gmail.com", "hola", DateTime.Today));
+        var visit = new Visit(DateTime.Today, null, new Attraction(), new Ticket { OwnerId = Guid.NewGuid() }, new User("Juan", "Perez", "juan@gmail.com", "hola", DateTime.Today));
         Assert.IsNull(visit.ExitTime);
     }
 

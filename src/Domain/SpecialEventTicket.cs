@@ -28,5 +28,8 @@ public class SpecialEventTicket : Ticket
         return IncludesAttraction(attraction);
     }
 
-    public override int PointMultipler => 3;
+    public override int PointMultipler(Attraction attraction)
+    {
+        return IncludesAttraction(attraction) ? 3 : 1;
+    }
 }

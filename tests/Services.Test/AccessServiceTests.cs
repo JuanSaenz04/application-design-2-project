@@ -34,7 +34,7 @@ public class AccessServiceTests
         _ticketRepository = new TicketRepository(_context);
         _fakeTimeProvider = new FakeTimeProvider(new DateTimeOffset(2024, 1, 1, 12, 0, 0, TimeSpan.Zero));
         _timeService = new TimeService(_fakeTimeProvider);
-        _accessService = new AccessService(_attractionRepository, _ticketRepository, _visitRepository, _timeService);
+        _accessService = new AccessService(_attractionRepository, _ticketRepository, _visitRepository, _userRepository, _timeService);
     }
 
     [TestCleanup]
@@ -72,7 +72,6 @@ public class AccessServiceTests
         return new Ticket
         {
             TicketId = id ?? Guid.NewGuid(),
-            Owner = owner ?? new User("Pepe", "Le dsdsd", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() },
             OwnerId = owner?.UserId ?? Guid.NewGuid(),
             VisitDate = visitDate ?? DateTimeOffset.Now
         };
@@ -315,7 +314,6 @@ public class AccessServiceTests
         var ticket = new SpecialEventTicket
         {
             TicketId = Guid.NewGuid(),
-            Owner = user,
             OwnerId = user.UserId,
             VisitDate = visitDate
         };

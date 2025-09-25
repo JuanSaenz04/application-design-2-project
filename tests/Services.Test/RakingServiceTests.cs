@@ -87,7 +87,7 @@ public class RankingServiceTests
         var now = _timeService.CurrentTime;
         foreach (var user in users)
         {
-            var ticket = new Ticket() { Owner = user, OwnerId = user.UserId, VisitDate = now };
+            var ticket = new Ticket() { OwnerId = user.UserId, VisitDate = now };
             var visit = new Visit(now.AddMinutes(-30), now, new Attraction() { Type = AttractionType.RollerCoaster }, ticket, user);
             _visitRepository.Add(visit);
         }
@@ -108,7 +108,7 @@ public class RankingServiceTests
         var now = _timeService.CurrentTime;
         foreach (var user in users)
         {
-            var ticket = new Ticket() { Owner = user, OwnerId = user.UserId, VisitDate = now };
+            var ticket = new Ticket() { OwnerId = user.UserId, VisitDate = now };
             var visit = new Visit(now.AddMinutes(-30), now, new Attraction() { Type = AttractionType.RollerCoaster }, ticket, user);
             _visitRepository.Add(visit);
         }
@@ -125,7 +125,7 @@ public class RankingServiceTests
         // Add more visits to update scores
         foreach (var user in users)
         {
-            var ticket = new Ticket() { Owner = user, OwnerId = user.UserId, VisitDate = now };
+            var ticket = new Ticket() { OwnerId = user.UserId, VisitDate = now };
             var visit = new Visit(now.AddMinutes(-30), now, new Attraction() { Type = AttractionType.InteractiveZone }, ticket, user);
             _visitRepository.Add(visit);
         }
@@ -150,7 +150,7 @@ public class RankingServiceTests
         var now = _timeService.CurrentTime;
         foreach (var user in users)
         {
-            var ticket = new Ticket() { Owner = user, OwnerId = user.UserId, VisitDate = now };
+            var ticket = new Ticket() { OwnerId = user.UserId, VisitDate = now };
             var visit = new Visit(now.AddMinutes(-30), now, new Attraction() { Type = AttractionType.RollerCoaster }, ticket, user);
             _visitRepository.Add(visit);
         }
@@ -174,7 +174,7 @@ public class RankingServiceTests
         // Add more visits to update scores with new strategy
         foreach (var user in users)
         {
-            var ticket = new Ticket() { Owner = user, OwnerId = user.UserId, VisitDate = now };
+            var ticket = new Ticket() { OwnerId = user.UserId, VisitDate = now };
             var visit = new Visit(now.AddMinutes(-30), now, new Attraction() { Type = AttractionType.InteractiveZone }, ticket, user);
             _visitRepository.Add(visit);
         }
@@ -188,5 +188,71 @@ public class RankingServiceTests
         Assert.IsNotNull(topVisitors2);
         Assert.AreEqual(10, topVisitors2.Count());
         Assert.IsTrue(topVisitors2.All(u => u.TotalScore == 21));
+    }
+
+    [TestMethod]
+    public void SetRankingStrategy_WhenVisits_ShouldComputePointsWithOldStrategy()
+    {
+        Add10Users();
+        var users = _userRepository.GetAll().ToList();
+
+        var now = _timeService.CurrentTime;
+        foreach (var user in users)
+        {
+            var ticket = new Ticket() { OwnerId = user.UserId, VisitDate = now };
+            var visit = new Visit(now.AddMinutes(-30), now, new Attraction() { Type = AttractionType.RollerCoaster }, ticket, user);
+            _visitRepository.Add(visit);
+        }
+
+        // Each user has one visit worth 20 points
+        _visitRepository.Save();
+
+        _rankingService.SetRankingStrategy("PointsPerSpecialEvent");
+
+        _fakeTimeProvider.Advance(TimeSpan.FromHours(1));
+        now = _timeService.CurrentTime;
+
+        // Add more visits to update scores with new strategy
+        foreach (var user in users)
+        {
+            var ticket = new Ticket() { OwnerId = user.UserId, VisitDate = now };
+            var visit = new Visit(now.AddMinutes(-30), now, new Attraction() { Type = AttractionType.InteractiveZone }, ticket, user);
+            _visitRepository.Add(visit);
+        }
+
+        // Each user has another visit worth 1 point with the new strategy (total 21 points)
+        _visitRepository.Save();
+
+        // Second call to update scores with new strategy
+        var topVisitors2 = _rankingService.GetTop10RankedVisitors();
+
+        Assert.IsNotNull(topVisitors2);
+        Assert.AreEqual(10, topVisitors2.Count());
+        Assert.IsTrue(topVisitors2.All(u => u.TotalScore == 21));
+    }
+
+    [TestMethod]
+    public void SetRankingStrategy_WhenVisitsNotAccountedForPoints_ShouldSetVisitsAsAccounted()
+    {
+        Add10Users();
+        var users = _userRepository.GetAll().ToList();
+        _rankingService.SetRankingStrategy("PointsPerCombo");
+
+        var now = _timeService.CurrentTime;
+        var user = users.First();
+        var ticket = new Ticket() { OwnerId = user.UserId, VisitDate = now };
+        var visit = new Visit(now.AddMinutes(-30), now, new Attraction() { Type = AttractionType.RollerCoaster }, ticket, user);
+        var visit2 = new Visit(now.AddMinutes(-25), now, new Attraction() { Type = AttractionType.Simulator }, ticket, user);
+        var visit3 = new Visit(now.AddMinutes(-1), now, new Attraction() { Type = AttractionType.Simulator }, ticket, user);
+        _visitRepository.Add(visit);
+        _visitRepository.Add(visit2);
+        _visitRepository.Add(visit3);
+
+        // The first user has two visits worth 5 points (combo) and one not in combo
+        _visitRepository.Save();
+
+        _rankingService.SetRankingStrategy("PointsPerSpecialEvent");
+
+        Assert.IsTrue(_visitRepository.GetAll().All(v => v.AccountedForPoints));
     }
 }
