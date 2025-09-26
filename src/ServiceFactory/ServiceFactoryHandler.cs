@@ -46,7 +46,9 @@ public static class ServiceFactoryHandler
 
         services.AddScoped<IAttractionService, AttractionService>();
         services.AddScoped<IAccessService, AccessService>();
+        services.AddScoped<ICurrentUserService, CurrentUserService>();
         services.AddScoped<IIncidentService, IncidentService>();
+        services.AddScoped<ITicketService, TicketService>();
         services.AddScoped<ITokenService, TokenService>();
         services.AddScoped<IRankingService, RankingService>();
 
