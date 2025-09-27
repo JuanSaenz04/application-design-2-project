@@ -77,4 +77,19 @@ public class UsersControllerTest
         Assert.IsInstanceOfType<OkObjectResult>(result.Result);
         _userServiceMock.Verify(s => s.GetUserById(userId), Times.Once);
     }
+
+    [TestMethod]
+    public void UpdateUser_ShouldCallServiceAndReturnNoContent()
+    {
+        var userId = Guid.NewGuid();
+        var dto = new UserModificationDTO(
+            FirstName: "Updated",
+            LastName: "User",
+            Email: "updated@mail.com");
+
+        var result = _controller.UpdateUser(userId, dto);
+
+        Assert.IsInstanceOfType<NoContentResult>(result);
+        _userServiceMock.Verify(s => s.UpdateUser(userId, dto), Times.Once);
+    }
 }

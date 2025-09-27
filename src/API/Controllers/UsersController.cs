@@ -44,4 +44,12 @@ public class UsersController(IUserService userService) : ControllerBase
         var user = _userService.GetUserById(userId);
         return Ok(user);
     }
+
+    [HttpPut("{userId}")]
+    [Authorize]
+    public IActionResult UpdateUser([FromRoute] Guid userId, [FromBody] UserModificationDTO dto)
+    {
+        _userService.UpdateUser(userId, dto);
+        return NoContent();
+    }
 }
