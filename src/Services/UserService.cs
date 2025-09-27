@@ -126,4 +126,23 @@ public class UserService(IRepository<User> userRepository, IRepository<Role> rol
 
         return mapper.Map<UserDetailDTO>(user);
     }
+
+    public void UpdateUser(Guid userId, UserModificationDTO dto)
+    {
+        var user = userRepository.GetById(userId) ?? throw new NotFoundException<User>(userId);
+
+        if (user.Email != dto.Email)
+        {
+            var emailInUse = userRepository.GetAll(u => u.Email == dto.Email && u.UserId != userId).Any();
+            if (emailInUse)
+            {
+                throw new UniqueConstraintViolatedException<User>(dto.Email);
+            }
+        }
+
+        mapper.Map(dto, user);
+
+        userRepository.Update(user);
+        userRepository.Save();
+    }
 }
