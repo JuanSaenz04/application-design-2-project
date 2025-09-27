@@ -497,7 +497,7 @@ public class UserServiceTests
             LastName: "User",
             Email: "updated@mail.com");
 
-        _userService.UpdateUser(userId, modificationDto);
+        _userService.UpdateUser(userId, userId, modificationDto);
 
         var updatedUser = _userService.GetUserById(userId);
 
@@ -518,7 +518,7 @@ public class UserServiceTests
 
         Assert.ThrowsException<NotFoundException<User>>(() =>
         {
-            _userService.UpdateUser(nonExistentUserId, modificationDto);
+            _userService.UpdateUser(nonExistentUserId, nonExistentUserId, modificationDto);
         });
     }
 
@@ -549,7 +549,31 @@ public class UserServiceTests
 
         Assert.ThrowsException<UniqueConstraintViolatedException<User>>(() =>
         {
-            _userService.UpdateUser(userId1, modificationDto);
+            _userService.UpdateUser(userId1, userId1, modificationDto);
+        });
+    }
+
+    [TestMethod]
+    public void UpdateUser_WhenRequesterIsDifferent_ShouldThrowAuthorizationException()
+    {
+        var dto = new UserCreationDTO(
+            FirstName: "User",
+            LastName: "One",
+            Email: "test@mail.com",
+            Password: "password",
+            Roles: ["Operator"]);
+
+        var userId = _userService.AddUserWithRoles(dto);
+        var differentRequesterId = Guid.NewGuid();
+
+        var modificationDto = new UserModificationDTO(
+            FirstName: "Updated",
+            LastName: "User",
+            Email: "updated@mail.com");
+
+        Assert.ThrowsException<AuthorizationException>(() =>
+        {
+            _userService.UpdateUser(userId, differentRequesterId, modificationDto);
         });
     }
 }

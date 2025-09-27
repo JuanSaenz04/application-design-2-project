@@ -9,7 +9,7 @@ namespace API.Controllers;
 [ApiController]
 [Route("users")]
 [Authorize(Roles = "Administrator")]
-public class UsersController(IUserService userService) : ControllerBase
+public class UsersController(IUserService userService, ICurrentUserService currentUserService) : ControllerBase
 {
     [HttpGet]
     public ActionResult<IEnumerable<UserSummaryDTO>> GetUserSummariesList()
@@ -47,7 +47,8 @@ public class UsersController(IUserService userService) : ControllerBase
     [Authorize]
     public IActionResult UpdateUser([FromRoute] Guid userId, [FromBody] UserModificationDTO dto)
     {
-        userService.UpdateUser(userId, dto);
+        var requesterId = currentUserService.GetCurrentUserId();
+        userService.UpdateUser(userId, requesterId, dto);
         return NoContent();
     }
 }

@@ -11,13 +11,14 @@ public class UsersControllerTest
 {
     private UsersController _controller = null!;
     private Mock<IUserService> _userServiceMock = null!;
+    private Mock<ICurrentUserService> _currentUserServiceMock = null!;
 
     [TestInitialize]
     public void Setup()
     {
         _userServiceMock = new Mock<IUserService>();
-
-        _controller = new UsersController(_userServiceMock.Object);
+        _currentUserServiceMock = new Mock<ICurrentUserService>();
+        _controller = new UsersController(_userServiceMock.Object, _currentUserServiceMock.Object);
     }
 
     [TestMethod]
@@ -79,7 +80,7 @@ public class UsersControllerTest
     }
 
     [TestMethod]
-    public void UpdateUser_ShouldCallServiceAndReturnNoContent()
+    public void UpdateUser_ShouldCallServicesAndReturnNoContent()
     {
         var userId = Guid.NewGuid();
         var dto = new UserModificationDTO(
@@ -87,9 +88,12 @@ public class UsersControllerTest
             LastName: "User",
             Email: "updated@mail.com");
 
+        _currentUserServiceMock.Setup(s => s.GetCurrentUserId()).Returns(userId);
+
         var result = _controller.UpdateUser(userId, dto);
 
         Assert.IsInstanceOfType<NoContentResult>(result);
-        _userServiceMock.Verify(s => s.UpdateUser(userId, dto), Times.Once);
+        _userServiceMock.Verify(s => s.UpdateUser(userId, userId, dto), Times.Once);
+        _currentUserServiceMock.Verify(s => s.GetCurrentUserId(), Times.Once);
     }
 }

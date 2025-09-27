@@ -127,8 +127,13 @@ public class UserService(IRepository<User> userRepository, IRepository<Role> rol
         return mapper.Map<UserDetailDTO>(user);
     }
 
-    public void UpdateUser(Guid userId, UserModificationDTO dto)
+    public void UpdateUser(Guid userId, Guid requesterId, UserModificationDTO dto)
     {
+        if (userId != requesterId)
+        {
+            throw new AuthorizationException("Users can only update their own information.");
+        }
+
         var user = userRepository.GetById(userId) ?? throw new NotFoundException<User>(userId);
 
         if (user.Email != dto.Email)
