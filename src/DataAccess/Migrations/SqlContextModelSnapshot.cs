@@ -211,8 +211,6 @@ namespace DataAccess.Migrations
 
                     b.HasKey("TicketId");
 
-                    b.HasIndex("OwnerId");
-
                     b.ToTable("Tickets");
 
                     b.HasDiscriminator<string>("TicketType").HasValue("Base");
@@ -355,17 +353,6 @@ namespace DataAccess.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-                });
-
-            modelBuilder.Entity("Domain.Ticket", b =>
-                {
-                    b.HasOne("Domain.User", "Owner")
-                        .WithMany()
-                        .HasForeignKey("OwnerId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Owner");
                 });
 
             modelBuilder.Entity("Domain.UserRole", b =>
