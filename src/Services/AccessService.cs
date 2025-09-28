@@ -64,7 +64,7 @@ public class AccessService(IRepository<Attraction> attractions, IRepository<Tick
 
     public int GetVisitsBetweenDates(Guid attractionId, DateTimeOffset startDate, DateTimeOffset endDate)
     {
-        var attraction = _attractions.GetById(attractionId);
+        var attraction = _attractions.GetById(attractionId) ?? throw new NotFoundException<Attraction>(attractionId);
 
         var visits = _visits.GetAll()
             .Where(v => v.AttractionVisited.AttractionId == attractionId &&
