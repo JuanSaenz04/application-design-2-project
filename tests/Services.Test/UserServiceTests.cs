@@ -479,4 +479,101 @@ public class UserServiceTests
 
         Assert.IsFalse(secondUser.Roles.Any(r => r.Name == "Administrator"));
     }
+
+    [TestMethod]
+    public void UpdateUser_WhenUserExists_ShouldUpdateUserDetails()
+    {
+        var dto = new UserCreationDTO(
+            FirstName: "User",
+            LastName: "One",
+            Email: "test@mail.com",
+            Password: "password",
+            Roles: ["Operator"]);
+
+        var userId = _userService.AddUserWithRoles(dto);
+
+        var modificationDto = new UserModificationDTO(
+            FirstName: "Updated",
+            LastName: "User",
+            Email: "updated@mail.com");
+
+        _userService.UpdateUser(userId, userId, modificationDto);
+
+        var updatedUser = _userService.GetUserById(userId);
+
+        Assert.AreEqual("Updated", updatedUser.FirstName);
+        Assert.AreEqual("User", updatedUser.LastName);
+        Assert.AreEqual("updated@mail.com", updatedUser.Email);
+    }
+
+    [TestMethod]
+    public void UpdateUser_WhenUserDoesNotExist_ShouldThrowException()
+    {
+        var nonExistentUserId = Guid.NewGuid();
+
+        var modificationDto = new UserModificationDTO(
+            FirstName: "NonExistent",
+            LastName: "User",
+            Email: "nonexistent@mail.com");
+
+        Assert.ThrowsException<NotFoundException<User>>(() =>
+        {
+            _userService.UpdateUser(nonExistentUserId, nonExistentUserId, modificationDto);
+        });
+    }
+
+    [TestMethod]
+    public void UpdateUser_WhenEmailAlreadyInUse_ShouldThrowException()
+    {
+        var dto1 = new UserCreationDTO(
+            FirstName: "User",
+            LastName: "One",
+            Email: "test@mail.com",
+            Password: "password",
+            Roles: ["Operator"]);
+
+        var dto2 = new UserCreationDTO(
+            FirstName: "User",
+            LastName: "Two",
+            Email: "test2@mail.com",
+            Password: "password",
+            Roles: ["Operator"]);
+
+        var userId1 = _userService.AddUserWithRoles(dto1);
+        _userService.AddUserWithRoles(dto2);
+
+        var modificationDto = new UserModificationDTO(
+            FirstName: "Updated",
+            LastName: "User",
+            Email: "test2@mail.com");
+
+        Assert.ThrowsException<UniqueConstraintViolatedException<User>>(() =>
+        {
+            _userService.UpdateUser(userId1, userId1, modificationDto);
+        });
+    }
+
+    [TestMethod]
+    public void UpdateUser_WhenRequesterIsDifferent_ShouldThrowAuthorizationException()
+    {
+        var dto = new UserCreationDTO(
+            FirstName: "User",
+            LastName: "One",
+            Email: "test@mail.com",
+            Password: "password",
+            Roles: ["Operator"]);
+
+        var userId = _userService.AddUserWithRoles(dto);
+        var differentRequesterId = Guid.NewGuid();
+
+        var modificationDto = new UserModificationDTO(
+            FirstName: "Updated",
+            LastName: "User",
+            Email: "updated@mail.com");
+
+        Assert.ThrowsException<AuthorizationException>(() =>
+        {
+            _userService.UpdateUser(userId, differentRequesterId, modificationDto);
+        });
+    }
 }

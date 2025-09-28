@@ -37,6 +37,7 @@ public class ExceptionHandlingMiddleware(RequestDelegate next, ILogger<Exception
             INotFoundException => (StatusCodes.Status404NotFound, ex.Message),
             IConflictException => (StatusCodes.Status409Conflict, ex.Message),
             AuthenticationException => (StatusCodes.Status401Unauthorized, ex.Message),
+            AuthorizationException => (StatusCodes.Status403Forbidden, ex.Message),
             _ => (StatusCodes.Status500InternalServerError, "Error interno del servidor")
         };
     }
