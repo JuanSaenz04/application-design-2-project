@@ -340,4 +340,15 @@ public class AccessServiceTests
 
         Assert.AreEqual(0, visitCount);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(NotFoundException<Attraction>))]
+    public void GetVisitsBetweenDates_InvalidAttraction_ThrowsNotFoundException()
+    {
+        var invalidAttractionId = Guid.NewGuid();
+        var startDate = _fakeTimeProvider.GetUtcNow().Date;
+        var endDate = startDate.AddDays(1);
+
+        _accessService.GetVisitsBetweenDates(invalidAttractionId, startDate, endDate);
+    }
 }
