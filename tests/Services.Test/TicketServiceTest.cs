@@ -4,6 +4,7 @@ using DataAccess.Helpers;
 using DataAccess.Interfaces;
 using DataAccess.Repositories;
 using Domain;
+using Domain.Enums;
 using DTOs.Request.Ticket;
 using Microsoft.Extensions.Logging.Abstractions;
 using Services.Exceptions;
@@ -126,5 +127,34 @@ public class TicketServiceTest
         {
             _ticketService.GetTicketById(ticketId, user2.UserId);
         });
+    }
+
+    [TestMethod]
+    public void CreateNFC_ShouldCreateNFC()
+    {
+        var user = new User("Test", "User", "test@mail.com", "password");
+        _userRepository.Add(user);
+        _userRepository.Save();
+
+        var ticketId = _ticketService.CreateNFC(user.UserId);
+
+        Assert.IsNotNull(ticketId);
+        var ticket = _ticketRepository.GetById(ticketId.Value);
+        Assert.AreEqual(TicketType.NFC, ticket?.Type);
+    }
+
+    [TestMethod]
+    public void CreateNFC_IfNFCExists_ShouldReturnNull()
+    {
+        var user = new User("Test", "User", "test@mail.com", "password");
+        _userRepository.Add(user);
+        _userRepository.Save();
+
+        _ticketService.CreateNFC(user.UserId);
+        var secondTicketId = _ticketService.CreateNFC(user.UserId);
+
+        Assert.IsNull(secondTicketId);
+        var tickets = _ticketRepository.GetAll();
+        Assert.AreEqual(1, tickets.Count());
     }
 }
