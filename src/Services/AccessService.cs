@@ -1,5 +1,6 @@
 using DataAccess.Interfaces;
 using Domain;
+using Domain.Enums;
 using Services.Exceptions;
 using Services.Interfaces;
 public class AccessService(IRepository<Attraction> attractions, IRepository<Ticket> tickets, IRepository<Visit> visits, IRepository<User> users, ITimeService clock) : IAccessService
@@ -14,6 +15,21 @@ public class AccessService(IRepository<Attraction> attractions, IRepository<Tick
         var attraction = _attractions.GetById(attractionId) ?? throw new NotFoundException<Attraction>(attractionId);
         var ticket = _tickets.GetById(ticketId) ?? throw new NotFoundException<Ticket>(ticketId);
 
+        switch (ticket.Type)
+        {
+            case TicketType.QR:
+                EnterAttractionWithQR(attraction, ticket);
+                break;
+            case TicketType.NFC:
+                EnterAttractionWithNFC(attraction, ticket);
+                break;
+            default:
+                throw new ArgumentException($"Unsupported ticket type: {ticket.Type}");
+        }
+    }
+
+    private void EnterAttractionWithQR(Attraction attraction, Ticket ticket)
+    {
         EnsureTicketIsNotInUse(ticket);
         EnsureAttractionAcceptsEntries(attraction);
         EnsureTicketValidForToday(ticket);
@@ -38,6 +54,34 @@ public class AccessService(IRepository<Attraction> attractions, IRepository<Tick
 
         _attractions.Save();
         _visits.Save();
+    }
+
+    private void EnterAttractionWithNFC(Attraction attraction, Ticket nfcTicket)
+    {
+        var userQRTickets = _tickets.GetAll()
+            .Where(t => t.OwnerId == nfcTicket.OwnerId && t.Type == TicketType.QR)
+            .ToList();
+
+        if (!userQRTickets.Any())
+        {
+            throw new InvalidOperationException("No QR tickets available for NFC validation");
+        }
+
+        Exception? lastException = null;
+        foreach (var qrTicket in userQRTickets)
+        {
+            try
+            {
+                EnterAttractionWithQR(attraction, qrTicket);
+                return;
+            }
+            catch (Exception ex)
+            {
+                lastException = ex;
+            }
+        }
+
+        throw new InvalidOperationException("No valid QR tickets found for NFC access", lastException);
     }
 
     private static void EnsureAttractionHasCapacityLeft(Attraction attraction)
