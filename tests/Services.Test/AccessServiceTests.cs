@@ -328,4 +328,29 @@ public class AccessServiceTests
 
         _accessService.EnterAttraction(attraction.AttractionId, ticket.TicketId);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void EnterAttraction_TicketInUse_ThrowsInvalidOperationException()
+    {
+        var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
+        var attraction = BuildAttraction();
+        var visitDate = _fakeTimeProvider.GetUtcNow();
+
+        var ticket = new Ticket
+        {
+            TicketId = Guid.NewGuid(),
+            OwnerId = user.UserId,
+            VisitDate = visitDate
+        };
+
+        _userRepository.Add(user);
+        _attractionRepository.Add(attraction);
+        _attractionRepository.Save();
+        _ticketRepository.Add(ticket);
+        _ticketRepository.Save();
+
+        _accessService.EnterAttraction(attraction.AttractionId, ticket.TicketId);
+        _accessService.EnterAttraction(attraction.AttractionId, ticket.TicketId);
+    }
 }
