@@ -116,13 +116,14 @@ public class AccessServiceTests
         _ticketRepository.Add(ticket);
         _ticketRepository.Save();
 
-        _accessService.EnterAttraction(attraction.AttractionId, ticket.TicketId);
+        var visitId = _accessService.EnterAttraction(attraction.AttractionId, ticket.TicketId);
 
         var createdVisit = _visitRepository
             .GetAll()
             .FirstOrDefault(v => v.TicketId == ticket.TicketId && v.UserId == user.UserId);
 
         Assert.IsNotNull(createdVisit);
+        Assert.AreEqual(visitId, createdVisit.VisitId);
         Assert.AreEqual(_fakeTimeProvider.GetUtcNow(), createdVisit.EntryTime);
         Assert.AreEqual(1, attraction.Occupancy);
     }
@@ -141,13 +142,14 @@ public class AccessServiceTests
         _ticketRepository.Add(ticket);
         _ticketRepository.Save();
 
-        _accessService.EnterAttraction(attraction.AttractionId, ticket.TicketId);
+        var visitId = _accessService.EnterAttraction(attraction.AttractionId, ticket.TicketId);
 
         var visit = _visitRepository
             .GetAll()
             .FirstOrDefault(v => v.TicketId == ticket.TicketId && v.UserId == user.UserId);
 
         Assert.IsNotNull(visit);
+        Assert.AreEqual(visitId, visit.VisitId);
 
         _accessService.ExitAttraction(visit.VisitId);
 

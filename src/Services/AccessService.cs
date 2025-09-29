@@ -10,7 +10,7 @@ public class AccessService(IRepository<Attraction> attractions, IRepository<Tick
     private readonly IRepository<Visit> _visits = visits;
     private readonly IRepository<User> _users = users;
     private readonly ITimeService _clock = clock;
-    public void EnterAttraction(Guid attractionId, Guid ticketId)
+    public Guid EnterAttraction(Guid attractionId, Guid ticketId)
     {
         var attraction = _attractions.GetById(attractionId) ?? throw new NotFoundException<Attraction>(attractionId);
         var ticket = _tickets.GetById(ticketId) ?? throw new NotFoundException<Ticket>(ticketId);
@@ -18,17 +18,15 @@ public class AccessService(IRepository<Attraction> attractions, IRepository<Tick
         switch (ticket.Type)
         {
             case TicketType.QR:
-                EnterAttractionWithQR(attraction, ticket);
-                break;
+                return EnterAttractionWithQR(attraction, ticket);
             case TicketType.NFC:
-                EnterAttractionWithNFC(attraction, ticket);
-                break;
+                return EnterAttractionWithNFC(attraction, ticket);
             default:
                 throw new ArgumentException($"Unsupported ticket type: {ticket.Type}");
         }
     }
 
-    private void EnterAttractionWithQR(Attraction attraction, Ticket ticket)
+    private Guid EnterAttractionWithQR(Attraction attraction, Ticket ticket)
     {
         EnsureTicketIsNotInUse(ticket);
         EnsureAttractionAcceptsEntries(attraction);
@@ -54,9 +52,10 @@ public class AccessService(IRepository<Attraction> attractions, IRepository<Tick
 
         _attractions.Save();
         _visits.Save();
+        return visit.VisitId;
     }
 
-    private void EnterAttractionWithNFC(Attraction attraction, Ticket nfcTicket)
+    private Guid EnterAttractionWithNFC(Attraction attraction, Ticket nfcTicket)
     {
         var userQRTickets = _tickets.GetAll()
             .Where(t => t.OwnerId == nfcTicket.OwnerId && t.Type == TicketType.QR)
@@ -72,8 +71,8 @@ public class AccessService(IRepository<Attraction> attractions, IRepository<Tick
         {
             try
             {
-                EnterAttractionWithQR(attraction, qrTicket);
-                return;
+                Guid visitId = EnterAttractionWithQR(attraction, qrTicket);
+                return visitId;
             }
             catch (Exception ex)
             {
@@ -130,7 +129,7 @@ public class AccessService(IRepository<Attraction> attractions, IRepository<Tick
 
     private void EnsureMinimumAge(Ticket t, Attraction a)
     {
-        var owner = _users.GetById(t.OwnerId);
+        var owner = _users.GetById(t.OwnerId) ?? throw new NotFoundException<User>(t.OwnerId);
         var age = owner.GetAge();
         if (age < a.MinimumAge)
         {
