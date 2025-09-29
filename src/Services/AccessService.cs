@@ -110,6 +110,19 @@ public class AccessService(IRepository<Attraction> attractions, IRepository<Tick
         _visits.Save();
     }
 
+    public int GetVisitsBetweenDates(Guid attractionId, DateTimeOffset startDate, DateTimeOffset endDate)
+    {
+        var attraction = _attractions.GetById(attractionId) ?? throw new NotFoundException<Attraction>(attractionId);
+
+        var visits = _visits.GetAll()
+            .Where(v => v.AttractionVisited.AttractionId == attractionId &&
+                       v.EntryTime >= startDate &&
+                       v.EntryTime < endDate)
+            .Count();
+
+        return visits;
+    }
+
     private static void EnsureAttractionAcceptsEntries(Attraction a)
     {
         if (!a.IsActive || a.HasActiveIncident)

@@ -479,4 +479,30 @@ public class AccessServiceTests
 
         _accessService.EnterAttraction(attraction.AttractionId, ticket.TicketId);
     }
+
+    [TestMethod]
+    public void GetVisitsBetweenDates_NoVisits_ReturnsZero()
+    {
+        var attraction = BuildAttraction();
+        _attractionRepository.Add(attraction);
+        _attractionRepository.Save();
+
+        var startDate = _fakeTimeProvider.GetUtcNow().Date;
+        var endDate = startDate.AddDays(1);
+
+        var visitCount = _accessService.GetVisitsBetweenDates(attraction.AttractionId, startDate, endDate);
+
+        Assert.AreEqual(0, visitCount);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(NotFoundException<Attraction>))]
+    public void GetVisitsBetweenDates_InvalidAttraction_ThrowsNotFoundException()
+    {
+        var invalidAttractionId = Guid.NewGuid();
+        var startDate = _fakeTimeProvider.GetUtcNow().Date;
+        var endDate = startDate.AddDays(1);
+
+        _accessService.GetVisitsBetweenDates(invalidAttractionId, startDate, endDate);
+    }
 }
