@@ -14,11 +14,7 @@ public class AccessService(IRepository<Attraction> attractions, IRepository<Tick
         var attraction = _attractions.GetById(attractionId) ?? throw new NotFoundException<Attraction>(attractionId);
         var ticket = _tickets.GetById(ticketId) ?? throw new NotFoundException<Ticket>(ticketId);
 
-        if (_visits.GetAll().Any(v => v.TicketId == ticketId && v.ExitTime is null))
-        {
-            throw new InvalidOperationException("Ticket already in use");
-        }
-
+        EnsureTicketIsNotInUse(ticket);
         EnsureAttractionAcceptsEntries(attraction);
         EnsureTicketValidForToday(ticket);
         EnsureMinimumAge(ticket, attraction);
@@ -99,6 +95,14 @@ public class AccessService(IRepository<Attraction> attractions, IRepository<Tick
         if (!t.ProvidesAccessToAttraction(a))
         {
             throw new ArgumentException("Access not allowed");
+        }
+    }
+
+    private void EnsureTicketIsNotInUse(Ticket t)
+    {
+        if (_visits.GetAll().Any(v => v.TicketId == t.TicketId && v.ExitTime is null))
+        {
+            throw new InvalidOperationException("Ticket already in use");
         }
     }
 }
