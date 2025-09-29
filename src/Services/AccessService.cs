@@ -19,11 +19,7 @@ public class AccessService(IRepository<Attraction> attractions, IRepository<Tick
         EnsureTicketValidForToday(ticket);
         EnsureMinimumAge(ticket, attraction);
         EnsureAccessAllowed(ticket, attraction);
-
-        if (!attraction.TryEnter())
-        {
-            throw new ArgumentException("Attraction at full capacity");
-        }
+        EnsureAttractionHasCapacityLeft(attraction);
 
         var visit = new Visit(
             entryTime: _clock.CurrentTime,
@@ -42,6 +38,14 @@ public class AccessService(IRepository<Attraction> attractions, IRepository<Tick
 
         _attractions.Save();
         _visits.Save();
+    }
+
+    private static void EnsureAttractionHasCapacityLeft(Attraction attraction)
+    {
+        if (!attraction.TryEnter())
+        {
+            throw new ArgumentException("Attraction at full capacity");
+        }
     }
 
     public void ExitAttraction(Guid visitId)
