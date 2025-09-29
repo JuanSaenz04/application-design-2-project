@@ -82,7 +82,6 @@ public class AccessServiceTests
     [TestMethod]
     public void EnterAttraction_ValidTicket_EntersAttraction()
     {
-        // Arrange
         var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
         var attraction = BuildAttraction();
         var visitDate = _fakeTimeProvider.GetUtcNow();
@@ -96,7 +95,6 @@ public class AccessServiceTests
 
         _accessService.EnterAttraction(attraction.AttractionId, ticket.TicketId);
 
-        // Buscar el Visit creado por el método
         var createdVisit = _visitRepository
             .GetAll()
             .FirstOrDefault(v => v.TicketId == ticket.TicketId && v.UserId == user.UserId);
@@ -109,7 +107,6 @@ public class AccessServiceTests
     [TestMethod]
     public void ExitAttraction_ValidVisit_ExitsAttraction()
     {
-        // Arrange
         var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
         var attraction = BuildAttraction();
         var visitDate = _fakeTimeProvider.GetUtcNow();
@@ -327,5 +324,31 @@ public class AccessServiceTests
         _ticketRepository.Save();
 
         _accessService.EnterAttraction(attraction.AttractionId, ticket.TicketId);
+    }
+
+    [TestMethod]
+    public void GetVisitsBetweenDates_NoVisits_ReturnsZero()
+    {
+        var attraction = BuildAttraction();
+        _attractionRepository.Add(attraction);
+        _attractionRepository.Save();
+
+        var startDate = _fakeTimeProvider.GetUtcNow().Date;
+        var endDate = startDate.AddDays(1);
+
+        var visitCount = _accessService.GetVisitsBetweenDates(attraction.AttractionId, startDate, endDate);
+
+        Assert.AreEqual(0, visitCount);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(NotFoundException<Attraction>))]
+    public void GetVisitsBetweenDates_InvalidAttraction_ThrowsNotFoundException()
+    {
+        var invalidAttractionId = Guid.NewGuid();
+        var startDate = _fakeTimeProvider.GetUtcNow().Date;
+        var endDate = startDate.AddDays(1);
+
+        _accessService.GetVisitsBetweenDates(invalidAttractionId, startDate, endDate);
     }
 }
