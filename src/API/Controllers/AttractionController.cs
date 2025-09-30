@@ -15,7 +15,7 @@ public class AttractionController(IAttractionService attractionService) : Contro
     private readonly IAttractionService _attractionService = attractionService;
 
     [HttpGet]
-    [AllowAnonymous]
+    [Authorize]
     public ActionResult<IEnumerable<AttractionSummaryDto>> GetAttractions()
     {
         var attractions = _attractionService.GetAttractionSummaries();
@@ -38,7 +38,7 @@ public class AttractionController(IAttractionService attractionService) : Contro
     }
 
     [HttpGet("{attractionId}")]
-    [AllowAnonymous]
+    [Authorize]
     public ActionResult<AttractionDetailDto> GetAttractionById([FromRoute] Guid attractionId)
     {
         var attraction = _attractionService.GetAttractionById(attractionId);
