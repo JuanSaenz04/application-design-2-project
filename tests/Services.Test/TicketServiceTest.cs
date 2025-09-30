@@ -111,6 +111,35 @@ public class TicketServiceTest
     }
 
     [TestMethod]
+    public void BuySpecialTicket_WhenExceedingCapacity_ShouldThrowException()
+    {
+        var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
+        _userRepository.Add(user);
+
+        var @event = new Event("Concert", DateTime.Today, TimeSpan.Zero, 1, 0);
+        _eventRepository.Add(@event);
+
+        var _specialTicketExample1 = new SpecialTicketCreationDTO
+        {
+            VisitDate = DateTimeOffset.MinValue,
+            EventId = @event.EventId,
+        };
+
+        var _specialTicketExample2 = new SpecialTicketCreationDTO
+        {
+            VisitDate = DateTimeOffset.MinValue,
+            EventId = @event.EventId,
+        };
+
+        _ticketService.BuySpecialTicket(_specialTicketExample1, user.UserId);
+
+        Assert.ThrowsException<EventCapacityExceededException>(() =>
+        {
+            _ticketService.BuySpecialTicket(_specialTicketExample2, user.UserId);
+        });
+    }
+
+    [TestMethod]
     public void GetTicketById_ShouldReturnTicketDetail()
     {
         var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
