@@ -97,13 +97,13 @@ public class TicketServiceTest
         var @event = new Event("Concert", DateTime.Today, TimeSpan.Zero, 1, 0);
         _eventRepository.Add(@event);
 
-        var _specialTicketExample = new SpecialTicketCreationDTO
+        var specialTicketExample = new SpecialTicketCreationDTO
         {
             VisitDate = DateTimeOffset.MinValue,
             EventId = @event.EventId,
         };
 
-        _ticketService.BuySpecialTicket(_specialTicketExample, user.UserId);
+        _ticketService.BuySpecialTicket(specialTicketExample, user.UserId);
         var tickets = _ticketService.GetTickets(user.UserId);
 
         Assert.AreEqual(1, tickets.Count());
@@ -116,7 +116,7 @@ public class TicketServiceTest
         var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
         _userRepository.Add(user);
 
-        var _specialTicketExample = new SpecialTicketCreationDTO
+        var specialTicketExample = new SpecialTicketCreationDTO
         {
             VisitDate = DateTimeOffset.MinValue,
             EventId = Guid.NewGuid()
@@ -124,7 +124,7 @@ public class TicketServiceTest
 
         Assert.ThrowsException<NotFoundException<Event>>(() =>
         {
-            _ticketService.BuySpecialTicket(_specialTicketExample, user.UserId);
+            _ticketService.BuySpecialTicket(specialTicketExample, user.UserId);
         });
     }
 
@@ -137,23 +137,23 @@ public class TicketServiceTest
         var @event = new Event("Concert", DateTime.Today, TimeSpan.Zero, 1, 0);
         _eventRepository.Add(@event);
 
-        var _specialTicketExample1 = new SpecialTicketCreationDTO
+        var specialTicketExample1 = new SpecialTicketCreationDTO
         {
             VisitDate = DateTimeOffset.MinValue,
             EventId = @event.EventId,
         };
 
-        var _specialTicketExample2 = new SpecialTicketCreationDTO
+        var specialTicketExample2 = new SpecialTicketCreationDTO
         {
             VisitDate = DateTimeOffset.MinValue,
             EventId = @event.EventId,
         };
 
-        _ticketService.BuySpecialTicket(_specialTicketExample1, user.UserId);
+        _ticketService.BuySpecialTicket(specialTicketExample1, user.UserId);
 
         Assert.ThrowsException<EventCapacityExceededException>(() =>
         {
-            _ticketService.BuySpecialTicket(_specialTicketExample2, user.UserId);
+            _ticketService.BuySpecialTicket(specialTicketExample2, user.UserId);
         });
     }
 

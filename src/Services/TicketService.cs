@@ -29,7 +29,7 @@ public class TicketService(IRepository<Ticket> ticketRepository, IRepository<Eve
     {
         var soldTickets = GetSpecialEventTicketsSold(dto.EventId);
         var @event = eventRepository.GetById(dto.EventId) ?? throw new NotFoundException<Event>(dto.EventId);
-        if(@event.Capacity <= soldTickets.Count)
+        if (@event.Capacity <= soldTickets.Count)
         {
             throw new EventCapacityExceededException();
         }
