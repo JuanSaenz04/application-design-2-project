@@ -27,7 +27,7 @@ public class TicketService(IRepository<Ticket> ticketRepository, IRepository<Eve
 
     public Guid BuySpecialTicket(SpecialTicketCreationDTO dto, Guid userId)
     {
-        var soldTickets = ticketRepository.GetAll().OfType<SpecialEventTicket>().Where(t => t.EventId == dto.EventId).ToList();
+        var soldTickets = GetSpecialEventTicketsSold(dto.EventId);
         var @event = eventRepository.GetById(dto.EventId);
         if(@event.Capacity <= soldTickets.Count)
         {
@@ -69,5 +69,10 @@ public class TicketService(IRepository<Ticket> ticketRepository, IRepository<Eve
         ticketRepository.Save();
 
         return ticket.TicketId;
+    }
+
+    private List<SpecialEventTicket> GetSpecialEventTicketsSold(Guid eventId)
+    {
+        return ticketRepository.GetAll().OfType<SpecialEventTicket>().Where(t => t.EventId == eventId).ToList();
     }
 }
