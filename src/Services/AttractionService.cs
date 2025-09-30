@@ -67,8 +67,12 @@ public class AttractionService(IRepository<Attraction> attractionRepository, IMa
     {
         var attraction = _attractionRepository.GetById(attractionId) ?? throw new NotFoundException<Attraction>(attractionId);
         var incident = _mapper.Map<Incident>(dto);
-        attraction.Incidents.Add(incident);
+        if(attraction.Incidents.Any(i => i.Reason == incident.Reason))
+        {
+            throw new UniqueConstraintViolatedException<Incident>(incident.Reason);
+        }
 
+        attraction.Incidents.Add(incident);
         _attractionRepository.Update(attraction);
         _attractionRepository.Save();
         return incident.IncidentId;
