@@ -57,6 +57,21 @@ public class TicketControllerTest
     }
 
     [TestMethod]
+    public void BuySpecialTicket_CallsBuySpecialTicket()
+    {
+        var dto = new SpecialTicketCreationDTO
+        {
+            VisitDate = DateTimeOffset.Now,
+            EventId = Guid.NewGuid()
+        };
+
+        var result = _controller.BuySpecialTicket(dto);
+
+        Assert.IsInstanceOfType<CreatedAtActionResult>(result.Result);
+        _mockTicketService.Verify(s => s.BuySpecialTicket(dto, _testUserId), Times.Once);
+    }
+
+    [TestMethod]
     public void GetTicketById_ReturnsTicketDetail()
     {
         var ticketId = Guid.NewGuid();
