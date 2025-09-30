@@ -62,7 +62,7 @@ public class AttractionServiceTests
     [TestMethod]
     public void AddAttraction_ShouldAddCorrectly()
     {
-        _attractionService.AddAttraction(new AttractionCreationDto()
+        var attractionId = _attractionService.AddAttraction(new AttractionCreationDto()
         {
             Name = "Roller Coaster",
             Description = "A thrilling ride with twists and turns.",

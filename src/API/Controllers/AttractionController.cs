@@ -24,10 +24,10 @@ public class AttractionController(IAttractionService attractionService) : Contro
 
     [HttpPost]
     [Authorize(Roles = "Administrator")]
-    public IActionResult AddAttraction([FromBody] AttractionCreationDto creationDto)
+    public ActionResult AddAttraction([FromBody] AttractionCreationDto creationDto)
     {
-        _attractionService.AddAttraction(creationDto);
-        return Created();
+        var attractionId = _attractionService.AddAttraction(creationDto);
+        return CreatedAtAction(nameof(GetAttractionById), new { attractionId }, new { attractionId = attractionId });
     }
 
     [HttpPost("{attractionId}/incidents")]

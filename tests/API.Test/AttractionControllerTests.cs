@@ -43,7 +43,7 @@ public class AttractionControllerTests
             Type = "Show"
         };
         var result = _controller.AddAttraction(creationDto);
-        Assert.IsInstanceOfType(result, typeof(CreatedResult));
+        Assert.IsInstanceOfType(result, typeof(CreatedAtActionResult));
         _mockAttractionService.Verify(s => s.AddAttraction(creationDto), Times.Once);
     }
 

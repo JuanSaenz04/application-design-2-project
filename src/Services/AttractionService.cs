@@ -23,7 +23,7 @@ public class AttractionService(IRepository<Attraction> attractionRepository, IMa
         return _mapper.Map<AttractionDetailDto>(_attractionRepository.GetById(id));
     }
 
-    public void AddAttraction(AttractionCreationDto dto)
+    public Guid AddAttraction(AttractionCreationDto dto)
     {
         if (_attractionRepository.GetAll().Any(a => a.Name == dto.Name))
         {
@@ -33,6 +33,7 @@ public class AttractionService(IRepository<Attraction> attractionRepository, IMa
         var attraction = _mapper.Map<Attraction>(dto);
         _attractionRepository.Add(attraction);
         _attractionRepository.Save();
+        return attraction.AttractionId;
     }
 
     public void UpdateAttraction(Guid id, AttractionCreationDto dto)

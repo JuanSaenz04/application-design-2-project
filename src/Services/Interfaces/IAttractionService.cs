@@ -8,7 +8,7 @@ public interface IAttractionService
 {
     IEnumerable<AttractionSummaryDto> GetAttractionSummaries();
     AttractionDetailDto? GetAttractionById(Guid id);
-    void AddAttraction(AttractionCreationDto dto);
+    Guid AddAttraction(AttractionCreationDto dto);
     void UpdateAttraction(Guid id, AttractionCreationDto dto);
     void DeleteAttraction(Guid id);
     IEnumerable<IncidentDto> GetIncidentsOfAttraction(Guid attractionId);
