@@ -314,6 +314,9 @@ namespace DataAccess.Migrations
                 {
                     b.HasBaseType("Domain.Ticket");
 
+                    b.Property<Guid>("EventId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasDiscriminator().HasValue("SpecialEvent");
                 });
 

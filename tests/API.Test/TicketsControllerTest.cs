@@ -48,13 +48,27 @@ public class TicketControllerTest
         var dto = new TicketCreationDTO
         {
             VisitDate = DateTimeOffset.Now,
-            Type = "QR"
         };
 
         var result = _controller.BuyTicket(dto);
 
         Assert.IsInstanceOfType<CreatedAtActionResult>(result.Result);
         _mockTicketService.Verify(s => s.BuyTicket(dto, _testUserId), Times.Once);
+    }
+
+    [TestMethod]
+    public void BuySpecialTicket_CallsBuySpecialTicket()
+    {
+        var dto = new SpecialTicketCreationDTO
+        {
+            VisitDate = DateTimeOffset.Now,
+            EventId = Guid.NewGuid()
+        };
+
+        var result = _controller.BuySpecialTicket(dto);
+
+        Assert.IsInstanceOfType<CreatedAtActionResult>(result.Result);
+        _mockTicketService.Verify(s => s.BuySpecialTicket(dto, _testUserId), Times.Once);
     }
 
     [TestMethod]

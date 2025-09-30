@@ -8,8 +8,10 @@ public class TicketProfile : AutoMapper.Profile
 {
     public TicketProfile()
     {
-        CreateMap<Ticket, TicketSummaryDTO>();
+        CreateMap<Ticket, TicketSummaryDTO>().Include<SpecialEventTicket, TicketSummaryDTO>();
+        CreateMap<SpecialEventTicket, TicketSummaryDTO>();
         CreateMap<Ticket, TicketDetailDTO>();
         CreateMap<TicketCreationDTO, Ticket>();
+        CreateMap<SpecialTicketCreationDTO, SpecialEventTicket>();
     }
 }

@@ -9,7 +9,7 @@ using Services.Interfaces;
 
 namespace Services;
 
-public class TicketService(IRepository<Ticket> ticketRepository, IMapper mapper) : ITicketService
+public class TicketService(IRepository<Ticket> ticketRepository, IRepository<Event> eventRepository, IMapper mapper) : ITicketService
 {
     public IEnumerable<TicketSummaryDTO> GetTickets(Guid userId)
     {
@@ -21,6 +21,22 @@ public class TicketService(IRepository<Ticket> ticketRepository, IMapper mapper)
         var ticket = mapper.Map<Ticket>(dto);
         ticket.OwnerId = userId;
         ticketRepository.Add(@ticket);
+        ticketRepository.Save();
+        return ticket.TicketId;
+    }
+
+    public Guid BuySpecialTicket(SpecialTicketCreationDTO dto, Guid userId)
+    {
+        var soldTickets = GetSpecialEventTicketsSold(dto.EventId);
+        var @event = eventRepository.GetById(dto.EventId) ?? throw new NotFoundException<Event>(dto.EventId);
+        if (@event.Capacity <= soldTickets.Count)
+        {
+            throw new EventCapacityExceededException();
+        }
+
+        var ticket = mapper.Map<SpecialEventTicket>(dto);
+        ticket.OwnerId = userId;
+        ticketRepository.Add(ticket);
         ticketRepository.Save();
         return ticket.TicketId;
     }
@@ -53,5 +69,10 @@ public class TicketService(IRepository<Ticket> ticketRepository, IMapper mapper)
         ticketRepository.Save();
 
         return ticket.TicketId;
+    }
+
+    private List<SpecialEventTicket> GetSpecialEventTicketsSold(Guid eventId)
+    {
+        return ticketRepository.GetAll().OfType<SpecialEventTicket>().Where(t => t.EventId == eventId).ToList();
     }
 }

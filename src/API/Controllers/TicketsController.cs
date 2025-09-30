@@ -31,6 +31,15 @@ public class TicketsController(ITicketService ticketService, ICurrentUserService
         return CreatedAtAction(nameof(GetTicketById), new { ticketId }, responseDto);
     }
 
+    [HttpPost("special")]
+    public ActionResult<TicketCreatedResponseDTO> BuySpecialTicket([FromBody] SpecialTicketCreationDTO dto)
+    {
+        var userId = _currentUserService.GetCurrentUserId();
+        var ticketId = _ticketService.BuySpecialTicket(dto, userId);
+        var responseDto = new TicketCreatedResponseDTO(ticketId);
+        return CreatedAtAction(nameof(GetTicketById), new { ticketId }, responseDto);
+    }
+
     [HttpGet("{ticketId}")]
     public ActionResult<TicketDetailDTO> GetTicketById([FromRoute] Guid ticketId)
     {

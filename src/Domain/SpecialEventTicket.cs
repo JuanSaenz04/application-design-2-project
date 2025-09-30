@@ -8,6 +8,8 @@ public class SpecialEventTicket : Ticket
 
     public int IncludedAttractionsCount => _includedAttractions.Count;
 
+    public Guid EventId { get; set; } = Guid.Empty;
+
     public void AddAttraction(Attraction attraction)
     {
         _includedAttractions.Add(attraction);

@@ -21,6 +21,7 @@ public class TicketServiceTest
 
     private IRepository<Ticket> _ticketRepository = null!;
     private IRepository<User> _userRepository = null!;
+    private IRepository<Event> _eventRepository = null!;
 
     private ITicketService _ticketService = null!;
     private TicketCreationDTO _ticketExample = null!;
@@ -32,6 +33,7 @@ public class TicketServiceTest
         _context = _dbContextFactory.CreateDbContext();
         _ticketRepository = new TicketRepository(_context);
         _userRepository = new UserRepository(_context);
+        _eventRepository = new EventRepository(_context);
 
         var mapperConfig = new MapperConfiguration(cfg =>
         {
@@ -40,12 +42,11 @@ public class TicketServiceTest
 
         var mapper = mapperConfig.CreateMapper();
 
-        _ticketService = new TicketService(_ticketRepository, mapper);
+        _ticketService = new TicketService(_ticketRepository, _eventRepository, mapper);
 
         _ticketExample = new TicketCreationDTO
         {
             VisitDate = DateTimeOffset.MinValue,
-            Type = "QR"
         };
     }
 
@@ -85,6 +86,75 @@ public class TicketServiceTest
 
         Assert.AreEqual(1, tickets.Count());
         Assert.IsTrue(tickets.Any(t => t.VisitDate == DateTimeOffset.MinValue));
+    }
+
+    [TestMethod]
+    public void BuySpecialTicket_ShouldAddTicket()
+    {
+        var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
+        _userRepository.Add(user);
+
+        var @event = new Event("Concert", DateTime.Today, TimeSpan.Zero, 1, 0);
+        _eventRepository.Add(@event);
+
+        var specialTicketExample = new SpecialTicketCreationDTO
+        {
+            VisitDate = DateTimeOffset.MinValue,
+            EventId = @event.EventId,
+        };
+
+        _ticketService.BuySpecialTicket(specialTicketExample, user.UserId);
+        var tickets = _ticketService.GetTickets(user.UserId);
+
+        Assert.AreEqual(1, tickets.Count());
+        Assert.IsTrue(tickets.Any(t => t.VisitDate == DateTimeOffset.MinValue && t.EventId == @event.EventId));
+    }
+
+    [TestMethod]
+    public void BuySpecialTicket_WhenEventDoesNotExist_ShouldThrowException()
+    {
+        var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
+        _userRepository.Add(user);
+
+        var specialTicketExample = new SpecialTicketCreationDTO
+        {
+            VisitDate = DateTimeOffset.MinValue,
+            EventId = Guid.NewGuid()
+        };
+
+        Assert.ThrowsException<NotFoundException<Event>>(() =>
+        {
+            _ticketService.BuySpecialTicket(specialTicketExample, user.UserId);
+        });
+    }
+
+    [TestMethod]
+    public void BuySpecialTicket_WhenExceedingCapacity_ShouldThrowException()
+    {
+        var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
+        _userRepository.Add(user);
+
+        var @event = new Event("Concert", DateTime.Today, TimeSpan.Zero, 1, 0);
+        _eventRepository.Add(@event);
+
+        var specialTicketExample1 = new SpecialTicketCreationDTO
+        {
+            VisitDate = DateTimeOffset.MinValue,
+            EventId = @event.EventId,
+        };
+
+        var specialTicketExample2 = new SpecialTicketCreationDTO
+        {
+            VisitDate = DateTimeOffset.MinValue,
+            EventId = @event.EventId,
+        };
+
+        _ticketService.BuySpecialTicket(specialTicketExample1, user.UserId);
+
+        Assert.ThrowsException<EventCapacityExceededException>(() =>
+        {
+            _ticketService.BuySpecialTicket(specialTicketExample2, user.UserId);
+        });
     }
 
     [TestMethod]

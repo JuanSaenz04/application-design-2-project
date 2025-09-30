@@ -57,6 +57,20 @@ public class SpecialEventTicketTest
     }
 
     [TestMethod]
+    public void EventIdGetter_WhenNotSet_ShouldReturnDefaultValue()
+    {
+        Assert.AreEqual(Guid.Empty, _ticket.EventId);
+    }
+
+    [TestMethod]
+    public void EventIdSetter_ShouldModifyTheValue()
+    {
+        var newEventId = Guid.NewGuid();
+        _ticket.EventId = newEventId;
+        Assert.AreEqual(newEventId, _ticket.EventId);
+    }
+
+    [TestMethod]
     public void RemoveAttraction_ShouldRemoveAttraction()
     {
         var attraction = new Attraction
