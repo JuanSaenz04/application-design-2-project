@@ -13,14 +13,14 @@ public class AccessController(IAccessService accessService) : ControllerBase
     [HttpPost]
     public ActionResult Create([FromBody] VisitCreationDto dto)
     {
-        _accessService.EnterAttraction(dto.AttractionId, dto.TicketId);
-        return CreatedAtAction(nameof(Create), new { id = dto.TicketId }, dto);
+        var visitId = _accessService.EnterAttraction(dto.AttractionId, dto.TicketId);
+        return CreatedAtAction(nameof(Create), new { id = visitId }, new { visitId = visitId });
     }
 
-    [HttpPut("{ticketId}")]
-    public ActionResult Exit([FromRoute] Guid ticketId)
+    [HttpPut("{visitId}")]
+    public ActionResult Exit([FromRoute] Guid visitId)
     {
-        _accessService.ExitAttraction(ticketId);
+        _accessService.ExitAttraction(visitId);
         return NoContent();
     }
 

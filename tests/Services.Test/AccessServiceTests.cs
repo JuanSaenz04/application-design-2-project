@@ -4,6 +4,7 @@ using DataAccess.Interfaces;
 using DataAccess.Repositories;
 using DataAccess.Stores;
 using Domain;
+using Domain.Enums;
 using Microsoft.Extensions.Time.Testing;
 using Services.Exceptions;
 using Services.Interfaces;
@@ -79,6 +80,28 @@ public class AccessServiceTests
         };
     }
 
+    private static Ticket BuildNFCTicket(Guid? id = null, User? owner = null, DateTimeOffset? visitDate = null)
+    {
+        return new Ticket
+        {
+            TicketId = id ?? Guid.NewGuid(),
+            OwnerId = owner?.UserId ?? Guid.NewGuid(),
+            VisitDate = visitDate ?? DateTimeOffset.Now,
+            Type = TicketType.NFC
+        };
+    }
+
+    private static Ticket BuildQRTicket(Guid? id = null, User? owner = null, DateTimeOffset? visitDate = null)
+    {
+        return new Ticket
+        {
+            TicketId = id ?? Guid.NewGuid(),
+            OwnerId = owner?.UserId ?? Guid.NewGuid(),
+            VisitDate = visitDate ?? DateTimeOffset.Now,
+            Type = TicketType.QR
+        };
+    }
+
     [TestMethod]
     public void EnterAttraction_ValidTicket_EntersAttraction()
     {
@@ -93,13 +116,14 @@ public class AccessServiceTests
         _ticketRepository.Add(ticket);
         _ticketRepository.Save();
 
-        _accessService.EnterAttraction(attraction.AttractionId, ticket.TicketId);
+        var visitId = _accessService.EnterAttraction(attraction.AttractionId, ticket.TicketId);
 
         var createdVisit = _visitRepository
             .GetAll()
             .FirstOrDefault(v => v.TicketId == ticket.TicketId && v.UserId == user.UserId);
 
         Assert.IsNotNull(createdVisit);
+        Assert.AreEqual(visitId, createdVisit.VisitId);
         Assert.AreEqual(_fakeTimeProvider.GetUtcNow(), createdVisit.EntryTime);
         Assert.AreEqual(1, attraction.Occupancy);
     }
@@ -118,13 +142,14 @@ public class AccessServiceTests
         _ticketRepository.Add(ticket);
         _ticketRepository.Save();
 
-        _accessService.EnterAttraction(attraction.AttractionId, ticket.TicketId);
+        var visitId = _accessService.EnterAttraction(attraction.AttractionId, ticket.TicketId);
 
         var visit = _visitRepository
             .GetAll()
             .FirstOrDefault(v => v.TicketId == ticket.TicketId && v.UserId == user.UserId);
 
         Assert.IsNotNull(visit);
+        Assert.AreEqual(visitId, visit.VisitId);
 
         _accessService.ExitAttraction(visit.VisitId);
 
@@ -316,6 +341,135 @@ public class AccessServiceTests
             OwnerId = user.UserId,
             VisitDate = visitDate
         };
+
+        _userRepository.Add(user);
+        _attractionRepository.Add(attraction);
+        _attractionRepository.Save();
+        _ticketRepository.Add(ticket);
+        _ticketRepository.Save();
+
+        _accessService.EnterAttraction(attraction.AttractionId, ticket.TicketId);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void EnterAttraction_TicketInUse_ThrowsInvalidOperationException()
+    {
+        var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
+        var attraction = BuildAttraction();
+        var visitDate = _fakeTimeProvider.GetUtcNow();
+
+        var ticket = new Ticket
+        {
+            TicketId = Guid.NewGuid(),
+            OwnerId = user.UserId,
+            VisitDate = visitDate
+        };
+
+        _userRepository.Add(user);
+        _attractionRepository.Add(attraction);
+        _attractionRepository.Save();
+        _ticketRepository.Add(ticket);
+        _ticketRepository.Save();
+
+        _accessService.EnterAttraction(attraction.AttractionId, ticket.TicketId);
+        _accessService.EnterAttraction(attraction.AttractionId, ticket.TicketId);
+    }
+
+    [TestMethod]
+    public void EnterAttraction_NFCWithValidQR_EntersSuccessfully()
+    {
+        var user = new User("Test", "User", "test@example.com", "password123!") { UserId = Guid.NewGuid() };
+        var attraction = BuildAttraction();
+        var nfcTicket = BuildNFCTicket(owner: user, visitDate: _fakeTimeProvider.GetUtcNow());
+        var qrTicket = BuildQRTicket(owner: user, visitDate: _fakeTimeProvider.GetUtcNow());
+
+        _userRepository.Add(user);
+        _attractionRepository.Add(attraction);
+        _attractionRepository.Save();
+        _ticketRepository.Add(nfcTicket);
+        _ticketRepository.Add(qrTicket);
+        _ticketRepository.Save();
+
+        _accessService.EnterAttraction(attraction.AttractionId, nfcTicket.TicketId);
+
+        var createdVisit = _visitRepository.GetAll()
+            .FirstOrDefault(v => v.TicketId == qrTicket.TicketId && v.UserId == user.UserId);
+
+        Assert.IsNotNull(createdVisit);
+        Assert.AreEqual(qrTicket.TicketId, createdVisit.TicketId);
+        Assert.AreEqual(1, attraction.Occupancy);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void EnterAttraction_NFCWithoutQRTickets_ThrowsException()
+    {
+        var user = new User("Test", "User", "test@example.com", "password123!") { UserId = Guid.NewGuid() };
+        var attraction = BuildAttraction();
+        var nfcTicket = BuildNFCTicket(owner: user, visitDate: _fakeTimeProvider.GetUtcNow());
+
+        _userRepository.Add(user);
+        _attractionRepository.Add(attraction);
+        _attractionRepository.Save();
+        _ticketRepository.Add(nfcTicket);
+        _ticketRepository.Save();
+
+        _accessService.EnterAttraction(attraction.AttractionId, nfcTicket.TicketId);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(InvalidOperationException))]
+    public void EnterAttraction_NFCWithInvalidQRTickets_ThrowsException()
+    {
+        var user = new User("Test", "User", "test@example.com", "password123!") { UserId = Guid.NewGuid() };
+        var attraction = BuildAttraction();
+        var nfcTicket = BuildNFCTicket(owner: user, visitDate: _fakeTimeProvider.GetUtcNow());
+        var invalidQrTicket = BuildQRTicket(owner: user, visitDate: _fakeTimeProvider.GetUtcNow().AddDays(-1));
+
+        _userRepository.Add(user);
+        _attractionRepository.Add(attraction);
+        _attractionRepository.Save();
+        _ticketRepository.Add(nfcTicket);
+        _ticketRepository.Add(invalidQrTicket);
+        _ticketRepository.Save();
+
+        _accessService.EnterAttraction(attraction.AttractionId, nfcTicket.TicketId);
+    }
+
+    [TestMethod]
+    public void EnterAttraction_NFCWithMultipleQRTickets_UsesFirstValid()
+    {
+        var user = new User("Test", "User", "test@example.com", "password123!") { UserId = Guid.NewGuid() };
+        var attraction = BuildAttraction();
+        var nfcTicket = BuildNFCTicket(owner: user, visitDate: _fakeTimeProvider.GetUtcNow());
+        var invalidQrTicket = BuildQRTicket(owner: user, visitDate: _fakeTimeProvider.GetUtcNow().AddDays(-1));
+        var validQrTicket = BuildQRTicket(owner: user, visitDate: _fakeTimeProvider.GetUtcNow());
+
+        _userRepository.Add(user);
+        _attractionRepository.Add(attraction);
+        _attractionRepository.Save();
+        _ticketRepository.Add(nfcTicket);
+        _ticketRepository.Add(invalidQrTicket);
+        _ticketRepository.Add(validQrTicket);
+        _ticketRepository.Save();
+
+        _accessService.EnterAttraction(attraction.AttractionId, nfcTicket.TicketId);
+
+        var createdVisit = _visitRepository.GetAll()
+            .FirstOrDefault(v => v.TicketId == validQrTicket.TicketId && v.UserId == user.UserId);
+        Assert.IsNotNull(createdVisit);
+        Assert.AreEqual(validQrTicket.TicketId, createdVisit.TicketId);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentException))]
+    public void EnterAttraction_UnsupportedTicketType_ThrowsArgumentException()
+    {
+        var user = new User("Test", "User", "test@example.com", "password123!") { UserId = Guid.NewGuid() };
+        var attraction = BuildAttraction();
+        var ticket = BuildGeneralTicket(owner: user, visitDate: _fakeTimeProvider.GetUtcNow());
+        ticket.Type = (TicketType)999222222;
 
         _userRepository.Add(user);
         _attractionRepository.Add(attraction);
