@@ -100,4 +100,18 @@ public class UsersControllerTest
         _userServiceMock.Verify(s => s.UpdateUser(userId, userId, dto), Times.Once);
         _currentUserServiceMock.Verify(s => s.GetCurrentUserId(), Times.Once);
     }
+
+    [TestMethod]
+    public void GetProfile_ShouldCallServicesAndReturnOkObject()
+    {
+        var userId = Guid.NewGuid();
+
+        _currentUserServiceMock.Setup(s => s.GetCurrentUserId()).Returns(userId);
+
+        var result = _controller.GetProfile();
+
+        Assert.IsInstanceOfType<OkObjectResult>(result.Result);
+        _userServiceMock.Verify(s => s.GetUserById(userId), Times.Once);
+        _currentUserServiceMock.Verify(s => s.GetCurrentUserId(), Times.Once);
+    }
 }

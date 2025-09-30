@@ -53,4 +53,13 @@ public class UsersController(IUserService userService, ITicketService ticketServ
         userService.UpdateUser(userId, requesterId, dto);
         return NoContent();
     }
+
+    [HttpGet("profile")]
+    [Authorize]
+    public ActionResult<UserDetailDTO> GetProfile()
+    {
+        var userId = currentUserService.GetCurrentUserId();
+        var user = userService.GetUserById(userId);
+        return Ok(user);
+    }
 }
