@@ -31,7 +31,7 @@ public class TicketsController(ITicketService ticketService, ICurrentUserService
         return CreatedAtAction(nameof(GetTicketById), new { ticketId }, responseDto);
     }
 
-    [HttpPost]
+    [HttpPost("special")]
     public ActionResult<TicketCreatedResponseDTO> BuySpecialTicket([FromBody] SpecialTicketCreationDTO dto)
     {
         var userId = _currentUserService.GetCurrentUserId();
