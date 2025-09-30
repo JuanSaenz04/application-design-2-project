@@ -1,5 +1,6 @@
 using DTOs.Request.Time;
 using DTOs.Response.Time;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Services.Interfaces;
 
@@ -7,6 +8,7 @@ namespace API.Controllers;
 
 [ApiController]
 [Route("time")]
+[AllowAnonymous]
 public class TimeController(ITimeService timeService) : ControllerBase
 {
     private readonly ITimeService _timeService = timeService;
