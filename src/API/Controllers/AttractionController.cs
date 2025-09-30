@@ -31,10 +31,10 @@ public class AttractionController(IAttractionService attractionService) : Contro
     }
 
     [HttpPost("{attractionId}/incidents")]
-    public IActionResult AddIncidentToAttraction([FromRoute] Guid attractionId, [FromBody] IncidentDto dto)
+    public ActionResult AddIncidentToAttraction([FromRoute] Guid attractionId, [FromBody] IncidentDto dto)
     {
-        _attractionService.AddIncidentToAttraction(attractionId, dto);
-        return Created();
+        var incidentId = _attractionService.AddIncidentToAttraction(attractionId, dto);
+        return CreatedAtAction(nameof(GetIncidentsOfAttraction), new { attractionId }, new { incidentId = incidentId });
     }
 
     [HttpGet("{attractionId}")]

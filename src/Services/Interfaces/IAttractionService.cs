@@ -12,5 +12,5 @@ public interface IAttractionService
     void UpdateAttraction(Guid id, AttractionCreationDto dto);
     void DeleteAttraction(Guid id);
     IEnumerable<IncidentDto> GetIncidentsOfAttraction(Guid attractionId);
-    void AddIncidentToAttraction(Guid attractionId, IncidentDto dto);
+    Guid AddIncidentToAttraction(Guid attractionId, IncidentDto dto);
 }

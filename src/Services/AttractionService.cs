@@ -63,7 +63,7 @@ public class AttractionService(IRepository<Attraction> attractionRepository, IMa
         return _mapper.Map<IEnumerable<IncidentDto>>(attraction.Incidents);
     }
 
-    public void AddIncidentToAttraction(Guid attractionId, IncidentDto dto)
+    public Guid AddIncidentToAttraction(Guid attractionId, IncidentDto dto)
     {
         var attraction = _attractionRepository.GetById(attractionId) ?? throw new NotFoundException<Attraction>(attractionId);
         var incident = _mapper.Map<Incident>(dto);
@@ -71,5 +71,6 @@ public class AttractionService(IRepository<Attraction> attractionRepository, IMa
 
         _attractionRepository.Update(attraction);
         _attractionRepository.Save();
+        return incident.IncidentId;
     }
 }
