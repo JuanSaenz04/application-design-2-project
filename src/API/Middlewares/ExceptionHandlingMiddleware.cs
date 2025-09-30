@@ -12,8 +12,6 @@ public class ExceptionHandlingMiddleware(RequestDelegate next, ILogger<Exception
         }
         catch (Exception ex)
         {
-            logger.LogError(ex, "Error inesperado");
-
             context.Response.ContentType = "application/json";
 
             var (statusCode, message) = MapException(ex);
@@ -25,6 +23,11 @@ public class ExceptionHandlingMiddleware(RequestDelegate next, ILogger<Exception
                 status = statusCode
             };
 
+            if (statusCode == StatusCodes.Status500InternalServerError)
+            {
+                logger.LogError(ex, "An unexpected error occurred.");
+            }
+
             await context.Response.WriteAsJsonAsync(result);
         }
     }
@@ -33,7 +36,6 @@ public class ExceptionHandlingMiddleware(RequestDelegate next, ILogger<Exception
     {
         return ex switch
         {
-            ArgumentException => (StatusCodes.Status400BadRequest, ex.Message),
             INotFoundException => (StatusCodes.Status404NotFound, ex.Message),
             IConflictException => (StatusCodes.Status409Conflict, ex.Message),
             AuthenticationException => (StatusCodes.Status401Unauthorized, ex.Message),

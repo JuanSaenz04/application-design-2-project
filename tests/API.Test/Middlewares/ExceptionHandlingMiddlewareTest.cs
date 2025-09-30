@@ -44,7 +44,7 @@ public class ExceptionHandlingMiddlewareTest
     }
 
     [TestMethod]
-    public async Task Invoke_WhenNextMiddlewareThrowsArgumentException_ReturnsBadRequest()
+    public async Task Invoke_WhenNextMiddlewareThrowsArgumentException_ReturnsInternalServerError()
     {
         var exceptionToThrow = new ArgumentException("Invalid argument");
         RequestDelegate next = (context) => throw exceptionToThrow;
@@ -55,7 +55,7 @@ public class ExceptionHandlingMiddlewareTest
 
         await middleware.Invoke(context);
 
-        Assert.AreEqual(StatusCodes.Status400BadRequest, context.Response.StatusCode);
+        Assert.AreEqual(StatusCodes.Status500InternalServerError, context.Response.StatusCode);
 
         _loggerMock.Verify(
             logger => logger.Log(
@@ -88,7 +88,7 @@ public class ExceptionHandlingMiddlewareTest
                 It.Is<It.IsAnyType>((v, t) => true),
                 It.IsAny<Exception>(),
                 It.IsAny<Func<It.IsAnyType, Exception?, string>>()),
-            Times.Once);
+            Times.Never);
     }
 
     [TestMethod]
@@ -112,7 +112,7 @@ public class ExceptionHandlingMiddlewareTest
                 It.Is<It.IsAnyType>((v, t) => true),
                 It.IsAny<Exception>(),
                 It.IsAny<Func<It.IsAnyType, Exception?, string>>()),
-            Times.Once);
+            Times.Never);
     }
 
     [TestMethod]
@@ -136,7 +136,7 @@ public class ExceptionHandlingMiddlewareTest
                 It.Is<It.IsAnyType>((v, t) => true),
                 It.IsAny<Exception>(),
                 It.IsAny<Func<It.IsAnyType, Exception?, string>>()),
-            Times.Once);
+            Times.Never);
     }
 
     [TestMethod]
