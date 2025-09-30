@@ -25,6 +25,15 @@ public class TicketService(IRepository<Ticket> ticketRepository, IMapper mapper)
         return ticket.TicketId;
     }
 
+    public Guid BuySpecialTicket(SpecialTicketCreationDTO dto, Guid userId)
+    {
+        var ticket = mapper.Map<SpecialEventTicket>(dto);
+        ticket.OwnerId = userId;
+        ticketRepository.Add(ticket);
+        ticketRepository.Save();
+        return ticket.TicketId;
+    }
+
     public TicketDetailDTO GetTicketById(Guid ticketId, Guid userId)
     {
         var ticket = ticketRepository.GetById(ticketId) ?? throw new NotFoundException<Ticket>(ticketId);
