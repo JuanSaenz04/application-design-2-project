@@ -111,6 +111,24 @@ public class TicketServiceTest
     }
 
     [TestMethod]
+    public void BuySpecialTicket_WhenEventDoesNotExist_ShouldThrowException()
+    {
+        var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
+        _userRepository.Add(user);
+
+        var _specialTicketExample = new SpecialTicketCreationDTO
+        {
+            VisitDate = DateTimeOffset.MinValue,
+            EventId = Guid.NewGuid()
+        };
+
+        Assert.ThrowsException<NotFoundException<Event>>(() =>
+        {
+            _ticketService.BuySpecialTicket(_specialTicketExample, user.UserId);
+        });
+    }
+
+    [TestMethod]
     public void BuySpecialTicket_WhenExceedingCapacity_ShouldThrowException()
     {
         var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
