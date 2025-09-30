@@ -22,7 +22,7 @@ public class AccessService(IRepository<Attraction> attractions, IRepository<Tick
             case TicketType.NFC:
                 return EnterAttractionWithNFC(attraction, ticket);
             default:
-                throw new ArgumentException($"Unsupported ticket type: {ticket.Type}");
+                throw new AccessDeniedException($"Unsupported ticket type: {ticket.Type}");
         }
     }
 
@@ -63,7 +63,7 @@ public class AccessService(IRepository<Attraction> attractions, IRepository<Tick
 
         if (!userQRTickets.Any())
         {
-            throw new InvalidOperationException("No QR tickets available for NFC validation");
+            throw new AccessDeniedException("No QR tickets available for NFC validation");
         }
 
         Exception? lastException = null;
@@ -80,14 +80,14 @@ public class AccessService(IRepository<Attraction> attractions, IRepository<Tick
             }
         }
 
-        throw new InvalidOperationException("No valid QR tickets found for NFC access", lastException);
+        throw new AccessDeniedException("No valid QR tickets found for NFC access");
     }
 
     private static void EnsureAttractionHasCapacityLeft(Attraction attraction)
     {
         if (!attraction.TryEnter())
         {
-            throw new ArgumentException("Attraction at full capacity");
+            throw new AccessDeniedException("Attraction at full capacity");
         }
     }
 
@@ -127,7 +127,7 @@ public class AccessService(IRepository<Attraction> attractions, IRepository<Tick
     {
         if (!a.IsActive || a.HasActiveIncident)
         {
-            throw new InvalidOperationException("Attraction not active or blocked by incident");
+            throw new AccessDeniedException();
         }
     }
 
@@ -136,7 +136,7 @@ public class AccessService(IRepository<Attraction> attractions, IRepository<Tick
         var visitDate = t.VisitDate;
         if (visitDate.Date != _clock.CurrentTime.Date)
         {
-            throw new ArgumentOutOfRangeException("Ticket not valid for today");
+            throw new AccessDeniedException("Ticket not valid for today");
         }
     }
 
@@ -146,7 +146,7 @@ public class AccessService(IRepository<Attraction> attractions, IRepository<Tick
         var age = owner.GetAge();
         if (age < a.MinimumAge)
         {
-            throw new ArgumentOutOfRangeException(nameof(owner), "Minimum age not met");
+            throw new AccessDeniedException("Minimum age not met");
         }
     }
 
@@ -154,7 +154,7 @@ public class AccessService(IRepository<Attraction> attractions, IRepository<Tick
     {
         if (!t.ProvidesAccessToAttraction(a))
         {
-            throw new ArgumentException("Access not allowed");
+            throw new AccessDeniedException("Access not allowed");
         }
     }
 
@@ -162,7 +162,7 @@ public class AccessService(IRepository<Attraction> attractions, IRepository<Tick
     {
         if (_visits.GetAll().Any(v => v.TicketId == t.TicketId && v.ExitTime is null))
         {
-            throw new InvalidOperationException("Ticket already in use");
+            throw new AccessDeniedException("Ticket already in use");
         }
     }
 }
