@@ -62,7 +62,7 @@ public class AttractionServiceTests
     [TestMethod]
     public void AddAttraction_ShouldAddCorrectly()
     {
-        _attractionService.AddAttraction(new AttractionCreationDto()
+        var attractionId = _attractionService.AddAttraction(new AttractionCreationDto()
         {
             Name = "Roller Coaster",
             Description = "A thrilling ride with twists and turns.",
@@ -279,5 +279,27 @@ public class AttractionServiceTests
             IsActive = true
         };
         _attractionService.AddIncidentToAttraction(Guid.Empty, incident);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(UniqueConstraintViolatedException<Incident>))]
+    public void AddIncidentToAttraction_Twice_ShouldNotAdd()
+    {
+        _attractionService.AddAttraction(new AttractionCreationDto
+        {
+            Name = "Train",
+            Description = "A giant train",
+            Capacity = 80,
+            MinimumAge = 0,
+            Type = "Show"
+        });
+        var created = _attractionService.GetAttractionSummaries().First();
+        var incident = new IncidentDto
+        {
+            Reason = "test",
+            IsActive = true
+        };
+        _attractionService.AddIncidentToAttraction(created.AttractionId, incident);
+        _attractionService.AddIncidentToAttraction(created.AttractionId, incident);
     }
 }

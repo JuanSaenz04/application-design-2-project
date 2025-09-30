@@ -23,7 +23,7 @@ public class AttractionService(IRepository<Attraction> attractionRepository, IMa
         return _mapper.Map<AttractionDetailDto>(_attractionRepository.GetById(id));
     }
 
-    public void AddAttraction(AttractionCreationDto dto)
+    public Guid AddAttraction(AttractionCreationDto dto)
     {
         if (_attractionRepository.GetAll().Any(a => a.Name == dto.Name))
         {
@@ -33,6 +33,7 @@ public class AttractionService(IRepository<Attraction> attractionRepository, IMa
         var attraction = _mapper.Map<Attraction>(dto);
         _attractionRepository.Add(attraction);
         _attractionRepository.Save();
+        return attraction.AttractionId;
     }
 
     public void UpdateAttraction(Guid id, AttractionCreationDto dto)
@@ -62,13 +63,18 @@ public class AttractionService(IRepository<Attraction> attractionRepository, IMa
         return _mapper.Map<IEnumerable<IncidentDto>>(attraction.Incidents);
     }
 
-    public void AddIncidentToAttraction(Guid attractionId, IncidentDto dto)
+    public Guid AddIncidentToAttraction(Guid attractionId, IncidentDto dto)
     {
         var attraction = _attractionRepository.GetById(attractionId) ?? throw new NotFoundException<Attraction>(attractionId);
         var incident = _mapper.Map<Incident>(dto);
-        attraction.Incidents.Add(incident);
+        if (attraction.Incidents.Any(i => i.Reason == incident.Reason))
+        {
+            throw new UniqueConstraintViolatedException<Incident>(incident.Reason);
+        }
 
+        attraction.Incidents.Add(incident);
         _attractionRepository.Update(attraction);
         _attractionRepository.Save();
+        return incident.IncidentId;
     }
 }

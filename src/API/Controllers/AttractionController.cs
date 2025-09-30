@@ -24,17 +24,17 @@ public class AttractionController(IAttractionService attractionService) : Contro
 
     [HttpPost]
     [Authorize(Roles = "Administrator")]
-    public IActionResult AddAttraction([FromBody] AttractionCreationDto creationDto)
+    public ActionResult AddAttraction([FromBody] AttractionCreationDto creationDto)
     {
-        _attractionService.AddAttraction(creationDto);
-        return Created();
+        var attractionId = _attractionService.AddAttraction(creationDto);
+        return CreatedAtAction(nameof(GetAttractionById), new { attractionId }, new { attractionId = attractionId });
     }
 
     [HttpPost("{attractionId}/incidents")]
-    public IActionResult AddIncidentToAttraction([FromRoute] Guid attractionId, [FromBody] IncidentDto dto)
+    public ActionResult AddIncidentToAttraction([FromRoute] Guid attractionId, [FromBody] IncidentDto dto)
     {
-        _attractionService.AddIncidentToAttraction(attractionId, dto);
-        return Created();
+        var incidentId = _attractionService.AddIncidentToAttraction(attractionId, dto);
+        return CreatedAtAction(nameof(GetIncidentsOfAttraction), new { attractionId }, new { incidentId = incidentId });
     }
 
     [HttpGet("{attractionId}")]
