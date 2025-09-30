@@ -8,13 +8,13 @@ namespace API.Controllers;
 
 [ApiController]
 [Route("events")]
-[Authorize(Roles = "Administrator,Operator")]
+[Authorize(Roles = "Administrator")]
 public class EventsController(IEventService eventService) : ControllerBase
 {
     private readonly IEventService _eventService = eventService;
 
     [HttpGet]
-    [AllowAnonymous]
+    [Authorize]
     public ActionResult<IEnumerable<EventSummaryDTO>> GetEvents()
     {
         var events = _eventService.GetEvents();
@@ -22,7 +22,6 @@ public class EventsController(IEventService eventService) : ControllerBase
     }
 
     [HttpPost]
-    [Authorize(Roles = "Administrator")]
     public ActionResult<EventCreatedResponseDTO> AddEvent([FromBody] EventCreationDTO dto)
     {
         var eventId = _eventService.AddEvent(dto);
@@ -31,7 +30,7 @@ public class EventsController(IEventService eventService) : ControllerBase
     }
 
     [HttpGet("{eventId}")]
-    [AllowAnonymous]
+    [Authorize]
     public ActionResult<EventDetailDTO> GetEventById([FromRoute] Guid eventId)
     {
         var @event = _eventService.GetEventById(eventId);
@@ -39,7 +38,6 @@ public class EventsController(IEventService eventService) : ControllerBase
     }
 
     [HttpDelete("{eventId}")]
-    [Authorize(Roles = "Administrator")]
     public ActionResult DeleteEvent([FromRoute] Guid eventId)
     {
         _eventService.DeleteEvent(eventId);
