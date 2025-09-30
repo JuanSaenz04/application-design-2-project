@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using DataAccess.Interfaces;
 using Domain;
+using Domain.Enums;
 using DTOs.Request.Ticket;
 using DTOs.Response.Ticket;
 using Services.Exceptions;
@@ -33,5 +34,24 @@ public class TicketService(IRepository<Ticket> ticketRepository, IMapper mapper)
         }
 
         return mapper.Map<TicketDetailDTO>(ticket);
+    }
+
+    public Guid? CreateNFC(Guid userId)
+    {
+        if (ticketRepository.GetAll(t => t.OwnerId == userId && t.Type == TicketType.NFC).Any())
+        {
+            return null;
+        }
+
+        var ticket = new Ticket()
+        {
+            OwnerId = userId,
+            Type = TicketType.NFC
+        };
+
+        ticketRepository.Add(ticket);
+        ticketRepository.Save();
+
+        return ticket.TicketId;
     }
 }

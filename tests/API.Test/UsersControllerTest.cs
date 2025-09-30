@@ -12,13 +12,15 @@ public class UsersControllerTest
     private UsersController _controller = null!;
     private Mock<IUserService> _userServiceMock = null!;
     private Mock<ICurrentUserService> _currentUserServiceMock = null!;
+    private Mock<ITicketService> _ticketServiceMock = null!;
 
     [TestInitialize]
     public void Setup()
     {
         _userServiceMock = new Mock<IUserService>();
         _currentUserServiceMock = new Mock<ICurrentUserService>();
-        _controller = new UsersController(_userServiceMock.Object, _currentUserServiceMock.Object);
+        _ticketServiceMock = new Mock<ITicketService>();
+        _controller = new UsersController(_userServiceMock.Object, _ticketServiceMock.Object, _currentUserServiceMock.Object);
     }
 
     [TestMethod]
@@ -50,6 +52,7 @@ public class UsersControllerTest
 
         Assert.IsInstanceOfType<CreatedAtActionResult>(result.Result);
         _userServiceMock.Verify(s => s.AddUserWithRoles(dto), Times.Once);
+        _ticketServiceMock.Verify(s => s.CreateNFC(It.IsAny<Guid>()), Times.Once);
     }
 
     [TestMethod]
@@ -66,6 +69,7 @@ public class UsersControllerTest
 
         Assert.IsInstanceOfType<CreatedAtActionResult>(result.Result);
         _userServiceMock.Verify(s => s.SignupVisitor(dto), Times.Once);
+        _ticketServiceMock.Verify(s => s.CreateNFC(It.IsAny<Guid>()), Times.Once);
     }
 
     [TestMethod]

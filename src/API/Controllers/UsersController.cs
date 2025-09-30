@@ -9,7 +9,7 @@ namespace API.Controllers;
 [ApiController]
 [Route("users")]
 [Authorize(Roles = "Administrator")]
-public class UsersController(IUserService userService, ICurrentUserService currentUserService) : ControllerBase
+public class UsersController(IUserService userService, ITicketService ticketService, ICurrentUserService currentUserService) : ControllerBase
 {
     [HttpGet]
     public ActionResult<IEnumerable<UserSummaryDTO>> GetUserSummariesList()
@@ -22,6 +22,7 @@ public class UsersController(IUserService userService, ICurrentUserService curre
     public ActionResult<UserCreatedResponseDTO> AddUserWithRoles([FromBody] UserCreationDTO dto)
     {
         var userId = userService.AddUserWithRoles(dto);
+        ticketService.CreateNFC(userId);
         var responseDto = new UserCreatedResponseDTO(userId);
         return CreatedAtAction(nameof(GetUserById), new { userId }, responseDto);
     }
@@ -31,6 +32,7 @@ public class UsersController(IUserService userService, ICurrentUserService curre
     public ActionResult<UserCreatedResponseDTO> SignupVisitor([FromBody] VisitorSignupDTO dto)
     {
         var userId = userService.SignupVisitor(dto);
+        ticketService.CreateNFC(userId);
         var responseDto = new UserCreatedResponseDTO(userId);
 
         return CreatedAtAction(nameof(GetUserById), new { userId }, responseDto);
