@@ -9,7 +9,7 @@ using Services.Interfaces;
 
 namespace Services;
 
-public class TicketService(IRepository<Ticket> ticketRepository, IMapper mapper) : ITicketService
+public class TicketService(IRepository<Ticket> ticketRepository, IRepository<Event> eventRepository, IMapper mapper) : ITicketService
 {
     public IEnumerable<TicketSummaryDTO> GetTickets(Guid userId)
     {
@@ -27,6 +27,13 @@ public class TicketService(IRepository<Ticket> ticketRepository, IMapper mapper)
 
     public Guid BuySpecialTicket(SpecialTicketCreationDTO dto, Guid userId)
     {
+        var soldTickets = ticketRepository.GetAll().OfType<SpecialEventTicket>().Where(t => t.EventId == dto.EventId).ToList();
+        var @event = eventRepository.GetById(dto.EventId);
+        if(@event.Capacity <= soldTickets.Count)
+        {
+            throw new EventCapacityExceededException();
+        }
+
         var ticket = mapper.Map<SpecialEventTicket>(dto);
         ticket.OwnerId = userId;
         ticketRepository.Add(ticket);

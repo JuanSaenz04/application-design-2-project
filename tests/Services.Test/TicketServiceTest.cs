@@ -42,7 +42,7 @@ public class TicketServiceTest
 
         var mapper = mapperConfig.CreateMapper();
 
-        _ticketService = new TicketService(_ticketRepository, mapper);
+        _ticketService = new TicketService(_ticketRepository, _eventRepository, mapper);
 
         _ticketExample = new TicketCreationDTO
         {
@@ -94,7 +94,7 @@ public class TicketServiceTest
         var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
         _userRepository.Add(user);
 
-        var @event = new Event();
+        var @event = new Event("Concert", DateTime.Today, TimeSpan.Zero, 1, 0);
         _eventRepository.Add(@event);
 
         var _specialTicketExample = new SpecialTicketCreationDTO
