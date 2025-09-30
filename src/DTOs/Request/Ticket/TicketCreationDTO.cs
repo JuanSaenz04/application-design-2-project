@@ -3,5 +3,4 @@
 public class TicketCreationDTO
 {
     public DateTimeOffset VisitDate { get; init; } = DateTimeOffset.Now;
-    public string Type { get; set; } = "QR";
 }

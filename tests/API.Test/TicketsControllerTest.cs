@@ -48,7 +48,6 @@ public class TicketControllerTest
         var dto = new TicketCreationDTO
         {
             VisitDate = DateTimeOffset.Now,
-            Type = "QR"
         };
 
         var result = _controller.BuyTicket(dto);

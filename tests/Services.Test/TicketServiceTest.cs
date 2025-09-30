@@ -45,7 +45,6 @@ public class TicketServiceTest
         _ticketExample = new TicketCreationDTO
         {
             VisitDate = DateTimeOffset.MinValue,
-            Type = "QR"
         };
     }
 
