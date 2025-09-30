@@ -1,14 +1,5 @@
 ﻿namespace Services.Exceptions;
 
-public class EventCapacityExceededException : Exception
+public class EventCapacityExceededException() : Exception("Event has reached max capacity"), IConflictException
 {
-    public EventCapacityExceededException()
-        : base("Event has reached max capacity")
-    {
-    }
-
-    public EventCapacityExceededException(string message)
-        : base(message)
-    {
-    }
 }
