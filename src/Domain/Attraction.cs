@@ -5,7 +5,6 @@ public class Attraction
     private string _name = string.Empty;
     private int _capacity;
     private int _minimumAge;
-    private int _occupancy;
 
     public string Name
     {
@@ -58,24 +57,7 @@ public class Attraction
 
     public AttractionType Type { get; set; } = AttractionType.RollerCoaster;
 
-    public int Occupancy
-    {
-        get => _occupancy;
-        set
-        {
-            if (value > Capacity)
-            {
-                throw new ArgumentOutOfRangeException(nameof(Occupancy), "Occupancy cannot exceed capacity.");
-            }
-
-            if (value < 0)
-            {
-                throw new ArgumentOutOfRangeException(nameof(Occupancy), "Occupancy cannot be negative.");
-            }
-
-            _occupancy = value;
-        }
-    }
+    public int Occupancy => Visits.Where(v => v.ExitTime is null).Count();
 
     public int RemainingCapacity => Math.Max(0, Capacity - Occupancy);
     public bool IsActive { get; set; } = true;
@@ -83,7 +65,7 @@ public class Attraction
 
     public bool HasActiveIncident => Incidents.Any(i => i.IsActive);
     public Guid AttractionId { get; set; } = Guid.Empty;
-
+    public ICollection<Visit> Visits { get; set; } = [];
     public Attraction()
     {
     }
@@ -104,16 +86,7 @@ public class Attraction
             return false;
         }
 
-        Occupancy++;
         return true;
-    }
-
-    public void Exit()
-    {
-        if (Occupancy > 0)
-        {
-            Occupancy--;
-        }
     }
 
     public void AddIncident(Incident incident)

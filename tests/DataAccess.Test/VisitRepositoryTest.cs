@@ -44,7 +44,7 @@ public class VisitRepositoryTests
         var visit = GetTestVisit();
 
         _repository.Add(visit);
-
+        _repository.Save();
         Assert.AreNotEqual(Guid.Empty, visit.VisitId);
         var stored = _repository.GetById(visit.VisitId);
         Assert.IsNotNull(stored);
@@ -95,7 +95,7 @@ public class VisitRepositoryTests
     {
         var visit = GetTestVisit();
         _repository.Add(visit);
-
+        _repository.Save();
         var found = _repository.GetById(visit.VisitId);
 
         Assert.IsNotNull(found);
@@ -115,10 +115,10 @@ public class VisitRepositoryTests
     {
         var visit = GetTestVisit();
         _repository.Add(visit);
-
+        _repository.Save();
         visit.EntryTime = DateTime.Today.AddDays(1);
         _repository.Update(visit);
-
+        _repository.Save();
         var stored = _repository.GetById(visit.VisitId);
         Assert.IsNotNull(stored);
         Assert.AreEqual(DateTime.Today.AddDays(1), stored!.EntryTime);
@@ -129,7 +129,7 @@ public class VisitRepositoryTests
     {
         var visit = GetTestVisit();
         _repository.Add(visit);
-
+        _repository.Save();
         _repository.Delete(visit.VisitId);
         _repository.Save();
 

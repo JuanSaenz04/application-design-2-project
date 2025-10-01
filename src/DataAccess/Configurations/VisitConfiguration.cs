@@ -21,5 +21,10 @@ public class VisitConfiguration : IEntityTypeConfiguration<Visit>
             .WithMany()
             .HasForeignKey(v => v.UserId)
             .OnDelete(DeleteBehavior.Cascade); // Deleting a user deletes their visits
+        builder
+            .HasOne(v => v.AttractionVisited)
+            .WithMany(a => a.Visits)
+            .HasForeignKey("AttractionId")
+            .OnDelete(DeleteBehavior.Cascade); // Deleting an attraction deletes its visits
     }
 }

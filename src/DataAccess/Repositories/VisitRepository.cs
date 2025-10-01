@@ -1,5 +1,6 @@
 ﻿using DataAccess.Interfaces;
 using Domain;
+using Microsoft.EntityFrameworkCore;
 
 namespace DataAccess.Repositories;
 
@@ -11,15 +12,17 @@ public class VisitRepository(SqlContext context) : IRepository<Visit>
     {
         if (predicate is null)
         {
-            return _context.Visits;
+            return _context.Visits.Include(v => v.AttractionVisited);
         }
 
-        return _context.Visits.Where(predicate);
+        return _context.Visits.Include(v => v.AttractionVisited).Where(predicate);
     }
 
     public Visit? GetById(Guid id)
     {
-        return _context.Visits.Find(id);
+        return _context.Visits
+            .Include(v => v.AttractionVisited)
+            .FirstOrDefault(v => v.VisitId == id);
     }
 
     public void Add(Visit entity)
