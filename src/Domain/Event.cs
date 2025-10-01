@@ -7,7 +7,7 @@ public class Event
     public TimeSpan Time { get; set; } = TimeSpan.Zero;
     public int Capacity { get; set; } = 0;
     public int AdditionalCost { get; set; } = 0;
-    public List<Attraction> Attractions { get; } = [];
+    public ICollection<Attraction> Attractions { get; } = [];
     public Guid EventId { get; set; } = Guid.Empty;
 
     public Event()
@@ -34,5 +34,10 @@ public class Event
     public void DeleteAttraction(Attraction attraction)
     {
         Attractions.Remove(attraction);
+    }
+
+    public bool ContainsAttraction(Attraction attraction)
+    {
+        return Attractions.Contains(attraction);
     }
 }
