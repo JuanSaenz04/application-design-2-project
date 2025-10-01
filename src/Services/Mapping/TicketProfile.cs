@@ -11,6 +11,7 @@ public class TicketProfile : AutoMapper.Profile
         CreateMap<Ticket, TicketSummaryDTO>().Include<SpecialEventTicket, TicketSummaryDTO>();
         CreateMap<SpecialEventTicket, TicketSummaryDTO>();
         CreateMap<Ticket, TicketDetailDTO>();
+        CreateMap<SpecialEventTicket, TicketDetailDTO>();
         CreateMap<TicketCreationDTO, Ticket>();
         CreateMap<SpecialTicketCreationDTO, SpecialEventTicket>();
     }
