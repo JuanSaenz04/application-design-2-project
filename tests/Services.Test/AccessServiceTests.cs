@@ -505,4 +505,23 @@ public class AccessServiceTests
 
         _accessService.GetVisitsBetweenDates(invalidAttractionId, startDate, endDate);
     }
+
+    [TestMethod]
+    public void GetAllAttractionsVisitsBetweenDates_NoVisits_ReturnZero()
+    {
+        var attraction1 = BuildAttraction();
+        var attraction2 = BuildAttraction();
+        _attractionRepository.Add(attraction1);
+        _attractionRepository.Add(attraction2);
+        _attractionRepository.Save();
+
+        var startDate = _fakeTimeProvider.GetUtcNow().Date;
+        var endDate = startDate.AddDays(1);
+
+        var visitsByAttraction = _accessService.GetAllAttractionsVisitsBetweenDates(startDate, endDate);
+
+        Assert.AreEqual(2, visitsByAttraction.Count);
+        Assert.AreEqual(0, visitsByAttraction[attraction1.AttractionId]);
+        Assert.AreEqual(0, visitsByAttraction[attraction2.AttractionId]);
+    }
 }
