@@ -9,5 +9,3 @@ public record EventDetailDTO
     int Capacity,
     int AdditionalCost
 );
-
-// TODO: add List<AttractionDTO> Attractions { get; set; } = [];

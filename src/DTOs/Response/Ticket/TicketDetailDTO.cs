@@ -4,5 +4,6 @@ public record TicketDetailDTO(
     Guid TicketId,
     Guid OwnerId,
     DateTimeOffset VisitDate,
-    string Type
+    string Type,
+    Guid? EventId = null
 );
