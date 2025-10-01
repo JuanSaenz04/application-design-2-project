@@ -123,20 +123,25 @@ public class AccessService(IRepository<Attraction> attractions, IRepository<Tick
         return visits;
     }
 
-    public Dictionary<Guid, int> GetAllAttractionsVisitsBetweenDates(DateTimeOffset startDate, DateTimeOffset endDate)
+    public IEnumerable<AttractionReportDto> GetAllAttractionsVisitsBetweenDates(DateTimeOffset startDate, DateTimeOffset endDate)
     {
-        var attractions = _attractions.GetAll();
-        var visitsByAttraction = new Dictionary<Guid, int>();
+        var attractions = _attractions.GetAll().ToList();
+        var attractionReports = new List<AttractionReportDto>();
 
         foreach (var attraction in attractions)
         {
             var visitCount = GetVisitsBetweenDates(attraction.AttractionId, startDate, endDate);
-            visitsByAttraction[attraction.AttractionId] = visitCount;
+            attractionReports.Add(new AttractionReportDto
+            {
+                AttractionId = attraction.AttractionId,
+                Name = attraction.Name,
+                TotalVisits = visitCount
+            });
         }
 
-        return visitsByAttraction
-        .OrderByDescending(kvp => kvp.Value)
-        .ToDictionary(kvp => kvp.Key, kvp => kvp.Value);
+        return attractionReports
+            .OrderByDescending(report => report.TotalVisits)
+            .ToList();
     }
 
     private static void EnsureAttractionAcceptsEntries(Attraction a)

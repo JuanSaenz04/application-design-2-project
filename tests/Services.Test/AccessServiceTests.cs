@@ -520,8 +520,8 @@ public class AccessServiceTests
 
         var visitsByAttraction = _accessService.GetAllAttractionsVisitsBetweenDates(startDate, endDate);
 
-        Assert.AreEqual(2, visitsByAttraction.Count);
-        Assert.AreEqual(0, visitsByAttraction[attraction1.AttractionId]);
-        Assert.AreEqual(0, visitsByAttraction[attraction2.AttractionId]);
+        Assert.AreEqual(2, visitsByAttraction.Count());
+        Assert.AreEqual(0, visitsByAttraction.First(r => r.AttractionId == attraction1.AttractionId).TotalVisits);
+        Assert.AreEqual(0, visitsByAttraction.First(r => r.AttractionId == attraction2.AttractionId).TotalVisits);
     }
 }
