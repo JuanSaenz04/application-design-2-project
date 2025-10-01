@@ -11,11 +11,7 @@ builder.Services.AddControllers(options =>
     options.Filters.Add<JwtAuthenticationFilter>();
 });
 
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
-
-builder.Services.AddServices(builder.Configuration);
+builder.Services.AddServices(builder.Configuration, typeof(Program).Assembly);
 
 var app = builder.Build();
 

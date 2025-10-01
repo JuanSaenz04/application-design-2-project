@@ -1,4 +1,6 @@
-﻿using DataAccess;
+﻿using System.Reflection;
+using System.Text;
+using DataAccess;
 using DataAccess.Interfaces;
 using DataAccess.Repositories;
 using DataAccess.Stores;
@@ -6,6 +8,8 @@ using Domain;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi.Models;
 using Services;
 using Services.Interfaces;
 using Services.Mapping;
@@ -17,7 +21,7 @@ public static class ServiceFactoryHandler
 {
     public static readonly string AllowSpecificOrigins = "_allowSpecificOrigins";
 
-    public static IServiceCollection AddServices(this IServiceCollection services, IConfiguration configuration)
+    public static IServiceCollection AddServices(this IServiceCollection services, IConfiguration configuration, Assembly apiAssembly)
     {
         services.AddCors(options =>
         {
@@ -28,6 +32,25 @@ public static class ServiceFactoryHandler
                         .AllowAnyHeader()
                         .AllowAnyMethod();
                 });
+        });
+        services.AddEndpointsApiExplorer();
+        services.AddSwaggerGen(options =>
+        {
+            var xmlFile = $"{apiAssembly.GetName().Name}.xml";
+            var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFile);
+
+            options.IncludeXmlComments(xmlPath);
+
+            options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+            {
+                Name = "Authorization",
+                Description = "JWT Authorization header using the Bearer scheme. Example: \"Authorization: Bearer {token}\"",
+                In = ParameterLocation.Header,
+                Type = SecuritySchemeType.ApiKey,
+                Scheme = "Bearer"
+            });
+
+            options.OperationFilter<SecurityRequirementsOperationFilter>();
         });
 
         // ASP.NET
@@ -76,6 +99,21 @@ public static class ServiceFactoryHandler
         services.AddScoped<IRewardService, RewardService>();
         services.AddScoped<IPointTransactionService, PointTransactionService>();
         services.AddScoped<IMaintenanceService, MaintenanceService>();
+
+        services.AddAuthentication()
+            .AddJwtBearer(options =>
+            {
+                options.TokenValidationParameters = new TokenValidationParameters
+                {
+                    ValidateIssuer = true,
+                    ValidateAudience = true,
+                    ValidateLifetime = true,
+                    ValidateIssuerSigningKey = true,
+                    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(configuration["Jwt:Key"]!)),
+                    ValidIssuer = configuration["Jwt:Issuer"],
+                    ValidAudience = configuration["Jwt:Audience"],
+                };
+            });
 
         return services;
     }
