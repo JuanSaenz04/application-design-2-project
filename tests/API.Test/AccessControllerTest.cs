@@ -61,4 +61,16 @@ public class AccessControllerTest
 
         _mockAccessService.Verify(s => s.GetVisitsBetweenDates(attractionId, startDate, endDate), Times.Once);
     }
+
+    [TestMethod]
+    public void GetAllAttractionsVisitsBetweenDates_CallsGetAllAttractionsVisitsBetweenDates()
+    {
+        var startDate = DateTimeOffset.UtcNow.AddDays(-7);
+        var endDate = DateTimeOffset.UtcNow;
+
+        var result = _controller.GetAllAttractionsVisitsBetweenDates(startDate, endDate);
+        Assert.IsInstanceOfType<OkObjectResult>(result);
+
+        _mockAccessService.Verify(s => s.GetAllAttractionsVisitsBetweenDates(startDate, endDate), Times.Once);
+    }
 }

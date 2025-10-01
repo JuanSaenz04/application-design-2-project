@@ -30,4 +30,11 @@ public class AccessController(IAccessService accessService) : ControllerBase
         var visitsCount = _accessService.GetVisitsBetweenDates(attractionId, startDate, endDate);
         return Ok(visitsCount);
     }
+
+    [HttpGet("/visits")]
+    public ActionResult GetAllAttractionsVisitsBetweenDates([FromQuery] DateTimeOffset startDate, [FromQuery] DateTimeOffset endDate)
+    {
+        var visits = _accessService.GetAllAttractionsVisitsBetweenDates(startDate, endDate);
+        return Ok(visits);
+    }
 }
