@@ -109,38 +109,28 @@ public class AccessService(IRepository<Attraction> attractions, IRepository<Tick
         _visits.Save();
     }
 
-    public int GetVisitsBetweenDates(Guid attractionId, DateTimeOffset startDate, DateTimeOffset endDate)
-    {
-        var attraction = _attractions.GetById(attractionId) ?? throw new NotFoundException<Attraction>(attractionId);
-
-        var visits = _visits.GetAll()
-            .Where(v => v.AttractionVisited.AttractionId == attractionId &&
-                       v.EntryTime >= startDate &&
-                       v.EntryTime < endDate)
-            .Count();
-
-        return visits;
-    }
-
     public IEnumerable<AttractionReportDto> GetAllAttractionsVisitsBetweenDates(DateTimeOffset startDate, DateTimeOffset endDate)
     {
-        var attractions = _attractions.GetAll().ToList();
-        var attractionReports = new List<AttractionReportDto>();
+        var filteredVisits = _visits
+            .GetAll(v => v.EntryTime >= startDate && v.EntryTime <= endDate);
 
-        foreach (var attraction in attractions)
-        {
-            var visitCount = GetVisitsBetweenDates(attraction.AttractionId, startDate, endDate);
-            attractionReports.Add(new AttractionReportDto
-            {
-                AttractionId = attraction.AttractionId,
-                Name = attraction.Name,
-                TotalVisits = visitCount
-            });
-        }
-
-        return attractionReports
-            .OrderByDescending(report => report.TotalVisits)
+        var result = _attractions
+            .GetAll()
+            .GroupJoin(
+                filteredVisits,
+                a => a.AttractionId,
+                v => v.AttractionVisited.AttractionId,
+                (a, g) => new AttractionReportDto
+                {
+                    AttractionId = a.AttractionId,
+                    Name = a.Name,
+                    TotalVisits = g.Count()
+                })
+            .OrderByDescending(r => r.TotalVisits)
+            .ThenBy(r => r.Name)
             .ToList();
+
+        return result;
     }
 
     private static void EnsureAttractionAcceptsEntries(Attraction a)

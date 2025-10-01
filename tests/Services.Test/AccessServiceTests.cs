@@ -487,29 +487,36 @@ public class AccessServiceTests
     }
 
     [TestMethod]
-    public void GetVisitsBetweenDates_NoVisits_ReturnsZero()
+    public void GetAllAttractionsVisitsBetweenDates_ReturnsCorrectCounts()
     {
-        var attraction = BuildAttraction();
-        _attractionRepository.Add(attraction);
+        var attraction1 = BuildAttraction();
+        var attraction2 = BuildAttraction();
+        _attractionRepository.Add(attraction1);
+        _attractionRepository.Add(attraction2);
         _attractionRepository.Save();
 
+        var user = new User("Test", "User", "test@example.com", "password123!");
+        _userRepository.Add(user);
+
+        var ticket1 = BuildGeneralTicket(owner: user, visitDate: _fakeTimeProvider.GetUtcNow());
+        var visit1 = new Visit(_fakeTimeProvider.GetUtcNow(), null, attraction1, ticket1, user);
+        var ticket2 = BuildGeneralTicket(owner: user, visitDate: _fakeTimeProvider.GetUtcNow());
+        var visit2 = new Visit(_fakeTimeProvider.GetUtcNow(), null, attraction1, ticket2, user);
+        var ticket3 = BuildGeneralTicket(owner: user, visitDate: _fakeTimeProvider.GetUtcNow());
+        var visit3 = new Visit(_fakeTimeProvider.GetUtcNow(), null, attraction2, ticket3, user);
+
+        _visitRepository.Add(visit1);
+        _visitRepository.Add(visit2);
+        _visitRepository.Add(visit3);
+        _visitRepository.Save();
+
         var startDate = _fakeTimeProvider.GetUtcNow().Date;
         var endDate = startDate.AddDays(1);
+        var visitsByAttraction = _accessService.GetAllAttractionsVisitsBetweenDates(startDate, endDate);
 
-        var visitCount = _accessService.GetVisitsBetweenDates(attraction.AttractionId, startDate, endDate);
-
-        Assert.AreEqual(0, visitCount);
-    }
-
-    [TestMethod]
-    [ExpectedException(typeof(NotFoundException<Attraction>))]
-    public void GetVisitsBetweenDates_InvalidAttraction_ThrowsNotFoundException()
-    {
-        var invalidAttractionId = Guid.NewGuid();
-        var startDate = _fakeTimeProvider.GetUtcNow().Date;
-        var endDate = startDate.AddDays(1);
-
-        _accessService.GetVisitsBetweenDates(invalidAttractionId, startDate, endDate);
+        Assert.AreEqual(2, visitsByAttraction.Count());
+        Assert.AreEqual(2, visitsByAttraction.First(r => r.AttractionId == attraction1.AttractionId).TotalVisits);
+        Assert.AreEqual(1, visitsByAttraction.First(r => r.AttractionId == attraction2.AttractionId).TotalVisits);
     }
 
     [TestMethod]
