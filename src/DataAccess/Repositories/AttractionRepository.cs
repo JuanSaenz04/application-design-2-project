@@ -23,6 +23,7 @@ public class AttractionRepository(SqlContext context) : IRepository<Attraction>
     {
         return _context.Attractions
             .Include(a => a.Incidents)
+            .Include(a => a.Visits)
             .FirstOrDefault(a => a.AttractionId == id);
     }
 

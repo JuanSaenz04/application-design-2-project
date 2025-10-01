@@ -101,7 +101,6 @@ public class AccessService(IRepository<Attraction> attractions, IRepository<Tick
             return;
         }
 
-        attraction.Exit();
         visit.ExitTime = _clock.CurrentTime;
 
         _attractions.Update(attraction);

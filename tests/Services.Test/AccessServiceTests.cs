@@ -48,7 +48,7 @@ public class AccessServiceTests
     }
 
     private static Attraction BuildAttraction(
-        Guid? id = null, int capacity = 10, int occupancy = 0, int minAge = 0,
+        Guid? id = null, int capacity = 10, int minAge = 0,
         bool isActive = true, bool hasActiveIncident = false)
     {
         var a = new Attraction
@@ -60,7 +60,6 @@ public class AccessServiceTests
             MinimumAge = minAge,
             Type = AttractionType.RollerCoaster,
             IsActive = isActive,
-            Occupancy = occupancy
         };
         if (hasActiveIncident)
         {
@@ -278,15 +277,25 @@ public class AccessServiceTests
         var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
         var visitDate = _fakeTimeProvider.GetUtcNow();
 
-        var attraction = BuildAttraction(capacity: 1, occupancy: 1);
+        var attraction = BuildAttraction(capacity: 1);
         var ticket = BuildGeneralTicket(owner: user, visitDate: visitDate);
 
+        // Crear un usuario y ticket para llenar la atracción primero
+        var firstUser = new User("First", "User", "first@example.com", "Pass123!") { UserId = Guid.NewGuid() };
+        var firstTicket = BuildGeneralTicket(owner: firstUser, visitDate: visitDate);
+
         _userRepository.Add(user);
+        _userRepository.Add(firstUser);
         _attractionRepository.Add(attraction);
         _attractionRepository.Save();
         _ticketRepository.Add(ticket);
+        _ticketRepository.Add(firstTicket);
         _ticketRepository.Save();
 
+        // Primero llenar la atracción
+        _accessService.EnterAttraction(attraction.AttractionId, firstTicket.TicketId);
+
+        // Ahora intentar entrar cuando está llena (debería fallar)
         _accessService.EnterAttraction(attraction.AttractionId, ticket.TicketId);
     }
 

@@ -83,9 +83,6 @@ namespace DataAccess.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("Occupancy")
-                        .HasColumnType("int");
-
                     b.Property<int>("Type")
                         .HasColumnType("int");
 
@@ -284,7 +281,7 @@ namespace DataAccess.Migrations
                     b.Property<bool>("AccountedForPoints")
                         .HasColumnType("bit");
 
-                    b.Property<Guid>("AttractionVisitedAttractionId")
+                    b.Property<Guid>("AttractionId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTimeOffset>("EntryTime")
@@ -301,7 +298,7 @@ namespace DataAccess.Migrations
 
                     b.HasKey("VisitId");
 
-                    b.HasIndex("AttractionVisitedAttractionId");
+                    b.HasIndex("AttractionId");
 
                     b.HasIndex("TicketId");
 
@@ -380,8 +377,8 @@ namespace DataAccess.Migrations
             modelBuilder.Entity("Domain.Visit", b =>
                 {
                     b.HasOne("Domain.Attraction", "AttractionVisited")
-                        .WithMany()
-                        .HasForeignKey("AttractionVisitedAttractionId")
+                        .WithMany("Visits")
+                        .HasForeignKey("AttractionId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -407,6 +404,8 @@ namespace DataAccess.Migrations
             modelBuilder.Entity("Domain.Attraction", b =>
                 {
                     b.Navigation("Incidents");
+
+                    b.Navigation("Visits");
                 });
 
             modelBuilder.Entity("Domain.Event", b =>
