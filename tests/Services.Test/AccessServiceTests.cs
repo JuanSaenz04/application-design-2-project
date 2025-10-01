@@ -280,7 +280,6 @@ public class AccessServiceTests
         var attraction = BuildAttraction(capacity: 1);
         var ticket = BuildGeneralTicket(owner: user, visitDate: visitDate);
 
-        // Crear un usuario y ticket para llenar la atracción primero
         var firstUser = new User("First", "User", "first@example.com", "Pass123!") { UserId = Guid.NewGuid() };
         var firstTicket = BuildGeneralTicket(owner: firstUser, visitDate: visitDate);
 
@@ -292,10 +291,8 @@ public class AccessServiceTests
         _ticketRepository.Add(firstTicket);
         _ticketRepository.Save();
 
-        // Primero llenar la atracción
         _accessService.EnterAttraction(attraction.AttractionId, firstTicket.TicketId);
 
-        // Ahora intentar entrar cuando está llena (debería fallar)
         _accessService.EnterAttraction(attraction.AttractionId, ticket.TicketId);
     }
 

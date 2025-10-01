@@ -1,4 +1,6 @@
-﻿namespace Domain.Test;
+﻿using Domain.Enums;
+
+namespace Domain.Test;
 
 [TestClass]
 public class AttractionTests
@@ -150,8 +152,6 @@ public class AttractionTests
     {
         _attraction.Capacity = 10;
 
-        // Como no podemos crear Visit fácilmente en tests unitarios,
-        // verificamos que el cálculo funcione con lista vacía
         Assert.AreEqual(0, _attraction.Occupancy);
     }
 
@@ -167,7 +167,6 @@ public class AttractionTests
     {
         _attraction.Capacity = 20;
 
-        // Con lista vacía de visitas, ocupación es 0
         Assert.AreEqual(20, _attraction.RemainingCapacity);
     }
 
@@ -176,18 +175,42 @@ public class AttractionTests
     {
         _attraction.Capacity = 10;
 
-        // La lista de visitas está vacía por defecto
         Assert.AreEqual(0, _attraction.Occupancy);
     }
 
     [TestMethod]
     public void Capacity_SetLessThanCurrentOccupancy_WithZeroOccupancy_Allows()
     {
-        // Con ocupación 0 (sin visitas), debería permitir cualquier capacidad >= 0
         _attraction.Capacity = 5;
-        _attraction.Capacity = 3; // Esto debería funcionar
+        _attraction.Capacity = 3;
 
         Assert.AreEqual(3, _attraction.Capacity);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentOutOfRangeException))]
+    public void Capacity_SetLessThanCurrentOccupancy_WithActiveVisits_ThrowsArgumentOutOfRangeException()
+    {
+        _attraction.Capacity = 5;
+
+        var user1 = new User("Test1", "User1", "test1@example.com", "Pass123!", DateTimeOffset.Now.AddYears(-25));
+        var user2 = new User("Test2", "User2", "test2@example.com", "Pass123!", DateTimeOffset.Now.AddYears(-30));
+        var user3 = new User("Test3", "User3", "test3@example.com", "Pass123!", DateTimeOffset.Now.AddYears(-28));
+
+        var ticket1 = new Ticket { TicketId = Guid.NewGuid(), Type = TicketType.QR, OwnerId = user1.UserId };
+        var ticket2 = new Ticket { TicketId = Guid.NewGuid(), Type = TicketType.QR, OwnerId = user2.UserId };
+        var ticket3 = new Ticket { TicketId = Guid.NewGuid(), Type = TicketType.QR, OwnerId = user3.UserId };
+
+        var visits = new List<Visit>
+        {
+            new Visit(DateTimeOffset.Now, null, _attraction, ticket1, user1),
+            new Visit(DateTimeOffset.Now, null, _attraction, ticket2, user2),
+            new Visit(DateTimeOffset.Now, null, _attraction, ticket3, user3)
+        };
+
+        _attraction.Visits = visits;
+
+        _attraction.Capacity = 2;
     }
 
     [TestMethod]
@@ -195,7 +218,6 @@ public class AttractionTests
     {
         _attraction.Capacity = 5;
 
-        // Sin visitas activas, hay capacidad disponible
         var result = _attraction.TryEnter();
 
         Assert.IsTrue(result);
@@ -204,7 +226,7 @@ public class AttractionTests
     [TestMethod]
     public void TryEntry_WithNoRemainCapacity_ReturnsFalse()
     {
-        _attraction.Capacity = 0; // Sin capacidad
+        _attraction.Capacity = 0;
 
         var result = _attraction.TryEnter();
 
@@ -216,8 +238,8 @@ public class AttractionTests
     {
         _attraction.Capacity = 5;
 
-        var oldOccupancy = _attraction.Occupancy; // Debería ser 0
-        _attraction.TryEnter(); // Solo verifica, no modifica
+        var oldOccupancy = _attraction.Occupancy;
+        _attraction.TryEnter();
 
         Assert.AreEqual(oldOccupancy, _attraction.Occupancy);
         Assert.AreEqual(0, _attraction.Occupancy);
@@ -301,7 +323,7 @@ public class AttractionTests
         var ok = _attraction.TryEnter();
 
         Assert.IsTrue(ok);
-        Assert.AreEqual(0, _attraction.Occupancy); // No cambia
+        Assert.AreEqual(0, _attraction.Occupancy);
         Assert.AreEqual(3, _attraction.RemainingCapacity);
     }
 
@@ -310,8 +332,7 @@ public class AttractionTests
     {
         _attraction.Capacity = 5;
 
-        // Con ocupación 0, debería permitir cualquier capacidad >= 0
-        _attraction.Capacity = 0; // Igual a ocupación actual (0)
+        _attraction.Capacity = 0;
 
         Assert.AreEqual(0, _attraction.Capacity);
         Assert.AreEqual(0, _attraction.Occupancy);
