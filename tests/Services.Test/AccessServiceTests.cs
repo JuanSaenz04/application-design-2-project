@@ -253,7 +253,7 @@ public class AccessServiceTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(AccessDeniedException))]
+    [ExpectedException(typeof(AttractionAccessDeniedException))]
     public void EnterAttraction_UserBelowMinimumAge_ThrowsAccessDeniedException()
     {
         var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid(), BirthDate = _fakeTimeProvider.GetUtcNow().AddYears(-5) };
@@ -271,7 +271,7 @@ public class AccessServiceTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(AccessDeniedException))]
+    [ExpectedException(typeof(AttractionAccessDeniedException))]
     public void EnterAttraction_AttractionFull_ThrowsccessDeniedException()
     {
         var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
@@ -297,7 +297,7 @@ public class AccessServiceTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(AccessDeniedException))]
+    [ExpectedException(typeof(AttractionAccessDeniedException))]
     public void EnterAttraction_AttractionNotActiveOrWithIncident_ThrowsAccessDeniedException()
     {
         var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
@@ -316,7 +316,7 @@ public class AccessServiceTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(AccessDeniedException))]
+    [ExpectedException(typeof(AttractionAccessDeniedException))]
     public void EnterAttraction_TicketNotValidForToday_ThrowsAccessDeniedException()
     {
         var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
@@ -334,7 +334,7 @@ public class AccessServiceTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(AccessDeniedException))]
+    [ExpectedException(typeof(AttractionAccessDeniedException))]
     public void EnterAttraction_TicketWithoutAccess_ThrowsAccessDeniedException()
     {
         var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
@@ -360,7 +360,7 @@ public class AccessServiceTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(AccessDeniedException))]
+    [ExpectedException(typeof(AttractionAccessDeniedException))]
     public void EnterAttraction_TicketInUse_ThrowsAccessDeniedException()
     {
         var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
@@ -410,7 +410,7 @@ public class AccessServiceTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(AccessDeniedException))]
+    [ExpectedException(typeof(AttractionAccessDeniedException))]
     public void EnterAttraction_NFCWithoutQRTickets_ThrowsException()
     {
         var user = new User("Test", "User", "test@example.com", "password123!") { UserId = Guid.NewGuid() };
@@ -427,7 +427,7 @@ public class AccessServiceTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(AccessDeniedException))]
+    [ExpectedException(typeof(AttractionAccessDeniedException))]
     public void EnterAttraction_NFCWithInvalidQRTickets_ThrowsException()
     {
         var user = new User("Test", "User", "test@example.com", "password123!") { UserId = Guid.NewGuid() };
@@ -471,7 +471,7 @@ public class AccessServiceTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(AccessDeniedException))]
+    [ExpectedException(typeof(AttractionAccessDeniedException))]
     public void EnterAttraction_UnsupportedTicketType_ThrowsccessDeniedException()
     {
         var user = new User("Test", "User", "test@example.com", "password123!") { UserId = Guid.NewGuid() };
