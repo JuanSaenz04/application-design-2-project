@@ -1,5 +1,6 @@
 ﻿using System.Net;
 using API.Filters;
+using Domain;
 using DTOs.Response.Filters;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -7,6 +8,7 @@ using Microsoft.AspNetCore.Mvc.Abstractions;
 using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.AspNetCore.Routing;
 using Moq;
+using Services.Exceptions;
 
 namespace Ejemplo.API.Tests;
 
@@ -53,5 +55,22 @@ public class ExceptionFilterTests
         Assert.IsNotNull(dto);
         Assert.IsFalse(dto.ExecutionSuccessful);
         Assert.AreEqual("Internal server error", dto.Message);
+    }
+
+    [TestMethod]
+    public void OnException_WhenNotFoundException_ShouldResponseNotFound()
+    {
+        _context.Exception = new NotFoundException<Event>(1);
+        _attribute.OnException(_context);
+
+        var response = _context.Result as ObjectResult;
+
+        Assert.IsNotNull(response);
+        Assert.AreEqual((int)HttpStatusCode.NotFound, response.StatusCode);
+
+        var dto = response.Value as ExceptionFilterResponseDTO;
+        Assert.IsNotNull(dto);
+        Assert.IsFalse(dto.ExecutionSuccessful);
+        Assert.AreEqual(_context.Exception.Message, dto.Message);
     }
 }
