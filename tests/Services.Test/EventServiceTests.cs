@@ -136,6 +136,16 @@ public class EventServiceTests
     }
 
     [TestMethod]
+    public void GetAttractions_WhenEventDoesNotExist_ShouldThrowException()
+    {
+        var nonExistentEventId = Guid.NewGuid();
+        Assert.ThrowsException<NotFoundException<Event>>(() =>
+        {
+            _eventService.GetAttractions(nonExistentEventId);
+        });
+    }
+
+    [TestMethod]
     public void AddAttraction_ShouldAddAttraction()
     {
         var attractionId = _attractionService.AddAttraction(new AttractionCreationDto()
