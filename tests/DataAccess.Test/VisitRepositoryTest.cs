@@ -30,9 +30,12 @@ public class VisitRepositoryTests
     {
         var user = new User("Test", "User", email, "password", DateTimeOffset.Now.AddYears(-20));
 
+        var @event = new Event();
+
         var ticket = new SpecialEventTicket
         {
             OwnerId = user.UserId,
+            Event = @event,
         };
 
         return new Visit(DateTime.Today, DateTime.Today, new Attraction(), ticket, user);

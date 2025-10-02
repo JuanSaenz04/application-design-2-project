@@ -36,12 +36,14 @@ public class PointsPerComboStrategyTests
         Ticket ticket;
         if (isSpecialEvent)
         {
+            var @event = new Event();
+            @event.AddAttraction(attraction);
             var specialTicket = new SpecialEventTicket
             {
                 OwnerId = visitor.UserId,
-                VisitDate = entryTime
+                VisitDate = entryTime,
+                Event = @event
             };
-            specialTicket.AddAttraction(attraction);
             ticket = specialTicket;
         }
         else

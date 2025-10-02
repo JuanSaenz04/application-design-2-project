@@ -22,21 +22,6 @@ namespace DataAccess.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("AttractionSpecialEventTicket", b =>
-                {
-                    b.Property<Guid>("IncludedAttractionsAttractionId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<Guid>("SpecialEventTicketTicketId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.HasKey("IncludedAttractionsAttractionId", "SpecialEventTicketTicketId");
-
-                    b.HasIndex("SpecialEventTicketTicketId");
-
-                    b.ToTable("AttractionSpecialEventTicket");
-                });
-
             modelBuilder.Entity("Domain.AppSetting", b =>
                 {
                     b.Property<Guid>("AppSettingId")
@@ -314,22 +299,9 @@ namespace DataAccess.Migrations
                     b.Property<Guid>("EventId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.HasIndex("EventId");
+
                     b.HasDiscriminator().HasValue("SpecialEvent");
-                });
-
-            modelBuilder.Entity("AttractionSpecialEventTicket", b =>
-                {
-                    b.HasOne("Domain.Attraction", null)
-                        .WithMany()
-                        .HasForeignKey("IncludedAttractionsAttractionId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Domain.SpecialEventTicket", null)
-                        .WithMany()
-                        .HasForeignKey("SpecialEventTicketTicketId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
                 });
 
             modelBuilder.Entity("Domain.Attraction", b =>
@@ -399,6 +371,17 @@ namespace DataAccess.Migrations
                     b.Navigation("TicketUsed");
 
                     b.Navigation("Visitor");
+                });
+
+            modelBuilder.Entity("Domain.SpecialEventTicket", b =>
+                {
+                    b.HasOne("Domain.Event", "Event")
+                        .WithMany()
+                        .HasForeignKey("EventId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Event");
                 });
 
             modelBuilder.Entity("Domain.Attraction", b =>

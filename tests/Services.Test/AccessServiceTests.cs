@@ -340,12 +340,14 @@ public class AccessServiceTests
         var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
         var attraction = BuildAttraction();
         var visitDate = _fakeTimeProvider.GetUtcNow();
+        var @event = new Event();
 
         var ticket = new SpecialEventTicket
         {
             TicketId = Guid.NewGuid(),
             OwnerId = user.UserId,
-            VisitDate = visitDate
+            VisitDate = visitDate,
+            Event = @event,
         };
 
         _userRepository.Add(user);

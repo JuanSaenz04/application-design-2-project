@@ -9,12 +9,7 @@ public class SpecialEventTicketConfiguration : IEntityTypeConfiguration<SpecialE
     public void Configure(EntityTypeBuilder<SpecialEventTicket> builder)
     {
         builder
-            .HasMany(t => t.IncludedAttractions)
-            .WithMany();
-
-        builder
-            .Navigation(t => t.IncludedAttractions)
-            .HasField("_includedAttractions")
-            .UsePropertyAccessMode(PropertyAccessMode.Field);
+            .Navigation(se => se.Event)
+            .AutoInclude();
     }
 }
