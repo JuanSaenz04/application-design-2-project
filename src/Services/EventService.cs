@@ -2,13 +2,14 @@
 using DataAccess.Interfaces;
 using Domain;
 using DTOs.Request.Event;
+using DTOs.Response.Attraction;
 using DTOs.Response.Event;
 using Services.Exceptions;
 using Services.Interfaces;
 
 namespace Services;
 
-public class EventService(IRepository<Event> eventRepository, IMapper mapper) : IEventService
+public class EventService(IRepository<Event> eventRepository, IRepository<Attraction> attractionRepository, IMapper mapper) : IEventService
 {
     public IEnumerable<EventSummaryDTO> GetEvents()
     {
@@ -38,6 +39,28 @@ public class EventService(IRepository<Event> eventRepository, IMapper mapper) : 
         }
 
         eventRepository.Delete(eventId);
+        eventRepository.Save();
+    }
+
+    public IEnumerable<AttractionSummaryEventDTO> GetAttractions(Guid eventId)
+    {
+        var @event = eventRepository.GetById(eventId) ?? throw new NotFoundException<Event>(eventId);
+        return mapper.Map<IEnumerable<AttractionSummaryEventDTO>>(@event.Attractions);
+    }
+
+    public void AddAttraction(Guid eventId, Guid attractionId)
+    {
+        var @event = eventRepository.GetById(eventId) ?? throw new NotFoundException<Event>(eventId);
+        var attraction = attractionRepository.GetById(attractionId) ?? throw new NotFoundException<Attraction>(attractionId);
+        @event.Attractions.Add(attraction);
+        eventRepository.Save();
+    }
+
+    public void DeleteAttraction(Guid eventId, Guid attractionId)
+    {
+        var @event = eventRepository.GetById(eventId) ?? throw new NotFoundException<Event>(eventId);
+        var attraction = attractionRepository.GetById(attractionId) ?? throw new NotFoundException<Attraction>(attractionId);
+        @event.Attractions.Remove(attraction);
         eventRepository.Save();
     }
 }

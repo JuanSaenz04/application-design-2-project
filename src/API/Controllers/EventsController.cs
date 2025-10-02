@@ -43,4 +43,26 @@ public class EventsController(IEventService eventService) : ControllerBase
         _eventService.DeleteEvent(eventId);
         return NoContent();
     }
+
+    [HttpGet("{eventId}/attractions")]
+    [Authorize]
+    public ActionResult<IEnumerable<EventSummaryDTO>> GetAttractions([FromRoute] Guid eventId)
+    {
+        var attractions = _eventService.GetAttractions(eventId);
+        return Ok(attractions);
+    }
+
+    [HttpPost("{eventId}/attractions")]
+    public ActionResult AddAttraction([FromRoute] Guid eventId, [FromBody] Guid attractionId)
+    {
+        _eventService.AddAttraction(eventId, attractionId);
+        return NoContent();
+    }
+
+    [HttpDelete("{eventId}/attractions/{attractionId}")]
+    public ActionResult DeleteAttraction([FromRoute] Guid eventId, [FromRoute] Guid attractionId)
+    {
+        _eventService.DeleteAttraction(eventId, attractionId);
+        return NoContent();
+    }
 }

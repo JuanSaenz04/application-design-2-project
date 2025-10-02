@@ -42,6 +42,7 @@ public class EventRepositoryTests
         var @event = new Event();
 
         _repository.Add(@event);
+        _repository.Save();
 
         var stored = _repository.GetById(@event.EventId);
         Assert.IsNotNull(stored);

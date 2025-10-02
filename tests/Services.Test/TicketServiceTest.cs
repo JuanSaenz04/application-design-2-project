@@ -96,6 +96,7 @@ public class TicketServiceTest
 
         var @event = new Event("Concert", DateTime.Today, TimeSpan.Zero, 1, 0);
         _eventRepository.Add(@event);
+        _eventRepository.Save();
 
         var specialTicketExample = new SpecialTicketCreationDTO
         {
@@ -136,6 +137,7 @@ public class TicketServiceTest
 
         var @event = new Event("Concert", DateTime.Today, TimeSpan.Zero, 1, 0);
         _eventRepository.Add(@event);
+        _eventRepository.Save();
 
         var specialTicketExample1 = new SpecialTicketCreationDTO
         {

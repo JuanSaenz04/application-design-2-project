@@ -3,6 +3,7 @@ using DataAccess;
 using DataAccess.Helpers;
 using DataAccess.Repositories;
 using Domain;
+using DTOs.Request.Attraction;
 using DTOs.Request.Event;
 using Microsoft.Extensions.Logging.Abstractions;
 using Services.Exceptions;
@@ -17,6 +18,7 @@ public class EventServiceTests
     private TestDbContextFactory _factory = null!;
     private SqlContext _context = null!;
     private IEventService _eventService = null!;
+    private IAttractionService _attractionService = null!;
     private EventCreationDTO _eventExample = null!;
 
     [TestInitialize]
@@ -25,15 +27,18 @@ public class EventServiceTests
         _factory = new TestDbContextFactory();
         _context = _factory.CreateDbContext();
         var eventRepository = new EventRepository(_context);
+        var attractionRepository = new AttractionRepository(_context);
 
         var mapperConfig = new MapperConfiguration(cfg =>
         {
             cfg.AddProfile<EventProfile>();
+            cfg.AddProfile<AttractionProfile>();
         }, NullLoggerFactory.Instance);
 
         var mapper = mapperConfig.CreateMapper();
 
-        _eventService = new EventService(eventRepository, mapper);
+        _eventService = new EventService(eventRepository, attractionRepository, mapper);
+        _attractionService = new AttractionService(attractionRepository, mapper);
 
         _eventExample = new EventCreationDTO
         {
@@ -116,6 +121,134 @@ public class EventServiceTests
         Assert.ThrowsException<NotFoundException<Event>>(() =>
         {
             _eventService.DeleteEvent(nonExistentEventId);
+        });
+    }
+
+    [TestMethod]
+    public void GetAttractions_ShouldReturnEmptyList_WhenNoAttractions()
+    {
+        var eventId = _eventService.AddEvent(_eventExample);
+
+        var attractions = _eventService.GetAttractions(eventId);
+
+        Assert.IsNotNull(attractions);
+        Assert.AreEqual(0, attractions.Count());
+    }
+
+    [TestMethod]
+    public void GetAttractions_WhenEventDoesNotExist_ShouldThrowException()
+    {
+        var nonExistentEventId = Guid.NewGuid();
+        Assert.ThrowsException<NotFoundException<Event>>(() =>
+        {
+            _eventService.GetAttractions(nonExistentEventId);
+        });
+    }
+
+    [TestMethod]
+    public void AddAttraction_ShouldAddAttraction()
+    {
+        var attractionId = _attractionService.AddAttraction(new AttractionCreationDto()
+        {
+            Name = "Roller Coaster",
+            Description = "A thrilling ride with twists and turns.",
+            Capacity = 120,
+            MinimumAge = 5,
+            Type = "Show"
+        });
+
+        var eventId = _eventService.AddEvent(_eventExample);
+
+        _eventService.AddAttraction(eventId, attractionId);
+
+        var attractions = _eventService.GetAttractions(eventId);
+
+        Assert.AreEqual(1, attractions.Count());
+        Assert.IsTrue(attractions.Any(a => a.Name == "Roller Coaster"));
+    }
+
+    [TestMethod]
+    public void AddAttraction_WhenEventDoesNotExist_ShouldThrowException()
+    {
+        var nonExistentEventId = Guid.NewGuid();
+        var attractionId = _attractionService.AddAttraction(new AttractionCreationDto()
+        {
+            Name = "Roller Coaster",
+            Description = "A thrilling ride with twists and turns.",
+            Capacity = 120,
+            MinimumAge = 5,
+            Type = "Show"
+        });
+
+        Assert.ThrowsException<NotFoundException<Event>>(() =>
+        {
+            _eventService.AddAttraction(nonExistentEventId, attractionId);
+        });
+    }
+
+    [TestMethod]
+    public void AddAttraction_WhenAttractionDoesNotExist_ShouldThrowException()
+    {
+        var eventId = _eventService.AddEvent(_eventExample);
+        var nonExistentAttractionId = Guid.NewGuid();
+
+        Assert.ThrowsException<NotFoundException<Attraction>>(() =>
+        {
+            _eventService.AddAttraction(eventId, nonExistentAttractionId);
+        });
+    }
+
+    [TestMethod]
+    public void DeleteAttraction_ShouldDeleteAttractionFromEvent()
+    {
+        var eventId = _eventService.AddEvent(_eventExample);
+        var attractionId = _attractionService.AddAttraction(new AttractionCreationDto()
+        {
+            Name = "Roller Coaster",
+            Description = "A thrilling ride with twists and turns.",
+            Capacity = 120,
+            MinimumAge = 5,
+            Type = "Show"
+        });
+
+        _eventService.AddAttraction(eventId, attractionId);
+
+        _eventService.DeleteAttraction(eventId, attractionId);
+
+        var attractions = _eventService.GetAttractions(eventId);
+
+        Assert.IsNotNull(attractions);
+        Assert.AreEqual(0, attractions.Count());
+    }
+
+    [TestMethod]
+    public void DeleteAttraction_WhenEventDoesNotExist_ShouldThrowException()
+    {
+        var nonExistentEventId = Guid.NewGuid();
+        var attractionId = _attractionService.AddAttraction(new AttractionCreationDto()
+        {
+            Name = "Roller Coaster",
+            Description = "A thrilling ride with twists and turns.",
+            Capacity = 120,
+            MinimumAge = 5,
+            Type = "Show"
+        });
+
+        Assert.ThrowsException<NotFoundException<Event>>(() =>
+        {
+            _eventService.DeleteAttraction(nonExistentEventId, attractionId);
+        });
+    }
+
+    [TestMethod]
+    public void DeleteAttraction_WhenAttractionDoesNotExist_ShouldThrowException()
+    {
+        var eventId = _eventService.AddEvent(_eventExample);
+        var nonExistentAttractionId = Guid.NewGuid();
+
+        Assert.ThrowsException<NotFoundException<Attraction>>(() =>
+        {
+            _eventService.DeleteAttraction(eventId, nonExistentAttractionId);
         });
     }
 }
