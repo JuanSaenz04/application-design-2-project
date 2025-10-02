@@ -58,4 +58,11 @@ public class EventsController(IEventService eventService) : ControllerBase
         _eventService.AddAttraction(eventId, attractionId);
         return NoContent();
     }
+
+    [HttpDelete("{eventId}")]
+    public ActionResult DeleteAttraction([FromRoute] Guid eventId, [FromRoute] Guid attractionId)
+    {
+        _eventService.DeleteAttraction(eventId, attractionId);
+        return NoContent();
+    }
 }
