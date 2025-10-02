@@ -10,13 +10,13 @@ using Microsoft.AspNetCore.Routing;
 using Moq;
 using Services.Exceptions;
 
-namespace Ejemplo.API.Tests;
+namespace API.Test.Filters;
 
 [TestClass]
 public class ExceptionFilterTests
 {
     private ExceptionContext _context;
-    private ExceptionFilter _attribute;
+    private readonly ExceptionFilter _attribute;
 
     public ExceptionFilterTests()
     {
@@ -25,7 +25,7 @@ public class ExceptionFilterTests
                 new Mock<HttpContext>().Object,
                 new RouteData(),
                 new ActionDescriptor()),
-            new List<IFilterMetadata>());
+            []);
         _attribute = new ExceptionFilter();
     }
 
@@ -37,7 +37,7 @@ public class ExceptionFilterTests
                 new Mock<HttpContext>().Object,
                 new RouteData(),
                 new ActionDescriptor()),
-            new List<IFilterMetadata>());
+            []);
     }
 
     [TestMethod]
