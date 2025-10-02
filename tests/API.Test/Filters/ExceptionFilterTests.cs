@@ -1,0 +1,56 @@
+﻿using System.Net;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Abstractions;
+using Microsoft.AspNetCore.Mvc.Filters;
+using Microsoft.AspNetCore.Routing;
+using Moq;
+using Services.Exceptions;
+
+namespace Ejemplo.API.Tests;
+
+[TestClass]
+public class ExceptionFilterTests
+{
+    private ExceptionContext _context;
+    private ExceptionFilter _attribute;
+
+    public ExceptionFilterTests()
+    {
+        _context = new ExceptionContext(
+            new ActionContext(
+                new Mock<HttpContext>().Object,
+                new RouteData(),
+                new ActionDescriptor()),
+            new List<IFilterMetadata>());
+        _attribute = new ExceptionFilter();
+    }
+
+    [TestInitialize]
+    public void Initialize()
+    {
+        _context = new ExceptionContext(
+            new ActionContext(
+                new Mock<HttpContext>().Object,
+                new RouteData(),
+                new ActionDescriptor()),
+            new List<IFilterMetadata>());
+    }
+
+    [TestMethod]
+    public void OnException_WhenExceptionIsNotRegistered_ShouldResponseInternalError()
+    {
+        _context.Exception = new Exception("Not registered");
+        _attribute.OnException(_context);
+
+        var response = _context.Result as ObjectResult;
+
+        Assert.IsNotNull(response);
+        Assert.AreEqual((int)HttpStatusCode.InternalServerError, response.StatusCode);
+
+        var dto = response.Value as ExceptionFilterResponseDTO;
+        Assert.IsNotNull(dto);
+        Assert.IsFalse(dto.ExecutionSuccessful);
+        Assert.AreEqual("Internal server error", dto.Message);
+    }
+}
