@@ -22,7 +22,8 @@ public class EventRepository(SqlContext context) : IRepository<Event>
 
     public Event? GetById(Guid id)
     {
-        return _context.Events.Find(id);
+        return _context.Events.Include(e => e.Attractions)
+            .FirstOrDefault(e => e.EventId == id);
     }
 
     public void Add(Event entity)
