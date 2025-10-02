@@ -94,7 +94,7 @@ public class EventControllerTest
 
         var result = _controller.AddAttraction(eventId, attractionId);
 
-        Assert.IsInstanceOfType<CreatedAtActionResult>(result.Result);
+        Assert.IsInstanceOfType<NoContentResult>(result);
         _mockEventService.Verify(s => s.AddAttraction(eventId, attractionId), Times.Once);
     }
 }

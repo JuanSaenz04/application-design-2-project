@@ -51,4 +51,11 @@ public class EventsController(IEventService eventService) : ControllerBase
         var attractions = _eventService.GetAttractions(eventId);
         return Ok(attractions);
     }
+
+    [HttpPost]
+    public ActionResult AddAttraction([FromRoute] Guid eventId, [FromBody] Guid attractionId)
+    {
+        _eventService.AddAttraction(eventId, attractionId);
+        return NoContent();
+    }
 }
