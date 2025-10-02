@@ -73,4 +73,16 @@ public class EventControllerTest
         Assert.IsInstanceOfType<NoContentResult>(result);
         _mockEventService.Verify(s => s.DeleteEvent(eventId), Times.Once);
     }
+
+    [TestMethod]
+    public void GetAttractions_ReturnsListOfAttractions()
+    {
+        var eventId = Guid.NewGuid();
+
+        var result = _controller.GetAttractions(eventId);
+
+        Assert.IsInstanceOfType<OkObjectResult>(result.Result);
+
+        _mockEventService.Verify(s => s.GetAttractions(eventId), Times.Once);
+    }
 }
