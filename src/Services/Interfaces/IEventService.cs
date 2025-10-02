@@ -1,4 +1,5 @@
 ﻿using DTOs.Request.Event;
+using DTOs.Response.Attraction;
 using DTOs.Response.Event;
 
 namespace Services.Interfaces;
@@ -9,4 +10,5 @@ public interface IEventService
     public Guid AddEvent(EventCreationDTO dto);
     public EventDetailDTO GetEventById(Guid eventId);
     public void DeleteEvent(Guid eventId);
+    public IEnumerable<AttractionSummaryEventDTO> GetAttractions(Guid eventId);
 }

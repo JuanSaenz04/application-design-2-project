@@ -9,6 +9,7 @@ public class AttractionProfile : AutoMapper.Profile
     public AttractionProfile()
     {
         CreateMap<Attraction, AttractionSummaryDto>();
+        CreateMap<Attraction, AttractionSummaryEventDTO>();
         CreateMap<Attraction, AttractionDetailDto>();
         CreateMap<AttractionCreationDto, Attraction>()
             .ForMember(d => d.Type,

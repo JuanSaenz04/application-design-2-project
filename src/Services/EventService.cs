@@ -2,6 +2,7 @@
 using DataAccess.Interfaces;
 using Domain;
 using DTOs.Request.Event;
+using DTOs.Response.Attraction;
 using DTOs.Response.Event;
 using Services.Exceptions;
 using Services.Interfaces;
@@ -39,5 +40,10 @@ public class EventService(IRepository<Event> eventRepository, IMapper mapper) : 
 
         eventRepository.Delete(eventId);
         eventRepository.Save();
+    }
+
+    public IEnumerable<AttractionSummaryEventDTO> GetAttractions(Guid eventId)
+    {
+        return new List<AttractionSummaryEventDTO>();
     }
 }
