@@ -1,6 +1,7 @@
 ﻿using DTOs.Response.Filters;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
+using Services.Exceptions;
 
 namespace API.Filters;
 
@@ -14,6 +15,12 @@ public class ExceptionFilter : IExceptionFilter
             ExecutionSuccessful = false,
             Message = "Internal server error"
         };
+
+        if (context.Exception is INotFoundException)
+        {
+            statusCode = 404;
+            response.Message = context.Exception.Message;
+        }
 
         context.Result = new ObjectResult(response)
         {
