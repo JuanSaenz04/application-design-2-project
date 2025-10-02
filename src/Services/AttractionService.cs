@@ -39,6 +39,12 @@ public class AttractionService(IRepository<Attraction> attractionRepository, IMa
     public void UpdateAttraction(Guid id, AttractionCreationDto dto)
     {
         var attraction = _attractionRepository.GetById(id) ?? throw new NotFoundException<Attraction>(id);
+
+        if (_attractionRepository.GetAll().Any(a => a.Name == dto.Name && a.AttractionId != id))
+        {
+            throw new UniqueConstraintViolatedException<Attraction>(dto.Name);
+        }
+
         _mapper.Map(dto, attraction);
 
         _attractionRepository.Update(attraction);
