@@ -239,4 +239,16 @@ public class EventServiceTests
             _eventService.DeleteAttraction(nonExistentEventId, attractionId);
         });
     }
+
+    [TestMethod]
+    public void DeleteAttraction_WhenAttractionDoesNotExist_ShouldThrowException()
+    {
+        var eventId = _eventService.AddEvent(_eventExample);
+        var nonExistentAttractionId = Guid.NewGuid();
+
+        Assert.ThrowsException<NotFoundException<Attraction>>(() =>
+        {
+            _eventService.DeleteAttraction(eventId, nonExistentAttractionId);
+        });
+    }
 }
