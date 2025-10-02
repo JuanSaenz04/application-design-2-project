@@ -90,4 +90,21 @@ public class ExceptionFilterTests
         Assert.IsFalse(dto.ExecutionSuccessful);
         Assert.AreEqual(_context.Exception.Message, dto.Message);
     }
+
+    [TestMethod]
+    public void OnException_WhenAuthenticationException_ShouldResponseUnauthorized()
+    {
+        _context.Exception = new AuthenticationException();
+        _attribute.OnException(_context);
+
+        var response = _context.Result as ObjectResult;
+
+        Assert.IsNotNull(response);
+        Assert.AreEqual((int)HttpStatusCode.Unauthorized, response.StatusCode);
+
+        var dto = response.Value as ExceptionFilterResponseDTO;
+        Assert.IsNotNull(dto);
+        Assert.IsFalse(dto.ExecutionSuccessful);
+        Assert.AreEqual(_context.Exception.Message, dto.Message);
+    }
 }
