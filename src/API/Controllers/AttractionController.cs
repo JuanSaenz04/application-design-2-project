@@ -36,12 +36,14 @@ public class AttractionController(IAttractionService attractionService) : Contro
     /// <param name="creationDto">Datos de creación de la atracción.</param>
     /// <returns>El id de la atracción creada.</returns>
     /// <response code="201">Atracción creada exitosamente.</response>
+    /// <response code="400">Datos de entrada inválidos.</response>
     /// <response code="401">Usuario no autenticado.</response>
     /// <response code="403">Usuario no dispone de los permisos necesarios.</response>
     /// <response code="409">Ya existe una atracción con el mismo nombre.</response>
     [HttpPost]
     [RoleAuthorize(Roles = "Administrator")]
     [ProducesResponseType(StatusCodes.Status201Created)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     [ProducesResponseType(StatusCodes.Status409Conflict)]
@@ -58,12 +60,14 @@ public class AttractionController(IAttractionService attractionService) : Contro
     /// <param name="dto">Los datos del incidente.</param>
     /// <returns>El id de la incidencia creada.</returns>
     /// <response code="201">Incidente creado exitosamente.</response>
+    /// <response code="400">Datos de entrada inválidos.</response>
     /// <response code="401">Usuario no autenticado.</response>
     /// <response code="403">Usuario no dispone de los permisos necesarios.</response>
     /// <response code="404">Atracción no encontrada.</response>
     [HttpPost("{attractionId}/incidents")]
     [RoleAuthorize(Roles = "Administrator,Operator")]
     [ProducesResponseType(StatusCodes.Status201Created)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -79,11 +83,13 @@ public class AttractionController(IAttractionService attractionService) : Contro
     /// <param name="attractionId">El id de la atracción.</param>
     /// <returns>Los detalles de la atracción.</returns>
     /// <response code="200">Detalles de la atracción obtenidos exitosamente.</response>
+    /// <response code="400">Datos de entrada inválidos.</response>
     /// <response code="401">Usuario no autenticado.</response>
     /// <response code="404">Atracción no encontrada.</response>
     [HttpGet("{attractionId}")]
     [RoleAuthorize(Roles = "Administrator,Operator,Visitor")]
     [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public ActionResult<AttractionDetailDto> GetAttractionById([FromRoute] Guid attractionId)
@@ -98,12 +104,14 @@ public class AttractionController(IAttractionService attractionService) : Contro
     /// <param name="attractionId">El id de la atracción.</param>
     /// <returns>Los incidentes de la atracción.</returns>
     /// <response code="200">Incidentes obtenidos exitosamente.</response>
+    /// <response code="400">Datos de entrada inválidos.</response>
     /// <response code="401">Usuario no autenticado.</response>
     /// <response code="403">Usuario no dispone de los permisos necesarios.</response>
     /// <response code="404">Atracción no encontrada.</response>
     [HttpGet("{attractionId}/incidents")]
     [RoleAuthorize(Roles = "Administrator,Operator")]
     [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -120,12 +128,14 @@ public class AttractionController(IAttractionService attractionService) : Contro
     /// <param name="dto">Los nuevos datos de la atracción.</param>
     /// <returns>Sin contenido.</returns>
     /// <response code="204">Atracción actualizada exitosamente.</response>
+    /// <response code="400">Datos de entrada inválidos.</response>
     /// <response code="401">Usuario no autenticado.</response>
     /// <response code="403">Usuario no dispone de los permisos necesarios.</response>
     /// <response code="404">Atracción no encontrada.</response>
     [HttpPut("{attractionId}")]
     [RoleAuthorize(Roles = "Administrator")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -141,12 +151,14 @@ public class AttractionController(IAttractionService attractionService) : Contro
     /// <param name="attractionId">El id de la atracción a eliminar.</param>
     /// <returns>Sin contenido.</returns>
     /// <response code="204">Atracción eliminada exitosamente.</response>
+    /// <response code="400">Datos de entrada inválidos.</response>
     /// <response code="401">Usuario no autenticado.</response>
     /// <response code="403">Usuario no dispone de los permisos necesarios.</response>
     /// <response code="404">Atracción no encontrada.</response>
     [HttpDelete("{attractionId}")]
     [RoleAuthorize(Roles = "Administrator")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
