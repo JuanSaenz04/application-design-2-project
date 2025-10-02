@@ -85,4 +85,16 @@ public class EventControllerTest
 
         _mockEventService.Verify(s => s.GetAttractions(eventId), Times.Once);
     }
+
+    [TestMethod]
+    public void AddAttraction_CallsAddAttraction()
+    {
+        var eventId = Guid.NewGuid();
+        var attractionId = Guid.NewGuid();
+
+        var result = _controller.AddAttraction(eventId, attractionId);
+
+        Assert.IsInstanceOfType<CreatedAtActionResult>(result.Result);
+        _mockEventService.Verify(s => s.AddAttraction(eventId, attractionId), Times.Once);
+    }
 }
