@@ -32,11 +32,12 @@ public class EventServiceTests
         var mapperConfig = new MapperConfiguration(cfg =>
         {
             cfg.AddProfile<EventProfile>();
+            cfg.AddProfile<AttractionProfile>();
         }, NullLoggerFactory.Instance);
 
         var mapper = mapperConfig.CreateMapper();
 
-        _eventService = new EventService(eventRepository, mapper);
+        _eventService = new EventService(eventRepository, attractionRepository, mapper);
         _attractionService = new AttractionService(attractionRepository, mapper);
 
         _eventExample = new EventCreationDTO

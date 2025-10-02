@@ -9,7 +9,7 @@ using Services.Interfaces;
 
 namespace Services;
 
-public class EventService(IRepository<Event> eventRepository, IMapper mapper) : IEventService
+public class EventService(IRepository<Event> eventRepository, IRepository<Attraction> attractionRepository, IMapper mapper) : IEventService
 {
     public IEnumerable<EventSummaryDTO> GetEvents()
     {
@@ -44,6 +44,19 @@ public class EventService(IRepository<Event> eventRepository, IMapper mapper) : 
 
     public IEnumerable<AttractionSummaryEventDTO> GetAttractions(Guid eventId)
     {
-        return new List<AttractionSummaryEventDTO>();
+        var @event = eventRepository.GetById(eventId);
+        return mapper.Map<IEnumerable<AttractionSummaryEventDTO>>(@event.Attractions);
+    }
+
+    public void AddAttraction(Guid eventId, Guid attractionId)
+    {
+        var @event = eventRepository.GetById(eventId);
+        var attraction = attractionRepository.GetById(attractionId);
+        if (attraction is not null)
+        {
+            @event.Attractions.Add(attraction);
+        }
+
+        eventRepository.Save();
     }
 }
