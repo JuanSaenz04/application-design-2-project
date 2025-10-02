@@ -59,12 +59,8 @@ public class EventService(IRepository<Event> eventRepository, IRepository<Attrac
     public void DeleteAttraction(Guid eventId, Guid attractionId)
     {
         var @event = eventRepository.GetById(eventId) ?? throw new NotFoundException<Event>(eventId);
-        var attraction = attractionRepository.GetById(attractionId);
-        if (attraction is not null)
-        {
-            @event.Attractions.Remove(attraction);
-        }
-
+        var attraction = attractionRepository.GetById(attractionId) ?? throw new NotFoundException<Attraction>(attractionId);
+        @event.Attractions.Remove(attraction);
         eventRepository.Save();
     }
 }
