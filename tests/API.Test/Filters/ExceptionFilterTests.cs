@@ -1,11 +1,12 @@
 ﻿using System.Net;
+using API.Filters;
+using DTOs.Response.Filters;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Abstractions;
 using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.AspNetCore.Routing;
 using Moq;
-using Services.Exceptions;
 
 namespace Ejemplo.API.Tests;
 
