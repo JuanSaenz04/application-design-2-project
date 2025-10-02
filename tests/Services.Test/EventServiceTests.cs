@@ -133,4 +133,26 @@ public class EventServiceTests
         Assert.IsNotNull(attractions);
         Assert.AreEqual(0, attractions.Count());
     }
+
+    [TestMethod]
+    public void AddAttraction_ShouldAddAttraction()
+    {
+        var attractionId = _attractionService.AddAttraction(new AttractionCreationDto()
+        {
+            Name = "Roller Coaster",
+            Description = "A thrilling ride with twists and turns.",
+            Capacity = 120,
+            MinimumAge = 5,
+            Type = "Show"
+        });
+
+        var eventId = _eventService.AddEvent(_eventExample);
+
+        _eventService.AddAttraction(eventId, attractionId);
+
+        var attractions = _eventService.GetAttractions(eventId);
+
+        Assert.AreEqual(1, attractions.Count());
+        Assert.IsTrue(attractions.Any(a => a.Name == "Roller Coaster"));
+    }
 }
