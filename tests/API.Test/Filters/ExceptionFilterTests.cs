@@ -73,4 +73,21 @@ public class ExceptionFilterTests
         Assert.IsFalse(dto.ExecutionSuccessful);
         Assert.AreEqual(_context.Exception.Message, dto.Message);
     }
+
+    [TestMethod]
+    public void OnException_WhenConflictException_ShouldResponseConflict()
+    {
+        _context.Exception = new EventCapacityExceededException();
+        _attribute.OnException(_context);
+
+        var response = _context.Result as ObjectResult;
+
+        Assert.IsNotNull(response);
+        Assert.AreEqual((int)HttpStatusCode.Conflict, response.StatusCode);
+
+        var dto = response.Value as ExceptionFilterResponseDTO;
+        Assert.IsNotNull(dto);
+        Assert.IsFalse(dto.ExecutionSuccessful);
+        Assert.AreEqual(_context.Exception.Message, dto.Message);
+    }
 }
