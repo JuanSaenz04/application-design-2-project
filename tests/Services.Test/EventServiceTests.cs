@@ -3,6 +3,7 @@ using DataAccess;
 using DataAccess.Helpers;
 using DataAccess.Repositories;
 using Domain;
+using DTOs.Request.Attraction;
 using DTOs.Request.Event;
 using Microsoft.Extensions.Logging.Abstractions;
 using Services.Exceptions;
@@ -17,6 +18,7 @@ public class EventServiceTests
     private TestDbContextFactory _factory = null!;
     private SqlContext _context = null!;
     private IEventService _eventService = null!;
+    private IAttractionService _attractionService = null!;
     private EventCreationDTO _eventExample = null!;
 
     [TestInitialize]
@@ -25,6 +27,7 @@ public class EventServiceTests
         _factory = new TestDbContextFactory();
         _context = _factory.CreateDbContext();
         var eventRepository = new EventRepository(_context);
+        var attractionRepository = new AttractionRepository(_context);
 
         var mapperConfig = new MapperConfiguration(cfg =>
         {
@@ -34,6 +37,7 @@ public class EventServiceTests
         var mapper = mapperConfig.CreateMapper();
 
         _eventService = new EventService(eventRepository, mapper);
+        _attractionService = new AttractionService(attractionRepository, mapper);
 
         _eventExample = new EventCreationDTO
         {
@@ -117,5 +121,16 @@ public class EventServiceTests
         {
             _eventService.DeleteEvent(nonExistentEventId);
         });
+    }
+
+    [TestMethod]
+    public void GetAttractions_ShouldReturnEmptyList_WhenNoAttractions()
+    {
+        var eventId = _eventService.AddEvent(_eventExample);
+
+        var attractions = _eventService.GetAttractions(eventId);
+
+        Assert.IsNotNull(attractions);
+        Assert.AreEqual(0, attractions.Count());
     }
 }
