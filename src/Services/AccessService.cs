@@ -101,7 +101,6 @@ public class AccessService(IRepository<Attraction> attractions, IRepository<Tick
             return;
         }
 
-        attraction.Exit();
         visit.ExitTime = _clock.CurrentTime;
 
         _attractions.Update(attraction);
@@ -110,17 +109,28 @@ public class AccessService(IRepository<Attraction> attractions, IRepository<Tick
         _visits.Save();
     }
 
-    public int GetVisitsBetweenDates(Guid attractionId, DateTimeOffset startDate, DateTimeOffset endDate)
+    public IEnumerable<AttractionReportDto> GetAllAttractionsVisitsBetweenDates(DateTimeOffset startDate, DateTimeOffset endDate)
     {
-        var attraction = _attractions.GetById(attractionId) ?? throw new NotFoundException<Attraction>(attractionId);
+        var filteredVisits = _visits
+            .GetAll(v => v.EntryTime >= startDate && v.EntryTime <= endDate);
 
-        var visits = _visits.GetAll()
-            .Where(v => v.AttractionVisited.AttractionId == attractionId &&
-                       v.EntryTime >= startDate &&
-                       v.EntryTime < endDate)
-            .Count();
+        var result = _attractions
+            .GetAll()
+            .GroupJoin(
+                filteredVisits,
+                a => a.AttractionId,
+                v => v.AttractionVisited.AttractionId,
+                (a, g) => new AttractionReportDto
+                {
+                    AttractionId = a.AttractionId,
+                    Name = a.Name,
+                    TotalVisits = g.Count()
+                })
+            .OrderByDescending(r => r.TotalVisits)
+            .ThenBy(r => r.Name)
+            .ToList();
 
-        return visits;
+        return result;
     }
 
     private static void EnsureAttractionAcceptsEntries(Attraction a)

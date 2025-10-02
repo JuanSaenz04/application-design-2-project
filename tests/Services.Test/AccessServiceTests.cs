@@ -48,7 +48,7 @@ public class AccessServiceTests
     }
 
     private static Attraction BuildAttraction(
-        Guid? id = null, int capacity = 10, int occupancy = 0, int minAge = 0,
+        Guid? id = null, int capacity = 10, int minAge = 0,
         bool isActive = true, bool hasActiveIncident = false)
     {
         var a = new Attraction
@@ -60,7 +60,6 @@ public class AccessServiceTests
             MinimumAge = minAge,
             Type = AttractionType.RollerCoaster,
             IsActive = isActive,
-            Occupancy = occupancy
         };
         if (hasActiveIncident)
         {
@@ -278,14 +277,21 @@ public class AccessServiceTests
         var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
         var visitDate = _fakeTimeProvider.GetUtcNow();
 
-        var attraction = BuildAttraction(capacity: 1, occupancy: 1);
+        var attraction = BuildAttraction(capacity: 1);
         var ticket = BuildGeneralTicket(owner: user, visitDate: visitDate);
 
+        var firstUser = new User("First", "User", "first@example.com", "Pass123!") { UserId = Guid.NewGuid() };
+        var firstTicket = BuildGeneralTicket(owner: firstUser, visitDate: visitDate);
+
         _userRepository.Add(user);
+        _userRepository.Add(firstUser);
         _attractionRepository.Add(attraction);
         _attractionRepository.Save();
         _ticketRepository.Add(ticket);
+        _ticketRepository.Add(firstTicket);
         _ticketRepository.Save();
+
+        _accessService.EnterAttraction(attraction.AttractionId, firstTicket.TicketId);
 
         _accessService.EnterAttraction(attraction.AttractionId, ticket.TicketId);
     }
@@ -334,12 +340,14 @@ public class AccessServiceTests
         var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
         var attraction = BuildAttraction();
         var visitDate = _fakeTimeProvider.GetUtcNow();
+        var @event = new Event();
 
         var ticket = new SpecialEventTicket
         {
             TicketId = Guid.NewGuid(),
             OwnerId = user.UserId,
-            VisitDate = visitDate
+            VisitDate = visitDate,
+            Event = @event,
         };
 
         _userRepository.Add(user);
@@ -481,28 +489,54 @@ public class AccessServiceTests
     }
 
     [TestMethod]
-    public void GetVisitsBetweenDates_NoVisits_ReturnsZero()
+    public void GetAllAttractionsVisitsBetweenDates_ReturnsCorrectCounts()
     {
-        var attraction = BuildAttraction();
-        _attractionRepository.Add(attraction);
+        var attraction1 = BuildAttraction();
+        var attraction2 = BuildAttraction();
+        _attractionRepository.Add(attraction1);
+        _attractionRepository.Add(attraction2);
+        _attractionRepository.Save();
+
+        var user = new User("Test", "User", "test@example.com", "password123!");
+        _userRepository.Add(user);
+
+        var ticket1 = BuildGeneralTicket(owner: user, visitDate: _fakeTimeProvider.GetUtcNow());
+        var visit1 = new Visit(_fakeTimeProvider.GetUtcNow(), null, attraction1, ticket1, user);
+        var ticket2 = BuildGeneralTicket(owner: user, visitDate: _fakeTimeProvider.GetUtcNow());
+        var visit2 = new Visit(_fakeTimeProvider.GetUtcNow(), null, attraction1, ticket2, user);
+        var ticket3 = BuildGeneralTicket(owner: user, visitDate: _fakeTimeProvider.GetUtcNow());
+        var visit3 = new Visit(_fakeTimeProvider.GetUtcNow(), null, attraction2, ticket3, user);
+
+        _visitRepository.Add(visit1);
+        _visitRepository.Add(visit2);
+        _visitRepository.Add(visit3);
+        _visitRepository.Save();
+
+        var startDate = _fakeTimeProvider.GetUtcNow().Date;
+        var endDate = startDate.AddDays(1);
+        var visitsByAttraction = _accessService.GetAllAttractionsVisitsBetweenDates(startDate, endDate);
+
+        Assert.AreEqual(2, visitsByAttraction.Count());
+        Assert.AreEqual(2, visitsByAttraction.First(r => r.AttractionId == attraction1.AttractionId).TotalVisits);
+        Assert.AreEqual(1, visitsByAttraction.First(r => r.AttractionId == attraction2.AttractionId).TotalVisits);
+    }
+
+    [TestMethod]
+    public void GetAllAttractionsVisitsBetweenDates_NoVisits_ReturnZero()
+    {
+        var attraction1 = BuildAttraction();
+        var attraction2 = BuildAttraction();
+        _attractionRepository.Add(attraction1);
+        _attractionRepository.Add(attraction2);
         _attractionRepository.Save();
 
         var startDate = _fakeTimeProvider.GetUtcNow().Date;
         var endDate = startDate.AddDays(1);
 
-        var visitCount = _accessService.GetVisitsBetweenDates(attraction.AttractionId, startDate, endDate);
+        var visitsByAttraction = _accessService.GetAllAttractionsVisitsBetweenDates(startDate, endDate);
 
-        Assert.AreEqual(0, visitCount);
-    }
-
-    [TestMethod]
-    [ExpectedException(typeof(NotFoundException<Attraction>))]
-    public void GetVisitsBetweenDates_InvalidAttraction_ThrowsNotFoundException()
-    {
-        var invalidAttractionId = Guid.NewGuid();
-        var startDate = _fakeTimeProvider.GetUtcNow().Date;
-        var endDate = startDate.AddDays(1);
-
-        _accessService.GetVisitsBetweenDates(invalidAttractionId, startDate, endDate);
+        Assert.AreEqual(2, visitsByAttraction.Count());
+        Assert.AreEqual(0, visitsByAttraction.First(r => r.AttractionId == attraction1.AttractionId).TotalVisits);
+        Assert.AreEqual(0, visitsByAttraction.First(r => r.AttractionId == attraction2.AttractionId).TotalVisits);
     }
 }

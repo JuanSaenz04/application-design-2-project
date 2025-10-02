@@ -90,7 +90,7 @@ public class EventTest
     [TestMethod]
     public void Attractions_Default_ReturnsEmptyAttractionsList()
     {
-        CollectionAssert.AreEqual(new List<Attraction>(), _event.Attractions);
+        CollectionAssert.AreEqual(new List<Attraction>(), _event.Attractions.ToList());
     }
 
     [TestMethod]
@@ -156,5 +156,23 @@ public class EventTest
         _event.DeleteAttraction(attraction);
 
         Assert.IsTrue(!_event.Attractions.Contains(attraction));
+    }
+
+    [TestMethod]
+    public void ContainsAttraction_ReturnsTrueIfAttractionIsInEvent()
+    {
+        var attraction = new Attraction();
+
+        _event.AddAttraction(attraction);
+
+        Assert.IsTrue(_event.ContainsAttraction(attraction));
+    }
+
+    [TestMethod]
+    public void ContainsAttraction_ReturnsFalseIfAttractionIsNotInEvent()
+    {
+        var attraction = new Attraction();
+
+        Assert.IsFalse(_event.ContainsAttraction(attraction));
     }
 }

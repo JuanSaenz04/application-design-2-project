@@ -35,12 +35,14 @@ public class PointsPerSpecialEventStrategyTests
         Ticket ticket;
         if (isSpecialEvent)
         {
+            var @event = new Event();
+            @event.AddAttraction(attraction);
             var specialTicket = new SpecialEventTicket
             {
                 OwnerId = visitor.UserId,
-                VisitDate = entryTime
+                VisitDate = entryTime,
+                Event = @event
             };
-            specialTicket.AddAttraction(attraction);
             ticket = specialTicket;
         }
         else
@@ -122,12 +124,14 @@ public class PointsPerSpecialEventStrategyTests
             Type = AttractionType.Show
         };
 
+        var @event = new Event();
+        @event.AddAttraction(attractionIncluded);
         var specialTicket = new SpecialEventTicket
         {
             OwnerId = visitor.UserId,
-            VisitDate = DateTime.Now.AddDays(-1)
+            VisitDate = DateTime.Now.AddDays(-1),
+            Event = @event
         };
-        specialTicket.AddAttraction(attractionIncluded);
 
         var visits = new List<Visit>
         {

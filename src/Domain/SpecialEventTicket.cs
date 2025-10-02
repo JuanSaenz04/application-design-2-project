@@ -2,27 +2,12 @@ namespace Domain;
 
 public class SpecialEventTicket : Ticket
 {
-    private readonly HashSet<Attraction> _includedAttractions = [];
+    public required Event Event { get; set; }
+    public Guid EventId { get; set; }
 
-    public IEnumerable<Attraction> IncludedAttractions => _includedAttractions;
-
-    public int IncludedAttractionsCount => _includedAttractions.Count;
-
-    public Guid EventId { get; set; } = Guid.Empty;
-
-    public void AddAttraction(Attraction attraction)
+    private bool IncludesAttraction(Attraction attraction)
     {
-        _includedAttractions.Add(attraction);
-    }
-
-    public void RemoveAttraction(Attraction attraction)
-    {
-        _includedAttractions.Remove(attraction);
-    }
-
-    public bool IncludesAttraction(Attraction attraction)
-    {
-        return _includedAttractions.Contains(attraction);
+        return Event.ContainsAttraction(attraction);
     }
 
     public override bool ProvidesAccessToAttraction(Attraction attraction)
