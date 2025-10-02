@@ -44,7 +44,7 @@ public class EventService(IRepository<Event> eventRepository, IRepository<Attrac
 
     public IEnumerable<AttractionSummaryEventDTO> GetAttractions(Guid eventId)
     {
-        var @event = eventRepository.GetById(eventId);
+        var @event = eventRepository.GetById(eventId) ?? throw new NotFoundException<Event>(eventId);
         return mapper.Map<IEnumerable<AttractionSummaryEventDTO>>(@event.Attractions);
     }
 
