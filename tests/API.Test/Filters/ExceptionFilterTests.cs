@@ -107,4 +107,21 @@ public class ExceptionFilterTests
         Assert.IsFalse(dto.ExecutionSuccessful);
         Assert.AreEqual(_context.Exception.Message, dto.Message);
     }
+
+    [TestMethod]
+    public void OnException_WhenAuthorizationException_ShouldResponseForbidden()
+    {
+        _context.Exception = new AuthorizationException("message");
+        _attribute.OnException(_context);
+
+        var response = _context.Result as ObjectResult;
+
+        Assert.IsNotNull(response);
+        Assert.AreEqual((int)HttpStatusCode.Forbidden, response.StatusCode);
+
+        var dto = response.Value as ExceptionFilterResponseDTO;
+        Assert.IsNotNull(dto);
+        Assert.IsFalse(dto.ExecutionSuccessful);
+        Assert.AreEqual(_context.Exception.Message, dto.Message);
+    }
 }
