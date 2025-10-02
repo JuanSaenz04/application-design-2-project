@@ -220,4 +220,23 @@ public class EventServiceTests
         Assert.IsNotNull(attractions);
         Assert.AreEqual(0, attractions.Count());
     }
+
+    [TestMethod]
+    public void DeleteAttraction_WhenEventDoesNotExist_ShouldThrowException()
+    {
+        var nonExistentEventId = Guid.NewGuid();
+        var attractionId = _attractionService.AddAttraction(new AttractionCreationDto()
+        {
+            Name = "Roller Coaster",
+            Description = "A thrilling ride with twists and turns.",
+            Capacity = 120,
+            MinimumAge = 5,
+            Type = "Show"
+        });
+
+        Assert.ThrowsException<NotFoundException<Event>>(() =>
+        {
+            _eventService.DeleteAttraction(nonExistentEventId, attractionId);
+        });
+    }
 }
