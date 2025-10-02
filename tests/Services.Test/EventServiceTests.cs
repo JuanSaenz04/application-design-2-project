@@ -197,4 +197,27 @@ public class EventServiceTests
             _eventService.AddAttraction(eventId, nonExistentAttractionId);
         });
     }
+
+    [TestMethod]
+    public void DeleteAttraction_ShouldDeleteAttractionFromEvent()
+    {
+        var eventId = _eventService.AddEvent(_eventExample);
+        var attractionId = _attractionService.AddAttraction(new AttractionCreationDto()
+        {
+            Name = "Roller Coaster",
+            Description = "A thrilling ride with twists and turns.",
+            Capacity = 120,
+            MinimumAge = 5,
+            Type = "Show"
+        });
+
+        _eventService.AddAttraction(eventId, attractionId);
+
+        _eventService.DeleteAttraction(eventId, attractionId);
+
+        var attractions = _eventService.GetAttractions(eventId);
+
+        Assert.IsNotNull(attractions);
+        Assert.AreEqual(0, attractions.Count());
+    }
 }
