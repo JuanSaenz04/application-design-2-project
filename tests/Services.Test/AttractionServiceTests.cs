@@ -282,24 +282,34 @@ public class AttractionServiceTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(UniqueConstraintViolatedException<Incident>))]
-    public void AddIncidentToAttraction_Twice_ShouldNotAdd()
+    [ExpectedException(typeof(UniqueConstraintViolatedException<Attraction>))]
+    public void UpdateAttraction_WithAnExistingName_ShouldNotUpdate()
     {
-        _attractionService.AddAttraction(new AttractionCreationDto
+        _attractionService.AddAttraction(new AttractionCreationDto()
         {
-            Name = "Train",
-            Description = "A giant train",
-            Capacity = 80,
-            MinimumAge = 0,
+            Name = "Roller Coaster",
+            Description = "A thrilling ride with twists and turns.",
+            Capacity = 120,
+            MinimumAge = 5,
             Type = "Show"
         });
-        var created = _attractionService.GetAttractionSummaries().First();
-        var incident = new IncidentDto
+        _attractionService.AddAttraction(new AttractionCreationDto()
         {
-            Reason = "test",
-            IsActive = true
+            Name = "House",
+            Description = "Scary",
+            Capacity = 50,
+            MinimumAge = 12,
+            Type = "Show"
+        });
+        var attraction = _attractionService.GetAttractionSummaries().First(a => a.Name == "House");
+        var updatedDto = new AttractionCreationDto
+        {
+            Name = "Roller Coaster",
+            Description = "Even scarier!",
+            Capacity = 60,
+            MinimumAge = 15,
+            Type = "Show"
         };
-        _attractionService.AddIncidentToAttraction(created.AttractionId, incident);
-        _attractionService.AddIncidentToAttraction(created.AttractionId, incident);
+        _attractionService.UpdateAttraction(attraction.AttractionId, updatedDto);
     }
 }
