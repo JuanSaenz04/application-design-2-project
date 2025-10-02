@@ -22,6 +22,12 @@ public class ExceptionFilter : IExceptionFilter
             response.Message = context.Exception.Message;
         }
 
+        if (context.Exception is IConflictException)
+        {
+            statusCode = 409;
+            response.Message = context.Exception.Message;
+        }
+
         context.Result = new ObjectResult(response)
         {
             StatusCode = statusCode
