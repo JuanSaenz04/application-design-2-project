@@ -12,4 +12,5 @@ public interface IEventService
     public void DeleteEvent(Guid eventId);
     public IEnumerable<AttractionSummaryEventDTO> GetAttractions(Guid eventId);
     public void AddAttraction(Guid eventId, Guid attractionId);
+    public void DeleteAttraction(Guid eventId, Guid attractionId);
 }

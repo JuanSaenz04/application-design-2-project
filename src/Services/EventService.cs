@@ -52,9 +52,17 @@ public class EventService(IRepository<Event> eventRepository, IRepository<Attrac
     {
         var @event = eventRepository.GetById(eventId) ?? throw new NotFoundException<Event>(eventId);
         var attraction = attractionRepository.GetById(attractionId) ?? throw new NotFoundException<Attraction>(attractionId);
+        @event.Attractions.Add(attraction);
+        eventRepository.Save();
+    }
+
+    public void DeleteAttraction(Guid eventId, Guid attractionId)
+    {
+        var @event = eventRepository.GetById(eventId);
+        var attraction = attractionRepository.GetById(attractionId);
         if (attraction is not null)
         {
-            @event.Attractions.Add(attraction);
+            @event.Attractions.Remove(attraction);
         }
 
         eventRepository.Save();
