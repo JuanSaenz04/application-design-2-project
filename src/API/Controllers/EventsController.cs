@@ -1,6 +1,6 @@
-﻿using DTOs.Request.Event;
+﻿using API.Filters;
+using DTOs.Request.Event;
 using DTOs.Response.Event;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Services.Interfaces;
 
@@ -8,13 +8,13 @@ namespace API.Controllers;
 
 [ApiController]
 [Route("events")]
-[Authorize(Roles = "Administrator")]
+[RoleAuthorize(Roles = "Administrator")]
 public class EventsController(IEventService eventService) : ControllerBase
 {
     private readonly IEventService _eventService = eventService;
 
     [HttpGet]
-    [Authorize]
+    [RoleAuthorize]
     public ActionResult<IEnumerable<EventSummaryDTO>> GetEvents()
     {
         var events = _eventService.GetEvents();
@@ -30,7 +30,7 @@ public class EventsController(IEventService eventService) : ControllerBase
     }
 
     [HttpGet("{eventId}")]
-    [Authorize]
+    [RoleAuthorize]
     public ActionResult<EventDetailDTO> GetEventById([FromRoute] Guid eventId)
     {
         var @event = _eventService.GetEventById(eventId);
@@ -45,7 +45,7 @@ public class EventsController(IEventService eventService) : ControllerBase
     }
 
     [HttpGet("{eventId}/attractions")]
-    [Authorize]
+    [RoleAuthorize]
     public ActionResult<IEnumerable<EventSummaryDTO>> GetAttractions([FromRoute] Guid eventId)
     {
         var attractions = _eventService.GetAttractions(eventId);

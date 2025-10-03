@@ -1,5 +1,5 @@
+using API.Filters;
 using DTOs.Response.Incident;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Services.Interfaces;
 
@@ -7,7 +7,7 @@ namespace API.Controllers;
 
 [ApiController]
 [Route("incidents")]
-[Authorize(Roles = "Administrator,Operator")]
+[RoleAuthorize(Roles = "Administrator,Operator")]
 public class IncidentController(IIncidentService incidentService) : ControllerBase
 {
     private readonly IIncidentService _incidentService = incidentService;
