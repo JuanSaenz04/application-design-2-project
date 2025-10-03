@@ -469,6 +469,34 @@ public class AccessServiceTests
     }
 
     [TestMethod]
+    public void EnterAttraction_NFCWithValidTicketForAnotherUser_OnlyUsesOwnedTickets()
+    {
+        var user1 = new User("Test", "User1", "test1@example.com", "password");
+        var user2 = new User("Test", "User2", "test2@example.com", "password");
+
+        var attraction = BuildAttraction();
+        var nfcTicketUser1 = BuildNFCTicket(owner: user1, visitDate: _timeService.CurrentTime);
+        var anotherNfcTicketUser1 = BuildNFCTicket(owner: user1, visitDate: _timeService.CurrentTime);
+        var nfcTicketUser2 = BuildNFCTicket(owner: user2, visitDate: _timeService.CurrentTime);
+        var qrTicketUser1 = BuildQRTicket(owner: user1, visitDate: _timeService.CurrentTime.AddDays(-10));
+        var qrTicketUser2 = BuildQRTicket(owner: user2, visitDate: _timeService.CurrentTime);
+
+        _userRepository.Add(user1);
+        _userRepository.Add(user2);
+        _userRepository.Save();
+        _attractionRepository.Add(attraction);
+        _attractionRepository.Save();
+        _ticketRepository.Add(nfcTicketUser1);
+        _ticketRepository.Add(nfcTicketUser2);
+        _ticketRepository.Add(anotherNfcTicketUser1);
+        _ticketRepository.Add(qrTicketUser1);
+        _ticketRepository.Add(qrTicketUser2);
+        _ticketRepository.Save();
+
+        Assert.ThrowsException<AttractionAccessDeniedException>(() => _accessService.EnterAttraction(attraction.AttractionId, nfcTicketUser1.TicketId));
+    }
+
+    [TestMethod]
     [ExpectedException(typeof(AttractionAccessDeniedException))]
     public void EnterAttraction_UnsupportedTicketType_ThrowsccessDeniedException()
     {
