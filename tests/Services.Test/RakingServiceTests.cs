@@ -4,7 +4,6 @@ using DataAccess.Interfaces;
 using DataAccess.Repositories;
 using DataAccess.Stores;
 using Domain;
-using Microsoft.Extensions.Time.Testing;
 using Services.Interfaces;
 using Services.RankingStrategies;
 
@@ -18,8 +17,6 @@ public class RankingServiceTests
     private IRepository<Visit> _visitRepository = null!;
     private IRepository<User> _userRepository = null!;
     private IRepository<Score> _scoreRepository = null!;
-
-    private FakeTimeProvider _fakeTimeProvider = null!;
     private ITimeService _timeService = null!;
     private IRankingStrategyProvider _strategyProvider = null!;
     private RankingService _rankingService = null!;
@@ -45,8 +42,7 @@ public class RankingServiceTests
         _scoreRepository = new ScoreRepository(_context);
         var store = new AppSettingStore(_context);
 
-        _fakeTimeProvider = new FakeTimeProvider(new DateTimeOffset(2024, 1, 1, 12, 0, 0, TimeSpan.Zero));
-        _timeService = new TimeService(store, _fakeTimeProvider);
+        _timeService = new TimeService(store);
         var appSettingStore = new AppSettingStore(_context);
         _strategyProvider = new RankingStrategyProvider(appSettingStore);
 
@@ -120,7 +116,7 @@ public class RankingServiceTests
         // First call to populate scores
         _rankingService.GetTop10RankedVisitors();
 
-        _fakeTimeProvider.Advance(TimeSpan.FromHours(1));
+        _timeService.SetCurrentTime(_timeService.CurrentTime.AddHours(1));
         now = _timeService.CurrentTime;
 
         // Add more visits to update scores
@@ -169,7 +165,7 @@ public class RankingServiceTests
         // Change strategy to PointsPerVisitStrategy
         _strategyProvider.SetActiveStrategy("PointsPerSpecialEvent");
 
-        _fakeTimeProvider.Advance(TimeSpan.FromHours(1));
+        _timeService.SetCurrentTime(_timeService.CurrentTime.AddHours(1));
         now = _timeService.CurrentTime;
 
         // Add more visits to update scores with new strategy
@@ -210,7 +206,7 @@ public class RankingServiceTests
 
         _rankingService.SetRankingStrategy("PointsPerSpecialEvent");
 
-        _fakeTimeProvider.Advance(TimeSpan.FromHours(1));
+        _timeService.SetCurrentTime(_timeService.CurrentTime.AddHours(1));
         now = _timeService.CurrentTime;
 
         // Add more visits to update scores with new strategy

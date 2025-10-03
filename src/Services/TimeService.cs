@@ -3,43 +3,26 @@ using Services.Interfaces;
 
 namespace Services;
 
-public class TimeService : ITimeService
+public class TimeService(IAppSettingStore appSettingStore) : ITimeService
 {
-    private readonly IAppSettingStore _appSettingStore;
-    private readonly TimeProvider _timeProvider;
+    private readonly IAppSettingStore _appSettingStore = appSettingStore;
     private const string TimeSettingKey = "CurrentTime";
 
-    public TimeService(IAppSettingStore appSettingStore)
-    {
-        _timeProvider = TimeProvider.System;
-        _appSettingStore = appSettingStore;
-    }
-
-    public TimeService(IAppSettingStore appSettingStore, TimeProvider timeProvider)
-    {
-        _timeProvider = timeProvider;
-        _appSettingStore = appSettingStore;
-    }
-
-    public DateTimeOffset CurrentTime => _timeProvider.GetUtcNow().Add(GetTimeOffsetFromSettings());
+    public DateTimeOffset CurrentTime => GetTimeFromSettings();
 
     public void SetCurrentTime(DateTimeOffset newTime)
     {
-        var desiredUtc = newTime.ToUniversalTime();
-        var nowUtc = _timeProvider.GetUtcNow();
-        var timeOffset = desiredUtc - nowUtc;
-        _appSettingStore.SetValue(TimeSettingKey, timeOffset.ToString());
+        _appSettingStore.SetValue(TimeSettingKey, newTime.ToString());
     }
 
-    private TimeSpan GetTimeOffsetFromSettings()
+    private DateTimeOffset GetTimeFromSettings()
     {
         var storedTime = _appSettingStore.GetValue(TimeSettingKey);
-        if (TimeSpan.TryParse(storedTime, out var parsedTime))
+        if (DateTimeOffset.TryParse(storedTime, out var parsedTime))
         {
             return parsedTime;
         }
 
-        _appSettingStore.SetValue(TimeSettingKey, TimeSpan.Zero.ToString());
-        return TimeSpan.Zero;
+        return DateTimeOffset.Now;
     }
 }

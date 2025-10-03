@@ -5,7 +5,6 @@ using DataAccess.Repositories;
 using DataAccess.Stores;
 using Domain;
 using Domain.Enums;
-using Microsoft.Extensions.Time.Testing;
 using Services.Exceptions;
 using Services.Interfaces;
 
@@ -21,7 +20,6 @@ public class AccessServiceTests
     private IRepository<User> _userRepository = null!;
     private IRepository<Ticket> _ticketRepository = null!;
 
-    private FakeTimeProvider _fakeTimeProvider = null!;
     private ITimeService _timeService = null!;
     private IAccessService _accessService = null!;
 
@@ -35,8 +33,8 @@ public class AccessServiceTests
         _attractionRepository = new AttractionRepository(_context);
         var appSettingStore = new AppSettingStore(_context);
         _ticketRepository = new TicketRepository(_context);
-        _fakeTimeProvider = new FakeTimeProvider(new DateTimeOffset(2024, 1, 1, 12, 0, 0, TimeSpan.Zero));
-        _timeService = new TimeService(appSettingStore, _fakeTimeProvider);
+        _timeService = new TimeService(appSettingStore);
+        _timeService.SetCurrentTime(new DateTimeOffset(2024, 01, 01, 12, 0, 0, TimeSpan.Zero));
         _accessService = new AccessService(_attractionRepository, _ticketRepository, _visitRepository, _userRepository, _timeService);
     }
 
@@ -106,7 +104,7 @@ public class AccessServiceTests
     {
         var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
         var attraction = BuildAttraction();
-        var visitDate = _fakeTimeProvider.GetUtcNow();
+        var visitDate = _timeService.CurrentTime;
         var ticket = BuildGeneralTicket(owner: user, visitDate: visitDate);
 
         _userRepository.Add(user);
@@ -123,7 +121,7 @@ public class AccessServiceTests
 
         Assert.IsNotNull(createdVisit);
         Assert.AreEqual(visitId, createdVisit.VisitId);
-        Assert.AreEqual(_fakeTimeProvider.GetUtcNow(), createdVisit.EntryTime);
+        Assert.AreEqual(_timeService.CurrentTime, createdVisit.EntryTime);
         Assert.AreEqual(1, attraction.Occupancy);
     }
 
@@ -132,7 +130,7 @@ public class AccessServiceTests
     {
         var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
         var attraction = BuildAttraction();
-        var visitDate = _fakeTimeProvider.GetUtcNow();
+        var visitDate = _timeService.CurrentTime;
         var ticket = BuildGeneralTicket(owner: user, visitDate: visitDate);
 
         _userRepository.Add(user);
@@ -154,7 +152,7 @@ public class AccessServiceTests
 
         var updatedVisit = _visitRepository.GetById(visit.VisitId);
         Assert.IsNotNull(updatedVisit);
-        Assert.AreEqual(_fakeTimeProvider.GetUtcNow(), updatedVisit.ExitTime);
+        Assert.AreEqual(_timeService.CurrentTime, updatedVisit.ExitTime);
     }
 
     [TestMethod]
@@ -162,7 +160,7 @@ public class AccessServiceTests
     {
         var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
         var attraction = BuildAttraction();
-        var visitDate = _fakeTimeProvider.GetUtcNow();
+        var visitDate = _timeService.CurrentTime;
         var ticket = BuildGeneralTicket(owner: user, visitDate: visitDate);
 
         _userRepository.Add(user);
@@ -194,7 +192,7 @@ public class AccessServiceTests
     public void EnterAttraction_InvalidAttraction_ThrowsNotFoundException()
     {
         var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
-        var visitDate = _fakeTimeProvider.GetUtcNow();
+        var visitDate = _timeService.CurrentTime;
         var ticket = BuildGeneralTicket(owner: user, visitDate: visitDate);
 
         _userRepository.Add(user);
@@ -231,14 +229,14 @@ public class AccessServiceTests
     {
         var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
         var attraction = BuildAttraction();
-        var ticket = BuildGeneralTicket(owner: user, visitDate: _fakeTimeProvider.GetUtcNow());
+        var ticket = BuildGeneralTicket(owner: user, visitDate: _timeService.CurrentTime);
         _userRepository.Add(user);
         _attractionRepository.Add(attraction);
         _attractionRepository.Save();
         _ticketRepository.Add(ticket);
         _ticketRepository.Save();
 
-        var visit = new Visit(_fakeTimeProvider.GetUtcNow(), _fakeTimeProvider.GetUtcNow(), attraction, ticket, user)
+        var visit = new Visit(_timeService.CurrentTime, _timeService.CurrentTime, attraction, ticket, user)
         {
             VisitId = Guid.NewGuid(),
             TicketId = ticket.TicketId,
@@ -256,9 +254,9 @@ public class AccessServiceTests
     [ExpectedException(typeof(AttractionAccessDeniedException))]
     public void EnterAttraction_UserBelowMinimumAge_ThrowsAccessDeniedException()
     {
-        var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid(), BirthDate = _fakeTimeProvider.GetUtcNow().AddYears(-5) };
+        var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid(), BirthDate = _timeService.CurrentTime.AddYears(-5) };
         var attraction = BuildAttraction(minAge: 10);
-        var visitDate = _fakeTimeProvider.GetUtcNow();
+        var visitDate = _timeService.CurrentTime;
         var ticket = BuildGeneralTicket(owner: user, visitDate: visitDate);
 
         _userRepository.Add(user);
@@ -275,7 +273,7 @@ public class AccessServiceTests
     public void EnterAttraction_AttractionFull_ThrowsccessDeniedException()
     {
         var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
-        var visitDate = _fakeTimeProvider.GetUtcNow();
+        var visitDate = _timeService.CurrentTime;
 
         var attraction = BuildAttraction(capacity: 1);
         var ticket = BuildGeneralTicket(owner: user, visitDate: visitDate);
@@ -301,7 +299,7 @@ public class AccessServiceTests
     public void EnterAttraction_AttractionNotActiveOrWithIncident_ThrowsAccessDeniedException()
     {
         var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
-        var visitDate = _fakeTimeProvider.GetUtcNow();
+        var visitDate = _timeService.CurrentTime;
 
         var inactiveAttraction = BuildAttraction(isActive: false);
         var ticket = BuildGeneralTicket(owner: user, visitDate: visitDate);
@@ -321,7 +319,7 @@ public class AccessServiceTests
     {
         var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
         var attraction = BuildAttraction();
-        var invalidDate = _fakeTimeProvider.GetUtcNow().AddDays(-1);
+        var invalidDate = _timeService.CurrentTime.AddDays(-1);
         var ticket = BuildGeneralTicket(owner: user, visitDate: invalidDate);
 
         _userRepository.Add(user);
@@ -339,7 +337,7 @@ public class AccessServiceTests
     {
         var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
         var attraction = BuildAttraction();
-        var visitDate = _fakeTimeProvider.GetUtcNow();
+        var visitDate = _timeService.CurrentTime;
         var @event = new Event();
 
         var ticket = new SpecialEventTicket
@@ -365,7 +363,7 @@ public class AccessServiceTests
     {
         var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
         var attraction = BuildAttraction();
-        var visitDate = _fakeTimeProvider.GetUtcNow();
+        var visitDate = _timeService.CurrentTime;
 
         var ticket = new Ticket
         {
@@ -389,8 +387,8 @@ public class AccessServiceTests
     {
         var user = new User("Test", "User", "test@example.com", "password123!") { UserId = Guid.NewGuid() };
         var attraction = BuildAttraction();
-        var nfcTicket = BuildNFCTicket(owner: user, visitDate: _fakeTimeProvider.GetUtcNow());
-        var qrTicket = BuildQRTicket(owner: user, visitDate: _fakeTimeProvider.GetUtcNow());
+        var nfcTicket = BuildNFCTicket(owner: user, visitDate: _timeService.CurrentTime);
+        var qrTicket = BuildQRTicket(owner: user, visitDate: _timeService.CurrentTime);
 
         _userRepository.Add(user);
         _attractionRepository.Add(attraction);
@@ -415,7 +413,7 @@ public class AccessServiceTests
     {
         var user = new User("Test", "User", "test@example.com", "password123!") { UserId = Guid.NewGuid() };
         var attraction = BuildAttraction();
-        var nfcTicket = BuildNFCTicket(owner: user, visitDate: _fakeTimeProvider.GetUtcNow());
+        var nfcTicket = BuildNFCTicket(owner: user, visitDate: _timeService.CurrentTime);
 
         _userRepository.Add(user);
         _attractionRepository.Add(attraction);
@@ -432,8 +430,8 @@ public class AccessServiceTests
     {
         var user = new User("Test", "User", "test@example.com", "password123!") { UserId = Guid.NewGuid() };
         var attraction = BuildAttraction();
-        var nfcTicket = BuildNFCTicket(owner: user, visitDate: _fakeTimeProvider.GetUtcNow());
-        var invalidQrTicket = BuildQRTicket(owner: user, visitDate: _fakeTimeProvider.GetUtcNow().AddDays(-1));
+        var nfcTicket = BuildNFCTicket(owner: user, visitDate: _timeService.CurrentTime);
+        var invalidQrTicket = BuildQRTicket(owner: user, visitDate: _timeService.CurrentTime.AddDays(-1));
 
         _userRepository.Add(user);
         _attractionRepository.Add(attraction);
@@ -450,9 +448,9 @@ public class AccessServiceTests
     {
         var user = new User("Test", "User", "test@example.com", "password123!") { UserId = Guid.NewGuid() };
         var attraction = BuildAttraction();
-        var nfcTicket = BuildNFCTicket(owner: user, visitDate: _fakeTimeProvider.GetUtcNow());
-        var invalidQrTicket = BuildQRTicket(owner: user, visitDate: _fakeTimeProvider.GetUtcNow().AddDays(-1));
-        var validQrTicket = BuildQRTicket(owner: user, visitDate: _fakeTimeProvider.GetUtcNow());
+        var nfcTicket = BuildNFCTicket(owner: user, visitDate: _timeService.CurrentTime);
+        var invalidQrTicket = BuildQRTicket(owner: user, visitDate: _timeService.CurrentTime.AddDays(-1));
+        var validQrTicket = BuildQRTicket(owner: user, visitDate: _timeService.CurrentTime);
 
         _userRepository.Add(user);
         _attractionRepository.Add(attraction);
@@ -476,7 +474,7 @@ public class AccessServiceTests
     {
         var user = new User("Test", "User", "test@example.com", "password123!") { UserId = Guid.NewGuid() };
         var attraction = BuildAttraction();
-        var ticket = BuildGeneralTicket(owner: user, visitDate: _fakeTimeProvider.GetUtcNow());
+        var ticket = BuildGeneralTicket(owner: user, visitDate: _timeService.CurrentTime);
         ticket.Type = (TicketType)999222222;
 
         _userRepository.Add(user);
@@ -500,19 +498,19 @@ public class AccessServiceTests
         var user = new User("Test", "User", "test@example.com", "password123!");
         _userRepository.Add(user);
 
-        var ticket1 = BuildGeneralTicket(owner: user, visitDate: _fakeTimeProvider.GetUtcNow());
-        var visit1 = new Visit(_fakeTimeProvider.GetUtcNow(), null, attraction1, ticket1, user);
-        var ticket2 = BuildGeneralTicket(owner: user, visitDate: _fakeTimeProvider.GetUtcNow());
-        var visit2 = new Visit(_fakeTimeProvider.GetUtcNow(), null, attraction1, ticket2, user);
-        var ticket3 = BuildGeneralTicket(owner: user, visitDate: _fakeTimeProvider.GetUtcNow());
-        var visit3 = new Visit(_fakeTimeProvider.GetUtcNow(), null, attraction2, ticket3, user);
+        var ticket1 = BuildGeneralTicket(owner: user, visitDate: _timeService.CurrentTime);
+        var visit1 = new Visit(_timeService.CurrentTime, null, attraction1, ticket1, user);
+        var ticket2 = BuildGeneralTicket(owner: user, visitDate: _timeService.CurrentTime);
+        var visit2 = new Visit(_timeService.CurrentTime, null, attraction1, ticket2, user);
+        var ticket3 = BuildGeneralTicket(owner: user, visitDate: _timeService.CurrentTime);
+        var visit3 = new Visit(_timeService.CurrentTime, null, attraction2, ticket3, user);
 
         _visitRepository.Add(visit1);
         _visitRepository.Add(visit2);
         _visitRepository.Add(visit3);
         _visitRepository.Save();
 
-        var startDate = _fakeTimeProvider.GetUtcNow().Date;
+        var startDate = _timeService.CurrentTime.Date;
         var endDate = startDate.AddDays(1);
         var visitsByAttraction = _accessService.GetAllAttractionsVisitsBetweenDates(startDate, endDate);
 
@@ -530,7 +528,7 @@ public class AccessServiceTests
         _attractionRepository.Add(attraction2);
         _attractionRepository.Save();
 
-        var startDate = _fakeTimeProvider.GetUtcNow().Date;
+        var startDate = _timeService.CurrentTime;
         var endDate = startDate.AddDays(1);
 
         var visitsByAttraction = _accessService.GetAllAttractionsVisitsBetweenDates(startDate, endDate);

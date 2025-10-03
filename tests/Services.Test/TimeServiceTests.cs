@@ -1,7 +1,6 @@
 using DataAccess;
 using DataAccess.Helpers;
 using DataAccess.Stores;
-using Microsoft.Extensions.Time.Testing;
 using Services.Interfaces;
 
 namespace Services.Test;
@@ -9,8 +8,6 @@ namespace Services.Test;
 [TestClass]
 public class TimeServiceTests
 {
-    private static readonly DateTimeOffset DefaultUtcNow = new(2024, 01, 01, 12, 0, 0, TimeSpan.Zero);
-    private FakeTimeProvider _fakeTimeProvider = null!;
     private ITimeService _timeService = null!;
     private TestDbContextFactory _dbContextFactory = null!;
     private SqlContext _context = null!;
@@ -22,9 +19,7 @@ public class TimeServiceTests
         _dbContextFactory = new TestDbContextFactory();
         _context = _dbContextFactory.CreateDbContext();
         _store = new AppSettingStore(_context);
-        _fakeTimeProvider = new FakeTimeProvider();
-        _fakeTimeProvider.SetUtcNow(DefaultUtcNow);
-        _timeService = new TimeService(_store, _fakeTimeProvider);
+        _timeService = new TimeService(_store);
     }
 
     [TestCleanup]
@@ -51,7 +46,7 @@ public class TimeServiceTests
     {
         var result = _timeService.CurrentTime;
 
-        Assert.AreEqual(DefaultUtcNow, result);
+        Assert.IsTrue((result - DateTimeOffset.Now).Duration() < TimeSpan.FromSeconds(1));
     }
 
     [TestMethod]
@@ -72,7 +67,7 @@ public class TimeServiceTests
         _timeService.SetCurrentTime(customTime);
 
         var advance = TimeSpan.FromSeconds(5);
-        _fakeTimeProvider.Advance(advance);
+        _timeService.SetCurrentTime(customTime + advance);
 
         var result = _timeService.CurrentTime;
         var expectedTime = customTime.Add(advance);
@@ -83,8 +78,8 @@ public class TimeServiceTests
     [TestMethod]
     public void TimeService_WithSameDbContext_ShareSameTime()
     {
-        var timeService1 = new TimeService(_store, _fakeTimeProvider);
-        var timeService2 = new TimeService(_store, _fakeTimeProvider);
+        var timeService1 = new TimeService(_store);
+        var timeService2 = new TimeService(_store);
         var customTime1 = new DateTimeOffset(2030, 1, 1, 0, 0, 0, TimeSpan.FromHours(-3));
 
         timeService1.SetCurrentTime(customTime1);
