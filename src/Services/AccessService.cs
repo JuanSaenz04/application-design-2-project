@@ -40,9 +40,8 @@ public class AccessService(IRepository<Attraction> attractions, IRepository<Tick
             exitTime: null,
             attractionVisited: attraction,
             ticketUsed: ticket,
-            visitor: _users.GetById(ticket.OwnerId) ?? throw new NotFoundException<User>(ticket.OwnerId))
+            visitor: _users.GetById(ticket.OwnerId)!)
         {
-            VisitId = Guid.NewGuid(),
             TicketId = ticket.TicketId,
             UserId = ticket.OwnerId
         };
@@ -57,11 +56,11 @@ public class AccessService(IRepository<Attraction> attractions, IRepository<Tick
 
     private Guid EnterAttractionWithNFC(Attraction attraction, Ticket nfcTicket)
     {
-        var userQRTickets = _tickets.GetAll()
-            .Where(t => t.OwnerId == nfcTicket.OwnerId && t.Type == TicketType.QR)
+        var userQRTickets = _tickets
+            .GetAll(t => t.Type == TicketType.QR && t.OwnerId == nfcTicket.OwnerId)
             .ToList();
 
-        if (!userQRTickets.Any())
+        if (userQRTickets.Count == 0)
         {
             throw new AttractionAccessDeniedException("No QR tickets available for NFC validation");
         }

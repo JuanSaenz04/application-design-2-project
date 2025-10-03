@@ -9,7 +9,7 @@ public class CurrentUserService(IHttpContextAccessor httpContextAccessor) : ICur
 {
     public Guid GetCurrentUserId()
     {
-        var userIdClaim = httpContextAccessor.HttpContext?.User?.FindFirstValue(ClaimTypes.NameIdentifier);
+        var userIdClaim = httpContextAccessor.HttpContext?.User.FindFirstValue(ClaimTypes.NameIdentifier);
 
         if (Guid.TryParse(userIdClaim, out var userId))
         {

@@ -27,6 +27,6 @@ public class TestDbContextFactory : IDisposable
 
     public void Dispose()
     {
-        _connection?.Dispose();
+        _connection!.Dispose();
     }
 }

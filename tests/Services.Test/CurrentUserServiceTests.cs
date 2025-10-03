@@ -80,4 +80,12 @@ public class CurrentUserServiceTests
 
         Assert.ThrowsException<AuthenticationException>(() => _currentUserService.GetCurrentUserId());
     }
+
+    [TestMethod]
+    public void GetCurrentUserId_WhenHttpContextIsNull_ShouldThrowAuthenticationException()
+    {
+        _httpContextAccessorMock.Setup(a => a.HttpContext).Returns((HttpContext?)null);
+
+        Assert.ThrowsException<AuthenticationException>(() => _currentUserService.GetCurrentUserId());
+    }
 }

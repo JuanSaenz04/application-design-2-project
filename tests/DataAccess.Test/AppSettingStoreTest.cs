@@ -21,8 +21,8 @@ public class AppSettingStoreTest
     [TestCleanup]
     public void Cleanup()
     {
-        _context.Dispose();
         _factory.Dispose();
+        _context.Dispose();
     }
 
     [TestMethod]

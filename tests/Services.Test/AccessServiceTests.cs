@@ -469,6 +469,34 @@ public class AccessServiceTests
     }
 
     [TestMethod]
+    public void EnterAttraction_NFCWithValidTicketForAnotherUser_OnlyUsesOwnedTickets()
+    {
+        var user1 = new User("Test", "User1", "test1@example.com", "password");
+        var user2 = new User("Test", "User2", "test2@example.com", "password");
+
+        var attraction = BuildAttraction();
+        var nfcTicketUser1 = BuildNFCTicket(owner: user1, visitDate: _timeService.CurrentTime);
+        var anotherNfcTicketUser1 = BuildNFCTicket(owner: user1, visitDate: _timeService.CurrentTime);
+        var nfcTicketUser2 = BuildNFCTicket(owner: user2, visitDate: _timeService.CurrentTime);
+        var qrTicketUser1 = BuildQRTicket(owner: user1, visitDate: _timeService.CurrentTime.AddDays(-10));
+        var qrTicketUser2 = BuildQRTicket(owner: user2, visitDate: _timeService.CurrentTime);
+
+        _userRepository.Add(user1);
+        _userRepository.Add(user2);
+        _userRepository.Save();
+        _attractionRepository.Add(attraction);
+        _attractionRepository.Save();
+        _ticketRepository.Add(nfcTicketUser1);
+        _ticketRepository.Add(nfcTicketUser2);
+        _ticketRepository.Add(anotherNfcTicketUser1);
+        _ticketRepository.Add(qrTicketUser1);
+        _ticketRepository.Add(qrTicketUser2);
+        _ticketRepository.Save();
+
+        Assert.ThrowsException<AttractionAccessDeniedException>(() => _accessService.EnterAttraction(attraction.AttractionId, nfcTicketUser1.TicketId));
+    }
+
+    [TestMethod]
     [ExpectedException(typeof(AttractionAccessDeniedException))]
     public void EnterAttraction_UnsupportedTicketType_ThrowsccessDeniedException()
     {
@@ -535,6 +563,40 @@ public class AccessServiceTests
 
         Assert.AreEqual(2, visitsByAttraction.Count());
         Assert.AreEqual(0, visitsByAttraction.First(r => r.AttractionId == attraction1.AttractionId).TotalVisits);
+        Assert.AreEqual(0, visitsByAttraction.First(r => r.AttractionId == attraction2.AttractionId).TotalVisits);
+    }
+
+    [TestMethod]
+    public void GetAllAttractionsVisitsBetweenDates_WhenVisitsOutOfRange_VisitsArentAccountedFor()
+    {
+        var attraction1 = BuildAttraction();
+        var attraction2 = BuildAttraction();
+        _attractionRepository.Add(attraction1);
+        _attractionRepository.Add(attraction2);
+        _attractionRepository.Save();
+
+        var user = new User("Test", "User", "test@user.com", "password123!");
+        _userRepository.Add(user);
+
+        var ticket1 = BuildGeneralTicket(owner: user, visitDate: _timeService.CurrentTime);
+        var visit1 = new Visit(_timeService.CurrentTime, null, attraction1, ticket1, user);
+        var ticket2 = BuildGeneralTicket(owner: user, visitDate: _timeService.CurrentTime);
+        var visit2 = new Visit(_timeService.CurrentTime, null, attraction1, ticket2, user);
+        var ticket3 = BuildGeneralTicket(owner: user, visitDate: _timeService.CurrentTime.AddDays(-10));
+        var visit3 = new Visit(_timeService.CurrentTime.AddDays(-10), null, attraction2, ticket3, user);
+
+        _visitRepository.Add(visit1);
+        _visitRepository.Add(visit2);
+        _visitRepository.Add(visit3);
+        _visitRepository.Save();
+
+        var startDate = _timeService.CurrentTime.AddDays(-1);
+        var endDate = startDate.AddDays(1);
+
+        var visitsByAttraction = _accessService.GetAllAttractionsVisitsBetweenDates(startDate, endDate);
+
+        Assert.AreEqual(2, visitsByAttraction.Count());
+        Assert.AreEqual(2, visitsByAttraction.First(r => r.AttractionId == attraction1.AttractionId).TotalVisits);
         Assert.AreEqual(0, visitsByAttraction.First(r => r.AttractionId == attraction2.AttractionId).TotalVisits);
     }
 }
