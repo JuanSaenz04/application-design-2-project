@@ -1,3 +1,4 @@
+using API.Filters;
 using DTOs.Request.User;
 using DTOs.Response.User;
 using Microsoft.AspNetCore.Authorization;
@@ -8,7 +9,7 @@ namespace API.Controllers;
 
 [ApiController]
 [Route("users")]
-[Authorize(Roles = "Administrator")]
+[RoleAuthorize(Roles = "Administrator")]
 public class UsersController(IUserService userService, ITicketService ticketService, ICurrentUserService currentUserService) : ControllerBase
 {
     [HttpGet]
@@ -46,7 +47,7 @@ public class UsersController(IUserService userService, ITicketService ticketServ
     }
 
     [HttpPut("{userId}")]
-    [Authorize]
+    [RoleAuthorize]
     public IActionResult UpdateUser([FromRoute] Guid userId, [FromBody] UserModificationDTO dto)
     {
         var requesterId = currentUserService.GetCurrentUserId();
@@ -55,7 +56,7 @@ public class UsersController(IUserService userService, ITicketService ticketServ
     }
 
     [HttpGet("profile")]
-    [Authorize]
+    [RoleAuthorize]
     public ActionResult<UserDetailDTO> GetProfile()
     {
         var userId = currentUserService.GetCurrentUserId();

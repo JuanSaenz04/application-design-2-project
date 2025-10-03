@@ -1,6 +1,6 @@
+using API.Filters;
 using DTOs.Request.Ranking;
 using DTOs.Response.Ranking;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Services.Interfaces;
 
@@ -8,7 +8,7 @@ namespace API.Controllers;
 
 [ApiController]
 [Route("ranking")]
-[Authorize(Roles = "Administrator")]
+[RoleAuthorize(Roles = "Administrator")]
 public class RankingController(IRankingService rankingService) : ControllerBase
 {
     [HttpGet]

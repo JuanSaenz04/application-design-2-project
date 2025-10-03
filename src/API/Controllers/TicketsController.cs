@@ -1,6 +1,6 @@
-﻿using DTOs.Request.Ticket;
+﻿using API.Filters;
+using DTOs.Request.Ticket;
 using DTOs.Response.Ticket;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Services.Interfaces;
 
@@ -8,7 +8,7 @@ namespace API.Controllers;
 
 [ApiController]
 [Route("tickets")]
-[Authorize]
+[RoleAuthorize]
 public class TicketsController(ITicketService ticketService, ICurrentUserService currentUserService) : ControllerBase
 {
     private readonly ITicketService _ticketService = ticketService;
