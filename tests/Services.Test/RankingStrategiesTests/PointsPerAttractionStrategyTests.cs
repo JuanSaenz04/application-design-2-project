@@ -160,4 +160,32 @@ public class PointsPerAttractionStrategyTests
 
         Assert.IsTrue(visits.All(v => v.AccountedForPoints == true));
     }
+
+    [TestMethod]
+    public void ComputePoints_WhenInvalidAttractionType_ShouldAssignZeroPoints()
+    {
+        var entryTime = DateTime.Now.AddDays(-10);
+        var visitor = _testVisitors[0];
+
+        var attraction = new Attraction
+        {
+            Name = "Unknown Attraction",
+            Type = (AttractionType)999 // Invalid type
+        };
+
+        var ticket = new Ticket
+        {
+            OwnerId = visitor.UserId
+        };
+
+        var visit = new Visit(entryTime, entryTime.AddHours(1), attraction, ticket, visitor);
+
+        var visits = new List<Visit> { visit };
+
+        var points = _strategy.ComputePoints(visits);
+
+        Assert.AreEqual(1, points.Count);
+        Assert.IsTrue(points.ContainsKey(visitor.UserId));
+        Assert.AreEqual(0, points[visitor.UserId]);
+    }
 }
