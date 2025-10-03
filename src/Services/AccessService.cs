@@ -112,14 +112,16 @@ public class AccessService(IRepository<Attraction> attractions, IRepository<Tick
     public IEnumerable<AttractionReportDto> GetAllAttractionsVisitsBetweenDates(DateTimeOffset startDate, DateTimeOffset endDate)
     {
         var filteredVisits = _visits
-            .GetAll(v => v.EntryTime >= startDate && v.EntryTime <= endDate);
+            .GetAll(v => v.EntryTime >= startDate && v.EntryTime <= endDate)
+            .Select(v => new { v.AttractionVisited.AttractionId })
+            .ToList();
 
         var result = _attractions
             .GetAll()
             .GroupJoin(
                 filteredVisits,
                 a => a.AttractionId,
-                v => v.AttractionVisited.AttractionId,
+                v => v.AttractionId,
                 (a, g) => new AttractionReportDto
                 {
                     AttractionId = a.AttractionId,
