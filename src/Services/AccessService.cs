@@ -40,7 +40,7 @@ public class AccessService(IRepository<Attraction> attractions, IRepository<Tick
             exitTime: null,
             attractionVisited: attraction,
             ticketUsed: ticket,
-            visitor: _users.GetById(ticket.OwnerId) ?? throw new NotFoundException<User>(ticket.OwnerId))
+            visitor: _users.GetById(ticket.OwnerId)!)
         {
             TicketId = ticket.TicketId,
             UserId = ticket.OwnerId
