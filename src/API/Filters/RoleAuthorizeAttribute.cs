@@ -32,7 +32,7 @@ public class RoleAuthorizeAttribute : Attribute, IAuthorizationFilter
 
             if (!requiredRoles.Any(role => userRoles.Contains(role, StringComparer.OrdinalIgnoreCase)))
             {
-                context.Result = new ForbidResult();
+                context.Result = new StatusCodeResult(StatusCodes.Status403Forbidden);
                 return;
             }
         }

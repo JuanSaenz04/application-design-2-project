@@ -97,7 +97,9 @@ public class RoleAuthorizeAttributeTests
         _attribute.Roles = "Administrator";
         _attribute.OnAuthorization(authContext);
 
-        Assert.IsInstanceOfType<ForbidResult>(authContext.Result);
+        Assert.IsInstanceOfType<StatusCodeResult>(authContext.Result);
+        var statusCodeResult = (StatusCodeResult)authContext.Result!;
+        Assert.AreEqual(StatusCodes.Status403Forbidden, statusCodeResult.StatusCode);
     }
 
     [TestMethod]
