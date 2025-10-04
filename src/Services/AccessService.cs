@@ -60,11 +60,6 @@ public class AccessService(IRepository<Attraction> attractions, IRepository<Tick
             .GetAll(t => t.Type == TicketType.QR && t.OwnerId == nfcTicket.OwnerId)
             .ToList();
 
-        if (userQRTickets.Count == 0)
-        {
-            throw new AttractionAccessDeniedException("No QR tickets available for NFC validation");
-        }
-
         Exception? lastException = null;
         foreach (var qrTicket in userQRTickets)
         {
