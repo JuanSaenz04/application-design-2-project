@@ -5,6 +5,7 @@ namespace Services.RankingStrategies;
 
 public class PointsPerSpecialEventStrategy : IRankingStrategy
 {
+    public string Name => "PointsPerSpecialEvent";
     public IDictionary<Guid, int> ComputePoints(IEnumerable<Visit> visits)
     {
         foreach (var visit in visits)

@@ -8,6 +8,7 @@ public class PointsPerComboStrategy : IRankingStrategy
     private readonly TimeSpan _windowLength;
     private readonly int _bonusPoints;
 
+    public string Name => "PointsPerCombo";
     public PointsPerComboStrategy()
     {
         _windowLength = TimeSpan.FromMinutes(20);
