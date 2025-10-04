@@ -44,7 +44,14 @@ public class RankingServiceTests
 
         _timeService = new TimeService(store);
         var appSettingStore = new AppSettingStore(_context);
-        _strategyProvider = new RankingStrategyProvider(appSettingStore);
+        var strategies = new List<IRankingStrategy>
+        {
+            new PointsPerAttractionStrategy(),
+            new PointsPerSpecialEventStrategy(),
+            new PointsPerComboStrategy()
+        };
+        var strategyRegistry = new RankingStrategyRegistry(strategies);
+        _strategyProvider = new RankingStrategyProvider(appSettingStore, strategyRegistry);
 
         _rankingService = new RankingService(
             _scoreRepository,

@@ -2,6 +2,8 @@ using DataAccess;
 using DataAccess.Helpers;
 using DataAccess.Interfaces;
 using DataAccess.Stores;
+using Services.Exceptions;
+using Services.Interfaces;
 using Services.RankingStrategies;
 
 namespace Services.Test.RankingStrategiesTests;
@@ -20,7 +22,14 @@ public class RankingStrategyProviderTests
         _factory = new TestDbContextFactory();
         _context = _factory.CreateDbContext();
         _store = new AppSettingStore(_context);
-        _provider = new(_store);
+        var strategies = new List<IRankingStrategy>
+        {
+            new PointsPerAttractionStrategy(),
+            new PointsPerSpecialEventStrategy(),
+            new PointsPerComboStrategy()
+        };
+        var strategyRegistry = new RankingStrategyRegistry(strategies);
+        _provider = new(_store, strategyRegistry);
     }
 
     [TestCleanup]
@@ -57,6 +66,6 @@ public class RankingStrategyProviderTests
     [TestMethod]
     public void SetActiveStrategy_WhenInvalidStrategy_ShouldThrowException()
     {
-        Assert.ThrowsException<ArgumentException>(() => _provider.SetActiveStrategy("InvalidStrategy"));
+        Assert.ThrowsException<InvalidStrategyNameException>(() => _provider.SetActiveStrategy("InvalidStrategy"));
     }
 }

@@ -1,5 +1,4 @@
 using API.Controllers;
-using DTOs.Request.Ranking;
 using Microsoft.AspNetCore.Mvc;
 using Moq;
 using Services.Interfaces;
@@ -26,16 +25,5 @@ public class RankingControllerTests
 
         Assert.IsInstanceOfType<OkObjectResult>(result.Result);
         _rankingServiceMock.Verify(s => s.GetTop10RankedVisitors(), Times.Once);
-    }
-
-    [TestMethod]
-    public void SetRankingStrategy_ShouldReturnOk()
-    {
-        var dto = new SetRankingStrategyDTO("PointsPerAttraction");
-
-        var result = _rankingController.SetRankingStrategy(dto);
-
-        Assert.IsInstanceOfType<NoContentResult>(result);
-        _rankingServiceMock.Verify(s => s.SetRankingStrategy(dto.StrategyName), Times.Once);
     }
 }

@@ -5,6 +5,7 @@ namespace Services.RankingStrategies;
 
 public class PointsPerAttractionStrategy : IRankingStrategy
 {
+    public string Name => "PointsPerAttraction";
     public IDictionary<Guid, int> ComputePoints(IEnumerable<Visit> visits)
     {
         foreach (var visit in visits)

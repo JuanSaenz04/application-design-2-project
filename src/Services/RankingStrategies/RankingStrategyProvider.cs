@@ -3,7 +3,7 @@ using Services.Interfaces;
 
 namespace Services.RankingStrategies;
 
-public class RankingStrategyProvider(IAppSettingStore appSettingStore) : IRankingStrategyProvider
+public class RankingStrategyProvider(IAppSettingStore appSettingStore, IRankingStrategyRegistry strategyRegistry) : IRankingStrategyProvider
 {
     private const string ActiveStrategyKey = "ActiveRankingStrategy";
     private const string DefaultStrategyName = "PointsPerAttraction";
@@ -17,12 +17,12 @@ public class RankingStrategyProvider(IAppSettingStore appSettingStore) : IRankin
             appSettingStore.SetValue(ActiveStrategyKey, strategyName);
         }
 
-        return RankingStrategiesFactory.GetStrategy(strategyName);
+        return strategyRegistry.GetStrategy(strategyName);
     }
 
     public void SetActiveStrategy(string strategyName)
     {
-        RankingStrategiesFactory.GetStrategy(strategyName);
+        strategyRegistry.GetStrategy(strategyName);
         appSettingStore.SetValue(ActiveStrategyKey, strategyName);
     }
 }

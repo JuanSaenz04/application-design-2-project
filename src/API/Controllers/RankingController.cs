@@ -1,5 +1,4 @@
 using API.Filters;
-using DTOs.Request.Ranking;
 using DTOs.Response.Ranking;
 using Microsoft.AspNetCore.Mvc;
 using Services.Interfaces;
@@ -16,12 +15,5 @@ public class RankingController(IRankingService rankingService) : ControllerBase
     {
         var topVisitors = rankingService.GetTop10RankedVisitors();
         return Ok(new ScoreBoardDTO(topVisitors));
-    }
-
-    [HttpPost("strategy")]
-    public IActionResult SetRankingStrategy([FromBody] SetRankingStrategyDTO dto)
-    {
-        rankingService.SetRankingStrategy(dto.StrategyName);
-        return NoContent();
     }
 }

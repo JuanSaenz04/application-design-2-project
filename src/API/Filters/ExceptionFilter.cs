@@ -46,6 +46,12 @@ public class ExceptionFilter : IExceptionFilter
             response.Message = context.Exception.Message;
         }
 
+        if (context.Exception is InvalidStrategyNameException)
+        {
+            statusCode = 400;
+            response.Message = context.Exception.Message;
+        }
+
         context.Result = new ObjectResult(response)
         {
             StatusCode = statusCode
