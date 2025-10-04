@@ -33,7 +33,13 @@ public static class ServiceFactoryHandler
         services.AddScoped<IRepository<Score>, ScoreRepository>();
         services.AddScoped<IAppSettingStore, AppSettingStore>();
 
-        // Providers
+        // Strategies
+        services.AddScoped<IRankingStrategy, PointsPerAttractionStrategy>();
+        services.AddScoped<IRankingStrategy, PointsPerSpecialEventStrategy>();
+        services.AddScoped<IRankingStrategy, PointsPerComboStrategy>();
+
+        // Providers and registries
+        services.AddScoped<IRankingStrategyRegistry, RankingStrategyRegistry>();
         services.AddScoped<IRankingStrategyProvider, RankingStrategyProvider>();
 
         // Services
