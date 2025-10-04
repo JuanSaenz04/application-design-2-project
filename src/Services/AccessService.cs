@@ -79,8 +79,9 @@ public class AccessService(IRepository<Attraction> attractions, IRepository<Tick
             }
         }
 
-        throw new AttractionAccessDeniedException("No valid QR tickets found for NFC access");
-    }
+        var errorMessage = lastException?.Message ?? "No valid QR tickets found for NFC access";
+        throw new AttractionAccessDeniedException(errorMessage);
+}
 
     private static void EnsureAttractionHasCapacityLeft(Attraction attraction)
     {
