@@ -332,6 +332,32 @@ public class AccessServiceTests
     }
 
     [TestMethod]
+    public void EnterAttraction_TicketWithinEventDuration_EntersSuccessfully()
+    {
+        var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!");
+        var attraction = BuildAttraction();
+        var visitDate = _timeService.CurrentTime.AddDays(2);
+        var @event = new Event { Date = _timeService.CurrentTime.AddHours(-1) };
+        @event.AddAttraction(attraction);
+
+        _userRepository.Add(user);
+        _userRepository.Save();
+        var ticket = new SpecialEventTicket
+        {
+            TicketId = Guid.NewGuid(),
+            OwnerId = user.UserId,
+            VisitDate = visitDate,
+            Event = @event,
+        };
+        _attractionRepository.Add(attraction);
+        _attractionRepository.Save();
+        _ticketRepository.Add(ticket);
+        _ticketRepository.Save();
+
+        _accessService.EnterAttraction(attraction.AttractionId, ticket.TicketId);
+    }
+
+    [TestMethod]
     [ExpectedException(typeof(AttractionAccessDeniedException))]
     public void EnterAttraction_TicketWithoutAccess_ThrowsAccessDeniedException()
     {
