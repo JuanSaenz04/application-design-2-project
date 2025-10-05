@@ -140,8 +140,7 @@ public class AccessService(IRepository<Attraction> attractions, IRepository<Tick
 
     private void EnsureTicketValidForToday(Ticket t)
     {
-        var visitDate = t.VisitDate;
-        if (visitDate.Date != _clock.CurrentTime.Date)
+        if (!t.IsValidForDate(_clock.CurrentTime))
         {
             throw new AttractionAccessDeniedException("Ticket not valid for today");
         }
