@@ -2,5 +2,5 @@
 
 public class AttractionIdDTO
 {
-    public Guid Id { get; set; }
+    public Guid AttractionId { get; set; }
 }

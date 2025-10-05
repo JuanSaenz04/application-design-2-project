@@ -52,7 +52,7 @@ public class EventService(IRepository<Event> eventRepository, IRepository<Attrac
     public void AddAttraction(Guid eventId, AttractionIdDTO dto)
     {
         var @event = eventRepository.GetById(eventId) ?? throw new NotFoundException<Event>(eventId);
-        var attraction = attractionRepository.GetById(dto.Id) ?? throw new NotFoundException<Attraction>(dto.Id);
+        var attraction = attractionRepository.GetById(dto.AttractionId) ?? throw new NotFoundException<Attraction>(dto.AttractionId);
         @event.Attractions.Add(attraction);
         eventRepository.Save();
     }

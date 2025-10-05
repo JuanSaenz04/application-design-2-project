@@ -159,7 +159,7 @@ public class EventServiceTests
 
         var dto = new AttractionIdDTO()
         {
-            Id = attractionId
+            AttractionId = attractionId
         };
 
         var eventId = _eventService.AddEvent(_eventExample);
@@ -186,7 +186,7 @@ public class EventServiceTests
         });
         var dto = new AttractionIdDTO()
         {
-            Id = attractionId
+            AttractionId = attractionId
         };
 
         Assert.ThrowsException<NotFoundException<Event>>(() =>
@@ -202,7 +202,7 @@ public class EventServiceTests
 
         var dto = new AttractionIdDTO()
         {
-            Id = Guid.NewGuid()
+            AttractionId = Guid.NewGuid()
         };
 
         Assert.ThrowsException<NotFoundException<Attraction>>(() =>
@@ -225,7 +225,7 @@ public class EventServiceTests
         });
         var dto = new AttractionIdDTO()
         {
-            Id = attractionId
+            AttractionId = attractionId
         };
 
         _eventService.AddAttraction(eventId, dto);

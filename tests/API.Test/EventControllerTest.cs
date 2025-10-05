@@ -93,7 +93,7 @@ public class EventControllerTest
         var eventId = Guid.NewGuid();
         var dto = new AttractionIdDTO()
         {
-            Id = Guid.NewGuid()
+            AttractionId = Guid.NewGuid()
         };
 
         var result = _controller.AddAttraction(eventId, dto);
