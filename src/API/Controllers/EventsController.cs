@@ -97,24 +97,69 @@ public class EventsController(IEventService eventService) : ControllerBase
         return NoContent();
     }
 
+    /// <summary>
+    /// Obtiene las atracciones incluidas en un evento.
+    /// </summary>
+    /// <param name="eventId">El id del evento.</param>
+    /// <returns>Las atracciones del evento.</returns>
+    /// <response code="200">Listado de atracciones obtenido exitosamente.</response>
+    /// <response code="400">Datos de entrada inválidos.</response>
+    /// <response code="401">Usuario no autenticado.</response>
+    /// <response code="404">Evento no encontrado.</response>
     [HttpGet("{eventId}/attractions")]
     [RoleAuthorize]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public ActionResult<IEnumerable<AttractionSummaryEventDTO>> GetAttractions([FromRoute] Guid eventId)
     {
         var attractions = _eventService.GetAttractions(eventId);
         return Ok(attractions);
     }
 
+    /// <summary>
+    /// Añade una atracción a un evento.
+    /// </summary>
+    /// <param name="eventId">El id del evento.</param>
+    /// <param name="dto">El id de la atracción a añadir.</param>
+    /// <returns>Sin contenido.</returns>
+    /// <response code="204">Atracción añadida exitosamente.</response>
+    /// <response code="400">Datos de entrada inválidos.</response>
+    /// <response code="401">Usuario no autenticado.</response>
+    /// <response code="403">Usuario no dispone de los permisos necesarios.</response>
+    /// <response code="404">Evento o atracción no encontrado.</response>
     [HttpPost("{eventId}/attractions")]
     [RoleAuthorize(Roles = "Administrator")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public ActionResult AddAttraction([FromRoute] Guid eventId, [FromBody] AttractionIdDTO dto)
     {
         _eventService.AddAttraction(eventId, dto);
         return NoContent();
     }
 
+    /// <summary>
+    /// Elimina una atracción de un evento.
+    /// </summary>
+    /// <param name="eventId">El id del evento.</param>
+    /// <param name="attractionId">El id de la atracción a eliminar.</param>
+    /// <returns>Sin contenido.</returns>
+    /// <response code="204">Atracción eliminada exitosamente.</response>
+    /// <response code="400">Datos de entrada inválidos.</response>
+    /// <response code="401">Usuario no autenticado.</response>
+    /// <response code="403">Usuario no dispone de los permisos necesarios.</response>
+    /// <response code="404">Evento no encontrado.</response>
     [HttpDelete("{eventId}/attractions/{attractionId}")]
     [RoleAuthorize(Roles = "Administrator")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
     public ActionResult DeleteAttraction([FromRoute] Guid eventId, [FromRoute] Guid attractionId)
     {
         _eventService.DeleteAttraction(eventId, attractionId);
