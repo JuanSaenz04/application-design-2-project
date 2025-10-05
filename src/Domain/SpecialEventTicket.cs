@@ -19,4 +19,12 @@ public class SpecialEventTicket : Ticket
     {
         return IncludesAttraction(attraction) ? 3 : 1;
     }
+
+    public override bool IsValidForDate(DateTimeOffset date)
+    {
+        var eventDateTime = Event.Date;
+        var eventEndDateTime = eventDateTime.AddHours(4);
+
+        return (date >= eventDateTime && date <= eventEndDateTime) || base.IsValidForDate(date);
+    }
 }

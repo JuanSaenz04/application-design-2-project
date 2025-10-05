@@ -107,4 +107,27 @@ public class SpecialEventTicketTest
 
         Assert.AreEqual(1, _ticket.PointMultipler(attraction));
     }
+
+    [TestMethod]
+    public void IsValidForDate_WhenWithinEventDuration_ShouldReturnTrue()
+    {
+        var eventDate = _ticket.Event.Date;
+        var withinEventDuration = eventDate.AddHours(2);
+        Assert.IsTrue(_ticket.IsValidForDate(withinEventDuration));
+    }
+
+    [TestMethod]
+    public void IsValidForDate_WhenOutsideEventDuration_ShouldReturnFalse()
+    {
+        var eventDate = _ticket.Event.Date;
+        var outsideEventDuration = eventDate.AddHours(5);
+        Assert.IsFalse(_ticket.IsValidForDate(outsideEventDuration));
+    }
+
+    [TestMethod]
+    public void IsValidForDate_WhenOnVisitDate_ShouldReturnTrue()
+    {
+        var visitDate = _ticket.VisitDate;
+        Assert.IsTrue(_ticket.IsValidForDate(visitDate));
+    }
 }
