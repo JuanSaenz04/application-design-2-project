@@ -99,4 +99,29 @@ public class TicketTest
         };
         Assert.AreEqual(1, _ticket.PointMultipler(attraction));
     }
+
+    [TestMethod]
+    public void IsValidForDate_WhenSameDate_ShouldReturnTrue()
+    {
+        var date = DateTimeOffset.Now;
+        var ticket = new Ticket
+        {
+            OwnerId = Guid.NewGuid(),
+            VisitDate = date
+        };
+        Assert.IsTrue(ticket.IsValidForDate(date));
+    }
+
+    [TestMethod]
+    public void IsValidForDate_WhenDifferentDate_ShouldReturnFalse()
+    {
+        var date = DateTimeOffset.Now;
+        var ticket = new Ticket
+        {
+            OwnerId = Guid.NewGuid(),
+            VisitDate = date
+        };
+        var differentDate = date.AddDays(1);
+        Assert.IsFalse(ticket.IsValidForDate(differentDate));
+    }
 }
