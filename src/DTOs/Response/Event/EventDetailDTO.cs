@@ -4,7 +4,7 @@ public record EventDetailDTO
 (
     Guid EventId,
     string Name,
-    DateTime Date,
+    DateTimeOffset Date,
     TimeSpan Time,
     int Capacity,
     int AdditionalCost
