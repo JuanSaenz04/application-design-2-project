@@ -157,9 +157,14 @@ public class EventServiceTests
             Type = "Show"
         });
 
+        var dto = new AttractionIdDTO()
+        {
+            AttractionId = attractionId
+        };
+
         var eventId = _eventService.AddEvent(_eventExample);
 
-        _eventService.AddAttraction(eventId, attractionId);
+        _eventService.AddAttraction(eventId, dto);
 
         var attractions = _eventService.GetAttractions(eventId);
 
@@ -179,10 +184,14 @@ public class EventServiceTests
             MinimumAge = 5,
             Type = "Show"
         });
+        var dto = new AttractionIdDTO()
+        {
+            AttractionId = attractionId
+        };
 
         Assert.ThrowsException<NotFoundException<Event>>(() =>
         {
-            _eventService.AddAttraction(nonExistentEventId, attractionId);
+            _eventService.AddAttraction(nonExistentEventId, dto);
         });
     }
 
@@ -190,11 +199,15 @@ public class EventServiceTests
     public void AddAttraction_WhenAttractionDoesNotExist_ShouldThrowException()
     {
         var eventId = _eventService.AddEvent(_eventExample);
-        var nonExistentAttractionId = Guid.NewGuid();
+
+        var dto = new AttractionIdDTO()
+        {
+            AttractionId = Guid.NewGuid()
+        };
 
         Assert.ThrowsException<NotFoundException<Attraction>>(() =>
         {
-            _eventService.AddAttraction(eventId, nonExistentAttractionId);
+            _eventService.AddAttraction(eventId, dto);
         });
     }
 
@@ -210,8 +223,12 @@ public class EventServiceTests
             MinimumAge = 5,
             Type = "Show"
         });
+        var dto = new AttractionIdDTO()
+        {
+            AttractionId = attractionId
+        };
 
-        _eventService.AddAttraction(eventId, attractionId);
+        _eventService.AddAttraction(eventId, dto);
 
         _eventService.DeleteAttraction(eventId, attractionId);
 

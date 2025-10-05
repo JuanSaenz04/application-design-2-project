@@ -1,4 +1,5 @@
 ﻿using API.Controllers;
+using DTOs.Request.Attraction;
 using DTOs.Request.Event;
 using Microsoft.AspNetCore.Mvc;
 using Moq;
@@ -90,12 +91,15 @@ public class EventControllerTest
     public void AddAttraction_CallsAddAttraction()
     {
         var eventId = Guid.NewGuid();
-        var attractionId = Guid.NewGuid();
+        var dto = new AttractionIdDTO()
+        {
+            AttractionId = Guid.NewGuid()
+        };
 
-        var result = _controller.AddAttraction(eventId, attractionId);
+        var result = _controller.AddAttraction(eventId, dto);
 
         Assert.IsInstanceOfType<NoContentResult>(result);
-        _mockEventService.Verify(s => s.AddAttraction(eventId, attractionId), Times.Once);
+        _mockEventService.Verify(s => s.AddAttraction(eventId, dto), Times.Once);
     }
 
     [TestMethod]

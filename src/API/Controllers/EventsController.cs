@@ -1,4 +1,5 @@
 ﻿using API.Filters;
+using DTOs.Request.Attraction;
 using DTOs.Request.Event;
 using DTOs.Response.Event;
 using Microsoft.AspNetCore.Mvc;
@@ -53,9 +54,9 @@ public class EventsController(IEventService eventService) : ControllerBase
     }
 
     [HttpPost("{eventId}/attractions")]
-    public ActionResult AddAttraction([FromRoute] Guid eventId, [FromBody] Guid attractionId)
+    public ActionResult AddAttraction([FromRoute] Guid eventId, [FromBody] AttractionIdDTO dto)
     {
-        _eventService.AddAttraction(eventId, attractionId);
+        _eventService.AddAttraction(eventId, dto);
         return NoContent();
     }
 
