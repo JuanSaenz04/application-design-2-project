@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using DataAccess.Interfaces;
 using Domain;
+using DTOs.Request.Attraction;
 using DTOs.Request.Event;
 using DTOs.Response.Attraction;
 using DTOs.Response.Event;
@@ -48,10 +49,10 @@ public class EventService(IRepository<Event> eventRepository, IRepository<Attrac
         return mapper.Map<IEnumerable<AttractionSummaryEventDTO>>(@event.Attractions);
     }
 
-    public void AddAttraction(Guid eventId, Guid attractionId)
+    public void AddAttraction(Guid eventId, AttractionIdDTO dto)
     {
         var @event = eventRepository.GetById(eventId) ?? throw new NotFoundException<Event>(eventId);
-        var attraction = attractionRepository.GetById(attractionId) ?? throw new NotFoundException<Attraction>(attractionId);
+        var attraction = attractionRepository.GetById(dto.Id) ?? throw new NotFoundException<Attraction>(dto.Id);
         @event.Attractions.Add(attraction);
         eventRepository.Save();
     }
