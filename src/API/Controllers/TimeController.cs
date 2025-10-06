@@ -26,7 +26,7 @@ public class TimeController(ITimeService timeService) : ControllerBase
         return Ok(dto);
     }
 
-    [HttpPost]
+    [HttpPut]
     public IActionResult SetCustomTime([FromBody] SetTimeRequest request)
     {
         _timeService.SetCurrentTime(request.TimeValue);
