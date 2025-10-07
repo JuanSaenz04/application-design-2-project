@@ -12,16 +12,22 @@ public class VisitRepository(SqlContext context) : IRepository<Visit>
     {
         if (predicate is null)
         {
-            return _context.Visits.Include(v => v.AttractionVisited);
+            return _context.Visits
+                .Include(v => v.AttractionVisited)
+                .Include(v => v.Visitor);
         }
 
-        return _context.Visits.Include(v => v.AttractionVisited).Where(predicate);
+        return _context.Visits
+            .Include(v => v.AttractionVisited)
+            .Include(v => v.Visitor)
+            .Where(predicate);
     }
 
     public Visit? GetById(Guid id)
     {
         return _context.Visits
             .Include(v => v.AttractionVisited)
+            .Include(v => v.Visitor)
             .FirstOrDefault(v => v.VisitId == id);
     }
 
