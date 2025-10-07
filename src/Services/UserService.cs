@@ -31,16 +31,16 @@ public class UserService(IRepository<User> userRepository, IRepository<Role> rol
         {
             user = mapper.Map<User>(dto);
         }
-        catch (AutoMapperMappingException ex) when (ex.InnerException is ArgumentException argEx)
+        catch (AutoMapperMappingException ex) when (ex.InnerException is InvalidMembershipLevelException innEx)
         {
-            throw argEx;
+            throw innEx;
         }
 
         if (dto.Roles.Contains("Visitor"))
         {
             if (dto.BirthDate is null)
             {
-                throw new ArgumentException("BirthDate must be provided for Visitor role.");
+                throw new MissingBirthDateException();
             }
 
             user.MembershipLevel ??= MembershipLevel.Standard;
@@ -76,7 +76,7 @@ public class UserService(IRepository<User> userRepository, IRepository<Role> rol
     {
         if (!ValidRoles.Contains(roleName, StringComparer.OrdinalIgnoreCase))
         {
-            throw new ArgumentException($"Invalid role name: {roleName}. Valid roles are: {string.Join(", ", ValidRoles)}");
+            throw new InvalidRoleException(roleName, ValidRoles);
         }
 
         var role = roleRepository.GetAll(r => r.Name.Equals(roleName, StringComparison.OrdinalIgnoreCase)).FirstOrDefault();

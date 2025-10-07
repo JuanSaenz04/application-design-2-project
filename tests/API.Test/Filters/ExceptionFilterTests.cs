@@ -158,4 +158,54 @@ public class ExceptionFilterTests
         Assert.IsFalse(dto.ExecutionSuccessful);
         Assert.AreEqual(_context.Exception.Message, dto.Message);
     }
+
+    [TestMethod]
+    public void OnException_WhenInvalidRoleException_ShouldResponseBadRequest()
+    {
+        _context.Exception = new InvalidRoleException("InvalidRole", ["Visitor", "Operator", "Admin"]);
+        _attribute.OnException(_context);
+
+        var response = _context.Result as ObjectResult;
+
+        Assert.IsNotNull(response);
+        Assert.AreEqual((int)HttpStatusCode.BadRequest, response.StatusCode);
+
+        var dto = response.Value as ExceptionFilterResponseDTO;
+        Assert.IsNotNull(dto);
+        Assert.IsFalse(dto.ExecutionSuccessful);
+        Assert.AreEqual(_context.Exception.Message, dto.Message);
+    }
+
+    [TestMethod]
+    public void OnException_WhenMissingBirthDateException_ShouldResponseBadRequest()
+    {
+        _context.Exception = new MissingBirthDateException();
+        _attribute.OnException(_context);
+
+        var response = _context.Result as ObjectResult;
+
+        Assert.IsNotNull(response);
+        Assert.AreEqual((int)HttpStatusCode.BadRequest, response.StatusCode);
+
+        var dto = response.Value as ExceptionFilterResponseDTO;
+        Assert.IsNotNull(dto);
+        Assert.IsFalse(dto.ExecutionSuccessful);
+        Assert.AreEqual(_context.Exception.Message, dto.Message);
+    }
+
+    [TestMethod]
+    public void OnException_WhenInvalidMembershipLevelException_ShouldResponseBadRequest()
+    {
+        _context.Exception = new InvalidMembershipLevelException("InvalidMembershipLevel");
+        _attribute.OnException(_context);
+
+        var response = _context.Result as ObjectResult;
+        Assert.IsNotNull(response);
+        Assert.AreEqual((int)HttpStatusCode.BadRequest, response.StatusCode);
+
+        var dto = response.Value as ExceptionFilterResponseDTO;
+        Assert.IsNotNull(dto);
+        Assert.IsFalse(dto.ExecutionSuccessful);
+        Assert.AreEqual(_context.Exception.Message, dto.Message);
+    }
 }

@@ -2,6 +2,7 @@ using Domain;
 using Domain.Enums;
 using DTOs.Request.User;
 using DTOs.Response.User;
+using Services.Exceptions;
 
 namespace Services.Mapping;
 
@@ -40,6 +41,6 @@ public class UserProfile : AutoMapper.Profile
             return level;
         }
 
-        throw new ArgumentException($"Invalid membership level: {membershipLevel}");
+        throw new InvalidMembershipLevelException(membershipLevel);
     }
 }

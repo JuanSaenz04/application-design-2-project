@@ -302,7 +302,7 @@ public class UserServiceTests
             Password: "password",
             Roles: ["Visitor", "Operator"]);
 
-        Assert.ThrowsException<ArgumentException>(() =>
+        Assert.ThrowsException<MissingBirthDateException>(() =>
         {
             _userService.AddUserWithRoles(dto);
         });
@@ -335,7 +335,7 @@ public class UserServiceTests
             Password: "password",
             Roles: ["InvalidRole"]);
 
-        Assert.ThrowsException<ArgumentException>(() =>
+        Assert.ThrowsException<InvalidRoleException>(() =>
         {
             _userService.AddUserWithRoles(dto);
         });
@@ -353,7 +353,7 @@ public class UserServiceTests
             BirthDate: new DateTimeOffset(new DateTime(1995, 5, 5)),
             MembershipType: "InvalidLevel");
 
-        Assert.ThrowsException<ArgumentException>(() =>
+        Assert.ThrowsException<InvalidMembershipLevelException>(() =>
         {
             _userService.AddUserWithRoles(dto);
         });
