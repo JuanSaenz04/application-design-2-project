@@ -335,7 +335,7 @@ public class UserServiceTests
             Password: "password",
             Roles: ["InvalidRole"]);
 
-        Assert.ThrowsException<ArgumentException>(() =>
+        Assert.ThrowsException<InvalidRoleException>(() =>
         {
             _userService.AddUserWithRoles(dto);
         });
