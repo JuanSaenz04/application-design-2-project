@@ -54,7 +54,7 @@ public class RankingService(
         var date = DateOnly.FromDateTime(now.LocalDateTime);
 
         var visitsInWindow = visitRepository
-            .GetAll(v => !v.AccountedForPoints && DateOnly.FromDateTime(now.LocalDateTime) == date)
+            .GetAll(v => !v.AccountedForPoints && DateOnly.FromDateTime(v.EntryTime.LocalDateTime) == date)
             .ToList();
 
         var newPointsPerUser = ActiveStrategy.ComputePoints(visitsInWindow);
@@ -90,9 +90,11 @@ public class RankingService(
     {
         UpdateUserRankings();
 
+        var now = timeService.CurrentTime;
+
         var previousVisits = visitRepository
             .GetAll(v => !v.AccountedForPoints
-                && DateOnly.FromDateTime(timeService.CurrentTime.LocalDateTime) == DateOnly.FromDateTime(v.EntryTime.LocalDateTime))
+                && DateOnly.FromDateTime(now.LocalDateTime) == DateOnly.FromDateTime(v.EntryTime.LocalDateTime))
             .ToList();
 
         foreach (var visit in previousVisits)
