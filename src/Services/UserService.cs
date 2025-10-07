@@ -31,9 +31,9 @@ public class UserService(IRepository<User> userRepository, IRepository<Role> rol
         {
             user = mapper.Map<User>(dto);
         }
-        catch (AutoMapperMappingException ex) when (ex.InnerException is ArgumentException argEx)
+        catch (AutoMapperMappingException ex) when (ex.InnerException is InvalidMembershipLevelException innEx)
         {
-            throw argEx;
+            throw innEx;
         }
 
         if (dto.Roles.Contains("Visitor"))

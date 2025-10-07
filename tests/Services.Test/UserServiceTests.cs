@@ -353,7 +353,7 @@ public class UserServiceTests
             BirthDate: new DateTimeOffset(new DateTime(1995, 5, 5)),
             MembershipType: "InvalidLevel");
 
-        Assert.ThrowsException<ArgumentException>(() =>
+        Assert.ThrowsException<InvalidMembershipLevelException>(() =>
         {
             _userService.AddUserWithRoles(dto);
         });
