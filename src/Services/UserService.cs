@@ -40,7 +40,7 @@ public class UserService(IRepository<User> userRepository, IRepository<Role> rol
         {
             if (dto.BirthDate is null)
             {
-                throw new ArgumentException("BirthDate must be provided for Visitor role.");
+                throw new MissingBirthDateException();
             }
 
             user.MembershipLevel ??= MembershipLevel.Standard;

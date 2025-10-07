@@ -302,7 +302,7 @@ public class UserServiceTests
             Password: "password",
             Roles: ["Visitor", "Operator"]);
 
-        Assert.ThrowsException<ArgumentException>(() =>
+        Assert.ThrowsException<MissingBirthDateException>(() =>
         {
             _userService.AddUserWithRoles(dto);
         });
