@@ -14,12 +14,14 @@ public class VisitRepository(SqlContext context) : IRepository<Visit>
         {
             return _context.Visits
                 .Include(v => v.AttractionVisited)
-                .Include(v => v.Visitor);
+                .Include(v => v.Visitor)
+                .Include(v => v.TicketUsed);
         }
 
         return _context.Visits
             .Include(v => v.AttractionVisited)
             .Include(v => v.Visitor)
+            .Include(v => v.TicketUsed)
             .Where(predicate);
     }
 
@@ -28,6 +30,7 @@ public class VisitRepository(SqlContext context) : IRepository<Visit>
         return _context.Visits
             .Include(v => v.AttractionVisited)
             .Include(v => v.Visitor)
+            .Include(v => v.TicketUsed)
             .FirstOrDefault(v => v.VisitId == id);
     }
 
