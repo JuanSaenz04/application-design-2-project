@@ -94,10 +94,10 @@ public class UsersControllerTest
 
         _currentUserServiceMock.Setup(s => s.GetCurrentUserId()).Returns(userId);
 
-        var result = _controller.UpdateUser(userId, dto);
+        var result = _controller.UpdateUser(dto);
 
         Assert.IsInstanceOfType<NoContentResult>(result);
-        _userServiceMock.Verify(s => s.UpdateUser(userId, userId, dto), Times.Once);
+        _userServiceMock.Verify(s => s.UpdateUser(userId, dto), Times.Once);
         _currentUserServiceMock.Verify(s => s.GetCurrentUserId(), Times.Once);
     }
 

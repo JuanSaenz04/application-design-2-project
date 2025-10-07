@@ -46,12 +46,12 @@ public class UsersController(IUserService userService, ITicketService ticketServ
         return Ok(user);
     }
 
-    [HttpPut("{userId}")]
+    [HttpPut("profile")]
     [RoleAuthorize]
-    public IActionResult UpdateUser([FromRoute] Guid userId, [FromBody] UserModificationDTO dto)
+    public IActionResult UpdateUser([FromBody] UserModificationDTO dto)
     {
         var requesterId = currentUserService.GetCurrentUserId();
-        userService.UpdateUser(userId, requesterId, dto);
+        userService.UpdateUser(requesterId, dto);
         return NoContent();
     }
 
