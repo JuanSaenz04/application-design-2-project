@@ -27,5 +27,9 @@ public class EventConfiguration : IEntityTypeConfiguration<Event>
                 {
                     j.HasKey("EventId", "AttractionId");
                 });
+
+        builder
+            .Navigation(e => e.Attractions)
+            .AutoInclude();
     }
 }
