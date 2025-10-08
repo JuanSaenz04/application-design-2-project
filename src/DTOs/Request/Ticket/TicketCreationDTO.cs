@@ -2,5 +2,5 @@
 
 public class TicketCreationDTO
 {
-    public DateTimeOffset VisitDate { get; init; } = DateTimeOffset.Now;
+    public required DateTimeOffset VisitDate { get; init; } = DateTimeOffset.Now;
 }

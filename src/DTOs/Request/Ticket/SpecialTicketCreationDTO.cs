@@ -2,6 +2,6 @@
 
 public class SpecialTicketCreationDTO
 {
-    public DateTimeOffset VisitDate { get; init; } = DateTimeOffset.Now;
-    public Guid EventId { get; init; } = Guid.Empty;
+    public required DateTimeOffset VisitDate { get; init; } = DateTimeOffset.Now;
+    public required Guid EventId { get; init; } = Guid.Empty;
 }
