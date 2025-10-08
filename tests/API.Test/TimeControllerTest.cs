@@ -35,10 +35,7 @@ public class TimeControllerTest
     [TestMethod]
     public void SetCustomTime_CallsSetCurrentTime()
     {
-        var request = new SetTimeRequest
-        {
-            TimeValue = new DateTimeOffset(2023, 10, 27, 10, 0, 0, TimeSpan.FromHours(-3))
-        };
+        var request = new SetTimeRequest(new DateTimeOffset(2023, 10, 27, 10, 0, 0, TimeSpan.FromHours(-3)));
 
         var result = _controller.SetCustomTime(request);
 
