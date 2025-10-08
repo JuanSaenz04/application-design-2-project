@@ -1,7 +1,9 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace DTOs.Request.User;
 
 public record UserModificationDTO(
-    string FirstName,
-    string LastName,
-    string Email
+    [Required] string FirstName,
+    [Required] string LastName,
+    [Required] string Email
 );

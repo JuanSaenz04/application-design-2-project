@@ -1,10 +1,12 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace DTOs.Request.User;
 
 public record VisitorSignupDTO
 (
-    string FirstName,
-    string LastName,
-    string Email,
-    string Password,
-    DateTimeOffset BirthDate
+    [Required] string FirstName,
+    [Required] string LastName,
+    [Required] string Email,
+    [Required] string Password,
+    [Required] DateTimeOffset BirthDate
 );
