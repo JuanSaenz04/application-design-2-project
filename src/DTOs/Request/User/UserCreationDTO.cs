@@ -1,11 +1,13 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace DTOs.Request.User;
 
 public record UserCreationDTO(
-    string FirstName,
-    string LastName,
-    string Email,
-    string Password,
-    IEnumerable<string> Roles,
+    [Required] string FirstName,
+    [Required] string LastName,
+    [Required] string Email,
+    [Required] string Password,
+    [Required] IEnumerable<string> Roles,
     DateTimeOffset? BirthDate = null,
     string? MembershipType = null
 );

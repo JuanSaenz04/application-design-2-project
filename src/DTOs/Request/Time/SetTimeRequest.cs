@@ -1,6 +1,5 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace DTOs.Request.Time;
 
-public class SetTimeRequest
-{
-    public DateTimeOffset TimeValue { get; set; }
-}
+public record SetTimeRequest([Required] DateTimeOffset TimeValue);
