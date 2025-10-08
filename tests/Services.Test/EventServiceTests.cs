@@ -268,4 +268,43 @@ public class EventServiceTests
             _eventService.DeleteAttraction(eventId, nonExistentAttractionId);
         });
     }
+
+    [TestMethod]
+    public void AddAttraction_WhenAttractionAlreadyAddedToAnotherEvent_ShouldAddAttractionToNewEvent()
+    {
+        var eventAId = _eventService.AddEvent(new EventCreationDTO
+        {
+            Name = "Event A     ",
+            Date = DateTime.Today,
+            Time = TimeSpan.Zero,
+            Capacity = 100,
+            AdditionalCost = 500
+        });
+
+        var eventBId = _eventService.AddEvent(new EventCreationDTO
+        {
+            Name = "Event B",
+            Date = DateTime.Today,
+            Time = TimeSpan.Zero,
+            Capacity = 150,
+            AdditionalCost = 800
+        });
+
+        var attractionId = _attractionService.AddAttraction(new AttractionCreationDto
+        {
+            Name = "Haunted House",
+            Description = "A spooky walk-through attraction.",
+            Capacity = 80,
+            MinimumAge = 10,
+            Type = "InteractiveZone"
+        });
+
+        _eventService.AddAttraction(eventAId, new AttractionIdDTO { AttractionId = attractionId });
+        _eventService.AddAttraction(eventBId, new AttractionIdDTO { AttractionId = attractionId });
+
+        var attractionsEventA = _eventService.GetAttractions(eventAId);
+        var attractionsEventB = _eventService.GetAttractions(eventBId);
+        Assert.AreEqual(1, attractionsEventA.Count());
+        Assert.AreEqual(1, attractionsEventB.Count());
+    }
 }
