@@ -1,0 +1,19 @@
+using API.Filters;
+using DTOs.Response.Ranking;
+using Microsoft.AspNetCore.Mvc;
+using Services.Interfaces;
+
+namespace API.Controllers;
+
+[ApiController]
+[Route("ranking")]
+[RoleAuthorize(Roles = "Administrator")]
+public class RankingController(IRankingService rankingService) : ControllerBase
+{
+    [HttpGet]
+    public ActionResult<ScoreBoardDTO> GetTop10RankedVisitors()
+    {
+        var topVisitors = rankingService.GetTop10RankedVisitors();
+        return Ok(new ScoreBoardDTO(topVisitors));
+    }
+}
