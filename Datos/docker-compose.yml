@@ -1,0 +1,15 @@
+services:
+  sql-server:
+    container_name: sql-server
+    image: mcr.microsoft.com/mssql/server:2017-latest
+    environment:
+      ACCEPT_EULA: Y
+      MSSQL_SA_PASSWORD: 9YUNMFSxOzVlvX2KHFoIpB2WI14y6UEYJ9ZEw5LuwcA=
+      MSSQL_PID: Express
+    volumes:
+      - 'db-data:/var/opt/mssql'
+    ports:
+      - "1433:1433"
+
+volumes:
+  db-data:
