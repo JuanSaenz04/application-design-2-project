@@ -6,7 +6,7 @@ namespace Services.RankingStrategies;
 public class PointsPerSpecialEventStrategy : IRankingStrategy
 {
     public string Name => "PointsPerSpecialEvent";
-    public IDictionary<Guid, int> ComputePoints(IEnumerable<Visit> visits)
+    public List<PointTransaction> ComputePoints(IEnumerable<Visit> visits)
     {
         foreach (var visit in visits)
         {
@@ -14,9 +14,12 @@ public class PointsPerSpecialEventStrategy : IRankingStrategy
         }
 
         return visits
-            .GroupBy(v => v.Visitor.UserId)
-            .ToDictionary(
-                g => g.Key,
-                g => g.Sum(v => v.TicketUsed.PointMultipler(v.AttractionVisited)));
+            .Select(v => new PointTransaction
+            {
+                UserId = v.Visitor.UserId,
+                Points = v.TicketUsed.PointMultipler(v.AttractionVisited),
+                Reason = $"Visited {v.AttractionVisited.Name} ({v.AttractionVisited.Type}). Extra points for special event!",
+            })
+            .ToList();
     }
 }

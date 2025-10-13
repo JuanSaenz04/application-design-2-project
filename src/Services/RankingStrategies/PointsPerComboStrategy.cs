@@ -15,13 +15,19 @@ public class PointsPerComboStrategy : IRankingStrategy
         _bonusPoints = 5;
     }
 
-    public IDictionary<Guid, int> ComputePoints(IEnumerable<Visit> visits)
+    private sealed class ComboResult
     {
-        var pointsPerUser = new Dictionary<Guid, int>();
+        public int Points { get; set; }
+        public int VisitCount { get; set; }
+    }
+
+    public List<PointTransaction> ComputePoints(IEnumerable<Visit> visits)
+    {
+        var transactions = new List<PointTransaction>();
 
         if (!visits.Any())
         {
-            return pointsPerUser;
+            return [];
         }
 
         var usersId = visits.Select(v => v.Visitor.UserId).Distinct();
@@ -34,8 +40,16 @@ public class PointsPerComboStrategy : IRankingStrategy
                 .OrderBy(v => v.EntryTime)
                 .ToList();
 
-            var points = CalculatePointsOfUserGreedy(allVisits, usedVisitsIds);
-            pointsPerUser[userId] = points;
+            var combo = CalculatePointsOfUserGreedy(allVisits, usedVisitsIds);
+            if (combo.Points > 0)
+            {
+                transactions.Add(new PointTransaction
+                {
+                    UserId = userId,
+                    Points = combo.Points,
+                    Reason = $"Combo of {combo.VisitCount} different attractions within {_windowLength.TotalMinutes} minutes",
+                });
+            }
 
             foreach (var visit in allVisits)
             {
@@ -53,12 +67,13 @@ public class PointsPerComboStrategy : IRankingStrategy
             }
         }
 
-        return pointsPerUser;
+        return transactions;
     }
 
-    private int CalculatePointsOfUserGreedy(List<Visit> userVisits, HashSet<Guid> usedVisitsIds)
+    private ComboResult CalculatePointsOfUserGreedy(List<Visit> userVisits, HashSet<Guid> usedVisitsIds)
     {
         var totalPoints = 0;
+        var totalVisits = 0;
 
         for (var i = 0; i < userVisits.Count; i++)
         {
@@ -90,6 +105,7 @@ public class PointsPerComboStrategy : IRankingStrategy
             if (currentChain.Count >= 2)
             {
                 totalPoints += (currentChain.Count - 1) * _bonusPoints;
+                totalVisits += currentChain.Count;
 
                 foreach (var visitInChain in currentChain)
                 {
@@ -98,7 +114,7 @@ public class PointsPerComboStrategy : IRankingStrategy
             }
         }
 
-        return totalPoints;
+        return new ComboResult { Points = totalPoints, VisitCount = totalVisits };
     }
 
     private bool IsInComboWindow(DateTimeOffset firstVisit, DateTimeOffset currentVisit)
