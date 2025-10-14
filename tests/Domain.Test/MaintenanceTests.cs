@@ -84,4 +84,17 @@ public class MaintenanceTests
 
         Assert.AreEqual(expectedDate, maintenance.ScheduledStart);
     }
+
+    [TestMethod]
+    public void Maintenance_ShouldHaveEstimatedDuration()
+    {
+        var expectedDuration = TimeSpan.FromHours(3);
+
+        var maintenance = new Maintenance
+        {
+            EstimatedDuration = expectedDuration
+        };
+
+        Assert.AreEqual(expectedDuration, maintenance.EstimatedDuration);
+    }
 }
