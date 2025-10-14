@@ -58,4 +58,10 @@ public class RewardTest
         _reward.Cost = newCostValue;
         Assert.AreEqual(newCostValue, _reward.Cost);
     }
+
+    [TestMethod]
+    public void Quantity_Default_ReturnsZero()
+    {
+        Assert.AreEqual(0, _reward.Quantity);
+    }
 }
