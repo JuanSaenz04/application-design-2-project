@@ -123,6 +123,34 @@ namespace DataAccess.Migrations
                     b.ToTable("Incidents");
                 });
 
+            modelBuilder.Entity("Domain.Reward", b =>
+                {
+                    b.Property<Guid>("RewardId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Cost")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("MembershipLevelRequired")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.HasKey("RewardId");
+
+                    b.ToTable("Rewards");
+                });
+
             modelBuilder.Entity("Domain.Role", b =>
                 {
                     b.Property<Guid>("RoleId")
