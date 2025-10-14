@@ -16,4 +16,10 @@ public class RewardTest
     {
         Assert.IsInstanceOfType<Reward>(_reward);
     }
+
+    [TestMethod]
+    public void Name_Default_ReturnsEmptyString()
+    {
+        Assert.AreEqual(string.Empty, _reward.Name);
+    }
 }
