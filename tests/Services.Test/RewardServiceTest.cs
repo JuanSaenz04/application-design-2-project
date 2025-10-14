@@ -1,4 +1,5 @@
-﻿using Services.Interfaces;
+﻿using DTOs.Request.Reward;
+using Services.Interfaces;
 
 namespace Services.Test;
 
@@ -20,11 +21,30 @@ public class RewardServiceTest
     }
 
     [TestMethod]
-    public void GetEvents_ShouldReturnEmptyList_WhenNoEvents()
+    public void GetRewards_ShouldReturnEmptyList_WhenNoRewards()
     {
         var rewards = _rewardService.GetRewards();
 
         Assert.IsNotNull(rewards);
         Assert.AreEqual(0, rewards.Count());
+    }
+
+    [TestMethod]
+    public void AddReward_ShouldAddReward()
+    {
+        var _rewardExample = new RewardCreationDTO
+        {
+            Name = "Example",
+            Description = "Example",
+            Cost = 100,
+            Quantity = 100,
+            MembershipLevelRequired = "Premium"
+        };
+
+        _rewardService.AddReward(_rewardExample);
+        var rewards = _rewardService.GetRewards();
+
+        Assert.AreEqual(1, rewards.Count());
+        Assert.IsTrue(rewards.Any(u => u.Name == "Example"));
     }
 }
