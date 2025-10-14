@@ -92,6 +92,6 @@ public class RewardTest
     [TestMethod]
     public void IdGetter_WhenNotSet_ShouldReturnDefaultValue()
     {
-        Assert.AreEqual(Guid.Empty, _reward.Id);
+        Assert.AreEqual(Guid.Empty, _reward.RewardId);
     }
 }
