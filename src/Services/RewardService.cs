@@ -1,5 +1,12 @@
-﻿namespace Services;
+﻿using DTOs.Response.Reward;
+using Services.Interfaces;
 
-public class RewardService
+namespace Services;
+
+public class RewardService() : IRewardService
 {
+    public IEnumerable<RewardSummaryDTO> GetRewards()
+    {
+        return new List<RewardSummaryDTO>();
+    }
 }
