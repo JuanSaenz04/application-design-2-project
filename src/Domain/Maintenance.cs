@@ -3,4 +3,5 @@ namespace Domain;
 public class Maintenance
 {
     public Guid Id { get; set; }
+    public Attraction? Attraction { get; set; }
 }

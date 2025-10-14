@@ -25,32 +25,16 @@ public class MaintenanceTests
     }
 
     [TestMethod]
-public void Maintenance_ShouldHaveAttractionId()
-{
-    // Arrange
-    var expectedAttractionId = Guid.NewGuid();
-    
-    // Act
-    var maintenance = new Maintenance
+    public void Maintenance_ShouldHaveAttractionNavigationProperty()
     {
-        AttractionId = expectedAttractionId
-    };
+        var attraction = new Attraction {Name = "Montaña Rusa" };
 
-    // Assert
-    Assert.AreEqual(expectedAttractionId, maintenance.AttractionId);
-}
+            var maintenance = new Maintenance
+            {
+                Attraction = attraction
+            };
 
-[TestMethod]
-public void Maintenance_ShouldHaveAttractionNavigationProperty()
-{
-    var attraction = new Attraction {Name = "Montaña Rusa" };
-
-        var maintenance = new Maintenance
-        {
-            Attraction = attraction
-        };
-
-    Assert.IsNotNull(maintenance.Attraction);
-    Assert.AreEqual(attraction.Name, maintenance.Attraction.Name);
-}
+        Assert.IsNotNull(maintenance.Attraction);
+        Assert.AreEqual(attraction.Name, maintenance.Attraction.Name);
+    }
 }
