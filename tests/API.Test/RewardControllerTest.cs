@@ -1,7 +1,7 @@
 ﻿using API.Controllers;
+using DTOs.Request.Reward;
 using Microsoft.AspNetCore.Mvc;
 using Moq;
-using Services;
 using Services.Interfaces;
 
 namespace API.Test;
@@ -33,5 +33,23 @@ public class RewardControllerTest
         Assert.IsInstanceOfType<OkObjectResult>(result.Result);
 
         _mockRewardsService.Verify(s => s.GetRewards(), Times.Once);
+    }
+
+    [TestMethod]
+    public void AddReward_CallsAddReward()
+    {
+        var dto = new RewardCreationDTO
+        {
+            Name = "Example",
+            Description = "Example",
+            Cost = 100,
+            Quantity = 100,
+            MembershipLevelRequired = "Premium"
+        };
+
+        var result = _controller.AddReward(dto);
+
+        Assert.IsInstanceOfType<CreatedAtActionResult>(result.Result);
+        _mockRewardsService.Verify(s => s.AddReward(dto), Times.Once);
     }
 }
