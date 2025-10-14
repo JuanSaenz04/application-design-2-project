@@ -123,32 +123,30 @@ namespace DataAccess.Migrations
                     b.ToTable("Incidents");
                 });
 
-            modelBuilder.Entity("Domain.Reward", b =>
+            modelBuilder.Entity("Domain.PointTransaction", b =>
                 {
-                    b.Property<Guid>("RewardId")
+                    b.Property<Guid>("PointTransactionId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<int>("Cost")
+                    b.Property<int>("Points")
                         .HasColumnType("int");
 
-                    b.Property<string>("Description")
+                    b.Property<string>("Reason")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int?>("MembershipLevelRequired")
-                        .HasColumnType("int");
+                    b.Property<DateTimeOffset>("Timestamp")
+                        .HasColumnType("datetimeoffset");
 
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
 
-                    b.Property<int>("Quantity")
-                        .HasColumnType("int");
+                    b.HasKey("PointTransactionId");
 
-                    b.HasKey("RewardId");
+                    b.HasIndex("UserId");
 
-                    b.ToTable("Rewards");
+                    b.ToTable("PointTransactions");
                 });
 
             modelBuilder.Entity("Domain.Role", b =>
@@ -347,6 +345,15 @@ namespace DataAccess.Migrations
                     b.HasOne("Domain.Attraction", null)
                         .WithMany("Incidents")
                         .HasForeignKey("AttractionId");
+                });
+
+            modelBuilder.Entity("Domain.PointTransaction", b =>
+                {
+                    b.HasOne("Domain.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Domain.Score", b =>

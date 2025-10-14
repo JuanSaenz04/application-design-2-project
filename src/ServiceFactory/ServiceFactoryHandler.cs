@@ -32,6 +32,7 @@ public static class ServiceFactoryHandler
         services.AddScoped<IRepository<Visit>, VisitRepository>();
         services.AddScoped<IRepository<Score>, ScoreRepository>();
         services.AddScoped<IRepository<Reward>, RewardRepository>();
+        services.AddScoped<IRepository<PointTransaction>, PointTransactionRepository>();
         services.AddScoped<IAppSettingStore, AppSettingStore>();
 
         // Strategies
