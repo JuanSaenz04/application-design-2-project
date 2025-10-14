@@ -19,7 +19,14 @@ public class RewardController(IRewardService rewardService) : ControllerBase
     [HttpPost]
     public ActionResult AddReward([FromBody] RewardCreationDTO dto)
     {
-        var eventId = rewardService.AddReward(dto);
+        var rewardId = rewardService.AddReward(dto);
         return Ok();
+    }
+
+    [HttpGet("{rewardId}")]
+    public ActionResult<RewardDetailDTO> GetRewardById([FromRoute] Guid rewardId)
+    {
+        var reward = rewardService.GetRewardById(rewardId);
+        return Ok(reward);
     }
 }
