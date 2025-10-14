@@ -9,4 +9,5 @@ public class Maintenance
     public DateTimeOffset ScheduledStart { get; set; } = DateTimeOffset.Now;
     public TimeSpan EstimatedDuration { get; set; } = TimeSpan.Zero;
     public Guid? IncidentId { get; set; }
+    public Incident? Incident { get; set; }
 }
