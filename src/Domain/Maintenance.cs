@@ -5,4 +5,5 @@ public class Maintenance
     public Guid Id { get; set; }
     public Attraction? Attraction { get; set; }
     public Guid? AttractionId { get; set; }
+    public string Description { get; set; } = string.Empty;
 }
