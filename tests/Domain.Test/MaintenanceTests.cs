@@ -73,13 +73,15 @@ public class MaintenanceTests
     }
 
     [TestMethod]
-    public void Maintenance_ShouldHaveScheduledDate()
+    public void Maintenance_ShouldHaveScheduledStartDateTime()
     {
         var expectedDate = DateTimeOffset.Now.AddDays(7);
+
         var maintenance = new Maintenance
         {
-            ScheduledDate = expectedDate
+            ScheduledStart = expectedDate
         };
-        Assert.AreEqual(expectedDate, maintenance.ScheduledDate);
+
+        Assert.AreEqual(expectedDate, maintenance.ScheduledStart);
     }
 }
