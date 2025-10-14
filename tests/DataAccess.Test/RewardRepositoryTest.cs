@@ -67,10 +67,10 @@ public class RewardRepositoryTest
         _repository.Add(new Reward("Reward3"));
         _repository.Save();
 
-        var Reward1s = _repository.GetAll(r => r.Name == "Reward1");
+        var reward1s = _repository.GetAll(r => r.Name == "Reward1");
 
-        Assert.AreEqual(1, Reward1s.Count());
-        Assert.AreEqual("Reward1", Reward1s.First().Name);
+        Assert.AreEqual(1, reward1s.Count());
+        Assert.AreEqual("Reward1", reward1s.First().Name);
     }
 
     [TestMethod]

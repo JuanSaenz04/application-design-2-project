@@ -9,7 +9,7 @@ public class Reward
     public int Cost { get; set; } = 0;
     public int Quantity { get; set; } = 0;
     public MembershipLevel? MembershipLevelRequired { get; set; }
-    public Guid RewardId { get; set;  }
+    public Guid RewardId { get; set; }
 
     public Reward()
     {
