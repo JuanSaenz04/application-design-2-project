@@ -88,4 +88,10 @@ public class RewardTest
         _reward.MembershipLevelRequired = newMembershipLevelRequiredValue;
         Assert.AreEqual(newMembershipLevelRequiredValue, _reward.MembershipLevelRequired);
     }
+
+    [TestMethod]
+    public void IdGetter_WhenNotSet_ShouldReturnDefaultValue()
+    {
+        Assert.AreEqual(Guid.Empty, _reward.Id);
+    }
 }
