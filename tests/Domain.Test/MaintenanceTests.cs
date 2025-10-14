@@ -45,9 +45,9 @@ public class MaintenanceTests
 
         var maintenance = new Maintenance
         {
-            Attraction = new Attraction { AttractionId = expectedAttractionId }
+            AttractionId = expectedAttractionId
         };
 
-        Assert.AreEqual(expectedAttractionId, maintenance.Attraction?.AttractionId);
+        Assert.AreEqual(expectedAttractionId, maintenance.AttractionId);
     }
 }
