@@ -17,10 +17,11 @@ public class RewardController(IRewardService rewardService) : ControllerBase
     }
 
     [HttpPost]
-    public ActionResult AddReward([FromBody] RewardCreationDTO dto)
+    public ActionResult<RewardCreatedResponseDTO> AddReward([FromBody] RewardCreationDTO dto)
     {
         var rewardId = rewardService.AddReward(dto);
-        return Ok();
+        var responseDto = new RewardCreatedResponseDTO(rewardId);
+        return CreatedAtAction(nameof(GetRewardById), new { rewardId }, responseDto);
     }
 
     [HttpGet("{rewardId}")]

@@ -49,7 +49,7 @@ public class RewardControllerTest
 
         var result = _controller.AddReward(dto);
 
-        Assert.IsInstanceOfType<ActionResult>(result);
+        Assert.IsInstanceOfType<CreatedAtActionResult>(result.Result);
         _mockRewardsService.Verify(s => s.AddReward(dto), Times.Once);
     }
 
