@@ -52,4 +52,14 @@ public class RewardControllerTest
         Assert.IsInstanceOfType<ActionResult>(result);
         _mockRewardsService.Verify(s => s.AddReward(dto), Times.Once);
     }
+
+    [TestMethod]
+    public void GetRewardById_ReturnsRewardDetail()
+    {
+        var rewardId = Guid.NewGuid();
+        var result = _controller.GetRewardById(rewardId);
+
+        Assert.IsInstanceOfType<OkObjectResult>(result.Result);
+        _mockRewardsService.Verify(s => s.GetRewardById(rewardId), Times.Once);
+    }
 }
