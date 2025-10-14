@@ -94,10 +94,10 @@ public class EventServiceTests
     [TestMethod]
     public void GetEventById_WhenEventDoesNotExist_ShouldThrowException()
     {
-        var nonExistentUserId = Guid.NewGuid();
+        var nonExistentEventId = Guid.NewGuid();
         Assert.ThrowsException<NotFoundException<Event>>(() =>
         {
-            _eventService.GetEventById(nonExistentUserId);
+            _eventService.GetEventById(nonExistentEventId);
         });
     }
 
