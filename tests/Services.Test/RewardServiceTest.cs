@@ -1,17 +1,43 @@
-﻿using DTOs.Request.Reward;
+﻿using AutoMapper;
+using DataAccess;
+using DataAccess.Helpers;
+using DataAccess.Repositories;
+using DTOs.Request.Reward;
+using Microsoft.Extensions.Logging.Abstractions;
 using Services.Interfaces;
+using Services.Mapping;
 
 namespace Services.Test;
 
 [TestClass]
 public class RewardServiceTest
 {
+    private TestDbContextFactory _factory = null!;
+    private SqlContext _context = null!;
     private IRewardService _rewardService = null!;
 
     [TestInitialize]
     public void Setup()
     {
-        _rewardService = new RewardService();
+        _factory = new TestDbContextFactory();
+        _context = _factory.CreateDbContext();
+        var rewardRepository = new RewardRepository(_context);
+
+        var mapperConfig = new MapperConfiguration(cfg =>
+        {
+            cfg.AddProfile<RewardProfile>();
+        }, NullLoggerFactory.Instance);
+
+        var mapper = mapperConfig.CreateMapper();
+
+        _rewardService = new RewardService(rewardRepository, mapper);
+    }
+
+    [TestCleanup]
+    public void Cleanup()
+    {
+        _context.Dispose();
+        _factory.Dispose();
     }
 
     [TestMethod]

@@ -1,12 +1,24 @@
-﻿using DTOs.Response.Reward;
+﻿using AutoMapper;
+using DataAccess.Interfaces;
+using Domain;
+using DTOs.Request.Reward;
+using DTOs.Response.Reward;
 using Services.Interfaces;
 
 namespace Services;
 
-public class RewardService() : IRewardService
+public class RewardService(IRepository<Reward> rewardRepository, IMapper mapper) : IRewardService
 {
     public IEnumerable<RewardSummaryDTO> GetRewards()
     {
-        return new List<RewardSummaryDTO>();
+        return mapper.Map<IEnumerable<RewardSummaryDTO>>(rewardRepository.GetAll());
+    }
+
+    public Guid AddReward(RewardCreationDTO dto)
+    {
+        var reward = mapper.Map<Reward>(dto);
+        rewardRepository.Add(reward);
+        rewardRepository.Save();
+        return reward.RewardId;
     }
 }
