@@ -140,4 +140,20 @@ public class MaintenanceTests
         Assert.IsNotNull(maintenance.Incident);
         Assert.AreEqual(incident.Reason, maintenance.Incident.Reason);
     }
+
+    [TestMethod]
+    public void ScheduledEnd_ShouldBeCalculatedCorrectly()
+    {
+        var startDateTime = new DateTimeOffset(2026, 10, 20, 14, 30, 0, TimeSpan.Zero);
+        var duration = TimeSpan.FromHours(3);
+
+        var maintenance = new Maintenance
+        {
+            ScheduledStart = startDateTime,
+            EstimatedDuration = duration
+        };
+
+        var expectedEnd = new DateTimeOffset(2026, 10, 20, 17, 30, 0, TimeSpan.Zero);
+        Assert.AreEqual(expectedEnd, maintenance.ScheduledEnd);
+    }
 }
