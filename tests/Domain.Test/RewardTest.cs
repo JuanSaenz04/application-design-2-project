@@ -44,4 +44,10 @@ public class RewardTest
         _reward.Description = newDescriptionValue;
         Assert.AreEqual(newDescriptionValue, _reward.Description);
     }
+
+    [TestMethod]
+    public void Cost_Default_ReturnsZero()
+    {
+        Assert.AreEqual(0, _reward.Cost);
+    }
 }
