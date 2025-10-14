@@ -7,4 +7,5 @@ public class Maintenance
     public Guid? AttractionId { get; set; }
     public string Description { get; set; } = string.Empty;
     public DateTimeOffset ScheduledStart { get; set; } = DateTimeOffset.Now;
+    public TimeSpan EstimatedDuration { get; set; } = TimeSpan.Zero;
 }
