@@ -1,4 +1,5 @@
-﻿using DTOs.Response.Reward;
+﻿using DTOs.Request.Reward;
+using DTOs.Response.Reward;
 using Microsoft.AspNetCore.Mvc;
 using Services.Interfaces;
 
@@ -11,7 +12,14 @@ public class RewardController(IRewardService rewardService) : ControllerBase
     [HttpGet]
     public ActionResult<IEnumerable<RewardSummaryDTO>> GetRewards()
     {
-        var events = rewardService.GetRewards();
-        return Ok(events);
+        var rewards = rewardService.GetRewards();
+        return Ok(rewards);
+    }
+
+    [HttpPost]
+    public ActionResult AddReward([FromBody] RewardCreationDTO dto)
+    {
+        var eventId = rewardService.AddReward(dto);
+        return Ok();
     }
 }
