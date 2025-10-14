@@ -2,24 +2,32 @@
 using Microsoft.AspNetCore.Mvc;
 using Moq;
 using Services;
+using Services.Interfaces;
 
 namespace API.Test;
 
 [TestClass]
 public class RewardControllerTest
 {
+    private Mock<IRewardService> _mockRewardsService = null!;
+    private RewardController _controller = null!;
+
+    [TestInitialize]
+    public void Setup()
+    {
+        _mockRewardsService = new Mock<IRewardService>();
+        _controller = new RewardController(_mockRewardsService.Object);
+    }
+
     [TestMethod]
     public void Constructor_ShouldCreateInstance()
     {
-        var _controller = new RewardController();
         Assert.IsInstanceOfType<RewardController>(_controller);
     }
 
     [TestMethod]
     public void GetRewards_ReturnsListOfRewards()
     {
-        var _controller = new RewardController();
-        var _mockRewardsService = new Mock<RewardService>();
         var result = _controller.GetRewards();
 
         Assert.IsInstanceOfType<OkObjectResult>(result.Result);
