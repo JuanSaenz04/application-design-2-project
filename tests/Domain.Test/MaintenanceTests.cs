@@ -62,4 +62,13 @@ public class MaintenanceTests
         };
         Assert.AreEqual(expectedDescription, maintenance.Description);
     }
+
+    [TestMethod]
+    public void Description_ShouldNotBeNull_ByDefault()
+    {
+        var maintenance = new Maintenance();
+
+        Assert.IsNotNull(maintenance.Description);
+        Assert.AreEqual(string.Empty, maintenance.Description);
+    }
 }
