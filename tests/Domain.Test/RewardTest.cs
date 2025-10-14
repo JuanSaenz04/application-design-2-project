@@ -3,10 +3,17 @@
 [TestClass]
 public class RewardTest
 {
+    private Reward _reward = new();
+
+    [TestInitialize]
+    public void Setup()
+    {
+        _reward = new();
+    }
+
     [TestMethod]
     public void Constructor_ShouldCreateInstance()
     {
-        var _reward = new Reward();
-        Assert.IsInstanceOfType<Event>(_reward);
+        Assert.IsInstanceOfType<Reward>(_reward);
     }
 }
