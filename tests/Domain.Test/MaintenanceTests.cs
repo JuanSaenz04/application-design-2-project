@@ -126,4 +126,18 @@ public class MaintenanceTests
 
         Assert.IsNull(maintenance.IncidentId);
     }
+
+    [TestMethod]
+    public void Maintenance_CanSetGeneratedIncident()
+    {
+        var incident = new Incident("Mantenimiento preventivo");
+
+        var maintenance = new Maintenance
+        {
+            Incident = incident
+        };
+
+        Assert.IsNotNull(maintenance.Incident);
+        Assert.AreEqual(incident.Reason, maintenance.Incident.Reason);
+    }
 }
