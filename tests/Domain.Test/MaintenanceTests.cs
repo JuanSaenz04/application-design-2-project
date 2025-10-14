@@ -156,4 +156,20 @@ public class MaintenanceTests
         var expectedEnd = new DateTimeOffset(2026, 10, 20, 17, 30, 0, TimeSpan.Zero);
         Assert.AreEqual(expectedEnd, maintenance.ScheduledEnd);
     }
+
+    [TestMethod]
+    public void ScheduledEnd_WithMinutes_ShouldCalculateCorrectly()
+    {
+        var startDateTime = new DateTimeOffset(2026, 10, 20, 9, 15, 0, TimeSpan.Zero);
+        var duration = new TimeSpan(2, 45, 0);
+
+        var maintenance = new Maintenance
+        {
+            ScheduledStart = startDateTime,
+            EstimatedDuration = duration
+        };
+
+        var expectedEnd = new DateTimeOffset(2026, 10, 20, 12, 0, 0, TimeSpan.Zero);
+        Assert.AreEqual(expectedEnd, maintenance.ScheduledEnd);
+    }
 }
