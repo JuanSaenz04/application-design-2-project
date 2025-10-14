@@ -1,4 +1,5 @@
-﻿using DTOs.Request.Reward;
+﻿using API.Filters;
+using DTOs.Request.Reward;
 using DTOs.Response.Reward;
 using Microsoft.AspNetCore.Mvc;
 using Services.Interfaces;
@@ -7,9 +8,11 @@ namespace API.Controllers;
 
 [ApiController]
 [Route("rewards")]
+[RoleAuthorize(Roles = "Administrator")]
 public class RewardController(IRewardService rewardService) : ControllerBase
 {
     [HttpGet]
+    [RoleAuthorize]
     public ActionResult<IEnumerable<RewardSummaryDTO>> GetRewards()
     {
         var rewards = rewardService.GetRewards();
@@ -25,6 +28,7 @@ public class RewardController(IRewardService rewardService) : ControllerBase
     }
 
     [HttpGet("{rewardId}")]
+    [RoleAuthorize]
     public ActionResult<RewardDetailDTO> GetRewardById([FromRoute] Guid rewardId)
     {
         var reward = rewardService.GetRewardById(rewardId);
