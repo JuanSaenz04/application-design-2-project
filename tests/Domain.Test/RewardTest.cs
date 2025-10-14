@@ -22,4 +22,12 @@ public class RewardTest
     {
         Assert.AreEqual(string.Empty, _reward.Name);
     }
+
+    [TestMethod]
+    public void NameSetter_ShouldModifyTheValue()
+    {
+        const string newNameValue = "New name";
+        _reward.Name = newNameValue;
+        Assert.AreEqual(newNameValue, _reward.Name);
+    }
 }
