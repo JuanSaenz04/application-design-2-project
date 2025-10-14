@@ -118,4 +118,12 @@ public class MaintenanceTests
 
         Assert.AreEqual(expectedIncidentId, maintenance.IncidentId);
     }
+
+    [TestMethod]
+    public void Maintenance_GeneratedIncident_ShouldBeNullable()
+    {
+        var maintenance = new Maintenance();
+
+        Assert.IsNull(maintenance.IncidentId);
+    }
 }
