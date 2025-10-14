@@ -15,6 +15,7 @@ public class RewardServiceTest
     private TestDbContextFactory _factory = null!;
     private SqlContext _context = null!;
     private IRewardService _rewardService = null!;
+    private RewardCreationDTO _rewardExample = null!;
 
     [TestInitialize]
     public void Setup()
@@ -31,6 +32,15 @@ public class RewardServiceTest
         var mapper = mapperConfig.CreateMapper();
 
         _rewardService = new RewardService(rewardRepository, mapper);
+
+        _rewardExample = new RewardCreationDTO
+        {
+            Name = "Example",
+            Description = "Example",
+            Cost = 100,
+            Quantity = 100,
+            MembershipLevelRequired = "Premium"
+        };
     }
 
     [TestCleanup]
@@ -58,15 +68,6 @@ public class RewardServiceTest
     [TestMethod]
     public void AddReward_ShouldAddReward()
     {
-        var _rewardExample = new RewardCreationDTO
-        {
-            Name = "Example",
-            Description = "Example",
-            Cost = 100,
-            Quantity = 100,
-            MembershipLevelRequired = "Premium"
-        };
-
         _rewardService.AddReward(_rewardExample);
         var rewards = _rewardService.GetRewards();
 
@@ -77,15 +78,6 @@ public class RewardServiceTest
     [TestMethod]
     public void GetRewardById_ShouldReturnRewardDetail()
     {
-        var _rewardExample = new RewardCreationDTO
-        {
-            Name = "Example",
-            Description = "Example",
-            Cost = 100,
-            Quantity = 100,
-            MembershipLevelRequired = "Premium"
-        };
-
         var rewardId = _rewardService.AddReward(_rewardExample);
         var result = _rewardService.GetRewardById(rewardId);
 
