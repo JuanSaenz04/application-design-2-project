@@ -72,4 +72,10 @@ public class RewardTest
         _reward.Quantity = newQuantityValue;
         Assert.AreEqual(newQuantityValue, _reward.Quantity);
     }
+
+    [TestMethod]
+    public void MembershipLevelRequiredGetter_WhenNotSet_ShouldReturnNull()
+    {
+        Assert.IsNull(_reward.MembershipLevelRequired);
+    }
 }
