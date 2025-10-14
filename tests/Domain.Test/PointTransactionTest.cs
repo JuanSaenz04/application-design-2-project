@@ -95,4 +95,18 @@ public class PointTransactionTest
         _pointTransaction.Reason = newReason;
         Assert.AreEqual(newReason, _pointTransaction.Reason);
     }
+
+    [TestMethod]
+    public void RankingStrategyNameGetter_ShouldReturnDefaultEmptyString()
+    {
+        Assert.AreEqual(string.Empty, _pointTransaction.RankingStrategyName);
+    }
+
+    [TestMethod]
+    public void RankingStrategyNameSetter_ShouldUpdateValue()
+    {
+        var newStrategyName = "NewStrategy";
+        _pointTransaction.RankingStrategyName = newStrategyName;
+        Assert.AreEqual(newStrategyName, _pointTransaction.RankingStrategyName);
+    }
 }

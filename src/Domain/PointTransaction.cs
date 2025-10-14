@@ -7,4 +7,5 @@ public class PointTransaction
     public int Points { get; set; }
     public DateTimeOffset Timestamp { get; set; }
     public string Reason { get; set; } = string.Empty;
+    public string RankingStrategyName { get; set; } = string.Empty;
 }
