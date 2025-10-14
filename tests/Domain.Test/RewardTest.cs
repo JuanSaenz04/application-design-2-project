@@ -1,4 +1,6 @@
-﻿namespace Domain.Test;
+﻿using Domain.Enums;
+
+namespace Domain.Test;
 
 [TestClass]
 public class RewardTest
@@ -77,5 +79,13 @@ public class RewardTest
     public void MembershipLevelRequiredGetter_WhenNotSet_ShouldReturnNull()
     {
         Assert.IsNull(_reward.MembershipLevelRequired);
+    }
+
+    [TestMethod]
+    public void MembershipLevelRequiredSetter_ShouldModifyTheValue()
+    {
+        const MembershipLevel newMembershipLevelRequiredValue = MembershipLevel.Premium;
+        _reward.MembershipLevelRequired = newMembershipLevelRequiredValue;
+        Assert.AreEqual(newMembershipLevelRequiredValue, _reward.MembershipLevelRequired);
     }
 }
