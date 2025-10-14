@@ -2,8 +2,10 @@
 using DataAccess;
 using DataAccess.Helpers;
 using DataAccess.Repositories;
+using Domain;
 using DTOs.Request.Reward;
 using Microsoft.Extensions.Logging.Abstractions;
+using Services.Exceptions;
 using Services.Interfaces;
 using Services.Mapping;
 
@@ -82,5 +84,15 @@ public class RewardServiceTest
         var result = _rewardService.GetRewardById(rewardId);
 
         Assert.AreEqual("Example", result.Name);
+    }
+
+    [TestMethod]
+    public void GetRewardById_WhenRewardDoesNotExist_ShouldThrowException()
+    {
+        var nonExistentRewardId = Guid.NewGuid();
+        Assert.ThrowsException<NotFoundException<Reward>>(() =>
+        {
+            _rewardService.GetRewardById(nonExistentRewardId);
+        });
     }
 }
