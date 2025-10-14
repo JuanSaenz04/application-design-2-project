@@ -3,6 +3,7 @@ using DataAccess.Interfaces;
 using Domain;
 using DTOs.Request.Reward;
 using DTOs.Response.Reward;
+using Services.Exceptions;
 using Services.Interfaces;
 
 namespace Services;
@@ -24,7 +25,7 @@ public class RewardService(IRepository<Reward> rewardRepository, IMapper mapper)
 
     public RewardDetailDTO GetRewardById(Guid rewardId)
     {
-        var reward = rewardRepository.GetById(rewardId);
+        var reward = rewardRepository.GetById(rewardId) ?? throw new NotFoundException<Reward>(rewardId);
         return mapper.Map<RewardDetailDTO>(reward);
     }
 }
