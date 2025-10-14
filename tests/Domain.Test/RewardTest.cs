@@ -64,4 +64,12 @@ public class RewardTest
     {
         Assert.AreEqual(0, _reward.Quantity);
     }
+
+    [TestMethod]
+    public void QuantitySetter_ShouldModifyTheValue()
+    {
+        const int newQuantityValue = 100;
+        _reward.Quantity = newQuantityValue;
+        Assert.AreEqual(newQuantityValue, _reward.Quantity);
+    }
 }
