@@ -36,4 +36,12 @@ public class RewardTest
     {
         Assert.AreEqual(string.Empty, _reward.Description);
     }
+
+    [TestMethod]
+    public void DescriptionSetter_ShouldModifyTheValue()
+    {
+        const string newDescriptionValue = "New name";
+        _reward.Description = newDescriptionValue;
+        Assert.AreEqual(newDescriptionValue, _reward.Description);
+    }
 }
