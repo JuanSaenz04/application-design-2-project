@@ -50,4 +50,16 @@ public class MaintenanceTests
 
         Assert.AreEqual(expectedAttractionId, maintenance.AttractionId);
     }
+
+    [TestMethod]
+    public void Maintenance_ShouldHaveDescription()
+    {
+        var expectedDescription = "Revision de metales";
+
+        var maintenance = new Maintenance
+        {
+            Description = expectedDescription
+        };
+        Assert.AreEqual(expectedDescription, maintenance.Description);
+    }
 }
