@@ -106,7 +106,10 @@ public class PointsPerComboStrategyTests
             // Visitors 4-10: No visits --> 0 points
         };
 
-        var topVisitors = _strategy.ComputePoints(visits);
+        var transactions = _strategy.ComputePoints(visits);
+        var topVisitors = transactions
+            .GroupBy(t => t.UserId)
+            .ToDictionary(g => g.Key, g => g.Sum(t => t.Points));
 
         var expectedPoints = new Dictionary<Guid, int>
         {
@@ -115,7 +118,7 @@ public class PointsPerComboStrategyTests
             { _testVisitors[2].UserId, 0 }
         };
 
-        Assert.AreEqual(3, topVisitors.Count);
+        Assert.AreEqual(2, topVisitors.Count);
         Assert.IsTrue(topVisitors.All(tp => expectedPoints.ContainsKey(tp.Key) && expectedPoints[tp.Key] == tp.Value));
     }
 

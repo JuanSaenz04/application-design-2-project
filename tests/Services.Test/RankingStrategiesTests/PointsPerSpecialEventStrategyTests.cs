@@ -96,7 +96,10 @@ public class PointsPerSpecialEventStrategyTests
             // Visitors 4-10: No visits --> 0 points
         };
 
-        var topVisitors = _strategy.ComputePoints(visits);
+        var transactions = _strategy.ComputePoints(visits);
+        var topVisitors = transactions
+            .GroupBy(t => t.UserId)
+            .ToDictionary(g => g.Key, g => g.Sum(t => t.Points));
 
         var expectedPoints = new Dictionary<Guid, int>
         {
@@ -142,7 +145,10 @@ public class PointsPerSpecialEventStrategyTests
             new Visit(DateTime.Now.AddDays(-2), DateTime.Now.AddDays(-2).AddHours(1), attractionNotIncluded, specialTicket, visitor)
         };
 
-        var topVisitors = _strategy.ComputePoints(visits);
+        var transactions = _strategy.ComputePoints(visits);
+        var topVisitors = transactions
+            .GroupBy(t => t.UserId)
+            .ToDictionary(g => g.Key, g => g.Sum(t => t.Points));
 
         Assert.AreEqual(1, topVisitors.Count);
         Assert.IsTrue(topVisitors.ContainsKey(visitor.UserId));

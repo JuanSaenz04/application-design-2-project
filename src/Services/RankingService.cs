@@ -57,7 +57,12 @@ public class RankingService(
             .GetAll(v => !v.AccountedForPoints && DateOnly.FromDateTime(v.EntryTime.LocalDateTime) == date)
             .ToList();
 
-        var newPointsPerUser = ActiveStrategy.ComputePoints(visitsInWindow);
+        var transactions = ActiveStrategy.ComputePoints(visitsInWindow);
+
+        var newPointsPerUser = transactions
+            .GroupBy(t => t.UserId)
+            .Select(g => (UserId: g.Key, NewPoints: g.Sum(t => t.Points)))
+            .ToList();
 
         foreach (var (userId, newPoints) in newPointsPerUser)
         {
