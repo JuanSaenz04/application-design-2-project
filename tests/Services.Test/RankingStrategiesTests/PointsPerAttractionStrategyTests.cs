@@ -191,4 +191,20 @@ public class PointsPerAttractionStrategyTests
         Assert.IsTrue(transactions.Any(t => t.UserId == visitor.UserId));
         Assert.AreEqual(0, transactions.First(t => t.UserId == visitor.UserId).Points);
     }
+
+    [TestMethod]
+    public void ComputePoints_ShouldReturnTransactionsWithProperStrategyName()
+    {
+        var entryTime = DateTime.Now.AddDays(-10);
+        var visits = new List<Visit>
+        {
+            CreateVisit(_testVisitors[0], AttractionType.RollerCoaster, entryTime),
+            CreateVisit(_testVisitors[1], AttractionType.Simulator, entryTime),
+            CreateVisit(_testVisitors[2], AttractionType.Show, entryTime)
+        };
+
+        var transactions = _strategy.ComputePoints(visits);
+
+        Assert.IsTrue(transactions.All(t => t.RankingStrategyName == _strategy.Name));
+    }
 }

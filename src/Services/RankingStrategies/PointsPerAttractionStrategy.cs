@@ -26,6 +26,7 @@ public class PointsPerAttractionStrategy : IRankingStrategy
                     _ => 0
                 },
                 Reason = $"Visited {v.AttractionVisited.Name} ({v.AttractionVisited.Type})",
+                RankingStrategyName = Name,
             })
             .ToList();
     }

@@ -19,6 +19,7 @@ public class PointsPerSpecialEventStrategy : IRankingStrategy
                 UserId = v.Visitor.UserId,
                 Points = v.TicketUsed.PointMultipler(v.AttractionVisited),
                 Reason = $"Visited {v.AttractionVisited.Name} ({v.AttractionVisited.Type}). Extra points for special event!",
+                RankingStrategyName = Name,
             })
             .ToList();
     }

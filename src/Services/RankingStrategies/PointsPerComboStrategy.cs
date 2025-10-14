@@ -48,6 +48,7 @@ public class PointsPerComboStrategy : IRankingStrategy
                     UserId = userId,
                     Points = combo.Points,
                     Reason = $"Combo of {combo.VisitCount} different attractions within {_windowLength.TotalMinutes} minutes",
+                    RankingStrategyName = Name,
                 });
             }
 
