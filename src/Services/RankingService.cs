@@ -60,6 +60,7 @@ public class RankingService(
 
         var transactions = ActiveStrategy.ComputePoints(visitsInWindow);
 
+        transactions.ForEach(t => t.Timestamp = now);
         transactions.ForEach(transactionRepository.Add);
 
         var newPointsPerUser = transactions

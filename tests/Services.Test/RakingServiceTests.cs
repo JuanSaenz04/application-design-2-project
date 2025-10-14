@@ -45,6 +45,7 @@ public class RankingServiceTests
         var store = new AppSettingStore(_context);
 
         _timeService = new TimeService(store);
+        _timeService.SetCurrentTime(DateTimeOffset.Now);
         var appSettingStore = new AppSettingStore(_context);
         var strategies = new List<IRankingStrategy>
         {
@@ -286,5 +287,30 @@ public class RankingServiceTests
         var transactions = _transactionRepository.GetAll().ToList();
         Assert.AreEqual(10, transactions.Count);
         Assert.IsTrue(transactions.All(t => t.Points == 20));
+    }
+
+    [TestMethod]
+    public void UpdateUserRanking_ShouldAddNewTransactionsWithTimeServiceTime()
+    {
+        Add10Users();
+        var users = _userRepository.GetAll().ToList();
+
+        var now = _timeService.CurrentTime;
+        foreach (var user in users)
+        {
+            var ticket = new Ticket() { OwnerId = user.UserId, VisitDate = now };
+            var visit = new Visit(now.AddMinutes(-30), now, new Attraction() { Type = AttractionType.RollerCoaster }, ticket, user);
+            _visitRepository.Add(visit);
+        }
+
+        // Each user has one visit worth 20 points
+        _visitRepository.Save();
+
+        // First call to populate scores
+        _rankingService.GetTop10RankedVisitors();
+
+        var transactions = _transactionRepository.GetAll().ToList();
+        Assert.AreEqual(10, transactions.Count);
+        Assert.IsTrue(transactions.All(t => t.Timestamp == now));
     }
 }
