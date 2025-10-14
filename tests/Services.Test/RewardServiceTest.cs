@@ -73,4 +73,22 @@ public class RewardServiceTest
         Assert.AreEqual(1, rewards.Count());
         Assert.IsTrue(rewards.Any(u => u.Name == "Example"));
     }
+
+    [TestMethod]
+    public void GetRewardById_ShouldReturnRewardDetail()
+    {
+        var _rewardExample = new RewardCreationDTO
+        {
+            Name = "Example",
+            Description = "Example",
+            Cost = 100,
+            Quantity = 100,
+            MembershipLevelRequired = "Premium"
+        };
+
+        var rewardId = _rewardService.AddReward(_rewardExample);
+        var result = _rewardService.GetRewardById(rewardId);
+
+        Assert.AreEqual("Example", result.Name);
+    }
 }
