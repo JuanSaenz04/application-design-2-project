@@ -6,5 +6,5 @@ public class Maintenance
     public Attraction? Attraction { get; set; }
     public Guid? AttractionId { get; set; }
     public string Description { get; set; } = string.Empty;
-    public DateTimeOffset ScheduledDate { get; set; } = DateTimeOffset.Now;
+    public DateTimeOffset ScheduledStart { get; set; } = DateTimeOffset.Now;
 }
