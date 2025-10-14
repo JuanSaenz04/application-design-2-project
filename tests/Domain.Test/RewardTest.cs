@@ -50,4 +50,12 @@ public class RewardTest
     {
         Assert.AreEqual(0, _reward.Cost);
     }
+
+    [TestMethod]
+    public void CostSetter_ShouldModifyTheValue()
+    {
+        const int newCostValue = 100;
+        _reward.Cost = newCostValue;
+        Assert.AreEqual(newCostValue, _reward.Cost);
+    }
 }
