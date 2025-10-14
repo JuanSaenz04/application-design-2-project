@@ -30,4 +30,10 @@ public class RewardTest
         _reward.Name = newNameValue;
         Assert.AreEqual(newNameValue, _reward.Name);
     }
+
+    [TestMethod]
+    public void Description_Default_ReturnsEmptyString()
+    {
+        Assert.AreEqual(string.Empty, _reward.Description);
+    }
 }
