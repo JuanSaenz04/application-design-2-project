@@ -1,4 +1,6 @@
-﻿namespace Domain;
+﻿using Domain.Enums;
+
+namespace Domain;
 
 public class Reward
 {
@@ -6,4 +8,5 @@ public class Reward
     public string Description { get; set; } = string.Empty;
     public int Cost { get; set; } = 0;
     public int Quantity { get; set; } = 0;
+    public MembershipLevel? MembershipLevelRequired { get; }
 }
