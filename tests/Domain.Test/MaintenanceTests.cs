@@ -71,4 +71,15 @@ public class MaintenanceTests
         Assert.IsNotNull(maintenance.Description);
         Assert.AreEqual(string.Empty, maintenance.Description);
     }
+
+    [TestMethod]
+    public void Maintenance_ShouldHaveScheduledDate()
+    {
+        var expectedDate = DateTimeOffset.Now.AddDays(7);
+        var maintenance = new Maintenance
+        {
+            ScheduledDate = expectedDate
+        };
+        Assert.AreEqual(expectedDate, maintenance.ScheduledDate);
+    }
 }
