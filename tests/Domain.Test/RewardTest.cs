@@ -6,7 +6,7 @@ public class RewardTest
     [TestMethod]
     public void Constructor_ShouldCreateInstance()
     {
-        _reward = new Reward();
+        var _reward = new Reward();
         Assert.IsInstanceOfType<Event>(_reward);
     }
 }
