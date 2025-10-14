@@ -97,4 +97,12 @@ public class MaintenanceTests
 
         Assert.AreEqual(expectedDuration, maintenance.EstimatedDuration);
     }
+
+    [TestMethod]
+    public void Maintenance_IncidentId_ShouldBeNullable()
+    {
+        var maintenance = new Maintenance();
+
+        Assert.IsNull(maintenance.IncidentId);
+    }
 }
