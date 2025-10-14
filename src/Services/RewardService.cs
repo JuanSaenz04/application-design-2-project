@@ -21,4 +21,10 @@ public class RewardService(IRepository<Reward> rewardRepository, IMapper mapper)
         rewardRepository.Save();
         return reward.RewardId;
     }
+
+    public RewardDetailDTO GetRewardById(Guid rewardId)
+    {
+        var reward = rewardRepository.GetById(rewardId);
+        return mapper.Map<RewardDetailDTO>(reward);
+    }
 }

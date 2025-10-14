@@ -9,6 +9,7 @@ public class RewardProfile : AutoMapper.Profile
     public RewardProfile()
     {
         CreateMap<Reward, RewardSummaryDTO>();
+        CreateMap<Reward, RewardDetailDTO>();
         CreateMap<RewardCreationDTO, Reward>();
     }
 }
