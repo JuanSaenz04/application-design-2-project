@@ -94,4 +94,12 @@ public class RewardTest
     {
         Assert.AreEqual(Guid.Empty, _reward.RewardId);
     }
+
+    [TestMethod]
+    public void IdSetter_ShouldModifyTheValue()
+    {
+        var newId = Guid.NewGuid();
+        _reward.RewardId = newId;
+        Assert.AreEqual(newId, _reward.RewardId);
+    }
 }
