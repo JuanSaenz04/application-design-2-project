@@ -105,4 +105,17 @@ public class MaintenanceTests
 
         Assert.IsNull(maintenance.IncidentId);
     }
+
+    [TestMethod]
+    public void Maintenance_CanSetGeneratedIncidentId()
+    {
+        var expectedIncidentId = Guid.NewGuid();
+
+        var maintenance = new Maintenance
+        {
+            IncidentId = expectedIncidentId
+        };
+
+        Assert.AreEqual(expectedIncidentId, maintenance.IncidentId);
+    }
 }
