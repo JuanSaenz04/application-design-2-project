@@ -10,4 +10,5 @@ public class Maintenance
     public TimeSpan EstimatedDuration { get; set; } = TimeSpan.Zero;
     public Guid? IncidentId { get; set; }
     public Incident? Incident { get; set; }
+    public DateTimeOffset ScheduledEnd => ScheduledStart.Add(EstimatedDuration);
 }
