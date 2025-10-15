@@ -93,4 +93,21 @@ public class MaintenanceRepositoryTests
         Assert.AreEqual(1, result.Count());
         Assert.AreEqual("Inactive maintenance", result.First().Description);
     }
+
+    [TestMethod]
+    public void Update_ShouldModifyMaintenance()
+    {
+        var maintenance = new Maintenance { Description = "Original description" };
+        _repository.Add(maintenance);
+        _repository.Save();
+        var id = maintenance.Id;
+
+        maintenance.Description = "Updated description";
+        _repository.Update(maintenance);
+        _repository.Save();
+
+        var loaded = _repository.GetById(id);
+        Assert.IsNotNull(loaded);
+        Assert.AreEqual("Updated description", loaded.Description);
+    }
 }
