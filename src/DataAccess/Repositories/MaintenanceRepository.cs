@@ -48,6 +48,6 @@ public class MaintenanceRepository(SqlContext context) : IRepository<Maintenance
 
     public void Update(Maintenance entity)
     {
-        throw new NotImplementedException();
+        _context.Maintenances.Update(entity);
     }
 }
