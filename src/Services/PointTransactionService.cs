@@ -1,14 +1,13 @@
 using AutoMapper;
 using DataAccess.Interfaces;
 using Domain;
+using DTOs.Request.Reward;
 using DTOs.Response.PointTransaction;
 using Services.Interfaces;
 
 namespace Services;
 
-public class PointTransactionService(
-    IRepository<PointTransaction> transactionRepository,
-    IMapper mapper) : IPointTransactionService
+public class PointTransactionService(IRepository<PointTransaction> transactionRepository, IRepository<Reward> rewardRepository, IMapper mapper) : IPointTransactionService
 {
     public GetPointTransactionsResponseDTO GetTransactionsForUser(Guid userId)
     {
@@ -19,5 +18,23 @@ public class PointTransactionService(
             .ToList();
 
         return new GetPointTransactionsResponseDTO(transactions);
+    }
+
+    public Guid AddTransactionForUser(Guid userId, RewardIdDTO dto)
+    {
+        var reward = rewardRepository.GetById(dto.RewardId);
+        Console.WriteLine(reward.Cost);
+
+        var transaction = new PointTransaction
+        {
+            UserId = userId,
+            Points = -reward.Cost,
+            Reason = "Reward transaction: " + reward.Name,
+        };
+
+        transactionRepository.Add(transaction);
+        transactionRepository.Save();
+
+        return transaction.PointTransactionId;
     }
 }

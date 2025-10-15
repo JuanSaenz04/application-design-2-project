@@ -79,11 +79,12 @@ public class PointTransactionServiceTests
         var mapperConfig = new MapperConfiguration(cfg =>
         {
             cfg.AddProfile<PointTransactionProfile>();
+            cfg.AddProfile<RewardProfile>();
         }, NullLoggerFactory.Instance);
 
         var mapper = mapperConfig.CreateMapper();
 
-        _transactionService = new PointTransactionService(_transactionsRepository, mapper);
+        _transactionService = new PointTransactionService(_transactionsRepository, _rewardsRepository, mapper);
         _rewardService = new RewardService(_rewardsRepository, mapper);
     }
 
@@ -132,7 +133,7 @@ public class PointTransactionServiceTests
 
         var user1Id = AddTestTransactions();
 
-        _transactionService.AddTransaction(user1Id, dto);
+        _transactionService.AddTransactionForUser(user1Id, dto);
         var transactions = _transactionService.GetTransactionsForUser(user1Id).Transactions;
 
         Assert.AreEqual(3, transactions.Count());
