@@ -15,7 +15,11 @@ public class MaintenanceRepository(SqlContext context) : IRepository<Maintenance
 
     public void Delete(Guid id)
     {
-        throw new NotImplementedException();
+        var maintenance = _context.Maintenances.Find(id);
+        if (maintenance is not null)
+        {
+            _context.Maintenances.Remove(maintenance);
+        }
     }
 
     public IEnumerable<Maintenance> GetAll(Func<Maintenance, bool>? predicate = null)

@@ -63,4 +63,34 @@ public class MaintenanceRepositoryTests
         var loaded = _repository.GetById(id);
         Assert.IsNull(loaded);
     }
+
+    [TestMethod]
+    public void GetAll_ShouldReturnAllMaintenances()
+    {
+        var maintenance1 = new Maintenance { Description = "First maintenance" };
+        var maintenance2 = new Maintenance { Description = "Second maintenance" };
+        _repository.Add(maintenance1);
+        _repository.Add(maintenance2);
+        _repository.Save();
+
+        var result = _repository.GetAll();
+
+        Assert.AreEqual(2, result.Count());
+    }
+
+    [TestMethod]
+    public void GetAll_WithPredicate_ShouldReturnFilteredMaintenances()
+    {
+        var startDate = DateTimeOffset.UtcNow.AddDays(+1);
+        var maintenance1 = new Maintenance { Description = "Active maintenance" };
+        var maintenance2 = new Maintenance { Description = "Inactive maintenance", ScheduledStart = startDate };
+        _repository.Add(maintenance1);
+        _repository.Add(maintenance2);
+        _repository.Save();
+
+        var result = _repository.GetAll(m => m.ScheduledStart == startDate);
+
+        Assert.AreEqual(1, result.Count());
+        Assert.AreEqual("Active maintenance", result.First().Description);
+    }
 }
