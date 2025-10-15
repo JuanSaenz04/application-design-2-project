@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace DataAccess.Migrations
 {
     /// <inheritdoc />
-    public partial class PointTransactionTable : Migration
+    public partial class PointTransactionTableCreation : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -33,22 +33,6 @@ namespace DataAccess.Migrations
                         onDelete: ReferentialAction.Cascade);
                 });
 
-            migrationBuilder.CreateTable(
-                name: "Rewards",
-                columns: table => new
-                {
-                    RewardId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Description = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Cost = table.Column<int>(type: "int", nullable: false),
-                    Quantity = table.Column<int>(type: "int", nullable: false),
-                    MembershipLevelRequired = table.Column<int>(type: "int", nullable: true)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Rewards", x => x.RewardId);
-                });
-
             migrationBuilder.CreateIndex(
                 name: "IX_PointTransactions_UserId",
                 table: "PointTransactions",
@@ -60,9 +44,6 @@ namespace DataAccess.Migrations
         {
             migrationBuilder.DropTable(
                 name: "PointTransactions");
-
-            migrationBuilder.DropTable(
-                name: "Rewards");
         }
     }
 }
