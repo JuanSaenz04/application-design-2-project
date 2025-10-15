@@ -40,7 +40,7 @@ namespace DataAccess.Migrations
                     b.HasIndex("Key")
                         .IsUnique();
 
-                    b.ToTable("AppSettings", (string)null);
+                    b.ToTable("AppSettings");
                 });
 
             modelBuilder.Entity("Domain.Attraction", b =>
@@ -70,7 +70,7 @@ namespace DataAccess.Migrations
 
                     b.HasKey("AttractionId");
 
-                    b.ToTable("Attractions", (string)null);
+                    b.ToTable("Attractions");
                 });
 
             modelBuilder.Entity("Domain.Event", b =>
@@ -97,7 +97,7 @@ namespace DataAccess.Migrations
 
                     b.HasKey("EventId");
 
-                    b.ToTable("Events", (string)null);
+                    b.ToTable("Events");
                 });
 
             modelBuilder.Entity("Domain.Incident", b =>
@@ -120,7 +120,65 @@ namespace DataAccess.Migrations
 
                     b.HasIndex("AttractionId");
 
-                    b.ToTable("Incidents", (string)null);
+                    b.ToTable("Incidents");
+                });
+
+            modelBuilder.Entity("Domain.PointTransaction", b =>
+                {
+                    b.Property<Guid>("PointTransactionId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Points")
+                        .HasColumnType("int");
+
+                    b.Property<string>("RankingStrategyName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTimeOffset>("Timestamp")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("PointTransactionId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("PointTransactions");
+                });
+
+            modelBuilder.Entity("Domain.Reward", b =>
+                {
+                    b.Property<Guid>("RewardId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Cost")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("MembershipLevelRequired")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.HasKey("RewardId");
+
+                    b.ToTable("Rewards");
                 });
 
             modelBuilder.Entity("Domain.Role", b =>
@@ -138,7 +196,7 @@ namespace DataAccess.Migrations
                     b.HasIndex("Name")
                         .IsUnique();
 
-                    b.ToTable("Roles", (string)null);
+                    b.ToTable("Roles");
                 });
 
             modelBuilder.Entity("Domain.Score", b =>
@@ -163,7 +221,7 @@ namespace DataAccess.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Scores", (string)null);
+                    b.ToTable("Scores");
                 });
 
             modelBuilder.Entity("Domain.Ticket", b =>
@@ -188,7 +246,7 @@ namespace DataAccess.Migrations
 
                     b.HasKey("TicketId");
 
-                    b.ToTable("Tickets", (string)null);
+                    b.ToTable("Tickets");
 
                     b.HasDiscriminator<string>("TicketType").HasValue("Base");
 
@@ -234,7 +292,7 @@ namespace DataAccess.Migrations
                     b.HasIndex("Email")
                         .IsUnique();
 
-                    b.ToTable("Users", (string)null);
+                    b.ToTable("Users");
                 });
 
             modelBuilder.Entity("Domain.UserRole", b =>
@@ -249,7 +307,7 @@ namespace DataAccess.Migrations
 
                     b.HasIndex("RoleId");
 
-                    b.ToTable("UserRole", (string)null);
+                    b.ToTable("UserRole");
                 });
 
             modelBuilder.Entity("Domain.Visit", b =>
@@ -284,7 +342,7 @@ namespace DataAccess.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Visits", (string)null);
+                    b.ToTable("Visits");
                 });
 
             modelBuilder.Entity("EventAttraction", b =>
@@ -299,7 +357,7 @@ namespace DataAccess.Migrations
 
                     b.HasIndex("AttractionId");
 
-                    b.ToTable("EventAttraction", (string)null);
+                    b.ToTable("EventAttraction");
                 });
 
             modelBuilder.Entity("Domain.SpecialEventTicket", b =>
@@ -319,6 +377,15 @@ namespace DataAccess.Migrations
                     b.HasOne("Domain.Attraction", null)
                         .WithMany("Incidents")
                         .HasForeignKey("AttractionId");
+                });
+
+            modelBuilder.Entity("Domain.PointTransaction", b =>
+                {
+                    b.HasOne("Domain.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Domain.Score", b =>
