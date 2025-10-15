@@ -43,7 +43,7 @@ public class MaintenanceRepository(SqlContext context) : IRepository<Maintenance
 
     public void Save()
     {
-        context.SaveChanges();
+        _context.SaveChanges();
     }
 
     public void Update(Maintenance entity)
