@@ -1,4 +1,5 @@
 using DataAccess.Helpers;
+using DataAccess.Repositories;
 using Domain;
 
 namespace DataAccess.Test;
@@ -32,6 +33,6 @@ public class MaintenanceRepositoryTests
 
         _repository.Add(maintenance);
 
-        Assert.AreNotEqual(Guid.Empty, maintenance.MaintenanceId);
+        Assert.AreNotEqual(Guid.Empty, maintenance.Id);
     }
 }
