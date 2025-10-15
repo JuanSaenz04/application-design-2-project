@@ -3,6 +3,7 @@ using DataAccess.Interfaces;
 using Domain;
 using DTOs.Request.Reward;
 using DTOs.Response.PointTransaction;
+using Services.Exceptions;
 using Services.Interfaces;
 
 namespace Services;
@@ -22,7 +23,7 @@ public class PointTransactionService(IRepository<PointTransaction> transactionRe
 
     public Guid AddTransactionForUser(Guid userId, RewardIdDTO dto)
     {
-        var reward = rewardRepository.GetById(dto.RewardId);
+        var reward = rewardRepository.GetById(dto.RewardId) ?? throw new NotFoundException<Reward>(dto.RewardId);
         Console.WriteLine(reward.Cost);
 
         var transaction = new PointTransaction
