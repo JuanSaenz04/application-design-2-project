@@ -7,6 +7,7 @@ using Domain;
 using Domain.Enums;
 using DTOs.Request.Reward;
 using Microsoft.Extensions.Logging.Abstractions;
+using Services.Exceptions;
 using Services.Interfaces;
 using Services.Mapping;
 
@@ -138,5 +139,21 @@ public class PointTransactionServiceTests
 
         Assert.AreEqual(3, transactions.Count());
         Assert.IsTrue(transactions.Any(t => t.Points == -150));
+    }
+
+    [TestMethod]
+    public void AddTransaction_WhenTransactionDoesNotExist_ShouldThrowException()
+    {
+        var user1Id = AddTestTransactions();
+
+        var dto = new RewardIdDTO()
+        {
+            RewardId = Guid.NewGuid()
+        };
+
+        Assert.ThrowsException<NotFoundException<Reward>>(() =>
+        {
+            _transactionService.AddTransactionForUser(user1Id, dto);
+        });
     }
 }
