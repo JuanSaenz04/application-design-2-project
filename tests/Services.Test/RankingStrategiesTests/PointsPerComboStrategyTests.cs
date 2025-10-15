@@ -146,4 +146,22 @@ public class PointsPerComboStrategyTests
         // Visit 3 should be marked as accounted for points since it can't form any combo
         Assert.IsTrue(visits[2].AccountedForPoints);
     }
+
+    [TestMethod]
+    public void ComputePoints_ShouldReturnTransactionsWithProperStrategyName()
+    {
+        var now = DateTimeOffset.Now;
+
+        var visits = new List<Visit>
+        {
+            // Visitor 1: 2 visits in combo window --> 5 points
+            CreateVisit(_testVisitors[0], AttractionType.RollerCoaster, now, true),
+            CreateVisit(_testVisitors[0], AttractionType.InteractiveZone, now.AddMinutes(1)),
+            CreateVisit(_testVisitors[0], AttractionType.InteractiveZone, now.AddHours(1)),
+        };
+
+        var transactions = _strategy.ComputePoints(visits);
+
+        Assert.IsTrue(transactions.All(t => t.RankingStrategyName == _strategy.Name));
+    }
 }

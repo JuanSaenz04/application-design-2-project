@@ -123,6 +123,36 @@ namespace DataAccess.Migrations
                     b.ToTable("Incidents");
                 });
 
+            modelBuilder.Entity("Domain.PointTransaction", b =>
+                {
+                    b.Property<Guid>("PointTransactionId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Points")
+                        .HasColumnType("int");
+
+                    b.Property<string>("RankingStrategyName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTimeOffset>("Timestamp")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("PointTransactionId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("PointTransactions");
+                });
+
             modelBuilder.Entity("Domain.Reward", b =>
                 {
                     b.Property<Guid>("RewardId")
@@ -347,6 +377,15 @@ namespace DataAccess.Migrations
                     b.HasOne("Domain.Attraction", null)
                         .WithMany("Incidents")
                         .HasForeignKey("AttractionId");
+                });
+
+            modelBuilder.Entity("Domain.PointTransaction", b =>
+                {
+                    b.HasOne("Domain.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Domain.Score", b =>
