@@ -48,4 +48,19 @@ public class MaintenanceRepositoryTests
         Assert.IsNotNull(loaded);
         Assert.AreEqual("Preventive check", loaded.Description);
     }
+
+    [TestMethod]
+    public void Delete_ShouldRemoveMaintenance()
+    {
+        var maintenance = new Maintenance { Description = "deleted" };
+        _repository.Add(maintenance);
+        _repository.Save();
+
+        var id = maintenance.Id;
+        _repository.Delete(id);
+        _repository.Save();
+
+        var loaded = _repository.GetById(id);
+        Assert.IsNull(loaded);
+    }
 }
