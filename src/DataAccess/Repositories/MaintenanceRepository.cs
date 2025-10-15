@@ -1,5 +1,6 @@
 using DataAccess.Interfaces;
 using Domain;
+using Microsoft.EntityFrameworkCore;
 
 namespace DataAccess.Repositories;
 
@@ -24,12 +25,15 @@ public class MaintenanceRepository(SqlContext context) : IRepository<Maintenance
 
     public Maintenance? GetById(Guid id)
     {
-        throw new NotImplementedException();
+        return _context.Maintenances
+            .Include(m => m.Attraction)
+            .Include(m => m.Incident)
+            .FirstOrDefault(m => m.Id == id);
     }
 
     public void Save()
     {
-        throw new NotImplementedException();
+        context.SaveChanges();
     }
 
     public void Update(Maintenance entity)
