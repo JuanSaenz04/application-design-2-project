@@ -35,4 +35,17 @@ public class MaintenanceRepositoryTests
 
         Assert.AreNotEqual(Guid.Empty, maintenance.Id);
     }
+
+    [TestMethod]
+    public void Add_ShouldPersistMaintenance()
+    {
+        var maintenance = new Maintenance { Description = "Preventive check" };
+
+        _repository.Add(maintenance);
+        _repository.Save();
+
+        var loaded = _repository.GetById(maintenance.Id);
+        Assert.IsNotNull(loaded);
+        Assert.AreEqual("Preventive check", loaded.Description);
+    }
 }
