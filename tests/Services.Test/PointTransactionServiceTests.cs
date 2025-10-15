@@ -4,6 +4,8 @@ using DataAccess.Helpers;
 using DataAccess.Interfaces;
 using DataAccess.Repositories;
 using Domain;
+using Domain.Enums;
+using DTOs.Request.Reward;
 using Microsoft.Extensions.Logging.Abstractions;
 using Services.Interfaces;
 using Services.Mapping;
@@ -17,7 +19,9 @@ public class PointTransactionServiceTests
     private SqlContext _context = null!;
     private IRepository<User> _userRepository = null!;
     private IRepository<PointTransaction> _transactionsRepository = null!;
+    private IRepository<Reward> _rewardsRepository = null!;
     private IPointTransactionService _transactionService = null!;
+    private IRewardService _rewardService = null!;
 
     private Guid AddTestTransactions()
     {
@@ -70,6 +74,7 @@ public class PointTransactionServiceTests
 
         _userRepository = new UserRepository(_context);
         _transactionsRepository = new PointTransactionRepository(_context);
+        _rewardsRepository = new RewardRepository(_context);
 
         var mapperConfig = new MapperConfiguration(cfg =>
         {
@@ -79,6 +84,7 @@ public class PointTransactionServiceTests
         var mapper = mapperConfig.CreateMapper();
 
         _transactionService = new PointTransactionService(_transactionsRepository, mapper);
+        _rewardService = new RewardService(_rewardsRepository, mapper);
     }
 
     [TestCleanup]
@@ -105,5 +111,31 @@ public class PointTransactionServiceTests
         Assert.IsTrue(transactions.All(t => t.UserId == user1Id));
         Assert.IsTrue(transactions.Any(t => t.Reason == "Initial bonus"));
         Assert.IsTrue(transactions.Any(t => t.Reason == "Participation"));
+    }
+
+    [TestMethod]
+    public void AddTransaction_ShouldAddTransaction()
+    {
+        var rewardId = _rewardService.AddReward(new RewardCreationDTO()
+        {
+            Name = "Free Coffee",
+            Description = "Get a free coffee at our cafe.",
+            Cost = 150,
+            Quantity = 10,
+            MembershipLevelRequired = "Premium"
+        });
+
+        var dto = new RewardIdDTO()
+        {
+            RewardId = rewardId
+        };
+
+        var user1Id = AddTestTransactions();
+
+        _transactionService.AddTransaction(user1Id, dto);
+        var transactions = _transactionService.GetTransactionsForUser(user1Id).Transactions;
+
+        Assert.AreEqual(3, transactions.Count());
+        Assert.IsTrue(transactions.Any(t => t.Points == -150));
     }
 }
