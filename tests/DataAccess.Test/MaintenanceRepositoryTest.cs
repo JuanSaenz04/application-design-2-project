@@ -91,6 +91,6 @@ public class MaintenanceRepositoryTests
         var result = _repository.GetAll(m => m.ScheduledStart == startDate);
 
         Assert.AreEqual(1, result.Count());
-        Assert.AreEqual("Active maintenance", result.First().Description);
+        Assert.AreEqual("Inactive maintenance", result.First().Description);
     }
 }

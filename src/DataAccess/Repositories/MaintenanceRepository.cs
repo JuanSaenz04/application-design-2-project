@@ -24,7 +24,13 @@ public class MaintenanceRepository(SqlContext context) : IRepository<Maintenance
 
     public IEnumerable<Maintenance> GetAll(Func<Maintenance, bool>? predicate = null)
     {
-        throw new NotImplementedException();
+        if (predicate is null)
+        {
+            return _context.Maintenances;
+        }
+
+        return _context.Maintenances
+            .Where(predicate);
     }
 
     public Maintenance? GetById(Guid id)
