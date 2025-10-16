@@ -20,7 +20,8 @@ public class MaintenanceService(IRepository<Maintenance> maintenanceRepository, 
 
     public MaintenanceDto GetMaintenanceById(Guid id)
     {
-        var maintenance = _maintenanceRepository.GetById(id);
+        var maintenance = _maintenanceRepository.GetById(id)
+            ?? throw new NotFoundException<Maintenance>(id);
         return _mapper.Map<MaintenanceDto>(maintenance);
     }
 
