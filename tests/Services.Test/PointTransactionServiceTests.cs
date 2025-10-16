@@ -213,4 +213,30 @@ public class PointTransactionServiceTests
             _transactionService.AddRewardTrade(user1Id, dto);
         });
     }
+
+    [TestMethod]
+    public void AddRewardTrade_ShouldSubstractOneToRewardQuantity()
+    {
+        var rewardId = _rewardService.AddReward(new RewardCreationDTO()
+        {
+            Name = "Free Coffee",
+            Description = "Get a free coffee at our cafe.",
+            Cost = 98,
+            Quantity = 2,
+            MembershipLevelRequired = "Premium"
+        });
+
+        var dto = new RewardIdDTO()
+        {
+            RewardId = rewardId
+        };
+
+        var user1Id = AddTestTransactions();
+
+        _transactionService.AddRewardTrade(user1Id, dto);
+
+        var reward = _rewardsRepository.GetById(rewardId);
+
+        Assert.IsTrue(reward.Quantity == 1);
+    }
 }
