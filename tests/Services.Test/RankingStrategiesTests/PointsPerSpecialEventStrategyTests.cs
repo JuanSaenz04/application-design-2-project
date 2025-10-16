@@ -168,4 +168,18 @@ public class PointsPerSpecialEventStrategyTests
 
         Assert.IsTrue(visits.All(v => v.AccountedForPoints));
     }
+
+    [TestMethod]
+    public void ComputePoints_ShouldReturnTransactionsWithProperStrategyName()
+    {
+        var visits = new List<Visit>
+        {
+            CreateVisit(_testVisitors[0], AttractionType.RollerCoaster, DateTime.Now.AddDays(-1), true),
+            CreateVisit(_testVisitors[1], AttractionType.Show, DateTime.Now.AddDays(-2))
+        };
+
+        var transactions = _strategy.ComputePoints(visits);
+
+        Assert.IsTrue(transactions.All(t => t.RankingStrategyName == _strategy.Name));
+    }
 }

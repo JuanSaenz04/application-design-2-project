@@ -32,6 +32,7 @@ public static class ServiceFactoryHandler
         services.AddScoped<IRepository<Visit>, VisitRepository>();
         services.AddScoped<IRepository<Score>, ScoreRepository>();
         services.AddScoped<IRepository<Reward>, RewardRepository>();
+        services.AddScoped<IRepository<PointTransaction>, PointTransactionRepository>();
         services.AddScoped<IRepository<Maintenance>, MaintenanceRepository>();
         services.AddScoped<IAppSettingStore, AppSettingStore>();
 
@@ -60,6 +61,7 @@ public static class ServiceFactoryHandler
         services.AddScoped<ITokenService, TokenService>();
         services.AddScoped<IRankingService, RankingService>();
         services.AddScoped<IRewardService, RewardService>();
+        services.AddScoped<IPointTransactionService, PointTransactionService>();
         services.AddScoped<IMaintenanceService, MaintenanceService>();
 
         return services;
