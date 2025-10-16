@@ -7,6 +7,8 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Abstractions;
 using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.AspNetCore.Routing;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 using Services.Exceptions;
 
@@ -26,7 +28,7 @@ public class ExceptionFilterTests
                 new RouteData(),
                 new ActionDescriptor()),
             []);
-        _attribute = new ExceptionFilter();
+        _attribute = new ExceptionFilter(NullLogger<ExceptionFilter>.Instance);
     }
 
     [TestInitialize]
@@ -207,5 +209,33 @@ public class ExceptionFilterTests
         Assert.IsNotNull(dto);
         Assert.IsFalse(dto.ExecutionSuccessful);
         Assert.AreEqual(_context.Exception.Message, dto.Message);
+    }
+
+    [TestMethod]
+    public void OnException_WhenLoggerIsSetAndErrorIs500_ShouldLogResponses()
+    {
+        var context = new ExceptionContext(
+            new ActionContext(
+                new Mock<HttpContext>().Object,
+                new RouteData(),
+                new ActionDescriptor()),
+            [])
+        {
+            Exception = new Exception("Not registered")
+        };
+        var loggerMock = new Mock<ILogger<ExceptionFilter>>();
+
+        var attributeWithLogger = new ExceptionFilter(loggerMock.Object);
+
+        attributeWithLogger.OnException(context);
+
+        loggerMock.Verify(
+            x => x.Log(
+                LogLevel.Error,
+                It.IsAny<EventId>(),
+                It.Is<It.IsAnyType>((v, t) => v.ToString()!.Contains("An unhandled exception occurred.")),
+                context.Exception,
+                It.IsAny<Func<It.IsAnyType, Exception?, string>>()),
+            Times.Once);
     }
 }

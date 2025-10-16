@@ -45,7 +45,7 @@ public class RankingServiceTests
         var store = new AppSettingStore(_context);
 
         _timeService = new TimeService(store);
-        _timeService.SetCurrentTime(DateTimeOffset.Now);
+        _timeService.SetCurrentTime(new DateTimeOffset(2023, 1, 1, 12, 0, 0, TimeSpan.Zero));
         var appSettingStore = new AppSettingStore(_context);
         var strategies = new List<IRankingStrategy>
         {
