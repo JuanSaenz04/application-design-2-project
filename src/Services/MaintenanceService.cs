@@ -15,7 +15,8 @@ public class MaintenanceService(IRepository<Maintenance> maintenanceRepository, 
 
     public IEnumerable<MaintenanceDto> GetAllMaintenances()
     {
-        throw new NotImplementedException();
+        var maintenances = _maintenanceRepository.GetAll();
+        return _mapper.Map<IEnumerable<MaintenanceDto>>(maintenances);
     }
 
     public MaintenanceDto GetMaintenanceById(Guid id)
