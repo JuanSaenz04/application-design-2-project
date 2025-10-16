@@ -5,7 +5,6 @@ using DataAccess.Interfaces;
 using DataAccess.Repositories;
 using DataAccess.Stores;
 using Domain;
-using Domain.Enums;
 using DTOs.Request.Reward;
 using Microsoft.Extensions.Logging.Abstractions;
 using Services.Exceptions;
