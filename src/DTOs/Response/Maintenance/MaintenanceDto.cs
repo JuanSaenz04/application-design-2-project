@@ -8,5 +8,5 @@ public class MaintenanceDto
     public DateTimeOffset ScheduledStart { get; set; }
     public DateTimeOffset ScheduledEnd { get; set; }
     public TimeSpan EstimatedDuration { get; set; }
-    public Guid? GeneratedIncidentId { get; set; }
+    public Guid? IncidentId { get; set; }
 }

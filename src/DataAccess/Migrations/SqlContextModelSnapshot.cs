@@ -106,6 +106,12 @@ namespace DataAccess.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<DateTimeOffset?>("ActiveFrom")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTimeOffset?>("ActiveUntil")
+                        .HasColumnType("datetimeoffset");
+
                     b.Property<Guid?>("AttractionId")
                         .HasColumnType("uniqueidentifier");
 
@@ -121,6 +127,37 @@ namespace DataAccess.Migrations
                     b.HasIndex("AttractionId");
 
                     b.ToTable("Incidents");
+                });
+
+            modelBuilder.Entity("Domain.Maintenance", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("AttractionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<TimeSpan>("EstimatedDuration")
+                        .HasColumnType("time");
+
+                    b.Property<Guid?>("IncidentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("ScheduledStart")
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AttractionId");
+
+                    b.HasIndex("IncidentId");
+
+                    b.ToTable("Maintenances");
                 });
 
             modelBuilder.Entity("Domain.PointTransaction", b =>
@@ -377,6 +414,23 @@ namespace DataAccess.Migrations
                     b.HasOne("Domain.Attraction", null)
                         .WithMany("Incidents")
                         .HasForeignKey("AttractionId");
+                });
+
+            modelBuilder.Entity("Domain.Maintenance", b =>
+                {
+                    b.HasOne("Domain.Attraction", "Attraction")
+                        .WithMany()
+                        .HasForeignKey("AttractionId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.HasOne("Domain.Incident", "Incident")
+                        .WithMany()
+                        .HasForeignKey("IncidentId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.Navigation("Attraction");
+
+                    b.Navigation("Incident");
                 });
 
             modelBuilder.Entity("Domain.PointTransaction", b =>
