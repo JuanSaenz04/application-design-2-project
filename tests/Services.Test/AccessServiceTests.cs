@@ -5,6 +5,7 @@ using DataAccess.Repositories;
 using DataAccess.Stores;
 using Domain;
 using Domain.Enums;
+using DTOs.Request.Maintenance;
 using Services.Exceptions;
 using Services.Interfaces;
 
@@ -22,6 +23,7 @@ public class AccessServiceTests
 
     private ITimeService _timeService = null!;
     private IAccessService _accessService = null!;
+    private IMaintenanceService _maintenanceService = null!;
 
     [TestInitialize]
     public void Setup()
@@ -35,7 +37,34 @@ public class AccessServiceTests
         _ticketRepository = new TicketRepository(_context);
         _timeService = new TimeService(appSettingStore);
         _timeService.SetCurrentTime(new DateTimeOffset(2024, 01, 01, 12, 0, 0, TimeSpan.Zero));
-        _accessService = new AccessService(_attractionRepository, _ticketRepository, _visitRepository, _userRepository, _timeService);
+
+        var incidentRepository = new IncidentRepository(_context);
+        var maintenanceRepository = new MaintenanceRepository(_context);
+
+        var mapperConfig = new AutoMapper.MapperConfiguration(cfg =>
+        {
+            cfg.AddProfile<Services.Mapping.IncidentProfile>();
+            cfg.AddProfile<Services.Mapping.AttractionProfile>();
+            cfg.AddProfile<Services.Mapping.MaintenanceProfile>();
+        }, Microsoft.Extensions.Logging.Abstractions.NullLoggerFactory.Instance);
+
+        var mapper = mapperConfig.CreateMapper();
+        var attractionService = new AttractionService(_attractionRepository, mapper);
+
+        _maintenanceService = new MaintenanceService(
+            maintenanceRepository,
+            _attractionRepository,
+            mapper,
+            _timeService,
+            attractionService);
+
+        _accessService = new AccessService(
+            _attractionRepository,
+            _ticketRepository,
+            _visitRepository,
+            _userRepository,
+            _timeService,
+            _maintenanceService);
     }
 
     [TestCleanup]
@@ -327,6 +356,34 @@ public class AccessServiceTests
         _attractionRepository.Save();
         _ticketRepository.Add(ticket);
         _ticketRepository.Save();
+
+        _accessService.EnterAttraction(attraction.AttractionId, ticket.TicketId);
+    }
+
+    [TestMethod]
+    [ExpectedException(typeof(AttractionAccessDeniedException))]
+    public void EnterAttraction_AttractionUnderMaintenance_ThrowsAccessDeniedException()
+    {
+        var user = new User("Pepe", "Le dsdsds", "pepe.dsdsds@gmail.com", "dsdsds222!") { UserId = Guid.NewGuid() };
+        var attraction = BuildAttraction();
+        var visitDate = _timeService.CurrentTime;
+        var ticket = BuildGeneralTicket(owner: user, visitDate: visitDate);
+
+        _userRepository.Add(user);
+        _attractionRepository.Add(attraction);
+        _attractionRepository.Save();
+        _ticketRepository.Add(ticket);
+        _ticketRepository.Save();
+
+        var maintenanceDto = new MaintenanceCreationDto
+        {
+            AttractionId = attraction.AttractionId,
+            ScheduledStart = _timeService.CurrentTime,
+            EstimatedDuration = TimeSpan.FromHours(3),
+            Description = "Mantenimiento en curso"
+        };
+
+        _maintenanceService.ScheduleMaintenance(maintenanceDto);
 
         _accessService.EnterAttraction(attraction.AttractionId, ticket.TicketId);
     }
