@@ -42,6 +42,9 @@ public class PointTransactionService(IRepository<PointTransaction> transactionRe
             Reason = "Reward transaction: " + reward.Name,
         };
 
+        reward.Quantity = reward.Quantity - 1;
+        rewardRepository.Save();
+
         transactionRepository.Add(transaction);
         transactionRepository.Save();
 
