@@ -17,6 +17,7 @@ public class SqlContext(DbContextOptions<SqlContext> options) : DbContext(option
     public DbSet<Ticket> Tickets { get; set; }
     public DbSet<Reward> Rewards { get; set; }
     public DbSet<PointTransaction> PointTransactions { get; set; }
+    public DbSet<Maintenance> Maintenances { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
