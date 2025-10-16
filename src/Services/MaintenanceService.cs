@@ -20,7 +20,8 @@ public class MaintenanceService(IRepository<Maintenance> maintenanceRepository, 
 
     public MaintenanceDto GetMaintenanceById(Guid id)
     {
-        throw new NotImplementedException();
+        var maintenance = _maintenanceRepository.GetById(id);
+        return _mapper.Map<MaintenanceDto>(maintenance);
     }
 
     public IEnumerable<MaintenanceDto> GetMaintenancesByAttraction(Guid attractionId)
