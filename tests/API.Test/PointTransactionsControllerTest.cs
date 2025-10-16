@@ -47,7 +47,7 @@ public class PointTransactionsControllerTest
             RewardId = Guid.NewGuid()
         };
 
-        var result = _controller.AddRewardTrade(userId, dto);
+        var result = _controller.AddRewardTrade(dto);
 
         Assert.IsInstanceOfType<NoContentResult>(result);
         _pointTransactionServiceMock.Verify(s => s.AddRewardTrade(userId, dto), Times.Once);
