@@ -99,8 +99,8 @@ namespace TestPlugin
 
     private static string GenerateAbstractStrategy(string strategyName)
     {
-    // This will be filtered out by !t.IsAbstract
-    return $@"
+        // This will be filtered out by !t.IsAbstract
+        return $@"
 using System.Collections.Generic;
 using Services.Interfaces;
 using Domain;
@@ -114,7 +114,7 @@ namespace TestPlugin
         public abstract List<PointTransaction> ComputePoints(IEnumerable<Visit> visits);
     }}
 }}";
-}
+    }
 
     private static string GenerateUnrelatedClass(string strategyName)
     {
