@@ -152,4 +152,13 @@ public class MaintenanceServiceTests
     {
         _maintenanceService.GetMaintenanceById(Guid.NewGuid());
     }
+
+    [TestMethod]
+    public void GetAllMaintenances_NoMaintenances_ReturnsEmptyList()
+    {
+        var result = _maintenanceService.GetAllMaintenances();
+
+        Assert.IsNotNull(result);
+        Assert.AreEqual(0, result.Count());
+    }
 }
