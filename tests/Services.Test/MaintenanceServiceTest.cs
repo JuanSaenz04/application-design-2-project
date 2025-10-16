@@ -145,4 +145,11 @@ public class MaintenanceServiceTests
         Assert.AreEqual(maintenance.Id, dto.Id);
         Assert.AreEqual(maintenance.Description, dto.Description);
     }
+
+    [TestMethod]
+    [ExpectedException(typeof(NotFoundException<Maintenance>))]
+    public void GetMaintenanceById_NonExisting_ThrowsNotFoundException()
+    {
+        _maintenanceService.GetMaintenanceById(Guid.NewGuid());
+    }
 }
