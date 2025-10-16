@@ -119,4 +119,30 @@ public class MaintenanceServiceTests
 
         _maintenanceService.ScheduleMaintenance(dto);
     }
+
+    [TestMethod]
+    public void GetMaintenanceById_ExistingId_ReturnsDto()
+    {
+        var attraction = new Attraction { AttractionId = Guid.NewGuid(), Name = "attraction", IsActive = true };
+        _attractionRepository.Add(attraction);
+        _attractionRepository.Save();
+
+        var maintenance = new Maintenance
+        {
+            Id = Guid.NewGuid(),
+            AttractionId = attraction.AttractionId,
+            Description = "Check problems",
+            ScheduledStart = _timeService.CurrentTime.AddDays(1),
+            EstimatedDuration = TimeSpan.FromHours(2)
+        };
+
+        _maintenanceRepository.Add(maintenance);
+        _maintenanceRepository.Save();
+
+        var dto = _maintenanceService.GetMaintenanceById(maintenance.Id);
+
+        Assert.IsNotNull(dto);
+        Assert.AreEqual(maintenance.Id, dto.Id);
+        Assert.AreEqual(maintenance.Description, dto.Description);
+    }
 }
