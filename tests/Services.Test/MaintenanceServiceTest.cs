@@ -161,4 +161,39 @@ public class MaintenanceServiceTests
         Assert.IsNotNull(result);
         Assert.AreEqual(0, result.Count());
     }
+
+    [TestMethod]
+    public void GetAllMaintenances_WithMaintenances_ReturnsAllMapped()
+    {
+        var attraction = new Attraction { AttractionId = Guid.NewGuid(), Name = "A", IsActive = true };
+        _attractionRepository.Add(attraction);
+        _attractionRepository.Save();
+
+        var maintenance1 = new Maintenance
+        {
+            Id = Guid.NewGuid(),
+            AttractionId = attraction.AttractionId,
+            Description = "Maintenance 1",
+            ScheduledStart = _timeService.CurrentTime.AddDays(1),
+            EstimatedDuration = TimeSpan.FromHours(2)
+        };
+
+        var maintenance2 = new Maintenance
+        {
+            Id = Guid.NewGuid(),
+            AttractionId = attraction.AttractionId,
+            Description = "Maintenance 2",
+            ScheduledStart = _timeService.CurrentTime.AddDays(2),
+            EstimatedDuration = TimeSpan.FromHours(3)
+        };
+
+        _maintenanceRepository.Add(maintenance1);
+        _maintenanceRepository.Add(maintenance2);
+        _maintenanceRepository.Save();
+
+        var result = _maintenanceService.GetAllMaintenances();
+
+        Assert.IsNotNull(result);
+        Assert.AreEqual(2, result.Count());
+    }
 }
