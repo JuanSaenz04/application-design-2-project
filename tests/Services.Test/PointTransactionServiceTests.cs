@@ -134,7 +134,7 @@ public class PointTransactionServiceTests
 
         var user1Id = AddTestTransactions();
 
-        _transactionService.AddTransactionForUser(user1Id, dto);
+        _transactionService.AddRewardTrade(user1Id, dto);
         var transactions = _transactionService.GetTransactionsForUser(user1Id).Transactions;
 
         Assert.AreEqual(3, transactions.Count());
@@ -153,7 +153,7 @@ public class PointTransactionServiceTests
 
         Assert.ThrowsException<NotFoundException<Reward>>(() =>
         {
-            _transactionService.AddTransactionForUser(user1Id, dto);
+            _transactionService.AddRewardTrade(user1Id, dto);
         });
     }
 
@@ -178,7 +178,7 @@ public class PointTransactionServiceTests
 
         Assert.ThrowsException<NoRewardsLeftException>(() =>
         {
-            _transactionService.AddTransactionForUser(user1Id, dto);
+            _transactionService.AddRewardTrade(user1Id, dto);
         });
     }
 }

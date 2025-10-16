@@ -6,5 +6,5 @@ namespace Services.Interfaces;
 public interface IPointTransactionService
 {
     GetPointTransactionsResponseDTO GetTransactionsForUser(Guid userId);
-    public Guid AddTransactionForUser(Guid userId, RewardIdDTO dto);
+    public Guid AddRewardTrade(Guid userId, RewardIdDTO dto);
 }
