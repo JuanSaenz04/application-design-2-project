@@ -5,8 +5,10 @@ using Services.Exceptions;
 
 namespace API.Filters;
 
-public class ExceptionFilter : IExceptionFilter
+public class ExceptionFilter(ILogger<ExceptionFilter> logger) : IExceptionFilter
 {
+    private readonly ILogger<ExceptionFilter>? _logger = logger;
+
     public void OnException(ExceptionContext context)
     {
         var statusCode = 500;
@@ -68,6 +70,11 @@ public class ExceptionFilter : IExceptionFilter
         {
             statusCode = 400;
             response.Message = context.Exception.Message;
+        }
+
+        if (statusCode == 500 && _logger is not null)
+        {
+            _logger.LogError(context.Exception, "An unhandled exception occurred.");
         }
 
         context.Result = new ObjectResult(response)

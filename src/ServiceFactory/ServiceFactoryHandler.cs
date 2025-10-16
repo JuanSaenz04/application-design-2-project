@@ -60,6 +60,7 @@ public static class ServiceFactoryHandler
         services.AddScoped<ITokenService, TokenService>();
         services.AddScoped<IRankingService, RankingService>();
         services.AddScoped<IRewardService, RewardService>();
+        services.AddScoped<IPointTransactionService, PointTransactionService>();
 
         return services;
     }

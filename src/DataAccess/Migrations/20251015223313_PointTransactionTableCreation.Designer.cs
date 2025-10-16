@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace DataAccess.Migrations
 {
     [DbContext(typeof(SqlContext))]
-    [Migration("20251015211157_PointTransactionTable")]
-    partial class PointTransactionTable
+    [Migration("20251015223313_PointTransactionTableCreation")]
+    partial class PointTransactionTableCreation
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
