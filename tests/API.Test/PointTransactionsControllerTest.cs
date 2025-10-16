@@ -1,4 +1,5 @@
 using API.Controllers;
+using DTOs.Request.Reward;
 using Microsoft.AspNetCore.Mvc;
 using Moq;
 using Services.Interfaces;
@@ -32,6 +33,24 @@ public class PointTransactionsControllerTest
 
         Assert.IsInstanceOfType<OkObjectResult>(result.Result);
         _pointTransactionServiceMock.Verify(s => s.GetTransactionsForUser(userId), Times.Once);
+        _currentUserServiceMock.Verify(s => s.GetCurrentUserId(), Times.Once);
+    }
+
+    [TestMethod]
+    public void AddRewardTrade_CallsAddRewardTrade()
+    {
+        var userId = Guid.NewGuid();
+        _currentUserServiceMock.Setup(s => s.GetCurrentUserId()).Returns(userId);
+
+        var dto = new RewardIdDTO()
+        {
+            RewardId = Guid.NewGuid()
+        };
+
+        var result = _controller.AddRewardTrade(userId, dto);
+
+        Assert.IsInstanceOfType<NoContentResult>(result);
+        _pointTransactionServiceMock.Verify(s => s.AddRewardTrade(userId, dto), Times.Once);
         _currentUserServiceMock.Verify(s => s.GetCurrentUserId(), Times.Once);
     }
 }
