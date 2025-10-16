@@ -29,8 +29,8 @@ public class PointTransactionService(IRepository<PointTransaction> transactionRe
             throw new NoRewardsLeftException();
         }
 
-        var userPoints = scoreRepository.GetAll(s => s.UserId == userId).Sum(t => t.AccumulatedPoints);
-        if (userPoints == null || userPoints < reward.Cost)
+        var userPoints = GetUserPoints(userId);
+        if (userPoints < reward.Cost)
         {
             throw new NotEnoughPoints();
         }
@@ -39,12 +39,31 @@ public class PointTransactionService(IRepository<PointTransaction> transactionRe
         {
             UserId = userId,
             Points = -reward.Cost,
-            Reason = "Reward transaction: " + reward.Name,
+            Reason = "Reward trade: " + reward.Name,
         };
 
-        reward.Quantity = reward.Quantity - 1;
-        rewardRepository.Save();
+        DecreaseRewardQuantity(reward);
+        UpdatePointScore(userId, -reward.Cost);
 
+        transactionRepository.Add(transaction);
+        transactionRepository.Save();
+
+        return transaction.PointTransactionId;
+    }
+
+    private int GetUserPoints(Guid userId)
+    {
+        return scoreRepository.GetAll(s => s.UserId == userId).Sum(t => t.AccumulatedPoints);
+    }
+
+    private void DecreaseRewardQuantity(Reward reward)
+    {
+        --reward.Quantity;
+        rewardRepository.Save();
+    }
+
+    private void UpdatePointScore(Guid userId, int points)
+    {
         var now = timeService.CurrentTime;
         var date = DateOnly.FromDateTime(now.LocalDateTime);
         scoreRepository.Add(new Score()
@@ -52,13 +71,8 @@ public class PointTransactionService(IRepository<PointTransaction> transactionRe
             UserId = userId,
             LastUpdated = now,
             Date = date,
-            AccumulatedPoints = -reward.Cost
+            AccumulatedPoints = points
         });
         scoreRepository.Save();
-
-        transactionRepository.Add(transaction);
-        transactionRepository.Save();
-
-        return transaction.PointTransactionId;
     }
 }
