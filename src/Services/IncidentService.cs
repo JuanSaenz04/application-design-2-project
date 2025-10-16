@@ -22,7 +22,7 @@ public class IncidentService(IRepository<Incident> incidentRepository, IMapper m
 
     public void AddIncident(IncidentDto dto)
     {
-        var incident = new Incident(dto.Reason);
+        var incident = _mapper.Map<Incident>(dto);
         incidentRepository.Add(incident);
         incidentRepository.Save();
     }
