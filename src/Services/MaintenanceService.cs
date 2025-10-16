@@ -64,7 +64,7 @@ public class MaintenanceService(IRepository<Maintenance> maintenanceRepository, 
         var incidentDto = new IncidentDto()
         {
             Reason = $"Mantenimiento preventivo: {maintenanceDto.Description}",
-            IsActive = false,
+            IsActive = true,
             ActiveFrom = maintenanceDto.ScheduledStart,
             ActiveUntil = scheduledEnd
         };
