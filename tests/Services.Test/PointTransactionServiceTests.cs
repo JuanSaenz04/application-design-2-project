@@ -3,6 +3,7 @@ using DataAccess;
 using DataAccess.Helpers;
 using DataAccess.Interfaces;
 using DataAccess.Repositories;
+using DataAccess.Stores;
 using Domain;
 using Domain.Enums;
 using DTOs.Request.Reward;
@@ -22,8 +23,10 @@ public class PointTransactionServiceTests
     private IRepository<PointTransaction> _transactionsRepository = null!;
     private IRepository<Reward> _rewardsRepository = null!;
     private IRepository<Score> _scoreRepository = null!;
+    private IAppSettingStore _appSettingStore = null!;
     private IPointTransactionService _transactionService = null!;
     private IRewardService _rewardService = null!;
+    private ITimeService _timeService = null!;
 
     private Guid AddTestTransactions()
     {
@@ -65,7 +68,7 @@ public class PointTransactionServiceTests
         _transactionsRepository.Add(tx3);
         _transactionsRepository.Save();
 
-        var s = new Score() { UserId = user1.UserId, AccumulatedPoints = 99 };
+        var s = new Score() { UserId = user1.UserId, AccumulatedPoints = 150 };
 
         _scoreRepository.Add(s);
         _scoreRepository.Save();
@@ -83,6 +86,7 @@ public class PointTransactionServiceTests
         _transactionsRepository = new PointTransactionRepository(_context);
         _rewardsRepository = new RewardRepository(_context);
         _scoreRepository = new ScoreRepository(_context);
+        _appSettingStore = new AppSettingStore(_context);
 
         var mapperConfig = new MapperConfiguration(cfg =>
         {
@@ -92,7 +96,8 @@ public class PointTransactionServiceTests
 
         var mapper = mapperConfig.CreateMapper();
 
-        _transactionService = new PointTransactionService(_transactionsRepository, _rewardsRepository, _scoreRepository, mapper);
+        _timeService = new TimeService(_appSettingStore);
+        _transactionService = new PointTransactionService(_transactionsRepository, _rewardsRepository, _scoreRepository, _timeService, mapper);
         _rewardService = new RewardService(_rewardsRepository, mapper);
     }
 
@@ -196,7 +201,7 @@ public class PointTransactionServiceTests
         {
             Name = "Free Coffee",
             Description = "Get a free coffee at our cafe.",
-            Cost = 100,
+            Cost = 151,
             Quantity = 2,
             MembershipLevelRequired = "Premium"
         });
@@ -247,7 +252,7 @@ public class PointTransactionServiceTests
         {
             Name = "Free Coffee",
             Description = "Get a free coffee at our cafe.",
-            Cost = 98,
+            Cost = 149,
             Quantity = 2,
             MembershipLevelRequired = "Premium"
         });
@@ -262,7 +267,6 @@ public class PointTransactionServiceTests
         _transactionService.AddRewardTrade(user1Id, dto);
 
         var score = _scoreRepository.GetAll(s => s.UserId == user1Id).Sum(t => t.AccumulatedPoints);
-
         Assert.IsTrue(score == 1);
     }
 }

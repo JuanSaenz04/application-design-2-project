@@ -8,7 +8,7 @@ using Services.Interfaces;
 
 namespace Services;
 
-public class PointTransactionService(IRepository<PointTransaction> transactionRepository, IRepository<Reward> rewardRepository, IRepository<Score> scoreRepository, IMapper mapper) : IPointTransactionService
+public class PointTransactionService(IRepository<PointTransaction> transactionRepository, IRepository<Reward> rewardRepository, IRepository<Score> scoreRepository, ITimeService timeService, IMapper mapper) : IPointTransactionService
 {
     public GetPointTransactionsResponseDTO GetTransactionsForUser(Guid userId)
     {
@@ -44,6 +44,17 @@ public class PointTransactionService(IRepository<PointTransaction> transactionRe
 
         reward.Quantity = reward.Quantity - 1;
         rewardRepository.Save();
+
+        var now = timeService.CurrentTime;
+        var date = DateOnly.FromDateTime(now.LocalDateTime);
+        scoreRepository.Add(new Score()
+        {
+            UserId = userId,
+            LastUpdated = now,
+            Date = date,
+            AccumulatedPoints = -reward.Cost
+        });
+        scoreRepository.Save();
 
         transactionRepository.Add(transaction);
         transactionRepository.Save();
