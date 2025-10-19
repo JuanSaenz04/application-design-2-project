@@ -6,7 +6,7 @@ using Services.Interfaces;
 namespace API.Controllers;
 
 [ApiController]
-[Route("maintenance")]
+[Route("maintenances")]
 [RoleAuthorize(Roles = "Administrator")]
 public class MaintenanceController(IMaintenanceService maintenanceService) : ControllerBase
 {
