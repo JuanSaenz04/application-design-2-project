@@ -61,4 +61,17 @@ public class MaintenanceControllerTest
         Assert.IsInstanceOfType<CreatedAtActionResult>(result);
         _mockMaintenanceService.Verify(s => s.ScheduleMaintenance(dto), Times.Once);
     }
+
+    [TestMethod]
+    public void IsAttractionUnderMaintenance_CallsService()
+    {
+        var attractionId = Guid.NewGuid();
+        _mockMaintenanceService
+            .Setup(s => s.IsAttractionUnderMaintenance(attractionId))
+            .Returns(true);
+        var result = _controller.IsAttractionUnderMaintenance(attractionId);
+
+        Assert.IsInstanceOfType<OkObjectResult>(result);
+        _mockMaintenanceService.Verify(s => s.IsAttractionUnderMaintenance(attractionId), Times.Once);
+    }
 }
