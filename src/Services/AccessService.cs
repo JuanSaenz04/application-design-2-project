@@ -26,7 +26,7 @@ public class AccessService(IRepository<Attraction> attractions, IRepository<Tick
         }
     }
 
-        public void ExitAttraction(Guid visitId)
+    public void ExitAttraction(Guid visitId)
     {
         var visit = _visits.GetById(visitId) ?? throw new NotFoundException<Visit>(visitId);
         var attraction = visit.AttractionVisited ?? throw new NotFoundException<Attraction>(visitId);
