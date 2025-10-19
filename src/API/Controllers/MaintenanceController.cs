@@ -26,7 +26,7 @@ public class MaintenanceController(IMaintenanceService maintenanceService) : Con
         return Ok(maintenance);
     }
 
-    [HttpGet]
+    [HttpGet("under-maintenance")]
     public ActionResult IsAttractionUnderMaintenance([FromQuery] Guid? attractionId = null)
     {
         var result = _maintenanceService.IsAttractionUnderMaintenance(attractionId!.Value);
