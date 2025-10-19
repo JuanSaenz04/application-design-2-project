@@ -3,13 +3,12 @@ using Domain;
 using Domain.Enums;
 using Services.Exceptions;
 using Services.Interfaces;
-public class AccessService(IRepository<Attraction> attractions, IRepository<Ticket> tickets, IRepository<Visit> visits, IRepository<User> users, ITimeService clock, IMaintenanceService maintenanceService) : IAccessService
+public class AccessService(IRepository<Attraction> attractions, IRepository<Ticket> tickets, IRepository<Visit> visits, IRepository<User> users, ITimeService clock) : IAccessService
 {
     private readonly IRepository<Attraction> _attractions = attractions;
     private readonly IRepository<Ticket> _tickets = tickets;
     private readonly IRepository<Visit> _visits = visits;
     private readonly IRepository<User> _users = users;
-    private readonly IMaintenanceService _maintenanceService = maintenanceService;
     private readonly ITimeService _clock = clock;
     public Guid EnterAttraction(Guid attractionId, Guid ticketId)
     {
@@ -31,7 +30,6 @@ public class AccessService(IRepository<Attraction> attractions, IRepository<Tick
     {
         EnsureTicketIsNotInUse(ticket);
         EnsureAttractionAcceptsEntries(attraction);
-        EnsureAttractionNotUnderMaintenance(attraction);
         EnsureTicketValidForToday(ticket);
         EnsureMinimumAge(ticket, attraction);
         EnsureAccessAllowed(ticket, attraction);
@@ -85,14 +83,6 @@ public class AccessService(IRepository<Attraction> attractions, IRepository<Tick
         if (!attraction.TryEnter(_clock.CurrentTime))
         {
             throw new AttractionAccessDeniedException("Attraction at full capacity");
-        }
-    }
-
-    private void EnsureAttractionNotUnderMaintenance(Attraction attraction)
-    {
-        if (_maintenanceService.IsAttractionUnderMaintenance(attraction.AttractionId))
-        {
-            throw new AttractionAccessDeniedException("The attraction is under maintenance.");
         }
     }
 

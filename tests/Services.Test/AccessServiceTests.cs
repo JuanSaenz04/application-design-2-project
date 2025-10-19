@@ -63,8 +63,7 @@ public class AccessServiceTests
             _ticketRepository,
             _visitRepository,
             _userRepository,
-            _timeService,
-            _maintenanceService);
+            _timeService);
     }
 
     [TestCleanup]
