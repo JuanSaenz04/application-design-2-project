@@ -26,6 +26,50 @@ public class AccessService(IRepository<Attraction> attractions, IRepository<Tick
         }
     }
 
+        public void ExitAttraction(Guid visitId)
+    {
+        var visit = _visits.GetById(visitId) ?? throw new NotFoundException<Visit>(visitId);
+        var attraction = visit.AttractionVisited ?? throw new NotFoundException<Attraction>(visitId);
+
+        if (visit.ExitTime is not null)
+        {
+            return;
+        }
+
+        visit.ExitTime = _clock.CurrentTime;
+
+        _attractions.Update(attraction);
+        _visits.Update(visit);
+        _attractions.Save();
+        _visits.Save();
+    }
+
+    public IEnumerable<AttractionReportDto> GetAllAttractionsVisitsBetweenDates(DateTimeOffset startDate, DateTimeOffset endDate)
+    {
+        var filteredVisits = _visits
+            .GetAll(v => v.EntryTime >= startDate && v.EntryTime <= endDate)
+            .Select(v => new { v.AttractionVisited.AttractionId })
+            .ToList();
+
+        var result = _attractions
+            .GetAll()
+            .GroupJoin(
+                filteredVisits,
+                a => a.AttractionId,
+                v => v.AttractionId,
+                (a, g) => new AttractionReportDto
+                {
+                    AttractionId = a.AttractionId,
+                    Name = a.Name,
+                    TotalVisits = g.Count()
+                })
+            .OrderByDescending(r => r.TotalVisits)
+            .ThenBy(r => r.Name)
+            .ToList();
+
+        return result;
+    }
+
     private Guid EnterAttractionWithQR(Attraction attraction, Ticket ticket)
     {
         EnsureTicketIsNotInUse(ticket);
@@ -84,50 +128,6 @@ public class AccessService(IRepository<Attraction> attractions, IRepository<Tick
         {
             throw new AttractionAccessDeniedException("Attraction at full capacity");
         }
-    }
-
-    public void ExitAttraction(Guid visitId)
-    {
-        var visit = _visits.GetById(visitId) ?? throw new NotFoundException<Visit>(visitId);
-        var attraction = visit.AttractionVisited ?? throw new NotFoundException<Attraction>(visitId);
-
-        if (visit.ExitTime is not null)
-        {
-            return;
-        }
-
-        visit.ExitTime = _clock.CurrentTime;
-
-        _attractions.Update(attraction);
-        _visits.Update(visit);
-        _attractions.Save();
-        _visits.Save();
-    }
-
-    public IEnumerable<AttractionReportDto> GetAllAttractionsVisitsBetweenDates(DateTimeOffset startDate, DateTimeOffset endDate)
-    {
-        var filteredVisits = _visits
-            .GetAll(v => v.EntryTime >= startDate && v.EntryTime <= endDate)
-            .Select(v => new { v.AttractionVisited.AttractionId })
-            .ToList();
-
-        var result = _attractions
-            .GetAll()
-            .GroupJoin(
-                filteredVisits,
-                a => a.AttractionId,
-                v => v.AttractionId,
-                (a, g) => new AttractionReportDto
-                {
-                    AttractionId = a.AttractionId,
-                    Name = a.Name,
-                    TotalVisits = g.Count()
-                })
-            .OrderByDescending(r => r.TotalVisits)
-            .ThenBy(r => r.Name)
-            .ToList();
-
-        return result;
     }
 
     private void EnsureAttractionAcceptsEntries(Attraction a)
