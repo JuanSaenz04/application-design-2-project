@@ -26,6 +26,13 @@ public class MaintenanceController(IMaintenanceService maintenanceService) : Con
         return Ok(maintenance);
     }
 
+    [HttpGet]
+    public ActionResult IsAttractionUnderMaintenance([FromQuery] Guid? attractionId = null)
+    {
+        var result = _maintenanceService.IsAttractionUnderMaintenance(attractionId!.Value);
+        return Ok(result);
+    }
+
     [HttpPost]
     public ActionResult ScheduleMaintenance([FromBody] MaintenanceCreationDto dto)
     {
