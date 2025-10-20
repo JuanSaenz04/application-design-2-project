@@ -22,10 +22,8 @@ public class PointTransactionServiceTests
     private IRepository<PointTransaction> _transactionsRepository = null!;
     private IRepository<Reward> _rewardsRepository = null!;
     private IRepository<Score> _scoreRepository = null!;
-    private IAppSettingStore _appSettingStore = null!;
     private IPointTransactionService _transactionService = null!;
     private IRewardService _rewardService = null!;
-    private ITimeService _timeService = null!;
 
     private Guid AddTestTransactions()
     {
@@ -85,7 +83,6 @@ public class PointTransactionServiceTests
         _transactionsRepository = new PointTransactionRepository(_context);
         _rewardsRepository = new RewardRepository(_context);
         _scoreRepository = new ScoreRepository(_context);
-        _appSettingStore = new AppSettingStore(_context);
 
         var mapperConfig = new MapperConfiguration(cfg =>
         {
@@ -95,8 +92,7 @@ public class PointTransactionServiceTests
 
         var mapper = mapperConfig.CreateMapper();
 
-        _timeService = new TimeService(_appSettingStore);
-        _transactionService = new PointTransactionService(_transactionsRepository, _rewardsRepository, _scoreRepository, _timeService, mapper);
+        _transactionService = new PointTransactionService(_transactionsRepository, _rewardsRepository, _scoreRepository, mapper);
         _rewardService = new RewardService(_rewardsRepository, mapper);
     }
 
@@ -242,30 +238,5 @@ public class PointTransactionServiceTests
         var reward = _rewardsRepository.GetById(rewardId);
 
         Assert.IsTrue(reward.Quantity == 1);
-    }
-
-    [TestMethod]
-    public void AddRewardTrade_ShouldSubstractCostToUserPoints()
-    {
-        var rewardId = _rewardService.AddReward(new RewardCreationDTO()
-        {
-            Name = "Free Coffee",
-            Description = "Get a free coffee at our cafe.",
-            Cost = 149,
-            Quantity = 2,
-            MembershipLevelRequired = "Premium"
-        });
-
-        var dto = new RewardIdDTO()
-        {
-            RewardId = rewardId
-        };
-
-        var user1Id = AddTestTransactions();
-
-        _transactionService.AddRewardTrade(user1Id, dto);
-
-        var score = _scoreRepository.GetAll(s => s.UserId == user1Id).Sum(t => t.AccumulatedPoints);
-        Assert.IsTrue(score == 1);
     }
 }
