@@ -32,7 +32,7 @@ public class PointTransactionService(IRepository<PointTransaction> transactionRe
         var userPoints = GetUserPoints(userId);
         if (userPoints < reward.Cost)
         {
-            throw new NotEnoughPoints();
+            throw new NotEnoughPointsException();
         }
 
         var transaction = new PointTransaction

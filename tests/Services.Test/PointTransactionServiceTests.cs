@@ -208,7 +208,7 @@ public class PointTransactionServiceTests
 
         var user1Id = AddTestTransactions();
 
-        Assert.ThrowsException<NotEnoughPoints>(() =>
+        Assert.ThrowsException<NotEnoughPointsException>(() =>
         {
             _transactionService.AddRewardTrade(user1Id, dto);
         });
