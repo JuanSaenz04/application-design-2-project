@@ -4,7 +4,9 @@ using DataAccess.Helpers;
 using DataAccess.Interfaces;
 using DataAccess.Repositories;
 using Domain;
+using DTOs.Request.Reward;
 using Microsoft.Extensions.Logging.Abstractions;
+using Services.Exceptions;
 using Services.Interfaces;
 using Services.Mapping;
 
@@ -17,7 +19,10 @@ public class PointTransactionServiceTests
     private SqlContext _context = null!;
     private IRepository<User> _userRepository = null!;
     private IRepository<PointTransaction> _transactionsRepository = null!;
+    private IRepository<Reward> _rewardsRepository = null!;
+    private IRepository<Score> _scoreRepository = null!;
     private IPointTransactionService _transactionService = null!;
+    private IRewardService _rewardService = null!;
 
     private Guid AddTestTransactions()
     {
@@ -59,6 +64,11 @@ public class PointTransactionServiceTests
         _transactionsRepository.Add(tx3);
         _transactionsRepository.Save();
 
+        var s = new Score() { UserId = user1.UserId, AccumulatedPoints = 150 };
+
+        _scoreRepository.Add(s);
+        _scoreRepository.Save();
+
         return user1.UserId;
     }
 
@@ -70,15 +80,19 @@ public class PointTransactionServiceTests
 
         _userRepository = new UserRepository(_context);
         _transactionsRepository = new PointTransactionRepository(_context);
+        _rewardsRepository = new RewardRepository(_context);
+        _scoreRepository = new ScoreRepository(_context);
 
         var mapperConfig = new MapperConfiguration(cfg =>
         {
             cfg.AddProfile<PointTransactionProfile>();
+            cfg.AddProfile<RewardProfile>();
         }, NullLoggerFactory.Instance);
 
         var mapper = mapperConfig.CreateMapper();
 
-        _transactionService = new PointTransactionService(_transactionsRepository, mapper);
+        _transactionService = new PointTransactionService(_transactionsRepository, _rewardsRepository, _scoreRepository, mapper);
+        _rewardService = new RewardService(_rewardsRepository, mapper);
     }
 
     [TestCleanup]
@@ -105,5 +119,123 @@ public class PointTransactionServiceTests
         Assert.IsTrue(transactions.All(t => t.UserId == user1Id));
         Assert.IsTrue(transactions.Any(t => t.Reason == "Initial bonus"));
         Assert.IsTrue(transactions.Any(t => t.Reason == "Participation"));
+    }
+
+    [TestMethod]
+    public void AddRewardTrade_ShouldAddTransaction()
+    {
+        var rewardId = _rewardService.AddReward(new RewardCreationDTO()
+        {
+            Name = "Free Coffee",
+            Description = "Get a free coffee at our cafe.",
+            Cost = 150,
+            Quantity = 10,
+            MembershipLevelRequired = "Premium"
+        });
+
+        var dto = new RewardIdDTO()
+        {
+            RewardId = rewardId
+        };
+
+        var user1Id = AddTestTransactions();
+
+        _transactionService.AddRewardTrade(user1Id, dto);
+        var transactions = _transactionService.GetTransactionsForUser(user1Id).Transactions;
+
+        Assert.AreEqual(3, transactions.Count());
+        Assert.IsTrue(transactions.Any(t => t.Points == -150));
+    }
+
+    [TestMethod]
+    public void AddRewardTrade_WhenRewardDoesNotExist_ShouldThrowException()
+    {
+        var user1Id = AddTestTransactions();
+
+        var dto = new RewardIdDTO()
+        {
+            RewardId = Guid.NewGuid()
+        };
+
+        Assert.ThrowsException<NotFoundException<Reward>>(() =>
+        {
+            _transactionService.AddRewardTrade(user1Id, dto);
+        });
+    }
+
+    [TestMethod]
+    public void AddRewardTrade_WhenRewardQuantityIsZero_ShouldThrowException()
+    {
+        var rewardId = _rewardService.AddReward(new RewardCreationDTO()
+        {
+            Name = "Free Coffee",
+            Description = "Get a free coffee at our cafe.",
+            Cost = 150,
+            Quantity = 0,
+            MembershipLevelRequired = "Premium"
+        });
+
+        var dto = new RewardIdDTO()
+        {
+            RewardId = rewardId
+        };
+
+        var user1Id = AddTestTransactions();
+
+        Assert.ThrowsException<NoRewardsLeftException>(() =>
+        {
+            _transactionService.AddRewardTrade(user1Id, dto);
+        });
+    }
+
+    [TestMethod]
+    public void AddRewardTrade_WhenUserDoesNotHaveEnoughPoints_ShouldThrowException()
+    {
+        var rewardId = _rewardService.AddReward(new RewardCreationDTO()
+        {
+            Name = "Free Coffee",
+            Description = "Get a free coffee at our cafe.",
+            Cost = 151,
+            Quantity = 2,
+            MembershipLevelRequired = "Premium"
+        });
+
+        var dto = new RewardIdDTO()
+        {
+            RewardId = rewardId
+        };
+
+        var user1Id = AddTestTransactions();
+
+        Assert.ThrowsException<NotEnoughPointsException>(() =>
+        {
+            _transactionService.AddRewardTrade(user1Id, dto);
+        });
+    }
+
+    [TestMethod]
+    public void AddRewardTrade_ShouldSubstractOneToRewardQuantity()
+    {
+        var rewardId = _rewardService.AddReward(new RewardCreationDTO()
+        {
+            Name = "Free Coffee",
+            Description = "Get a free coffee at our cafe.",
+            Cost = 98,
+            Quantity = 2,
+            MembershipLevelRequired = "Premium"
+        });
+
+        var dto = new RewardIdDTO()
+        {
+            RewardId = rewardId
+        };
+
+        var user1Id = AddTestTransactions();
+
+        _transactionService.AddRewardTrade(user1Id, dto);
+
+        var reward = _rewardsRepository.GetById(rewardId);
+
+        Assert.IsTrue(reward.Quantity == 1);
     }
 }

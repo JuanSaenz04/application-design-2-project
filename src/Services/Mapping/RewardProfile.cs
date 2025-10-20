@@ -11,5 +11,6 @@ public class RewardProfile : AutoMapper.Profile
         CreateMap<Reward, RewardSummaryDTO>();
         CreateMap<Reward, RewardDetailDTO>();
         CreateMap<RewardCreationDTO, Reward>();
+        CreateMap<RewardIdDTO, Reward>();
     }
 }
