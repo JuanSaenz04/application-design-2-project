@@ -18,6 +18,7 @@ public class RankingServiceTests
     private IRepository<User> _userRepository = null!;
     private IRepository<Score> _scoreRepository = null!;
     private IRepository<PointTransaction> _transactionRepository = null!;
+    private IAppSettingStore _appSettingStore = null!;
     private ITimeService _timeService = null!;
     private IRankingStrategyProvider _strategyProvider = null!;
     private RankingService _rankingService = null!;
@@ -42,11 +43,10 @@ public class RankingServiceTests
         _userRepository = new UserRepository(_context);
         _scoreRepository = new ScoreRepository(_context);
         _transactionRepository = new PointTransactionRepository(_context);
-        var store = new AppSettingStore(_context);
+        _appSettingStore = new AppSettingStore(_context);
 
-        _timeService = new TimeService(store);
+        _timeService = new TimeService(_appSettingStore);
         _timeService.SetCurrentTime(new DateTimeOffset(2023, 1, 1, 12, 0, 0, TimeSpan.Zero));
-        var appSettingStore = new AppSettingStore(_context);
         var strategies = new List<IRankingStrategy>
         {
             new PointsPerAttractionStrategy(),
@@ -54,7 +54,7 @@ public class RankingServiceTests
             new PointsPerComboStrategy()
         };
         var strategyRegistry = new RankingStrategyRegistry(strategies);
-        _strategyProvider = new RankingStrategyProvider(appSettingStore, strategyRegistry);
+        _strategyProvider = new RankingStrategyProvider(_appSettingStore, strategyRegistry);
 
         _rankingService = new RankingService(
             _scoreRepository,
@@ -312,5 +312,13 @@ public class RankingServiceTests
         var transactions = _transactionRepository.GetAll().ToList();
         Assert.AreEqual(10, transactions.Count);
         Assert.IsTrue(transactions.All(t => t.Timestamp == now));
+    }
+
+    [TestMethod]
+    public void SetRankingStrategy_IfInvalidStrategyWasSet_ShouldNotThrow()
+    {
+        _appSettingStore.SetValue("ActiveRankingStrategy", "InvalidStrategyName");
+
+        _rankingService.SetRankingStrategy("PointsPerAttraction");
     }
 }

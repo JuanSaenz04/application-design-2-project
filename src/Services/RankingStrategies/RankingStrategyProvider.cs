@@ -1,4 +1,5 @@
 using DataAccess.Interfaces;
+using Services.Exceptions;
 using Services.Interfaces;
 
 namespace Services.RankingStrategies;
@@ -17,7 +18,14 @@ public class RankingStrategyProvider(IAppSettingStore appSettingStore, IRankingS
             appSettingStore.SetValue(ActiveStrategyKey, strategyName);
         }
 
-        return strategyRegistry.GetStrategy(strategyName);
+        try
+        {
+            return strategyRegistry.GetStrategy(strategyName);
+        }
+        catch (InvalidStrategyNameException)
+        {
+            return strategyRegistry.GetStrategy(DefaultStrategyName);
+        }
     }
 
     public void SetActiveStrategy(string strategyName)
