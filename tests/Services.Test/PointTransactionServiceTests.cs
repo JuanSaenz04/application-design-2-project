@@ -3,7 +3,6 @@ using DataAccess;
 using DataAccess.Helpers;
 using DataAccess.Interfaces;
 using DataAccess.Repositories;
-using DataAccess.Stores;
 using Domain;
 using DTOs.Request.Reward;
 using Microsoft.Extensions.Logging.Abstractions;
