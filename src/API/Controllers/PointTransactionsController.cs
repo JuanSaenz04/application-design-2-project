@@ -1,4 +1,5 @@
 using API.Filters;
+using DTOs.Request.Reward;
 using DTOs.Response.PointTransaction;
 using Microsoft.AspNetCore.Mvc;
 using Services.Interfaces;
@@ -19,5 +20,13 @@ public class PointTransactionController(
         var dto = pointTransactionService.GetTransactionsForUser(currentUserId);
 
         return Ok(dto);
+    }
+
+    [HttpPost]
+    public ActionResult AddRewardTrade([FromBody] RewardIdDTO dto)
+    {
+        var currentUserId = currentUserService.GetCurrentUserId();
+        pointTransactionService.AddRewardTrade(currentUserId, dto);
+        return NoContent();
     }
 }
