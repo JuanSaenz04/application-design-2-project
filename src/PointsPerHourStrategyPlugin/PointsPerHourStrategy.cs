@@ -9,10 +9,15 @@ public class PointsPerHourStrategy : IRankingStrategy
     private const int StartHour = 9;
     private const int EndHour = 17;
 
-    public string Name => "PointsPerHourStrategy";
+    public string Name => "PointsPerHour";
 
     public List<PointTransaction> ComputePoints(IEnumerable<Visit> visits)
     {
+        foreach (var visit in visits)
+        {
+            visit.AccountedForPoints = true;
+        }
+
         return visits.Select(visit =>
             new PointTransaction
             {
