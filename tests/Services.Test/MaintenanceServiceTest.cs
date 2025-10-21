@@ -296,7 +296,7 @@ public class MaintenanceServiceTests
 
         var result = _maintenanceService.IsAttractionUnderMaintenance(attraction.AttractionId);
 
-        Assert.IsFalse(result);
+        Assert.IsFalse(result.IsUnderMaintenance);
     }
 
     [TestMethod]
@@ -320,7 +320,7 @@ public class MaintenanceServiceTests
 
         var result = _maintenanceService.IsAttractionUnderMaintenance(attraction.AttractionId);
 
-        Assert.IsTrue(result);
+        Assert.IsTrue(result.IsUnderMaintenance);
     }
 
     [TestMethod]
@@ -344,7 +344,7 @@ public class MaintenanceServiceTests
 
         var result = _maintenanceService.IsAttractionUnderMaintenance(attraction.AttractionId);
 
-        Assert.IsFalse(result);
+        Assert.IsFalse(result.IsUnderMaintenance);
     }
 
     [TestMethod]
@@ -368,7 +368,7 @@ public class MaintenanceServiceTests
 
         var result = _maintenanceService.IsAttractionUnderMaintenance(attraction.AttractionId);
 
-        Assert.IsFalse(result);
+        Assert.IsFalse(result.IsUnderMaintenance);
     }
 
     [TestMethod]
@@ -390,6 +390,6 @@ public class MaintenanceServiceTests
 
         var result = _maintenanceService.IsAttractionUnderMaintenance(attraction.AttractionId);
 
-        Assert.IsFalse(result);
+        Assert.IsFalse(result.IsUnderMaintenance);
     }
 }

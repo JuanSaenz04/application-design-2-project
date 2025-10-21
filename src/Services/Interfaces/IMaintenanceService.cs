@@ -9,5 +9,5 @@ public interface IMaintenanceService
     MaintenanceDto GetMaintenanceById(Guid id);
     IEnumerable<MaintenanceDto> GetAllMaintenances();
     IEnumerable<MaintenanceDto> GetMaintenancesByAttraction(Guid attractionId);
-    bool IsAttractionUnderMaintenance(Guid attractionId);
+    MaintenanceStatusDto IsAttractionUnderMaintenance(Guid attractionId);
 }

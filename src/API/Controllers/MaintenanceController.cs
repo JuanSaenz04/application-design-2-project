@@ -6,7 +6,7 @@ using Services.Interfaces;
 namespace API.Controllers;
 
 [ApiController]
-[Route("maintenance")]
+[Route("maintenances")]
 [RoleAuthorize(Roles = "Administrator")]
 public class MaintenanceController(IMaintenanceService maintenanceService) : ControllerBase
 {
@@ -24,6 +24,13 @@ public class MaintenanceController(IMaintenanceService maintenanceService) : Con
     {
         var maintenance = _maintenanceService.GetMaintenanceById(id);
         return Ok(maintenance);
+    }
+
+    [HttpGet("under-maintenance")]
+    public ActionResult IsAttractionUnderMaintenance([FromQuery] Guid? attractionId = null)
+    {
+        var result = _maintenanceService.IsAttractionUnderMaintenance(attractionId!.Value);
+        return Ok(result);
     }
 
     [HttpPost]

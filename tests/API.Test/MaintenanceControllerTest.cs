@@ -1,5 +1,6 @@
 using API.Controllers;
 using DTOs.Request.Maintenance;
+using DTOs.Response.Maintenance;
 using Microsoft.AspNetCore.Mvc;
 using Moq;
 using Services.Interfaces;
@@ -60,5 +61,18 @@ public class MaintenanceControllerTest
 
         Assert.IsInstanceOfType<CreatedAtActionResult>(result);
         _mockMaintenanceService.Verify(s => s.ScheduleMaintenance(dto), Times.Once);
+    }
+
+    [TestMethod]
+    public void IsAttractionUnderMaintenance_CallsService()
+    {
+        var attractionId = Guid.NewGuid();
+        _mockMaintenanceService
+            .Setup(s => s.IsAttractionUnderMaintenance(attractionId))
+            .Returns(new MaintenanceStatusDto() { AttractionId = attractionId, IsUnderMaintenance = true });
+        var result = _controller.IsAttractionUnderMaintenance(attractionId);
+
+        Assert.IsInstanceOfType<OkObjectResult>(result);
+        _mockMaintenanceService.Verify(s => s.IsAttractionUnderMaintenance(attractionId), Times.Once);
     }
 }

@@ -36,16 +36,22 @@ public class MaintenanceService(IRepository<Maintenance> maintenanceRepository, 
         return _mapper.Map<IEnumerable<MaintenanceDto>>(maintenances);
     }
 
-    public bool IsAttractionUnderMaintenance(Guid attractionId)
+    public MaintenanceStatusDto IsAttractionUnderMaintenance(Guid attractionId)
     {
         var currentTime = _clock.CurrentTime;
         var incidents = _attractionService.GetIncidentsOfAttraction(attractionId);
 
-        return incidents.Any(dto =>
+        var isUnderAttraction = incidents.Any(dto =>
         dto.ActiveFrom.HasValue &&
         dto.ActiveUntil.HasValue &&
         currentTime >= dto.ActiveFrom.Value &&
         currentTime < dto.ActiveUntil.Value);
+
+        return new MaintenanceStatusDto
+        {
+            IsUnderMaintenance = isUnderAttraction,
+            AttractionId = attractionId
+        };
     }
 
     public Guid ScheduleMaintenance(MaintenanceCreationDto maintenanceDto)
