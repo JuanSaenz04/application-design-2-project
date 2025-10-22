@@ -1,0 +1,15 @@
+.login-form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+}
+
+mat-card {
+  width: 350px;
+  padding: 16px 0;
+}
+
+.full-width {
+  width: 100%;
+}
