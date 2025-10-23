@@ -6,8 +6,8 @@ import { UserSignupDTO, CreationResponseDTO } from '../models/User';
 @Injectable({
   providedIn: 'root'
 })
-export class AttractionService {
-  private apiUrl = 'https://localhost:5154/users';
+export class UserService {
+  private apiUrl = 'http://localhost:5154/users';
 
   constructor(private http: HttpClient) {}
 
