@@ -7,6 +7,9 @@ import { FormsModule } from '@angular/forms';
 import { UserSignupDTO, CreationResponseDTO } from '../models/User';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { UserService } from '../core/UserService';
+import { HttpErrorResponse } from '@angular/common/http';
+import { ErrorResponse } from '../models/Error';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-signup-form',
@@ -17,7 +20,8 @@ import { UserService } from '../core/UserService';
     MatInputModule,
     MatButtonModule,
     FormsModule,
-    MatDatepickerModule
+    MatDatepickerModule,
+    CommonModule
   ],
   templateUrl: './signup-form.component.html',
   styleUrls: ['./signup-form.component.css']
@@ -30,12 +34,25 @@ export class SignupFormComponent {
     password: '',
     birthDate: new Date()
   };
+  errorMessage: string | null = null;
 
   constructor(private userService: UserService) {}
 
   signup() {
-    this.userService.signUpUser(this.user).subscribe((response: CreationResponseDTO) => {
-      console.log(response);
+    this.errorMessage = null;
+    this.userService.signUpUser(this.user).subscribe({
+      next: (response: CreationResponseDTO) => {
+        console.log(response);
+      },
+      error: (error: HttpErrorResponse) => {
+        if (error.status >= 400 && error.status < 500) {
+          const errorResponse: ErrorResponse = error.error;
+          this.errorMessage = errorResponse.message;
+        } else {
+          this.errorMessage = 'An unexpected error occurred. Please try again.';
+        }
+        console.error('An unexpected error occurred:', error);
+      }
     });
   }
 }
