@@ -3,6 +3,7 @@ import { LoginFormComponent } from './login-form/login-form.component';
 import { SignupFormComponent } from './signup-form/signup-form.component';
 import { UserSummaryComponent } from './users/user-summary/user-summary.component';
 import { UserDetailComponent } from './users/user-detail/user-detail.component';
+import { ProfileComponent } from './users/profile/profile.component';
 
 export const routes: Routes = [
     {
@@ -20,5 +21,9 @@ export const routes: Routes = [
     {
         path: 'user-detail/:id',
         component: UserDetailComponent
+    },
+    {
+        path: 'profile',
+        component: ProfileComponent
     }
 ];

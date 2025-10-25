@@ -22,4 +22,8 @@ export class UserService {
   getUserById(userId: string): Observable<UserDetailDTO> {
     return this.http.get<UserDetailDTO>(`${this.apiUrl}/${userId}`);
   }
+
+  getUserProfile(): Observable<UserDetailDTO> {
+    return this.http.get<UserDetailDTO>(`${this.apiUrl}/profile`);
+  }
 }
