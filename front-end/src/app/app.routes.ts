@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { LoginFormComponent } from './login-form/login-form.component';
 import { SignupFormComponent } from './signup-form/signup-form.component';
+import { UserSummaryComponent } from './users/user-summary/user-summary.component';
 
 export const routes: Routes = [
     {
@@ -10,5 +11,9 @@ export const routes: Routes = [
     {
         path: 'signup',
         component: SignupFormComponent
+    },
+    {
+        path: 'users-summary',
+        component: UserSummaryComponent
     }
 ];

@@ -9,3 +9,8 @@ export interface UserSignupDTO {
 export interface CreationResponseDTO {
     userId: string;
 }
+
+export interface UserSummaryDTO {
+    userId: string;
+    email: string;
+}

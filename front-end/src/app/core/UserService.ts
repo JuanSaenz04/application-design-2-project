@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { UserSignupDTO, CreationResponseDTO } from '../models/User';
+import { UserSignupDTO, CreationResponseDTO, UserSummaryDTO } from '../models/User';
 
 @Injectable({
   providedIn: 'root'
@@ -13,5 +13,9 @@ export class UserService {
 
   signUpUser(user: UserSignupDTO): Observable<CreationResponseDTO> {
     return this.http.post<CreationResponseDTO>(`${this.apiUrl}/signup`, user);
+  }
+
+  getUsersSummary(): Observable<UserSummaryDTO[]> {
+    return this.http.get<UserSummaryDTO[]>(`${this.apiUrl}/users`);
   }
 }
