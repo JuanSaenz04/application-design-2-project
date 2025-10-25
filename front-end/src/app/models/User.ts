@@ -1,3 +1,5 @@
+import { RoleDTO } from "./Role";
+
 export interface UserSignupDTO {
     firstName: string;
     lastName: string;
@@ -13,4 +15,14 @@ export interface CreationResponseDTO {
 export interface UserSummaryDTO {
     userId: string;
     email: string;
+}
+
+export interface UserDetailDTO {
+    userId: string;
+    firstName: string;
+    lastName: string;
+    email: string;
+    roles: RoleDTO[];
+    birthDate?: Date;
+    membershipLevel?: string;
 }
