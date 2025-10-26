@@ -9,3 +9,8 @@ export interface EventCreationDTO {
 export interface EventCreatedResponseDTO {
   eventId: string;
 }
+
+export interface EventSummaryDTO {
+  eventId: string;
+  name: string;
+}

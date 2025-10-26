@@ -1,0 +1,29 @@
+.full-width-table {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.event-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.error-message {
+  color: red;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+mat-card-header {
+  display: flex;
+  justify-content: center;
+}
+
+.empty-message {
+  text-align: center;
+  margin: 20px 0;
+  color: #666;
+}
+
