@@ -32,3 +32,13 @@ export interface UserModificationDTO {
     lastName: string;
     email: string;
 }
+
+export interface UserCreationDTO {
+    firstName: string;
+    lastName: string;
+    email: string;
+    password: string;
+    roles: string[];
+    birthDate?: Date;
+    membershipType?: string;
+}

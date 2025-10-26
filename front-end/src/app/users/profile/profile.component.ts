@@ -1,6 +1,6 @@
 import { Component, OnInit, signal, WritableSignal } from '@angular/core';
 import { UserService } from '../../core/UserService';
-import { UserDetailDTO } from '../../models/User';
+import { UserDetailDTO, UserModificationDTO } from '../../models/User';
 import { Observable, take } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -15,7 +15,11 @@ import { FormsModule } from '@angular/forms';
 export class ProfileComponent implements OnInit {
   user$!: Observable<UserDetailDTO>;
   isModifying: WritableSignal<boolean> = signal(false);
-  modifiedUser: UserDetailDTO | null = null;
+  modifiedUser: UserModificationDTO = {
+    email: '',
+    firstName: '',
+    lastName: '',
+  }
 
   constructor(private userService: UserService) { }
 
@@ -41,6 +45,5 @@ export class ProfileComponent implements OnInit {
 
   onCancelEdit() {
     this.isModifying.set(false);
-    this.modifiedUser = null;
   }
 }
