@@ -1,7 +1,7 @@
 import { Component, OnInit, signal, WritableSignal } from '@angular/core';
 import { UserService } from '../../core/UserService';
 import { UserDetailDTO } from '../../models/User';
-import { Observable } from 'rxjs';
+import { Observable, take } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -24,10 +24,10 @@ export class ProfileComponent implements OnInit {
   }
 
   onEditProfile() {
-    this.user$.subscribe(user => {
+    this.user$.pipe(take(1)).subscribe(user => {
       this.modifiedUser = { ...user };
+      this.isModifying.set(true);
     });
-    this.isModifying.set(true)
   }
 
   onSaveProfile() {
