@@ -26,3 +26,9 @@ export interface UserDetailDTO {
     birthDate?: Date;
     membershipLevel?: string;
 }
+
+export interface UserModificationDTO {
+    firstName: string;
+    lastName: string;
+    email: string;
+}

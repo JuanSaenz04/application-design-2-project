@@ -26,4 +26,8 @@ export class UserService {
   getUserProfile(): Observable<UserDetailDTO> {
     return this.http.get<UserDetailDTO>(`${this.apiUrl}/profile`);
   }
+
+  updateUserProfile(user: UserDetailDTO): Observable<void> {
+    return this.http.put<void>(`${this.apiUrl}/profile`, user);
+}
 }
