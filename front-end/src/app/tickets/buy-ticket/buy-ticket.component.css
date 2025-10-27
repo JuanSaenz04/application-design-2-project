@@ -1,0 +1,17 @@
+mat-card {
+  max-width: 400px;
+  margin: 2em auto;
+  text-align: center;
+}
+
+mat-form-field {
+  display: block;
+}
+
+div {
+  margin-top: 1em;
+}
+
+mat-checkbox {
+  margin: 0 10px;
+}

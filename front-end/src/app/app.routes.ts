@@ -5,11 +5,12 @@ import { UserSummaryComponent } from './users/user-summary/user-summary.componen
 import { UserDetailComponent } from './users/user-detail/user-detail.component';
 import { ProfileComponent } from './users/profile/profile.component';
 import { CreateUserComponent } from './users/create-user/create-user.component';
+import { BuyTicketComponent } from './tickets/buy-ticket/buy-ticket.component';
 
 export const routes: Routes = [
     {
        path: 'login',
-       component: LoginFormComponent 
+       component: LoginFormComponent
     },
     {
         path: 'signup',
@@ -30,5 +31,9 @@ export const routes: Routes = [
     {
         path: 'create-user',
         component: CreateUserComponent
+    },
+    {
+      path: 'buy-ticket',
+      component: BuyTicketComponent
     }
 ];
