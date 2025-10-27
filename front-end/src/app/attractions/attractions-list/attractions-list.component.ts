@@ -5,8 +5,8 @@ import { MatCardModule } from '@angular/material/card';
 import { MatTableModule } from '@angular/material/table';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
-import { AttractionService } from '../core/AttractionService';
-import { AttractionSummary } from '../models/Attraction';
+import { AttractionService } from '../../core/AttractionService';
+import { AttractionSummary } from '../../models/Attraction';
 
 @Component({
   selector: 'app-attractions-list',
