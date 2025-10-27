@@ -9,6 +9,7 @@ import { UserSummaryComponent } from './users/user-summary/user-summary.componen
 import { UserDetailComponent } from './users/user-detail/user-detail.component';
 import { ProfileComponent } from './users/profile/profile.component';
 import { CreateUserComponent } from './users/create-user/create-user.component';
+import { ChangeStrategyComponent } from './strategies/change-strategy/change-strategy.component';
 
 export const routes: Routes = [
     {
@@ -50,5 +51,9 @@ export const routes: Routes = [
     {
       path: 'event-detail/:id',
       component: EventDetailComponent
+    },
+    {
+        path: 'change-strategy',
+        component: ChangeStrategyComponent
     }
 ];
