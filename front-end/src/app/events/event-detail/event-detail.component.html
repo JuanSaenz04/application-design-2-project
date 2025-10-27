@@ -1,0 +1,13 @@
+@if (event$ | async; as event) {
+  <div>
+    <h1>Event Detail</h1>
+    <p><strong>ID:</strong> {{ event.eventId }}</p>
+    <p><strong>Name:</strong> {{ event.name }}</p>
+    <p><strong>Date:</strong> {{ event.date | date}}</p>
+    <p><strong>Time:</strong> {{ event.time }}</p>
+    <p><strong>Capacity:</strong> {{ event.capacity }}</p>
+    <p><strong>Additional Cost:</strong> {{ event.additionalCost }}</p>
+  </div>
+} @else {
+  <p>Loading event details...</p>
+}
