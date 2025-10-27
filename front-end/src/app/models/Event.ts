@@ -1,3 +1,5 @@
+import {RoleDTO} from "./Role";
+
 export interface EventCreationDTO {
   name: string;
   date: Date;
@@ -13,4 +15,13 @@ export interface EventCreatedResponseDTO {
 export interface EventSummaryDTO {
   eventId: string;
   name: string;
+}
+
+export interface EventDetailDTO {
+  eventId: string;
+  name: string;
+  date: Date;
+  time: string;
+  capacity: number;
+  additionalCost: number;
 }

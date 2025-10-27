@@ -2,6 +2,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { EventCreationDTO, EventCreatedResponseDTO, EventSummaryDTO } from '../models/Event';
+import {EventDetailDTO} from '../models/Event';
 
 @Injectable({
   providedIn: 'root'
@@ -17,5 +18,9 @@ export class EventService {
 
   getEvents(): Observable<EventSummaryDTO[]> {
     return this.http.get<EventSummaryDTO[]>(this.apiUrl);
+  }
+
+  getEventById(eventId: string): Observable<EventDetailDTO> {
+    return this.http.get<EventDetailDTO>(`${this.apiUrl}/${eventId}`);
   }
 }
