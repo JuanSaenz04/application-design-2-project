@@ -1,0 +1,16 @@
+@if (attraction$ | async; as attraction) {
+  <div>
+    <h1>Attraction Detail</h1>
+    <p><strong>ID:</strong> {{ attraction.AttractionId }}</p>
+    <p><strong>Name:</strong> {{ attraction.Name }}</p>
+    <p><strong>Capacity:</strong> {{ attraction.Capacity }}</p>
+    <p><strong>Type:</strong> {{ attraction.Type }}</p>
+    <p><strong>Minimum Age:</strong> {{ attraction.MinimumAge }}</p>
+    <p><strong>Is Active:</strong> {{ attraction.IsActive }}</p>
+    <p><strong>Has Active Incidents:</strong> {{ attraction.HasActiveIncidents }}</p>
+    <p><strong>Has Active Maintenance:</strong> {{ attraction.HasActiveMaintenance }}</p>
+  </div>
+} @else {
+  <p>Loading attraction details...</p>
+}
+
