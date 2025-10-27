@@ -1,0 +1,64 @@
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { HttpErrorResponse } from '@angular/common/http';
+import { MatCardModule } from '@angular/material/card';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+
+import { AttractionService } from '../../core/AttractionService';
+import { AttractionCreationDTO, AttractionCreatedResponseDTO } from '../../models/Attraction';
+import { ErrorResponse } from '../../models/Error';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatSelectModule } from '@angular/material/select';
+
+
+@Component({
+    selector: 'app-attraction-create-form',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        MatCardModule,
+        MatFormFieldModule,
+        MatInputModule,
+        MatButtonModule,
+        MatSelectModule,      
+        MatCheckboxModule
+    ],
+    templateUrl: './attraction-create-form.component.html',
+    styleUrls: ['./attraction-create-form.component.css']
+})
+export class AttractionCreateFormComponent {
+    attraction: AttractionCreationDTO = {
+        Name: '',
+        Capacity: 0,
+        Type: '',
+        MinimumAge: 0,
+        IsActive: true
+    };
+
+    errorMessage: string | null = null;
+
+    constructor(private attractionService: AttractionService) { }
+
+    createAttraction() {
+        this.errorMessage = null;
+        this.attractionService.addAttraction(this.attraction).subscribe({
+            next: (response) => {
+                const created = response as unknown as AttractionCreatedResponseDTO;
+                console.log('Attraction created:', created);
+            },
+            error: (error: HttpErrorResponse) => {
+                if (error.status >= 400 && error.status < 500) {
+                    const errorResponse: ErrorResponse = error.error;
+                    this.errorMessage = errorResponse?.message ?? 'Invalid request.';
+                } else {
+                    this.errorMessage = 'An unexpected error occurred. Please try again.';
+                }
+                console.error('Create attraction error:', error);
+            }
+        });
+    }
+}

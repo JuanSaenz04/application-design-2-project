@@ -1,33 +1,20 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Attraction } from '../models/Attraction';
+import { AttractionSummary } from '../models/Attraction';
+import { AttractionCreationDTO } from '../models/Attraction';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable({ providedIn: 'root' })
 export class AttractionService {
-  private apiUrl = 'https://your-api-url.com/attractions';
+  private apiUrl = 'http://localhost:5154/attractions';
 
   constructor(private http: HttpClient) {}
 
-  getAttractions(): Observable<Attraction[]> {
-    return this.http.get<Attraction[]>(this.apiUrl);
+  getAttractions(): Observable<AttractionSummary[]> {
+    return this.http.get<AttractionSummary[]>(this.apiUrl);
   }
 
-  getAttraction(id: string): Observable<Attraction> {
-    return this.http.get<Attraction>(`${this.apiUrl}/${id}`);
-  }
-
-  createAttraction(attraction: Attraction): Observable<Attraction> {
-    return this.http.post<Attraction>(this.apiUrl, attraction);
-  }
-
-  updateAttraction(id: string, attraction: Attraction): Observable<Attraction> {
-    return this.http.put<Attraction>(`${this.apiUrl}/${id}`, attraction);
-  }
-
-  deleteAttraction(id: string): Observable<void> {
-    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  addAttraction(attraction: AttractionCreationDTO): Observable<AttractionCreationDTO> {
+    return this.http.post<AttractionCreationDTO>(this.apiUrl, attraction);
   }
 }

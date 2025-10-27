@@ -1,0 +1,12 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.table { width: 100%; }
+
+.state { margin: 8px 0; }
+.error { color: #c62828; }

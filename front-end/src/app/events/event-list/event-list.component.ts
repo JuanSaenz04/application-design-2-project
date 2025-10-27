@@ -1,0 +1,65 @@
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { MatTableModule } from '@angular/material/table';
+import { MatButtonModule } from '@angular/material/button';
+import { EventService } from '../../core/EventService';
+import { EventSummaryDTO } from '../../models/Event';
+import { HttpErrorResponse } from '@angular/common/http';
+import {MatCard, MatCardContent, MatCardHeader, MatCardTitle} from '@angular/material/card';
+import {ErrorResponse} from '../../models/Error';
+
+@Component({
+  selector: 'app-event-list',
+  standalone: true,
+  imports: [
+    CommonModule,
+    MatTableModule,
+    MatButtonModule,
+    MatCardHeader,
+    MatCardTitle,
+    MatCardContent,
+    MatCard
+  ],
+  templateUrl: './event-list.component.html',
+  styleUrls: ['./event-list.component.css']
+})
+export class EventListComponent implements OnInit {
+
+  events: EventSummaryDTO[] = [];
+  displayedColumns: string[] = ['id', 'name', 'actions'];
+
+  errorMessage: string | null = null;
+  isLoading = false;
+
+  constructor(private eventService: EventService) {}
+
+  ngOnInit() {
+    this.loadEvents();
+  }
+
+  loadEvents() {
+    this.isLoading = true;
+    this.errorMessage = null;
+
+    this.eventService.getEvents().subscribe({
+      next: (data: EventSummaryDTO[]) => {
+        this.events = data;
+        this.isLoading = false;
+      },
+      error: (error: HttpErrorResponse) => {
+        const errorResponse: ErrorResponse = error.error;
+        this.errorMessage = errorResponse.message;
+        console.error(error);
+        this.isLoading = false;
+      }
+    });
+  }
+
+  viewEvent(eventId: number) {
+    console.log(`Ver detalle del evento ${eventId}`);
+  }
+
+  deleteEvent(eventId: number) {
+    console.log(`Eliminar evento ${eventId}`);
+  }
+}

@@ -1,10 +1,20 @@
-export interface Attraction {
-    id: string;
-    name: string;
-    description: string;
+export interface AttractionSummary {
+  AttractionId: string;
+  Name: string;
+  Capacity: number;
+  Type: string;
+  MinimumAge: number;
+  IsActive: boolean;
 }
 
-export interface CreateAttractionDTO {
-    name: string;
-    description: string;
+export interface AttractionCreationDTO{
+    Name: string;
+    Capacity: number;
+    Type: string;
+    MinimumAge: number;
+    IsActive: boolean;
+}
+
+export interface AttractionCreatedResponseDTO {
+    AttractionId: string;
 }

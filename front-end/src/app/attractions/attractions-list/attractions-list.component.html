@@ -1,0 +1,49 @@
+<mat-card>
+  <div class="header">
+    <h2>Attractions</h2>
+    <button mat-raised-button color="primary" (click)="onCreate()">
+      <mat-icon class="icon">add</mat-icon>
+      Add attraction
+    </button>
+  </div>
+
+  <div *ngIf="loading" class="state">Loading...</div>
+  <div *ngIf="!loading && error" class="state error">{{ error }}</div>
+
+  <div *ngIf="!loading && !error">
+    <table mat-table [dataSource]="dataSource" class="mat-elevation-z1 table">
+
+      <ng-container matColumnDef="Name">
+        <th mat-header-cell *matHeaderCellDef>Name</th>
+        <td mat-cell *matCellDef="let row">{{ row.Name }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="Type">
+        <th mat-header-cell *matHeaderCellDef>Type</th>
+        <td mat-cell *matCellDef="let row">{{ row.Type || '-' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="Capacity">
+        <th mat-header-cell *matHeaderCellDef>Capacity</th>
+        <td mat-cell *matCellDef="let row">{{ row.Capacity ?? '-' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="IsActive">
+        <th mat-header-cell *matHeaderCellDef>Active</th>
+        <td mat-cell *matCellDef="let row">
+          {{ row.IsActive === true ? 'Yes' : row.IsActive === false ? 'No' : '-' }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Actions</th>
+        <td mat-cell *matCellDef="let row">
+          <button mat-stroked-button color="primary">View</button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let r; columns: displayedColumns;"></tr>
+    </table>
+  </div>
+</mat-card>
