@@ -1,0 +1,20 @@
+<div>
+    @if(availableStrategies$ | async as strategies) {
+        <form (ngSubmit)="onSubmit()">
+            @for (strategy of strategies.availableStrategies) {
+                <div>
+                    <input 
+                        type="radio" 
+                        name="strategy" 
+                        [value]="strategy"
+                        [(ngModel)]="selectedStrategy"
+                    />
+                    <label>{{ strategy }}</label>
+                </div>
+            }
+            <button type="submit">Save</button>
+        </form>
+    } @else {
+        <p>Loading strategies...</p>
+    }
+</div>
