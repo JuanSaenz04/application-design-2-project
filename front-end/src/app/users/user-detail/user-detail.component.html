@@ -1,0 +1,20 @@
+@if (user$ | async; as user) {
+  <div>
+    <h1>User Detail</h1>
+    <p><strong>ID:</strong> {{ user.userId }}</p>
+    <p><strong>First Name:</strong> {{ user.firstName }}</p>
+    <p><strong>Last Name:</strong> {{ user.lastName }}</p>
+    <p><strong>Email:</strong> {{ user.email }}</p>
+    <p><strong>Birth Date:</strong> {{ user.birthDate | date }}</p>
+    <p><strong>Membership Level:</strong> {{ user.membershipLevel }}</p>
+    
+    <h2>Roles</h2>
+    <ul>
+      @for (role of user.roles; track role.roleId) {
+        <li>{{ role.name }}</li>
+      }
+    </ul>
+  </div>
+} @else {
+  <p>Loading user details...</p>
+}

@@ -22,9 +22,11 @@
           <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
           <mat-datepicker #picker></mat-datepicker>
         </mat-form-field>
-        <div *ngIf="errorMessage" class="error-message">
-          {{ errorMessage }}
-        </div>
+        @if (errorMessage) {
+            <div class="error-message">
+              {{ errorMessage }}
+            </div>
+        }
         <button mat-raised-button color="primary" type="submit">Crear cuenta</button>
       </form>
     </mat-card-content>
