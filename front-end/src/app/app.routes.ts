@@ -12,6 +12,7 @@ import { CreateUserComponent } from './users/create-user/create-user.component';
 import { AttractionCreateFormComponent } from './attractions/attraction-create-form/attraction-create-form.component';
 import { ChangeStrategyComponent } from './strategies/change-strategy/change-strategy.component';
 import { AttractionDetailComponent } from './attractions/attraction-detail/attraction-detail.component';
+import { RankingScoreboardComponent } from './ranking/ranking-scoreboard/ranking-scoreboard.component';
 
 export const routes: Routes = [
     {
@@ -59,11 +60,15 @@ export const routes: Routes = [
       component: AttractionCreateFormComponent
     },
     {
-    path: 'change-strategy',
+        path: 'change-strategy',
         component: ChangeStrategyComponent
     },
     {
       path: 'attraction-detail/:id',
       component: AttractionDetailComponent
+    },
+    {
+      path: 'ranking',
+      component: RankingScoreboardComponent
     }
 ];
