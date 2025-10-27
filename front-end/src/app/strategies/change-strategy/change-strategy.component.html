@@ -1,7 +1,8 @@
 <div>
-    @if(availableStrategies$ | async as strategies) {
+    @if (availableStrategies$ | async; as strategies) {
+        <p>La estrategia activa actual es <strong>{{ strategies.activeStrategy }}</strong></p>
         <form (ngSubmit)="onSubmit()">
-            @for (strategy of strategies.availableStrategies) {
+            @for (strategy of strategies.availableStrategies; track strategy) {
                 <div>
                     <input 
                         type="radio" 
