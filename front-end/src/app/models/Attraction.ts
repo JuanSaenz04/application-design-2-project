@@ -3,7 +3,6 @@ export interface AttractionSummary {
   Name: string;
   Capacity: number;
   Type: string;
-  MinimumAge: number;
   IsActive: boolean;
 }
 
