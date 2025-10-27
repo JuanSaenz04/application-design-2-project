@@ -11,6 +11,7 @@ import { ProfileComponent } from './users/profile/profile.component';
 import { CreateUserComponent } from './users/create-user/create-user.component';
 import { AttractionCreateFormComponent } from './attractions/attraction-create-form/attraction-create-form.component';
 import { ChangeStrategyComponent } from './strategies/change-strategy/change-strategy.component';
+import { AttractionDetailComponent } from './attractions/attraction-detail/attraction-detail.component';
 
 export const routes: Routes = [
     {
@@ -60,5 +61,9 @@ export const routes: Routes = [
     {
     path: 'change-strategy',
         component: ChangeStrategyComponent
+    },
+    {
+      path: 'attraction-detail/:id',
+      component: AttractionDetailComponent
     }
 ];

@@ -19,7 +19,7 @@ export class AttractionService {
     return this.http.post<AttractionCreationDTO>(this.apiUrl, attraction);
   }
 
-  getAttractionById(id: number): Observable<AttractionDetailDTO> {
+  getAttractionById(id: string): Observable<AttractionDetailDTO> {
     return this.http.get<AttractionDetailDTO>(`${this.apiUrl}/${id}`);
   }
 }
