@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { LoginFormComponent } from './login-form/login-form.component';
 import { SignupFormComponent } from './signup-form/signup-form.component';
 import { EventCreateFormComponent } from './event-create-form/event-create-form.component';
+import { EventListComponent } from './event-list/event-list.component';
 import { UserSummaryComponent } from './users/user-summary/user-summary.component';
 import { UserDetailComponent } from './users/user-detail/user-detail.component';
 import { ProfileComponent } from './users/profile/profile.component';
@@ -35,5 +36,9 @@ export const routes: Routes = [
     {
       path: 'events/create',
       component: EventCreateFormComponent
+    },
+    {
+      path: 'events/list',
+      component: EventListComponent
     }
 ];
