@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { LoginFormComponent } from './login-form/login-form.component';
 import { SignupFormComponent } from './signup-form/signup-form.component';
-import { AttractionsListComponent } from './attractions-list/attractions-list.component';
+import { AttractionsListComponent } from './attractions/attractions-list/attractions-list.component';
 import { EventCreateFormComponent } from './events/event-create-form/event-create-form.component';
 import { EventListComponent } from './events/event-list/event-list.component';
 import { EventDetailComponent } from './events/event-detail/event-detail.component';
@@ -9,6 +9,7 @@ import { UserSummaryComponent } from './users/user-summary/user-summary.componen
 import { UserDetailComponent } from './users/user-detail/user-detail.component';
 import { ProfileComponent } from './users/profile/profile.component';
 import { CreateUserComponent } from './users/create-user/create-user.component';
+import { AttractionCreateFormComponent } from './attractions/attraction-create-form/attraction-create-form.component';
 
 export const routes: Routes = [
     {
@@ -50,5 +51,9 @@ export const routes: Routes = [
     {
       path: 'event-detail/:id',
       component: EventDetailComponent
+    },
+    {
+      path: 'attractions/create',
+      component: AttractionCreateFormComponent
     }
 ];
