@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { AttractionSummary } from '../models/Attraction';
 import { AttractionCreationDTO } from '../models/Attraction';
+import { AttractionDetailDTO } from '../models/Attraction';
 
 @Injectable({ providedIn: 'root' })
 export class AttractionService {
@@ -16,5 +17,9 @@ export class AttractionService {
 
   addAttraction(attraction: AttractionCreationDTO): Observable<AttractionCreationDTO> {
     return this.http.post<AttractionCreationDTO>(this.apiUrl, attraction);
+  }
+
+  getAttractionById(id: number): Observable<AttractionDetailDTO> {
+    return this.http.get<AttractionDetailDTO>(`${this.apiUrl}/${id}`);
   }
 }
