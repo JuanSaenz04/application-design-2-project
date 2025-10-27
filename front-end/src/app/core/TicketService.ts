@@ -12,6 +12,11 @@ export class TicketService {
   constructor(private http: HttpClient) {}
 
   buyTicket(ticket: TicketCreationDTO): Observable<CreationResponseDTO> {
-    return this.http.post<CreationResponseDTO>(`${this.apiUrl}`, ticket);
+    if (!ticket.eventId){
+      return this.http.post<CreationResponseDTO>(`${this.apiUrl}`, ticket);
+    }
+    else{
+      return this.http.post<CreationResponseDTO>(`${this.apiUrl}/special`, ticket);
+    }
   }
 }

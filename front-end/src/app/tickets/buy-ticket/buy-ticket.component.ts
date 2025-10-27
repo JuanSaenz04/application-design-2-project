@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { TicketCreationDTO } from '../../models/Ticket';
 import { TicketService } from '../../core/TicketService';
+import { EventService } from '../../core/EventService';
 import { CommonModule } from '@angular/common';
 import { take } from 'rxjs';
 import { FormsModule } from '@angular/forms';
@@ -10,7 +11,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatSelectModule } from '@angular/material/select';
-import { MatCheckboxModule } from '@angular/material/checkbox';
+import {MatCheckboxChange, MatCheckboxModule} from '@angular/material/checkbox';
 import { MatButtonModule } from '@angular/material/button';
 
 @Component({
@@ -32,15 +33,37 @@ import { MatButtonModule } from '@angular/material/button';
   styleUrl: './buy-ticket.component.css'
 })
 export class BuyTicketComponent {
-  constructor(private ticketService: TicketService) { }
+  constructor(private ticketService: TicketService, private eventService: EventService) { }
 
   ticket: TicketCreationDTO = {
-    visitDate: new Date()
+    visitDate: new Date(),
+    eventId: ''
+  }
+
+  availableEvents: { eventId: string, name: string }[] = [];
+
+  ngOnInit(): void {
+    this.eventService.getEvents().pipe(take(1)).subscribe({
+      next: (events) => {
+        this.availableEvents = [{ eventId: '', name: '' }, ...events];
+      },
+      error: (err) => console.error('Error cargando los eventos:', err)
+    });
+  }
+
+  onEventChange(event: any) {
+    const selectedEventId = event.value;
+
+    if (!selectedEventId) {
+      this.ticket.eventId = '';
+      return;
+    }
+    this.ticket.eventId = selectedEventId;
   }
 
   onTicketCreate() {
     this.ticketService.buyTicket(this.ticket).pipe(take(1)).subscribe(response => {
-      console.log('Ticket created with ID:', response.ticketId);
+      console.log('Ticket creado con ID:', response.ticketId);
     });
   }
 }

@@ -4,4 +4,5 @@
 
 export interface TicketCreationDTO {
   visitDate: Date;
+  eventId?: string;
 }
