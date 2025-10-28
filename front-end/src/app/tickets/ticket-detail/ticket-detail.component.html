@@ -1,0 +1,12 @@
+@if (ticket$ | async; as ticket) {
+  <div>
+    <h1>Detalle del Ticket</h1>
+    <p><strong>ID:</strong> {{ ticket.ticketId }}</p>
+    <p><strong>ID del Dueño:</strong> {{ ticket.ownerId }}</p>
+    <p><strong>Fecha:</strong> {{ ticket.visitDate | date}}</p>
+    <p><strong>Tipo:</strong> {{ ticket.type }}</p>
+    <p><strong>ID del Evento:</strong> {{ ticket.eventId }}</p>
+  </div>
+} @else {
+  <p>Cargando detalles del ticket...</p>
+}
