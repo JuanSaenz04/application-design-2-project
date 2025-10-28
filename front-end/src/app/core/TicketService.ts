@@ -1,8 +1,7 @@
 ﻿import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { CreationResponseDTO, TicketCreationDTO } from '../models/Ticket';
-import { TicketSummaryDTO } from '../models/Ticket';
+import { CreationResponseDTO, TicketCreationDTO, TicketDetailDTO, TicketSummaryDTO } from '../models/Ticket';
 
 @Injectable({
   providedIn: 'root'
@@ -23,5 +22,8 @@ export class TicketService {
 
   getTickets(): Observable<TicketSummaryDTO[]> {
     return this.http.get<TicketSummaryDTO[]>(this.apiUrl);
+  }
+  getTicketById(ticketId: string): Observable<TicketDetailDTO> {
+    return this.http.get<TicketDetailDTO>(`${this.apiUrl}/${ticketId}`);
   }
 }

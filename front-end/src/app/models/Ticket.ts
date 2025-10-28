@@ -13,3 +13,10 @@ export interface TicketSummaryDTO {
   eventId?: string;
 }
 
+export interface TicketDetailDTO {
+  ticketId: string;
+  ownerId: string;
+  visitDate: Date;
+  type: string;
+  eventId?: string;
+}
