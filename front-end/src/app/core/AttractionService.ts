@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { AttractionSummary } from '../models/Attraction';
 import { AttractionCreationDTO } from '../models/Attraction';
 import { AttractionDetailDTO } from '../models/Attraction';
+import { IncidentCreationDTO, IncidentCreationResponseDTO } from '../models/Incident';
 
 @Injectable({ providedIn: 'root' })
 export class AttractionService {
@@ -21,5 +22,8 @@ export class AttractionService {
 
   getAttractionById(id: string): Observable<AttractionDetailDTO> {
     return this.http.get<AttractionDetailDTO>(`${this.apiUrl}/${id}`);
+  }
+  addIncidentToAttraction(incident: IncidentCreationDTO): Observable<IncidentCreationResponseDTO> {
+    return this.http.post<IncidentCreationResponseDTO>(`${this.apiUrl}/${incident.AttractionId}/incidents`, incident);
   }
 }
