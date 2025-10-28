@@ -1,0 +1,17 @@
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { IncidentSummaryDTO } from '../models/incident.model';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class IncidentService {
+  private apiUrl = 'https://localhost:5154/incidents';
+
+  constructor(private http: HttpClient) {}
+
+  getIncidents(): Observable<IncidentSummaryDTO[]> {
+      return this.http.get<IncidentSummaryDTO[]>(this.apiUrl);
+    }
+}
