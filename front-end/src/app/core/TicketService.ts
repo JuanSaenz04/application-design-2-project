@@ -2,6 +2,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { CreationResponseDTO, TicketCreationDTO } from '../models/Ticket';
+import { TicketSummaryDTO } from '../models/Ticket';
 
 @Injectable({
   providedIn: 'root'
@@ -18,5 +19,9 @@ export class TicketService {
     else{
       return this.http.post<CreationResponseDTO>(`${this.apiUrl}/special`, ticket);
     }
+  }
+
+  getTickets(): Observable<TicketSummaryDTO[]> {
+    return this.http.get<TicketSummaryDTO[]>(this.apiUrl);
   }
 }

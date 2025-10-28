@@ -10,6 +10,7 @@ import { UserDetailComponent } from './users/user-detail/user-detail.component';
 import { ProfileComponent } from './users/profile/profile.component';
 import { CreateUserComponent } from './users/create-user/create-user.component';
 import { BuyTicketComponent } from './tickets/buy-ticket/buy-ticket.component';
+import { TicketSummaryComponent } from './tickets/ticket-summary/ticket-summary.component';
 import { AttractionCreateFormComponent } from './attractions/attraction-create-form/attraction-create-form.component';
 import { ChangeStrategyComponent } from './strategies/change-strategy/change-strategy.component';
 import { AttractionDetailComponent } from './attractions/attraction-detail/attraction-detail.component';
@@ -80,5 +81,9 @@ export const routes: Routes = [
     {
       path: 'attractions/:id/incidents/create',
       component: IncidentCreateFormComponent
+    },
+    {
+      path: 'ticket-summary',
+      component: TicketSummaryComponent
     }
 ];
