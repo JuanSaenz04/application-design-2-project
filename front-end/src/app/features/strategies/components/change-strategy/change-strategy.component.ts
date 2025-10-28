@@ -1,9 +1,9 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { StrategyService } from '../../core/StrategyService';
 import { Observable, tap } from 'rxjs';
-import { AvailableStrategiesDTO } from '../../models/Strategy';
+import { AvailableStrategiesDTO } from '../../models/strategy.model';
 import { FormsModule } from '@angular/forms';
+import { StrategyService } from '../../services/StrategyService';
 
 @Component({
   selector: 'app-change-strategy',
