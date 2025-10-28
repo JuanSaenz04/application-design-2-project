@@ -1,8 +1,7 @@
 ﻿import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { EventCreationDTO, EventCreatedResponseDTO, EventSummaryDTO } from '../models/Event';
-import {EventDetailDTO} from '../models/Event';
+import { EventCreatedResponseDTO, EventCreationDTO, EventDetailDTO, EventSummaryDTO } from '../models/event.model';
 
 @Injectable({
   providedIn: 'root'

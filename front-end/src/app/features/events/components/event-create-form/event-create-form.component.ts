@@ -6,10 +6,10 @@ import { MatButtonModule } from '@angular/material/button';
 import { FormsModule } from '@angular/forms';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { CommonModule } from '@angular/common';
-import { EventService } from '../../core/EventService';
-import { EventCreationDTO, EventCreatedResponseDTO } from '../../models/Event';
-import { ErrorResponse } from '../../models/Error';
+import { EventService } from '../../services/event.service';
+import { ErrorResponse } from '../../../../models/error.model';
 import { HttpErrorResponse } from '@angular/common/http';
+import { EventCreatedResponseDTO, EventCreationDTO } from '../../models/event.model';
 
 @Component({
   selector: 'app-event-create-form',

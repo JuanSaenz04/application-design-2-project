@@ -6,7 +6,7 @@ import { TicketService } from '../../services/ticket.service';
 import { TicketSummaryDTO } from '../../models/ticket.model';
 import { HttpErrorResponse } from '@angular/common/http';
 import {MatCard, MatCardContent, MatCardHeader, MatCardTitle} from '@angular/material/card';
-import {ErrorResponse} from '../../../../models/Error';
+import {ErrorResponse} from '../../../../models/error.model';
 
 @Component({
   selector: 'app-ticket-summary',

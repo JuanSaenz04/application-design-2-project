@@ -2,11 +2,11 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatTableModule } from '@angular/material/table';
 import { MatButtonModule } from '@angular/material/button';
-import { EventService } from '../../core/EventService';
-import { EventSummaryDTO } from '../../models/Event';
+import { EventService } from '../../services/event.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import {MatCard, MatCardContent, MatCardHeader, MatCardTitle} from '@angular/material/card';
-import {ErrorResponse} from '../../models/Error';
+import {ErrorResponse} from '../../../../models/error.model';
+import { EventSummaryDTO } from '../../models/event.model';
 
 @Component({
   selector: 'app-event-list',

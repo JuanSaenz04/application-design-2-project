@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { EventService } from '../../core/EventService';
-import { EventDetailDTO } from '../../models/Event';
+import { EventService } from '../../services/event.service';
 import { Observable } from 'rxjs';
 import { switchMap } from 'rxjs/operators';
 import { CommonModule } from '@angular/common';
+import { EventDetailDTO } from '../../models/event.model';
 
 @Component({
   selector: 'app-event-detail',

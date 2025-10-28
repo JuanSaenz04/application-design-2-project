@@ -6,7 +6,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { FormsModule } from '@angular/forms';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { HttpErrorResponse } from '@angular/common/http';
-import { ErrorResponse } from '../../../../models/Error';
+import { ErrorResponse } from '../../../../models/error.model';
 import { CommonModule } from '@angular/common';
 import { CreationResponseDTO, UserSignupDTO } from '../../models/user.model';
 import { UserService } from '../../services/user.service';

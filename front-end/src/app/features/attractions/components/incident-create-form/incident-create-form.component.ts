@@ -9,7 +9,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { ActivatedRoute } from '@angular/router';
 
 import { IncidentCreationDTO, IncidentCreationResponseDTO } from '../../models/incident.model';
-import { ErrorResponse } from '../../../../models/Error';
+import { ErrorResponse } from '../../../../models/error.model';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatSelectModule } from '@angular/material/select';
 import { AttractionService } from '../../services/attraction.service';
