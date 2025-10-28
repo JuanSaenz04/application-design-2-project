@@ -1,0 +1,67 @@
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { HttpErrorResponse } from '@angular/common/http';
+import { MatCardModule } from '@angular/material/card';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+import { ActivatedRoute } from '@angular/router';
+
+import { AttractionService } from '../../core/AttractionService';
+import { IncidentCreationDTO, IncidentCreationResponseDTO } from '../../models/Incident';
+import { ErrorResponse } from '../../models/Error';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatSelectModule } from '@angular/material/select';
+
+
+@Component({
+    selector: 'app-incident-create-form',
+    standalone: true,
+    imports: [
+        CommonModule,
+        FormsModule,
+        MatCardModule,
+        MatFormFieldModule,
+        MatInputModule,
+        MatButtonModule,
+        MatSelectModule,      
+        MatCheckboxModule
+    ],
+    templateUrl: './incident-create-form.component.html',
+    styleUrls: ['./incident-create-form.component.css']
+})
+export class IncidentCreateFormComponent implements OnInit {
+    incident: IncidentCreationDTO = {
+        Reason: '',
+        AttractionId: ''
+    };
+
+    errorMessage: string | null = null;
+
+    constructor(private attractionService: AttractionService, private route: ActivatedRoute) { }
+
+    ngOnInit(): void {
+        const idFromRoute = this.route.snapshot.paramMap.get('id') ?? '';
+        this.incident.AttractionId = idFromRoute;
+    }
+
+    createIncident() {
+        this.errorMessage = null;
+        this.attractionService.addIncidentToAttraction(this.incident).subscribe({
+            next: (response) => {
+                const created = response as unknown as IncidentCreationResponseDTO;
+                console.log('Incidente creado:', created);
+            },
+            error: (error: HttpErrorResponse) => {
+                if (error.status >= 400 && error.status < 500) {
+                    const errorResponse: ErrorResponse = error.error;
+                    this.errorMessage = errorResponse?.message ?? 'Invalid request.';
+                } else {
+                    this.errorMessage = 'An unexpected error occurred. Please try again.';
+                }
+                console.error('Create incident error:', error);
+            }
+        });
+    }
+}
