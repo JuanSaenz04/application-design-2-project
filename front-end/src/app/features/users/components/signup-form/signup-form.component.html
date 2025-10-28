@@ -22,9 +22,9 @@
           <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
           <mat-datepicker #picker></mat-datepicker>
         </mat-form-field>
-        @if (errorMessage) {
+        @if (errorMessage()) {
             <div class="error-message">
-              {{ errorMessage }}
+              {{ errorMessage() }}
             </div>
         }
         <button mat-raised-button color="primary" type="submit">Crear cuenta</button>

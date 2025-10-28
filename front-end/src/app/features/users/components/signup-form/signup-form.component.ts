@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal, WritableSignal } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -34,12 +34,12 @@ export class SignupFormComponent {
     password: '',
     birthDate: new Date()
   };
-  errorMessage: string | null = null;
+  errorMessage: WritableSignal<string | null> = signal(null);
 
   constructor(private userService: UserService) {}
 
   signup() {
-    this.errorMessage = null;
+    this.errorMessage.set(null);
     this.userService.signUpUser(this.user).subscribe({
       next: (response: CreationResponseDTO) => {
         console.log(response);
@@ -47,9 +47,9 @@ export class SignupFormComponent {
       error: (error: HttpErrorResponse) => {
         if (error.status >= 400 && error.status < 500) {
           const errorResponse: ErrorResponse = error.error;
-          this.errorMessage = errorResponse.message;
+          this.errorMessage.set(errorResponse.message);
         } else {
-          this.errorMessage = 'An unexpected error occurred. Please try again.';
+          this.errorMessage.set('An unexpected error occurred. Please try again.');
         }
         console.error('An unexpected error occurred:', error);
       }

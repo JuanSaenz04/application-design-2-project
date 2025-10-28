@@ -5,11 +5,23 @@ import { switchMap } from 'rxjs/operators';
 import { CommonModule } from '@angular/common';
 import { UserDetailDTO } from '../../models/user.model';
 import { UserService } from '../../services/user.service';
+import { MatCardModule } from '@angular/material/card';
+import { MatListModule } from '@angular/material/list';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-user-detail',
   standalone: true,
-  imports: [CommonModule],
+  imports: [
+    CommonModule,
+    MatCardModule,
+    MatListModule,
+    MatProgressSpinnerModule,
+    MatDividerModule,
+    MatIconModule,
+  ],
   templateUrl: './user-detail.component.html',
   styleUrls: ['./user-detail.component.css']
 })
