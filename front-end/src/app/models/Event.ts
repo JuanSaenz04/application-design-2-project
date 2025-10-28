@@ -1,4 +1,4 @@
-import {RoleDTO} from "./Role";
+import {RoleDTO} from "../features/users/models/role.model";
 
 export interface EventCreationDTO {
   name: string;

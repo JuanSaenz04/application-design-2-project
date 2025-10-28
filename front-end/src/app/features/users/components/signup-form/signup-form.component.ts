@@ -4,12 +4,12 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { FormsModule } from '@angular/forms';
-import { UserSignupDTO, CreationResponseDTO } from '../models/User';
 import { MatDatepickerModule } from '@angular/material/datepicker';
-import { UserService } from '../core/UserService';
 import { HttpErrorResponse } from '@angular/common/http';
-import { ErrorResponse } from '../models/Error';
+import { ErrorResponse } from '../../../../models/Error';
 import { CommonModule } from '@angular/common';
+import { CreationResponseDTO, UserSignupDTO } from '../../models/user.model';
+import { UserService } from '../../services/UserService';
 
 @Component({
   selector: 'app-signup-form',

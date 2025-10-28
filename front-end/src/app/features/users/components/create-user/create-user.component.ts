@@ -1,6 +1,4 @@
 import { Component } from '@angular/core';
-import { UserCreationDTO } from '../../models/User';
-import { UserService } from '../../core/UserService';
 import { CommonModule } from '@angular/common';
 import { take } from 'rxjs';
 import { FormsModule } from '@angular/forms';
@@ -12,6 +10,8 @@ import { MatNativeDateModule } from '@angular/material/core';
 import { MatSelectModule } from '@angular/material/select';
 import { MatCheckboxChange, MatCheckboxModule } from '@angular/material/checkbox';
 import { MatButtonModule } from '@angular/material/button';
+import { UserCreationDTO } from '../../models/user.model';
+import { UserService } from '../../services/UserService';
 
 @Component({
   selector: 'app-create-user',

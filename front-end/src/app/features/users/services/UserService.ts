@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { UserSignupDTO, CreationResponseDTO, UserSummaryDTO, UserDetailDTO, UserCreationDTO, UserModificationDTO } from '../models/User';
+import { UserSignupDTO, CreationResponseDTO, UserSummaryDTO, UserDetailDTO, UserCreationDTO, UserModificationDTO } from '../models/user.model';
 
 @Injectable({
   providedIn: 'root'

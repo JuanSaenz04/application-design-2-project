@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { UserService } from '../../core/UserService';
-import { UserDetailDTO } from '../../models/User';
 import { Observable } from 'rxjs';
 import { switchMap } from 'rxjs/operators';
 import { CommonModule } from '@angular/common';
+import { UserDetailDTO } from '../../models/user.model';
+import { UserService } from '../../services/UserService';
 
 @Component({
   selector: 'app-user-detail',

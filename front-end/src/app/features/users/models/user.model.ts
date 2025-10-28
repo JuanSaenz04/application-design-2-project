@@ -1,4 +1,4 @@
-import { RoleDTO } from "./Role";
+import { RoleDTO } from "./role.model";
 
 export interface UserSignupDTO {
     firstName: string;

@@ -1,9 +1,9 @@
 import { Component, OnInit, signal, WritableSignal } from '@angular/core';
-import { UserService } from '../../core/UserService';
-import { UserDetailDTO, UserModificationDTO } from '../../models/User';
 import { Observable, take } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { UserDetailDTO, UserModificationDTO } from '../../models/user.model';
+import { UserService } from '../../services/UserService';
 
 @Component({
   selector: 'app-profile',

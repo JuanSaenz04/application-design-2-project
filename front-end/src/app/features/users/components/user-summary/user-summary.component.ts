@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { UserService } from '../../core/UserService';
-import { UserSummaryDTO } from '../../models/User';
 import { Observable } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
+import { UserSummaryDTO } from '../../models/user.model';
+import { UserService } from '../../services/UserService';
 
 @Component({
   selector: 'app-user-summary',
