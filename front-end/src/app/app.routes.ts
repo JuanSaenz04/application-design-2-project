@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { LoginFormComponent } from './login-form/login-form.component';
+import { LoginFormComponent } from './features/auth/components/login-form/login-form.component';
 import { SignupFormComponent } from './features/users/components/signup-form/signup-form.component';
 import { AttractionsListComponent } from './features/attractions/components/attractions-list/attractions-list.component';
 import { EventCreateFormComponent } from './events/event-create-form/event-create-form.component';
