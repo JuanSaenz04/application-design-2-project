@@ -1,28 +1,34 @@
-<h1>Users Summary</h1>
-
-@if (users$ | async; as users) {
-  @if (users.length > 0) {
-    <table class="table">
-      <thead>
-        <tr>
-          <th>User ID</th>
-          <th>Email</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (user of users; track user.userId) {
-          <tr>
-            <td>{{ user.userId }}</td>
-            <td>{{ user.email }}</td>
-            <td><a [routerLink]="['/user-detail', user.userId]">View</a></td>
-          </tr>
+<div class="summary-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Users Summary</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      @if (users$ | async; as users) {
+        @if (users.length > 0) {
+          <mat-list>
+            @for (user of users; track user.userId; let i = $index) {
+              <mat-list-item>
+                <mat-icon matListItemIcon>person</mat-icon>
+                <div matListItemTitle>{{ user.email }}</div>
+                <div matListItemLine>ID: {{ user.userId }}</div>
+                <button mat-icon-button [routerLink]="['/user-detail', user.userId]">
+                  <mat-icon>visibility</mat-icon>
+                </button>
+              </mat-list-item>
+              @if (i < users.length - 1) {
+                <mat-divider></mat-divider>
+              }
+            }
+          </mat-list>
+        } @else {
+          <p class="empty-message">No users found.</p>
         }
-      </tbody>
-    </table>
-  } @else {
-    <p>No users found.</p>
-  }
-} @else {
-  <p>Loading users...</p>
-}
+      } @else {
+        <div class="spinner-container">
+          <mat-spinner></mat-spinner>
+        </div>
+      }
+    </mat-card-content>
+  </mat-card>
+</div>
