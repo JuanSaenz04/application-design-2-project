@@ -14,6 +14,7 @@ import { AttractionCreateFormComponent } from './attractions/attraction-create-f
 import { ChangeStrategyComponent } from './strategies/change-strategy/change-strategy.component';
 import { AttractionDetailComponent } from './attractions/attraction-detail/attraction-detail.component';
 import { RankingScoreboardComponent } from './ranking/ranking-scoreboard/ranking-scoreboard.component';
+import { IncidentCreateFormComponent } from './attractions/incident-create-form/incident-create-form.component';
 
 export const routes: Routes = [
     {
@@ -75,5 +76,9 @@ export const routes: Routes = [
     {
       path: 'ranking',
       component: RankingScoreboardComponent
+    },
+    {
+      path: 'attractions/:id/incidents/create',
+      component: IncidentCreateFormComponent
     }
 ];
