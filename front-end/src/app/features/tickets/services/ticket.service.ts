@@ -1,7 +1,7 @@
 ﻿import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { CreationResponseDTO, TicketCreationDTO, TicketDetailDTO, TicketSummaryDTO } from '../models/Ticket';
+import { CreationResponseDTO, TicketCreationDTO, TicketDetailDTO, TicketSummaryDTO } from '../models/ticket.model';
 
 @Injectable({
   providedIn: 'root'

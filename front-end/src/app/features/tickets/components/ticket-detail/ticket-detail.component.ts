@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { TicketService } from '../../core/TicketService';
-import { TicketDetailDTO } from '../../models/Ticket';
+import { TicketService } from '../../services/ticket.service';
+import { TicketDetailDTO } from '../../models/ticket.model';
 import { Observable } from 'rxjs';
 import { switchMap } from 'rxjs/operators';
 import { CommonModule } from '@angular/common';

@@ -2,11 +2,11 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatTableModule } from '@angular/material/table';
 import { MatButtonModule } from '@angular/material/button';
-import { TicketService } from '../../core/TicketService';
-import { TicketSummaryDTO } from '../../models/Ticket';
+import { TicketService } from '../../services/ticket.service';
+import { TicketSummaryDTO } from '../../models/ticket.model';
 import { HttpErrorResponse } from '@angular/common/http';
 import {MatCard, MatCardContent, MatCardHeader, MatCardTitle} from '@angular/material/card';
-import {ErrorResponse} from '../../models/Error';
+import {ErrorResponse} from '../../../../models/Error';
 
 @Component({
   selector: 'app-ticket-summary',

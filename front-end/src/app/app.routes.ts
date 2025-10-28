@@ -9,9 +9,9 @@ import { UserSummaryComponent } from './features/users/components/user-summary/u
 import { UserDetailComponent } from './features/users/components/user-detail/user-detail.component';
 import { ProfileComponent } from './features/users/components/profile/profile.component';
 import { CreateUserComponent } from './features/users/components/create-user/create-user.component';
-import { BuyTicketComponent } from './tickets/buy-ticket/buy-ticket.component';
-import { TicketSummaryComponent } from './tickets/ticket-summary/ticket-summary.component';
-import { TicketDetailComponent } from './tickets/ticket-detail/ticket-detail.component';
+import { BuyTicketComponent } from './features/tickets/components/buy-ticket/buy-ticket.component';
+import { TicketSummaryComponent } from './features/tickets/components/ticket-summary/ticket-summary.component';
+import { TicketDetailComponent } from './features/tickets/components/ticket-detail/ticket-detail.component';
 import { AttractionCreateFormComponent } from './features/attractions/components/attraction-create-form/attraction-create-form.component';
 import { ChangeStrategyComponent } from './features/strategies/components/change-strategy/change-strategy.component';
 import { AttractionDetailComponent } from './features/attractions/components/attraction-detail/attraction-detail.component';

@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
-import { TicketCreationDTO } from '../../models/Ticket';
-import { TicketService } from '../../core/TicketService';
-import { EventService } from '../../core/EventService';
+import { TicketCreationDTO } from '../../models/ticket.model';
+import { TicketService } from '../../services/ticket.service';
+import { EventService } from '../../../../core/EventService';
 import { CommonModule } from '@angular/common';
 import { take } from 'rxjs';
 import { FormsModule } from '@angular/forms';
