@@ -9,7 +9,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { ErrorResponse } from '../../../../models/Error';
 import { CommonModule } from '@angular/common';
 import { CreationResponseDTO, UserSignupDTO } from '../../models/user.model';
-import { UserService } from '../../services/UserService';
+import { UserService } from '../../services/user.service';
 
 @Component({
   selector: 'app-signup-form',

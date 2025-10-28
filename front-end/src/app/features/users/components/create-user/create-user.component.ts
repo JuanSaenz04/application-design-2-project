@@ -11,7 +11,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatCheckboxChange, MatCheckboxModule } from '@angular/material/checkbox';
 import { MatButtonModule } from '@angular/material/button';
 import { UserCreationDTO } from '../../models/user.model';
-import { UserService } from '../../services/UserService';
+import { UserService } from '../../services/user.service';
 
 @Component({
   selector: 'app-create-user',

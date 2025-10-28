@@ -3,7 +3,7 @@ import { Observable, take } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { UserDetailDTO, UserModificationDTO } from '../../models/user.model';
-import { UserService } from '../../services/UserService';
+import { UserService } from '../../services/user.service';
 
 @Component({
   selector: 'app-profile',

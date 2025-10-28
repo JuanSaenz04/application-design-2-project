@@ -3,7 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { Observable, tap } from 'rxjs';
 import { AvailableStrategiesDTO } from '../../models/strategy.model';
 import { FormsModule } from '@angular/forms';
-import { StrategyService } from '../../services/StrategyService';
+import { StrategyService } from '../../services/strategy.service';
 
 @Component({
   selector: 'app-change-strategy',
