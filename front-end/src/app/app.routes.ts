@@ -15,8 +15,8 @@ import { TicketDetailComponent } from './tickets/ticket-detail/ticket-detail.com
 import { AttractionCreateFormComponent } from './attractions/attraction-create-form/attraction-create-form.component';
 import { ChangeStrategyComponent } from './features/strategies/components/change-strategy/change-strategy.component';
 import { AttractionDetailComponent } from './attractions/attraction-detail/attraction-detail.component';
-import { RankingScoreboardComponent } from './ranking/ranking-scoreboard/ranking-scoreboard.component';
 import { IncidentCreateFormComponent } from './attractions/incident-create-form/incident-create-form.component';
+import { RankingScoreboardComponent } from './features/ranking/components/ranking-scoreboard/ranking-scoreboard.component';
 
 export const routes: Routes = [
     {

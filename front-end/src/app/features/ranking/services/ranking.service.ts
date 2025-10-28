@@ -1,7 +1,7 @@
 import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
-import { ScoreboardDTO } from "../models/Ranking";
+import { ScoreboardDTO } from "../models/ranking.model";
 
 @Injectable({
     providedIn: 'root'

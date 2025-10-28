@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { RankingService } from '../../core/RankingService';
-import { ScoreboardDTO } from '../../models/Ranking';
+import { ScoreboardDTO } from '../../models/ranking.model';
 import { CommonModule } from '@angular/common';
 import { Observable } from 'rxjs';
+import { RankingService } from '../../services/ranking.service';
 
 @Component({
   selector: 'app-ranking-scoreboard',
