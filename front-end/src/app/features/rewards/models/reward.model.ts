@@ -9,3 +9,8 @@
 export interface RewardCreatedResponseDTO {
   rewardId: string;
 }
+
+export interface RewardSummaryDTO {
+  rewardId: string;
+  name: string;
+}

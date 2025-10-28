@@ -2,6 +2,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { RewardCreationDTO, RewardCreatedResponseDTO } from '../models/reward.model';
+import {RewardSummaryDTO} from "../models/reward.model";
 
 @Injectable({
   providedIn: 'root'
@@ -13,5 +14,9 @@ export class RewardService {
 
   createReward(dto: RewardCreationDTO): Observable<RewardCreatedResponseDTO> {
     return this.http.post<RewardCreatedResponseDTO>(this.apiUrl, dto);
+  }
+
+  getRewards(): Observable<RewardSummaryDTO[]> {
+    return this.http.get<RewardSummaryDTO[]>(this.apiUrl);
   }
 }
