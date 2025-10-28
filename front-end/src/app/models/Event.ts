@@ -1,5 +1,3 @@
-import {RoleDTO} from "./Role";
-
 export interface EventCreationDTO {
   name: string;
   date: Date;

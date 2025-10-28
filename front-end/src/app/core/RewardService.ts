@@ -1,0 +1,17 @@
+﻿import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { RewardCreationDTO, RewardCreatedResponseDTO } from '../models/Reward';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class RewardService {
+  private apiUrl = 'https://localhost:5154/rewards';
+
+  constructor(private http: HttpClient) {}
+
+  createReward(dto: RewardCreationDTO): Observable<RewardCreatedResponseDTO> {
+    return this.http.post<RewardCreatedResponseDTO>(this.apiUrl, dto);
+  }
+}
