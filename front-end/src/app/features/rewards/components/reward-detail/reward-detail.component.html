@@ -1,0 +1,13 @@
+@if (reward$ | async; as reward) {
+  <div>
+    <h1>Detalle de Recompensas</h1>
+    <p><strong>ID:</strong> {{ reward.rewardId }}</p>
+    <p><strong>Nombre:</strong> {{ reward.name }}</p>
+    <p><strong>Descripción:</strong> {{ reward.description | date}}</p>
+    <p><strong>Costo:</strong> {{ reward.cost }}</p>
+    <p><strong>Cantidad:</strong> {{ reward.quantity }}</p>
+    <p><strong>Nivel de Membresía Requerido:</strong> {{ reward.membershipLevelRequired }}</p>
+  </div>
+} @else {
+  <p>Cargando detalles de reconpensa...</p>
+}

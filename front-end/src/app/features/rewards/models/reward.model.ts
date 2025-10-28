@@ -14,3 +14,12 @@ export interface RewardSummaryDTO {
   rewardId: string;
   name: string;
 }
+
+export interface RewardDetailDTO {
+  rewardId: string;
+  name: string;
+  description: string;
+  cost: number;
+  quantity: number;
+  membershipLevelRequired: string;
+}
