@@ -1,0 +1,35 @@
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { Observable } from 'rxjs';
+import { switchMap } from 'rxjs/operators';
+import { CommonModule } from '@angular/common';
+import { AttractionDetailDTO } from '../../models/attraction.model';
+import { AttractionService } from '../../services/attraction.service';
+
+@Component({
+  selector: 'app-attraction-detail',
+  standalone: true,
+  imports: [CommonModule],
+  templateUrl: './attraction-detail.component.html',
+  styleUrls: ['./attraction-detail.component.css']
+})
+export class AttractionDetailComponent implements OnInit {
+  attraction$!: Observable<AttractionDetailDTO>;
+
+  constructor(
+    private route: ActivatedRoute,
+    private attractionService: AttractionService
+  ) { }
+
+  ngOnInit(): void {
+    this.attraction$ = this.route.paramMap.pipe(
+      switchMap(params => {
+        const id = params.get('id');
+        if (id) {
+          return this.attractionService.getAttractionById(id);
+        }
+        return new Observable<AttractionDetailDTO>();
+      })
+    );
+  }
+}
