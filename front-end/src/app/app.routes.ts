@@ -1,21 +1,23 @@
 import { Routes } from '@angular/router';
-import { LoginFormComponent } from './login-form/login-form.component';
-import { SignupFormComponent } from './signup-form/signup-form.component';
-import { AttractionsListComponent } from './attractions/attractions-list/attractions-list.component';
-import { EventCreateFormComponent } from './events/event-create-form/event-create-form.component';
-import { EventListComponent } from './events/event-list/event-list.component';
-import { EventDetailComponent } from './events/event-detail/event-detail.component';
-import { UserSummaryComponent } from './users/user-summary/user-summary.component';
-import { UserDetailComponent } from './users/user-detail/user-detail.component';
-import { ProfileComponent } from './users/profile/profile.component';
-import { CreateUserComponent } from './users/create-user/create-user.component';
-import { BuyTicketComponent } from './tickets/buy-ticket/buy-ticket.component';
-import { AttractionCreateFormComponent } from './attractions/attraction-create-form/attraction-create-form.component';
-import { ChangeStrategyComponent } from './strategies/change-strategy/change-strategy.component';
-import { AttractionDetailComponent } from './attractions/attraction-detail/attraction-detail.component';
-import { RankingScoreboardComponent } from './ranking/ranking-scoreboard/ranking-scoreboard.component';
-import { IncidentCreateFormComponent } from './attractions/incident-create-form/incident-create-form.component';
-import { RewardCreateFormComponent } from './rewards/reward-create-form/reward-create-form.component';
+import { LoginFormComponent } from './features/auth/components/login-form/login-form.component';
+import { SignupFormComponent } from './features/users/components/signup-form/signup-form.component';
+import { AttractionsListComponent } from './features/attractions/components/attractions-list/attractions-list.component';
+import { EventCreateFormComponent } from './features/events/components/event-create-form/event-create-form.component';
+import { EventListComponent } from './features/events/components/event-list/event-list.component';
+import { EventDetailComponent } from './features/events/components/event-detail/event-detail.component';
+import { UserSummaryComponent } from './features/users/components/user-summary/user-summary.component';
+import { UserDetailComponent } from './features/users/components/user-detail/user-detail.component';
+import { ProfileComponent } from './features/users/components/profile/profile.component';
+import { CreateUserComponent } from './features/users/components/create-user/create-user.component';
+import { BuyTicketComponent } from './features/tickets/components/buy-ticket/buy-ticket.component';
+import { TicketSummaryComponent } from './features/tickets/components/ticket-summary/ticket-summary.component';
+import { TicketDetailComponent } from './features/tickets/components/ticket-detail/ticket-detail.component';
+import { AttractionCreateFormComponent } from './features/attractions/components/attraction-create-form/attraction-create-form.component';
+import { ChangeStrategyComponent } from './features/strategies/components/change-strategy/change-strategy.component';
+import { AttractionDetailComponent } from './features/attractions/components/attraction-detail/attraction-detail.component';
+import { IncidentCreateFormComponent } from './features/attractions/components/incident-create-form/incident-create-form.component';
+import { RankingScoreboardComponent } from './features/ranking/components/ranking-scoreboard/ranking-scoreboard.component';
+import { RewardCreateFormComponent } from './features/rewards/components/reward-create-form/reward-create-form.component';
 
 export const routes: Routes = [
     {
@@ -81,6 +83,14 @@ export const routes: Routes = [
     {
       path: 'attractions/:id/incidents/create',
       component: IncidentCreateFormComponent
+    },
+    {
+      path: 'ticket-summary',
+      component: TicketSummaryComponent
+    },
+    {
+      path: 'ticket-detail/:id',
+      component: TicketDetailComponent
     },
     {
       path: 'rewards/create',
