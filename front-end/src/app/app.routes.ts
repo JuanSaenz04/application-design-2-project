@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { LoginFormComponent } from './login-form/login-form.component';
 import { SignupFormComponent } from './features/users/components/signup-form/signup-form.component';
-import { AttractionsListComponent } from './attractions/attractions-list/attractions-list.component';
+import { AttractionsListComponent } from './features/attractions/components/attractions-list/attractions-list.component';
 import { EventCreateFormComponent } from './events/event-create-form/event-create-form.component';
 import { EventListComponent } from './events/event-list/event-list.component';
 import { EventDetailComponent } from './events/event-detail/event-detail.component';
@@ -12,10 +12,10 @@ import { CreateUserComponent } from './features/users/components/create-user/cre
 import { BuyTicketComponent } from './tickets/buy-ticket/buy-ticket.component';
 import { TicketSummaryComponent } from './tickets/ticket-summary/ticket-summary.component';
 import { TicketDetailComponent } from './tickets/ticket-detail/ticket-detail.component';
-import { AttractionCreateFormComponent } from './attractions/attraction-create-form/attraction-create-form.component';
+import { AttractionCreateFormComponent } from './features/attractions/components/attraction-create-form/attraction-create-form.component';
 import { ChangeStrategyComponent } from './features/strategies/components/change-strategy/change-strategy.component';
-import { AttractionDetailComponent } from './attractions/attraction-detail/attraction-detail.component';
-import { IncidentCreateFormComponent } from './attractions/incident-create-form/incident-create-form.component';
+import { AttractionDetailComponent } from './features/attractions/components/attraction-detail/attraction-detail.component';
+import { IncidentCreateFormComponent } from './features/attractions/components/incident-create-form/incident-create-form.component';
 import { RankingScoreboardComponent } from './features/ranking/components/ranking-scoreboard/ranking-scoreboard.component';
 
 export const routes: Routes = [

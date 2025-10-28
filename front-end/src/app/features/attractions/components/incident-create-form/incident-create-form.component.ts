@@ -8,11 +8,11 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { ActivatedRoute } from '@angular/router';
 
-import { AttractionService } from '../../core/AttractionService';
-import { IncidentCreationDTO, IncidentCreationResponseDTO } from '../../models/Incident';
-import { ErrorResponse } from '../../models/Error';
+import { IncidentCreationDTO, IncidentCreationResponseDTO } from '../../models/incident.model';
+import { ErrorResponse } from '../../../../models/Error';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatSelectModule } from '@angular/material/select';
+import { AttractionService } from '../../services/attraction.service';
 
 
 @Component({

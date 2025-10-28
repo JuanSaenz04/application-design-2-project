@@ -1,10 +1,8 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { AttractionSummary } from '../models/Attraction';
-import { AttractionCreationDTO } from '../models/Attraction';
-import { AttractionDetailDTO } from '../models/Attraction';
-import { IncidentCreationDTO, IncidentCreationResponseDTO } from '../models/Incident';
+import { AttractionCreationDTO, AttractionDetailDTO, AttractionSummary } from '../models/attraction.model';
+import { IncidentCreationDTO, IncidentCreationResponseDTO } from '../models/incident.model';
 
 @Injectable({ providedIn: 'root' })
 export class AttractionService {

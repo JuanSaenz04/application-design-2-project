@@ -7,11 +7,11 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 
-import { AttractionService } from '../../core/AttractionService';
-import { AttractionCreationDTO, AttractionCreatedResponseDTO } from '../../models/Attraction';
-import { ErrorResponse } from '../../models/Error';
+import { AttractionCreationDTO, AttractionCreatedResponseDTO } from '../../models/attraction.model';
+import { ErrorResponse } from '../../../../models/Error';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatSelectModule } from '@angular/material/select';
+import { AttractionService } from '../../services/attraction.service';
 
 
 @Component({

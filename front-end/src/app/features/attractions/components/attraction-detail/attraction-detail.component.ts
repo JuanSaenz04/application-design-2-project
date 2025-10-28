@@ -1,11 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { EventDetailDTO } from '../../models/Event';
+import { EventDetailDTO } from '../../../../models/Event';
 import { Observable } from 'rxjs';
 import { switchMap } from 'rxjs/operators';
 import { CommonModule } from '@angular/common';
-import { AttractionDetailDTO } from '../../models/Attraction';
-import { AttractionService } from '../../core/AttractionService';
+import { AttractionDetailDTO } from '../../models/attraction.model';
+import { AttractionService } from '../../services/attraction.service';
 
 @Component({
   selector: 'app-attraction-detail',
