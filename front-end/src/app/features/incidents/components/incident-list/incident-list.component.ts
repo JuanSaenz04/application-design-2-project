@@ -1,65 +1,38 @@
 import { Component, OnInit } from '@angular/core';
+import { Observable } from 'rxjs';
 import { CommonModule } from '@angular/common';
-import { MatTableModule } from '@angular/material/table';
-import { MatButtonModule } from '@angular/material/button';
-import { IncidentService } from '../../services/incident.service';
-import { HttpErrorResponse } from '@angular/common/http';
-import {MatCard, MatCardContent, MatCardHeader, MatCardTitle} from '@angular/material/card';
-import {ErrorResponse} from '../../../../models/error.model';
+import { RouterModule } from '@angular/router';
 import { IncidentSummaryDTO } from '../../models/incident.model';
+import { IncidentService } from '../../services/incident.service';
+import { MatCardModule } from '@angular/material/card';
+import { MatListModule } from '@angular/material/list';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-incident-list',
   standalone: true,
   imports: [
     CommonModule,
-    MatTableModule,
+    RouterModule,
+    MatCardModule,
+    MatListModule,
+    MatProgressSpinnerModule,
+    MatDividerModule,
+    MatIconModule,
     MatButtonModule,
-    MatCardHeader,
-    MatCardTitle,
-    MatCardContent,
-    MatCard
   ],
   templateUrl: './incident-list.component.html',
-  styleUrls: ['./incident-list.component.css']
+  styleUrl: './incident-list.component.css'
 })
 export class IncidentListComponent implements OnInit {
+  incidents$!: Observable<IncidentSummaryDTO[]>;
 
-  incidents: IncidentSummaryDTO[] = [];
-  displayedColumns: string[] = ['id', 'reason', 'actions'];
+  constructor(private incidentService: IncidentService) { }
 
-  errorMessage: string | null = null;
-  isLoading = false;
-
-  constructor(private incidentService: IncidentService) {}
-
-  ngOnInit() {
-    this.loadIncidents();
-  }
-
-  loadIncidents() {
-    this.isLoading = true;
-    this.errorMessage = null;
-
-    this.incidentService.getIncidents().subscribe({
-      next: (data: IncidentSummaryDTO[]) => {
-        this.incidents = data;
-        this.isLoading = false;
-      },
-      error: (error: HttpErrorResponse) => {
-        const errorResponse: ErrorResponse = error.error;
-        this.errorMessage = errorResponse.message;
-        console.error(error);
-        this.isLoading = false;
-      }
-    });
-  }
-
-  viewIncident(incidentId: string) {
-    console.log(`Ver detalle del incidente ${incidentId}`);
-  }
-
-  deleteIncident(incidentId: string) {
-    console.log(`Eliminar incidente ${incidentId}`);
+  ngOnInit(): void {
+    this.incidents$ = this.incidentService.getIncidents();
   }
 }

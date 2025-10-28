@@ -3,35 +3,33 @@
     <mat-card-header>
       <mat-card-title>Incidentes</mat-card-title>
     </mat-card-header>
-
     <mat-card-content>
-      <div *ngIf="isLoading">Cargando incidentes...</div>
-      <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
-      <div *ngIf="!isLoading && !errorMessage && incidents.length === 0" class="empty-message">No incidents have been added.</div>
-
-      <table mat-table [dataSource]="incidents" *ngIf="!isLoading && incidents.length > 0" class="mat-elevation-z2 full-width-table">
-
-        <ng-container matColumnDef="id">
-          <th mat-header-cell *matHeaderCellDef>ID</th>
-          <td mat-cell *matCellDef="let incident">{{ incident.id }}</td>
-        </ng-container>
-
-        <ng-container matColumnDef="reason">
-          <th mat-header-cell *matHeaderCellDef>Razón</th>
-          <td mat-cell *matCellDef="let incident">{{ incident.reason }}</td>
-        </ng-container>
-
-        <ng-container matColumnDef="actions">
-          <th mat-header-cell *matHeaderCellDef>Acciones</th>
-          <td mat-cell *matCellDef="let incident">
-            <button mat-stroked-button color="primary" (click)="viewIncident(incident.id)">Ver</button>
-            <button mat-stroked-button color="warn" (click)="deleteIncident(incident.id)">Eliminar</button>
-          </td>
-        </ng-container>
-
-        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
-      </table>
+      @if (incidents$ | async; as incidents) {
+        @if (incidents.length > 0) {
+          <mat-list>
+            @for (incident of incidents; track incident.id; let i = $index) {
+              <mat-list-item>
+                <mat-icon matListItemIcon>warning</mat-icon>
+                <div matListItemTitle>{{ incident.reason }}</div>
+                <div matListItemLine>ID: {{ incident.id }}</div>
+                <div matListItemLine>Activo: {{ incident.isActive }}</div>
+                <button mat-icon-button [routerLink]="['/incident-detail', incident.id]">
+                  <mat-icon>visibility</mat-icon>
+                </button>
+              </mat-list-item>
+              @if (i < incidents.length - 1) {
+                <mat-divider></mat-divider>
+              }
+            }
+          </mat-list>
+        } @else {
+          <p class="empty-message">No se encontraron incidentes.</p>
+        }
+      } @else {
+        <div class="spinner-container">
+          <mat-spinner></mat-spinner>
+        </div>
+      }
     </mat-card-content>
   </mat-card>
 </div>

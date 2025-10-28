@@ -19,6 +19,7 @@ import { IncidentCreateFormComponent } from './features/attractions/components/i
 import { RankingScoreboardComponent } from './features/ranking/components/ranking-scoreboard/ranking-scoreboard.component';
 import { RewardCreateFormComponent } from './features/rewards/components/reward-create-form/reward-create-form.component';
 import {RewardSummaryComponent} from './features/rewards/components/reward-summary/reward-summary.component';
+import { IncidentListComponent } from './features/incidents/components/incident-list/incident-list.component';
 
 export const routes: Routes = [
     {
@@ -100,5 +101,9 @@ export const routes: Routes = [
     {
       path: 'rewards-summary',
       component: RewardSummaryComponent
+    },
+    {
+      path: 'incidents',
+      component: IncidentListComponent
     }
 ];
