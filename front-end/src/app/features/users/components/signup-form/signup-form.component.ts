@@ -1,4 +1,4 @@
-import { Component, signal, WritableSignal } from '@angular/core';
+import { Component, inject, OnInit, signal, WritableSignal } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -10,6 +10,8 @@ import { ErrorResponse } from '../../../../models/error.model';
 import { CommonModule } from '@angular/common';
 import { CreationResponseDTO, UserSignupDTO } from '../../models/user.model';
 import { UserService } from '../../services/user.service';
+import { AuthService } from '../../../auth/services/auth.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-signup-form',
@@ -26,7 +28,7 @@ import { UserService } from '../../services/user.service';
   templateUrl: './signup-form.component.html',
   styleUrls: ['./signup-form.component.css']
 })
-export class SignupFormComponent {
+export class SignupFormComponent implements OnInit {
   user: UserSignupDTO = {
     firstName: '',
     lastName: '',
@@ -36,7 +38,15 @@ export class SignupFormComponent {
   };
   errorMessage: WritableSignal<string | null> = signal(null);
 
-  constructor(private userService: UserService) {}
+  userService = inject(UserService);
+  authService = inject(AuthService);
+  routes = inject(Router);
+
+  ngOnInit(): void {
+    if (this.authService.isLoggedIn()) {
+      this.routes.navigate(['/']);
+    }
+  }
 
   signup() {
     this.errorMessage.set(null);
