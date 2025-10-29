@@ -84,9 +84,9 @@ export const routes: Routes = [
       canActivate: [authGuard]
     },
     {
-        path: 'change-strategy',
-        component: ChangeStrategyComponent,
-        canActivate: [authGuard]
+      path: 'change-strategy',
+      component: ChangeStrategyComponent,
+      canActivate: [authGuard]
     },
     {
       path: 'attraction-detail/:id',

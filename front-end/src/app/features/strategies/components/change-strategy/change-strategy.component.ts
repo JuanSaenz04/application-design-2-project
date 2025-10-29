@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { Observable, tap } from 'rxjs';
 import { AvailableStrategiesDTO } from '../../models/strategy.model';
 import { FormsModule } from '@angular/forms';
@@ -17,6 +17,8 @@ export class ChangeStrategyComponent implements OnInit {
 
     availableStrategies$!: Observable<AvailableStrategiesDTO>;
     selectedStrategy: string = '';
+    successMessage = signal<string | null>(null);
+    errorMessage = signal<string | null>(null);
 
     ngOnInit(): void {
         this.availableStrategies$ = this.strategyService.getAvailableStrategies().pipe(
@@ -29,12 +31,13 @@ export class ChangeStrategyComponent implements OnInit {
     onSubmit(): void {
         this.strategyService.setStrategy(this.selectedStrategy).subscribe({
             next: () => {
-                alert('Strategy updated successfully!');
+                this.successMessage.set('Strategy updated successfully!');
+                this.errorMessage.set(null);
                 this.availableStrategies$ = this.strategyService.getAvailableStrategies();
             },
             error:(error) => {
-                console.error('Error updating strategy:', error);
-                alert('Failed to update strategy. Please try again.');
+                this.errorMessage.set('Failed to update strategy. Please try again.');
+                this.successMessage.set(null);
             }
         });
     }
