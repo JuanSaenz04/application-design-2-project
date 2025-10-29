@@ -16,7 +16,7 @@ export class UserService {
   }
 
   getUsersSummary(): Observable<UserSummaryDTO[]> {
-    return this.http.get<UserSummaryDTO[]>(`${this.apiUrl}/users`);
+    return this.http.get<UserSummaryDTO[]>(this.apiUrl);
   }
 
   getUserById(userId: string): Observable<UserDetailDTO> {

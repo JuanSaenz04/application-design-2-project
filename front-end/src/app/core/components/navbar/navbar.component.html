@@ -1,0 +1,17 @@
+<mat-toolbar color="primary">
+  <span>Attraction Park</span>
+  <span class="spacer"></span>
+  @if (isLoggedIn()) {
+    <button mat-button routerLink="/attractions">Attractions</button>
+    <button mat-button routerLink="/events/list">Events</button>
+    <button mat-button routerLink="/ranking">Ranking</button>
+    <button mat-button routerLink="/profile">Profile</button>
+    <button mat-button (click)="logout()">
+      <mat-icon>logout</mat-icon>
+      Log out
+    </button>
+  } @else {
+    <button mat-button routerLink="/login">Login</button>
+    <button mat-button routerLink="/signup">Sign Up</button>
+  }
+</mat-toolbar>
