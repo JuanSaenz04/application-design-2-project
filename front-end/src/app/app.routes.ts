@@ -21,6 +21,7 @@ import { RewardCreateFormComponent } from './features/rewards/components/reward-
 import {RewardSummaryComponent} from './features/rewards/components/reward-summary/reward-summary.component';
 import { IncidentListComponent } from './features/incidents/components/incident-list/incident-list.component';
 import {RewardDetailComponent} from './features/rewards/components/reward-detail/reward-detail.component';
+import { IncidentDetailComponent } from './features/incidents/components/incident-detail/incident-detail.component';
 
 export const routes: Routes = [
     {
@@ -110,5 +111,9 @@ export const routes: Routes = [
     {
       path: 'rewards-detail/:id',
       component: RewardDetailComponent
+    },
+    {
+      path: 'incident-detail/:id',
+      component: IncidentDetailComponent
     }
 ];
