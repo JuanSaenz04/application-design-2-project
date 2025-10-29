@@ -2,8 +2,36 @@
   <span>Attraction Park</span>
   <span class="spacer"></span>
   @if (isLoggedIn()) {
-    <button mat-button routerLink="/attractions">Attractions</button>
-    <button mat-button routerLink="/events/list">Events</button>
+    <button mat-button [matMenuTriggerFor]="attractionsMenu">Attractions</button>
+    <mat-menu #attractionsMenu="matMenu">
+      <button mat-menu-item routerLink="/attractions">View Attractions</button>
+      <button mat-menu-item routerLink="/attractions/create">Add Attraction</button>
+    </mat-menu>
+
+    <button mat-button [matMenuTriggerFor]="eventsMenu">Events</button>
+    <mat-menu #eventsMenu="matMenu">
+      <button mat-menu-item routerLink="/events/list">View Events</button>
+      <button mat-menu-item routerLink="/events/create">Add Event</button>
+    </mat-menu>
+
+    <button mat-button [matMenuTriggerFor]="usersMenu">Users</button>
+    <mat-menu #usersMenu="matMenu">
+      <button mat-menu-item routerLink="/users-summary">View Users</button>
+      <button mat-menu-item routerLink="/create-user">Add User</button>
+    </mat-menu>
+
+    <button mat-button [matMenuTriggerFor]="ticketsMenu">Tickets</button>
+    <mat-menu #ticketsMenu="matMenu">
+      <button mat-menu-item routerLink="/buy-ticket">Buy Ticket</button>
+      <button mat-menu-item routerLink="/ticket-summary">View Tickets</button>
+    </mat-menu>
+
+    <button mat-button [matMenuTriggerFor]="rewardsMenu">Rewards</button>
+    <mat-menu #rewardsMenu="matMenu">
+      <button mat-menu-item routerLink="/rewards-summary">View Rewards</button>
+      <button mat-menu-item routerLink="/rewards/create">Add Reward</button>
+    </mat-menu>
+
     <button mat-button routerLink="/ranking">Ranking</button>
     <button mat-button routerLink="/profile">Profile</button>
     <button mat-button (click)="logout()">
