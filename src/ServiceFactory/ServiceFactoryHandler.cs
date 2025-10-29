@@ -15,8 +15,19 @@ namespace ServiceFactory;
 
 public static class ServiceFactoryHandler
 {
+    public static readonly string AllowSpecificOrigins = "_allowSpecificOrigins";
+
     public static IServiceCollection AddServices(this IServiceCollection services, IConfiguration configuration)
     {
+        services.AddCors(options =>
+        {
+            options.AddPolicy(name: AllowSpecificOrigins,
+                policy =>
+                {
+                    policy.WithOrigins("http://localhost:4200");
+                });
+        });
+
         // ASP.NET
         services.AddHttpContextAccessor();
 
