@@ -15,7 +15,7 @@ export class IncidentService {
       return this.http.get<IncidentSummaryDTO[]>(this.apiUrl);
     }
 
-  getIncidentById(id: number): Observable<IncidentDetailDTO> {
+  getIncidentById(id: string): Observable<IncidentDetailDTO> {
     const url = `${this.apiUrl}/${id}`;
     return this.http.get<IncidentDetailDTO>(url);
   }
