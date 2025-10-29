@@ -18,10 +18,11 @@ import { AttractionDetailComponent } from './features/attractions/components/att
 import { IncidentCreateFormComponent } from './features/attractions/components/incident-create-form/incident-create-form.component';
 import { RankingScoreboardComponent } from './features/ranking/components/ranking-scoreboard/ranking-scoreboard.component';
 import { RewardCreateFormComponent } from './features/rewards/components/reward-create-form/reward-create-form.component';
-import {RewardSummaryComponent} from './features/rewards/components/reward-summary/reward-summary.component';
 import { IncidentListComponent } from './features/incidents/components/incident-list/incident-list.component';
 import {RewardDetailComponent} from './features/rewards/components/reward-detail/reward-detail.component';
 import { IncidentDetailComponent } from './features/incidents/components/incident-detail/incident-detail.component';
+import { RewardSummaryComponent } from './features/rewards/components/reward-summary/reward-summary.component';
+import { authGuard } from './features/auth/guards/auth.guard';
 
 export const routes: Routes = [
     {
@@ -34,83 +35,103 @@ export const routes: Routes = [
     },
     {
        path: 'attractions',
-       component: AttractionsListComponent
+       component: AttractionsListComponent,
+       canActivate: [authGuard]
     },
     {
         path: 'users-summary',
-        component: UserSummaryComponent
+        component: UserSummaryComponent,
+        canActivate: [authGuard]
     },
     {
         path: 'user-detail/:id',
-        component: UserDetailComponent
+        component: UserDetailComponent,
+        canActivate: [authGuard]
     },
     {
         path: 'profile',
-        component: ProfileComponent
+        component: ProfileComponent,
+        canActivate: [authGuard]
     },
     {
         path: 'create-user',
-        component: CreateUserComponent
+        component: CreateUserComponent,
+        canActivate: [authGuard]
     },
     {
       path: 'buy-ticket',
-      component: BuyTicketComponent
+      component: BuyTicketComponent,
+      canActivate: [authGuard]
     },
     {
       path: 'events/create',
-      component: EventCreateFormComponent
+      component: EventCreateFormComponent,
+      canActivate: [authGuard]
     },
     {
       path: 'events/list',
-      component: EventListComponent
+      component: EventListComponent,
+      canActivate: [authGuard]
     },
     {
       path: 'event-detail/:id',
-      component: EventDetailComponent
+      component: EventDetailComponent,
+      canActivate: [authGuard]
     },
     {
       path: 'attractions/create',
-      component: AttractionCreateFormComponent
+      component: AttractionCreateFormComponent,
+      canActivate: [authGuard]
     },
     {
         path: 'change-strategy',
-        component: ChangeStrategyComponent
+        component: ChangeStrategyComponent,
+        canActivate: [authGuard]
     },
     {
       path: 'attraction-detail/:id',
-      component: AttractionDetailComponent
+      component: AttractionDetailComponent,
+      canActivate: [authGuard]
     },
     {
       path: 'ranking',
-      component: RankingScoreboardComponent
+      component: RankingScoreboardComponent,
+      canActivate: [authGuard]
     },
     {
       path: 'attractions/:id/incidents/create',
-      component: IncidentCreateFormComponent
+      component: IncidentCreateFormComponent,
+      canActivate: [authGuard]
     },
     {
       path: 'ticket-summary',
-      component: TicketSummaryComponent
+      component: TicketSummaryComponent,
+      canActivate: [authGuard]
     },
     {
       path: 'ticket-detail/:id',
-      component: TicketDetailComponent
+      component: TicketDetailComponent,
+      canActivate: [authGuard]
     },
     {
       path: 'rewards/create',
-      component: RewardCreateFormComponent
+      component: RewardCreateFormComponent,
+      canActivate: [authGuard]
     },
     {
       path: 'rewards-summary',
-      component: RewardSummaryComponent
+      component: RewardSummaryComponent,
+      canActivate: [authGuard]
     },
     {
       path: 'incidents',
-      component: IncidentListComponent
+      component: IncidentListComponent,
+      canActivate: [authGuard]
     },
     {
       path: 'rewards-detail/:id',
-      component: RewardDetailComponent
+      component: RewardDetailComponent,
+      canActivate: [authGuard]
     },
     {
       path: 'incident-detail/:id',
