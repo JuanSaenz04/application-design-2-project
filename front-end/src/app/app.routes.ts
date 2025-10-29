@@ -20,6 +20,7 @@ import { RankingScoreboardComponent } from './features/ranking/components/rankin
 import { RewardCreateFormComponent } from './features/rewards/components/reward-create-form/reward-create-form.component';
 import { IncidentListComponent } from './features/incidents/components/incident-list/incident-list.component';
 import {RewardDetailComponent} from './features/rewards/components/reward-detail/reward-detail.component';
+import { IncidentDetailComponent } from './features/incidents/components/incident-detail/incident-detail.component';
 import { RewardSummaryComponent } from './features/rewards/components/reward-summary/reward-summary.component';
 import { authGuard } from './features/auth/guards/auth.guard';
 
@@ -132,4 +133,8 @@ export const routes: Routes = [
       component: RewardDetailComponent,
       canActivate: [authGuard]
     },
+    {
+      path: 'incident-detail/:id',
+      component: IncidentDetailComponent
+    }
 ];

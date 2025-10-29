@@ -1,0 +1,20 @@
+.detail-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 2rem;
+}
+
+mat-card {
+  width: 500px;
+}
+
+.spinner-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+.date-field {
+  margin-top: 1rem;
+}
