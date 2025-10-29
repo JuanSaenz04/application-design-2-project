@@ -52,7 +52,7 @@ export class SignupFormComponent implements OnInit {
     this.errorMessage.set(null);
     this.userService.signUpUser(this.user).subscribe({
       next: (response: CreationResponseDTO) => {
-        console.log(response);
+        this.routes.navigate(['/login']);
       },
       error: (error: HttpErrorResponse) => {
         if (error.status >= 400 && error.status < 500) {

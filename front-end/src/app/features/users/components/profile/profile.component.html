@@ -59,6 +59,14 @@
           </button>
         }
       </mat-card-actions>
+      <mat-card-footer>
+        @if (successMessage()) {
+            <div class="success-message">{{ successMessage() }}</div>
+        }
+        @if (errorMessage()) {
+            <div class="error-message">{{ errorMessage() }}</div>
+        }
+    </mat-card-footer>
     </mat-card>
   } @else {
     <div class="spinner-container">

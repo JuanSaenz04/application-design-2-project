@@ -39,6 +39,8 @@ export class ProfileComponent implements OnInit {
     firstName: '',
     lastName: '',
   }
+  successMessage = signal<string | null>(null);
+  errorMessage = signal<string | null>(null);
 
   constructor(private userService: UserService) { }
 
@@ -55,9 +57,17 @@ export class ProfileComponent implements OnInit {
 
   onSaveProfile() {
     if (this.modifiedUser) {
-      this.userService.updateUserProfile(this.modifiedUser).subscribe(() => {
-        this.isModifying.set(false);
-        this.user$ = this.userService.getUserProfile();
+      this.userService.updateUserProfile(this.modifiedUser).subscribe({
+        next: () => {
+          this.isModifying.set(false);
+          this.user$ = this.userService.getUserProfile();
+          this.successMessage.set('Profile updated successfully.');
+          this.errorMessage.set(null);
+        },
+        error: (err) => {
+          this.errorMessage.set('Error updating profile. Please try again.');
+          this.successMessage.set(null);
+        }
       });
     }
   }
