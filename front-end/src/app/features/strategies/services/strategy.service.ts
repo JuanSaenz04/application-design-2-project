@@ -19,6 +19,6 @@ export class StrategyService {
         var dto: SetRankingStrategyDTO = {
             strategyName
         }
-        return this.http.put<void>(this.apiUrl, dto);
+        return this.http.put<void>(`${this.apiUrl}/active`, dto);
     }
 }

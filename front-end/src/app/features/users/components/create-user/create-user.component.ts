@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { take } from 'rxjs';
 import { FormsModule } from '@angular/forms';
@@ -43,6 +43,8 @@ export class CreateUserComponent {
     }
 
     availableRoles = ['Administrator', 'Operator', 'Visitor'];
+    successMessage = signal<string | null>(null);
+    errorMessage = signal<string | null>(null);
 
     onRoleChange(event: MatCheckboxChange) {
         const role = event.source.value;
@@ -56,8 +58,15 @@ export class CreateUserComponent {
     }
 
     onUserCreate() {
-        this.userService.createUser(this.user).pipe(take(1)).subscribe(response => {
-            console.log('User created with ID:', response.userId);
+        this.userService.createUser(this.user).pipe(take(1)).subscribe({
+            next: (response) => {
+                this.successMessage.set(`User created successfully with ID: ${response.userId}`);
+                this.errorMessage.set(null);
+            },
+            error: (err) => {
+                this.errorMessage.set('Error creating user. Please try again.');
+                this.successMessage.set(null);
+            }
         });
     }
 }
