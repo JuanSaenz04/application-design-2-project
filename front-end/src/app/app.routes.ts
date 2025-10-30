@@ -16,6 +16,7 @@ import { AttractionCreateFormComponent } from './features/attractions/components
 import { ChangeStrategyComponent } from './features/strategies/components/change-strategy/change-strategy.component';
 import { AttractionDetailComponent } from './features/attractions/components/attraction-detail/attraction-detail.component';
 import { IncidentCreateFormComponent } from './features/attractions/components/incident-create-form/incident-create-form.component';
+import { MaintenanceCreateFormComponent } from './features/maintenance/components/maintenance-create-form/maintenance-create-form.component';
 import { RankingScoreboardComponent } from './features/ranking/components/ranking-scoreboard/ranking-scoreboard.component';
 import { RewardCreateFormComponent } from './features/rewards/components/reward-create-form/reward-create-form.component';
 import { IncidentListComponent } from './features/incidents/components/incident-list/incident-list.component';
@@ -101,6 +102,11 @@ export const routes: Routes = [
     {
       path: 'attractions/:id/create-incident',
       component: IncidentCreateFormComponent,
+      canActivate: [authGuard]
+    },
+    {
+      path: 'attractions/:id/create-maintenance',
+      component: MaintenanceCreateFormComponent,
       canActivate: [authGuard]
     },
     {

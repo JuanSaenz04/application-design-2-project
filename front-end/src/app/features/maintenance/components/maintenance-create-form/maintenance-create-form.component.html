@@ -1,0 +1,41 @@
+<div class="attraction-container">
+    <mat-card>
+        <mat-card-header>
+            <mat-card-title>Crear Mantenimiento</mat-card-title>
+        </mat-card-header>
+
+        <mat-card-content>
+            <form class="attraction-form" #maintenanceForm="ngForm" (ngSubmit)="createMaintenance()">
+                <mat-form-field>
+                    <input matInput placeholder="AttractionId" [(ngModel)]="maintenance.attractionId" name="attractionId" #attractionIdModel="ngModel" required readonly />
+                </mat-form-field>
+
+                <mat-form-field>
+                    <mat-label>Descripción</mat-label>
+                    <input matInput placeholder="Descripción" [(ngModel)]="maintenance.description" name="description" required />
+                </mat-form-field>
+
+                <mat-form-field>
+                    <mat-label>Comienzo</mat-label>
+                    <input matInput placeholder="Comienzo" [(ngModel)]="maintenance.scheduledStart" name="scheduledStart"
+                        required type="datetime-local" step="1" [min]="minDateTimeLocal" />
+                </mat-form-field>
+
+                <mat-form-field>
+                    <mat-label>Duración (Formato HH:mm:ss)</mat-label>
+                    <input matInput placeholder="Duración" [(ngModel)]="maintenance.estimatedDuration" name="estimatedDuration" required />
+                </mat-form-field>
+
+                <button mat-raised-button color="primary" type="submit">Crear Mantenimiento</button>
+            </form>
+        </mat-card-content>
+        <mat-card-footer>
+            @if (successMessage) {
+                <div class="success-message">{{ successMessage }}</div>
+            }
+            @if (errorMessage) {
+                <div class="error-message">{{ errorMessage }}</div>
+            }
+        </mat-card-footer>
+    </mat-card>
+</div>
