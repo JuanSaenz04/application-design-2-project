@@ -1,9 +1,7 @@
 export interface AttractionSummary {
-  AttractionId: string;
-  Name: string;
-  Capacity: number;
-  Type: string;
-  IsActive: boolean;
+  attractionId: string;
+  name: string;
+  isActive: boolean;
 }
 
 export interface AttractionCreationDTO{

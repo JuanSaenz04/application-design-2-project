@@ -7,12 +7,13 @@
       @if (attractions$ | async; as attractions) {
         @if (attractions.length > 0) {
           <mat-list>
-            @for (attraction of attractions; track attraction.AttractionId; let i = $index) {
+            @for (attraction of attractions; track attraction.attractionId; let i = $index) {
               <mat-list-item>
                 <mat-icon matListItemIcon>star</mat-icon>
-                <div matListItemTitle>{{ attraction.Name }}</div>
-                <div matListItemLine>ID: {{ attraction.AttractionId }}</div>
-                <button mat-icon-button [routerLink]="['/attraction-detail', attraction.AttractionId]">
+                <div matListItemTitle>{{ attraction.name }}</div>
+                <div matListItemTitle>{{ attraction.isActive ? 'Activa' : 'Inactiva' }}</div>
+                <div matListItemLine>ID: {{ attraction.attractionId }}</div>
+                <button mat-icon-button [routerLink]="['/attraction-detail', attraction.attractionId]">
                   <mat-icon>visibility</mat-icon>
                 </button>
               </mat-list-item>
