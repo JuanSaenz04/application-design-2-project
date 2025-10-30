@@ -8,7 +8,9 @@
         <div class="incident-details">
           <p><strong>ID:</strong> {{ incident.incidentId }}</p>
           <p><strong>Razon:</strong> {{ incident.reason }}</p>
-          <p><strong>Activo ahora:</strong> {{ incident.isActive }}</p>
+          @if(!incident.activeFrom && !incident.activeUntil) {
+            <p><strong>Activo:</strong> {{ incident.isActive }}</p>
+          }
           @if(incident.activeFrom && incident.activeUntil) {
             <p><strong>Mantenimiento desde:</strong> {{ incident.activeFrom | date }}</p>
             <p><strong>Mantenimiento hasta:</strong> {{ incident.activeUntil | date }}</p>

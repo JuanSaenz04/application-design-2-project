@@ -60,6 +60,7 @@ public class Attraction
     public int Occupancy => Visits.Where(v => v.ExitTime is null).Count();
 
     public int RemainingCapacity => Math.Max(0, Capacity - Occupancy);
+    public bool HasActiveIncident => Incidents.Any(i => i.IsActiveAt(DateTimeOffset.Now));
     public bool IsActive { get; set; } = true;
     public ICollection<Incident> Incidents { get; } = [];
     public Guid AttractionId { get; set; } = Guid.Empty;
@@ -77,14 +78,14 @@ public class Attraction
         Description = description;
     }
 
-    public bool HasActiveIncident(DateTimeOffset currentTime)
+    public bool HasActiveIncidentAt(DateTimeOffset currentTime)
     {
         return Incidents.Any(i => i.IsActiveAt(currentTime));
     }
 
     public bool TryEnter(DateTimeOffset currentTime)
     {
-        if (!IsActive || HasActiveIncident(currentTime) || RemainingCapacity == 0)
+        if (!IsActive || HasActiveIncidentAt(currentTime) || RemainingCapacity == 0)
         {
             return false;
         }

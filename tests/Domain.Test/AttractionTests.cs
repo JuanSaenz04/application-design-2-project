@@ -266,26 +266,26 @@ public class AttractionTests
     }
 
     [TestMethod]
-    public void HasActiveIncident_WithNoIncidents_ShouldBeFalse()
+    public void HasActiveIncidentAt_WithNoIncidents_ShouldBeFalse()
     {
-        Assert.IsFalse(_attraction.HasActiveIncident(DateTimeOffset.UtcNow));
+        Assert.IsFalse(_attraction.HasActiveIncidentAt(DateTimeOffset.UtcNow));
     }
 
     [TestMethod]
-    public void HasActiveIncident_WithOneActive_ShouldBeTrue()
+    public void HasActiveIncidentAt_WithOneActive_ShouldBeTrue()
     {
         _attraction.Incidents.Add(new Incident("X"));
 
-        Assert.IsTrue(_attraction.HasActiveIncident(DateTimeOffset.UtcNow));
+        Assert.IsTrue(_attraction.HasActiveIncidentAt(DateTimeOffset.UtcNow));
     }
 
     [TestMethod]
-    public void HasActiveIncident_WithOnlyInactive_ShouldBeFalse()
+    public void HasActiveIncidentAt_WithOnlyInactive_ShouldBeFalse()
     {
         _attraction.Incidents.Add(new Incident("X") { IsActive = false });
         _attraction.Incidents.Add(new Incident("Y") { IsActive = false });
 
-        Assert.IsFalse(_attraction.HasActiveIncident(DateTimeOffset.UtcNow));
+        Assert.IsFalse(_attraction.HasActiveIncidentAt(DateTimeOffset.UtcNow));
     }
 
     [TestMethod]
