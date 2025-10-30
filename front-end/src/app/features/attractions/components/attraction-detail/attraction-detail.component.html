@@ -1,16 +1,17 @@
 @if (attraction$ | async; as attraction) {
   <div>
-    <h1>Attraction Detail</h1>
-    <p><strong>ID:</strong> {{ attraction.AttractionId }}</p>
-    <p><strong>Name:</strong> {{ attraction.Name }}</p>
-    <p><strong>Capacity:</strong> {{ attraction.Capacity }}</p>
-    <p><strong>Type:</strong> {{ attraction.Type }}</p>
-    <p><strong>Minimum Age:</strong> {{ attraction.MinimumAge }}</p>
-    <p><strong>Is Active:</strong> {{ attraction.IsActive }}</p>
-    <p><strong>Has Active Incidents:</strong> {{ attraction.HasActiveIncidents }}</p>
-    <p><strong>Has Active Maintenance:</strong> {{ attraction.HasActiveMaintenance }}</p>
+    <h1>Detalle de la atraccion {{ attraction.name }}</h1>
+    <p><strong>ID:</strong> {{ attraction.attractionId }}</p>
+    <p><strong>Nombre:</strong> {{ attraction.name }}</p>
+    <p><strong>Capacidad:</strong> {{ attraction.capacity }}</p>
+    <p><strong>Capacidad Restante:</strong> {{ attraction.remainingCapacity }}</p>
+    <p><strong>Tipo:</strong> {{ attraction.type }}</p>
+    <p><strong>Edad Mínima:</strong> {{ attraction.minimumAge }}</p>
+    <p><strong>Está Activa:</strong> {{ attraction.isActive? 'Sí' : 'No' }}</p>
+    <p><strong>Incidentes Activos:</strong> {{ attraction.hasActiveIncidents? 'Sí' : 'No' }}</p>
+    <p><strong>Mantenimiento Activo:</strong> {{ attraction.hasActiveMaintenance? 'Sí' : 'No' }}</p>
   </div>
 } @else {
-  <p>Loading attraction details...</p>
+  <p>Cargando detalles de la atracción...</p>
 }
 
