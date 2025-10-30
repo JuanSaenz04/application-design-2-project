@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, NgForm } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -41,6 +41,7 @@ export class AttractionCreateFormComponent {
 
     errorMessage: string | null = null;
     successMessage: string | null = null;
+    @ViewChild('attractionForm') form!: NgForm;
 
     constructor(private attractionService: AttractionService) { }
 
@@ -50,7 +51,17 @@ export class AttractionCreateFormComponent {
             next: (response) => {
                 const created = response as unknown as AttractionCreatedResponseDTO;
                 console.log('Attraction created:', created);
-                this.successMessage = 'Atraccion creada con ID: ' + created.attractionId;
+                    this.successMessage = 'Atraccion creada con ID: ' + created.attractionId;
+                    this.attraction = {
+                        name: '',
+                        capacity: 0,
+                        type: '',
+                        minimumAge: 0,
+                        isActive: true
+                    };
+                    setTimeout(() => {
+                        this.form.resetForm();
+                    }, 0);
             },
             error: (error: HttpErrorResponse) => {
                 if (error.status >= 400 && error.status < 500) {
