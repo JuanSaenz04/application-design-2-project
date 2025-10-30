@@ -20,3 +20,7 @@ export interface TicketDetailDTO {
   type: string;
   eventId?: string;
 }
+
+export interface TicketCreatedResponseDTO {
+  ticketId: string;
+}
