@@ -10,6 +10,7 @@ public class AttractionConfiguration : IEntityTypeConfiguration<Attraction>
     {
         builder
             .HasMany(a => a.Incidents)
-            .WithOne();
+            .WithOne()
+            .OnDelete(DeleteBehavior.Cascade);
     }
 }

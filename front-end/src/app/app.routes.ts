@@ -25,6 +25,7 @@ import { IncidentDetailComponent } from './features/incidents/components/inciden
 import { RewardSummaryComponent } from './features/rewards/components/reward-summary/reward-summary.component';
 import { authGuard } from './features/auth/guards/auth.guard';
 import { MaintenanceListComponent } from './features/maintenance/maintenance-list/maintenance-list.component';
+import { SetTimeComponent } from './features/time/components/set-time/set-time.component';
 
 export const routes: Routes = [
     {
@@ -154,6 +155,10 @@ export const routes: Routes = [
       path: 'maintenances',
       component: MaintenanceListComponent,
       canActivate: [authGuard]
+    },
+    {
+      path: 'set-time',
+      component: SetTimeComponent,
+      canActivate: [authGuard]
     }
-
 ];
