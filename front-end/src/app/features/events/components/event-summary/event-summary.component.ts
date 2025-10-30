@@ -7,12 +7,10 @@ import { HttpErrorResponse } from '@angular/common/http';
 import {MatCard, MatCardContent, MatCardHeader, MatCardTitle} from '@angular/material/card';
 import {ErrorResponse} from '../../../../models/error.model';
 import { EventSummaryDTO } from '../../models/event.model';
-import {MatMenuItem} from '@angular/material/menu';
 import {RouterLink} from '@angular/router';
-import {MatIcon} from '@angular/material/icon';
 
 @Component({
-  selector: 'app-event-list',
+  selector: 'app-event-summary',
   standalone: true,
   imports: [
     CommonModule,
@@ -23,15 +21,14 @@ import {MatIcon} from '@angular/material/icon';
     MatCardContent,
     MatCard,
     RouterLink,
-    MatIcon
   ],
-  templateUrl: './event-list.component.html',
-  styleUrls: ['./event-list.component.css']
+  templateUrl: './event-summary.component.html',
+  styleUrls: ['./event-summary.component.css']
 })
-export class EventListComponent implements OnInit {
+export class EventSummaryComponent implements OnInit {
 
   events: EventSummaryDTO[] = [];
-  displayedColumns: string[] = ['id', 'name', 'actions'];
+  displayedColumns: string[] = ['name', 'actions'];
 
   errorMessage: string | null = null;
   isLoading = false;
