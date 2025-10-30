@@ -1,8 +1,10 @@
 .detail-container {
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
   margin-top: 2rem;
+  box-sizing: border-box;
 }
 
 mat-card {
@@ -20,4 +22,10 @@ mat-card {
   color: red;
   margin-bottom: 16px;
   text-align: center;
+}
+
+.footer-button {
+  margin-top: auto;
+  align-self: center;
+  padding-top: 20px;
 }

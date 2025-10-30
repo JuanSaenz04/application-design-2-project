@@ -1,31 +1,38 @@
 <div class="detail-container">
-  @if (isLoading) {
+  @if (isLoading$ | async) {
     <div class="spinner-container">
       <mat-spinner></mat-spinner>
     </div>
-  } @else if (errorMessage) {
-    <div class="error-message">
-      {{ errorMessage }}
-    </div>
-  } @else {
-    @if (event$ | async; as event) {
-      <mat-card>
-        <mat-card-header>
-          <mat-card-title>Detalle de Evento</mat-card-title>
-        </mat-card-header>
-        <mat-card-content>
-          <div>
-            <p><strong>ID:</strong> {{ event.eventId }}</p>
-            <p><strong>Name:</strong> {{ event.name }}</p>
-            <p><strong>Date:</strong> {{ event.date | date }}</p>
-            <p><strong>Time:</strong> {{ event.time }}</p>
-            <p><strong>Capacity:</strong> {{ event.capacity }}</p>
-            <p><strong>Additional Cost:</strong> {{ event.additionalCost }}</p>
-          </div>
-        </mat-card-content>
-      </mat-card>
-    } @else {
-      <div class="error-message">'No se proporcionó un ID de evento.</div>
+  }
+  @else{
+    @if (errorMessage$ | async; as errorMessage) {
+      <div class="error-message">
+        {{ errorMessage }}
+      </div>
+    }
+    @else {
+      @if (event$ | async; as event) {
+        @if (event) {
+          <mat-card>
+            <mat-card-header>
+              <mat-card-title>Detalle de Evento</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div>
+                <p><strong>ID:</strong> {{ event.eventId }}</p>
+                <p><strong>Name:</strong> {{ event.name }}</p>
+                <p><strong>Date:</strong> {{ event.date | date }}</p>
+                <p><strong>Time:</strong> {{ event.time }}</p>
+                <p><strong>Capacity:</strong> {{ event.capacity }}</p>
+                <p><strong>Additional Cost:</strong> {{ event.additionalCost }}</p>
+              </div>
+            </mat-card-content>
+          </mat-card>
+        }
+      }
     }
   }
+  <div class="footer-button">
+    <button mat-stroked-button color="primary" [routerLink]="['/events-summary']">Volver</button>
+  </div>
 </div>
