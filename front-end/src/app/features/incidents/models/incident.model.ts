@@ -1,13 +1,13 @@
 export interface IncidentSummaryDTO {
-    id: string;
+    incidentId: string;
     reason: string;
     isActive: boolean;
 }
 
 export interface IncidentDetailDTO {
-    id: string;
+    incidentId: string;
     reason: string;
     isActive: boolean;
-    DateFrom?: Date;
-    DateTo?: Date;
+    activeFrom?: Date;
+    activeUntil?: Date;
 }

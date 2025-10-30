@@ -1,18 +1,18 @@
 <div class="create-incident-container">
     <mat-card>
         <mat-card-header>
-            <mat-card-title>Create Incident</mat-card-title>
+            <mat-card-title>Crear Incidente</mat-card-title>
         </mat-card-header>
 
         <mat-card-content>
             <form class="create-incident-form" (ngSubmit)="createIncident()">
                 <mat-form-field>
-                    <input matInput placeholder="Reason" [(ngModel)]="incident.Reason" name="reason" required />
+                    <input matInput placeholder="Reason" [(ngModel)]="incident.reason" name="reason" required />
                 </mat-form-field>
                 <p></p>
                 <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
 
-                <button mat-raised-button color="primary" type="submit">Create Incident</button>
+                <button mat-raised-button color="primary" type="submit">Crear Incidente</button>
             </form>
         </mat-card-content>
     </mat-card>

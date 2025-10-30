@@ -1,40 +1,48 @@
 <div class="attraction-container">
     <mat-card>
         <mat-card-header>
-            <mat-card-title>Create Attraction</mat-card-title>
+            <mat-card-title>Crear Atracción</mat-card-title>
         </mat-card-header>
 
         <mat-card-content>
             <form class="attraction-form" (ngSubmit)="createAttraction()">
                 <mat-form-field>
-                    <input matInput placeholder="Name" [(ngModel)]="attraction.Name" name="name" required />
+                    <input matInput placeholder="Name" [(ngModel)]="attraction.name" name="name" required />
                 </mat-form-field>
                 <mat-form-field appearance="outline">
                     <mat-label>Type</mat-label>
-                    <mat-select [(ngModel)]="attraction.Type" name="type" required>
-                        <mat-option value="RollerCoaster">RollerCoaster</mat-option>
-                        <mat-option value="Simulator">Simulator</mat-option>
-                        <mat-option value="Show">Show</mat-option>
-                        <mat-option value="InteractiveZone">InteractiveZone</mat-option>
+                    <mat-select [(ngModel)]="attraction.type" name="type" required>
+                        <mat-option value="RollerCoaster">Montaña Rusa</mat-option>
+                        <mat-option value="Simulator">Simulador</mat-option>
+                        <mat-option value="Show">Espectáculo</mat-option>
+                        <mat-option value="InteractiveZone">Zona Interactiva</mat-option>
                     </mat-select>
                 </mat-form-field>
 
                 <mat-form-field>
-                    <input matInput placeholder="Capacity" [(ngModel)]="attraction.Capacity" name="capacity" required
+                    <mat-label>Capacidad</mat-label>
+                    <input matInput placeholder="Capacidad" [(ngModel)]="attraction.capacity" name="capacity" required
                         type="number" />
                 </mat-form-field>
 
                 <mat-form-field>
-                    <input matInput placeholder="Minimum Age" [(ngModel)]="attraction.MinimumAge" name="minimumAge"
+                    <mat-label>Edad mínima</mat-label>
+                    <input matInput placeholder="Edad mínima" [(ngModel)]="attraction.minimumAge" name="minimumAge"
                         required type="number" />
                 </mat-form-field>
 
-                <mat-checkbox [(ngModel)]="attraction.IsActive" name="isActive">Is Active</mat-checkbox>
+                <mat-checkbox [(ngModel)]="attraction.isActive" name="isActive">¿Establecer Activa?</mat-checkbox>
 
-                <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
-
-                <button mat-raised-button color="primary" type="submit">Create Attraction</button>
+                <button mat-raised-button color="primary" type="submit">Crear Atracción</button>
             </form>
         </mat-card-content>
+        <mat-card-footer>
+            @if (successMessage) {
+                <div class="success-message">{{ successMessage }}</div>
+            }
+            @if (errorMessage) {
+                <div class="error-message">{{ errorMessage }}</div>
+            }
+        </mat-card-footer>
     </mat-card>
 </div>

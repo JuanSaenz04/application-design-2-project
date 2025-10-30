@@ -7,7 +7,7 @@ import { IncidentDetailDTO, IncidentSummaryDTO } from '../models/incident.model'
   providedIn: 'root'
 })
 export class IncidentService {
-  private apiUrl = 'https://localhost:5154/incidents';
+  private apiUrl = 'http://localhost:5154/incidents';
 
   constructor(private http: HttpClient) {}
 

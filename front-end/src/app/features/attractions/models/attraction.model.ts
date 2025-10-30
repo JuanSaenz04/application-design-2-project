@@ -1,30 +1,28 @@
 export interface AttractionSummary {
-  AttractionId: string;
-  Name: string;
-  Capacity: number;
-  Type: string;
-  IsActive: boolean;
+  attractionId: string;
+  name: string;
+  isActive: boolean;
 }
 
 export interface AttractionCreationDTO{
-    Name: string;
-    Capacity: number;
-    Type: string;
-    MinimumAge: number;
-    IsActive: boolean;
+    name: string;
+    capacity: number;
+    type: string;
+    minimumAge: number;
+    isActive: boolean;
 }
 
 export interface AttractionCreatedResponseDTO {
-    AttractionId: string;
+    attractionId: string;
 }
 
 export interface AttractionDetailDTO {
-    AttractionId: string;
-    Name: string;
-    Capacity: number;
-    Type: string;
-    MinimumAge: number;
-    IsActive: boolean;
-    HasActiveIncidents: boolean;
-    HasActiveMaintenance: boolean;
+    attractionId: string;
+    name: string;
+    capacity: number;
+    remainingCapacity: number;
+    type: string;
+    minimumAge: number;
+    isActive: boolean;
+    hasActiveIncident: boolean;
 }

@@ -77,14 +77,14 @@ public class Attraction
         Description = description;
     }
 
-    public bool HasActiveIncident(DateTimeOffset currentTime)
+    public bool HasActiveIncidentAt(DateTimeOffset currentTime)
     {
         return Incidents.Any(i => i.IsActiveAt(currentTime));
     }
 
     public bool TryEnter(DateTimeOffset currentTime)
     {
-        if (!IsActive || HasActiveIncident(currentTime) || RemainingCapacity == 0)
+        if (!IsActive || HasActiveIncidentAt(currentTime) || RemainingCapacity == 0)
         {
             return false;
         }

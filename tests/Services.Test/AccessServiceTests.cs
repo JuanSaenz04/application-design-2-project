@@ -49,7 +49,7 @@ public class AccessServiceTests
         }, Microsoft.Extensions.Logging.Abstractions.NullLoggerFactory.Instance);
 
         var mapper = mapperConfig.CreateMapper();
-        var attractionService = new AttractionService(_attractionRepository, mapper);
+        var attractionService = new AttractionService(_attractionRepository, mapper, _timeService);
 
         _maintenanceService = new MaintenanceService(
             maintenanceRepository,

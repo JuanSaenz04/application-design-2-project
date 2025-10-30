@@ -22,6 +22,6 @@ export class AttractionService {
     return this.http.get<AttractionDetailDTO>(`${this.apiUrl}/${id}`);
   }
   addIncidentToAttraction(incident: IncidentCreationDTO): Observable<IncidentCreationResponseDTO> {
-    return this.http.post<IncidentCreationResponseDTO>(`${this.apiUrl}/${incident.AttractionId}/incidents`, incident);
+    return this.http.post<IncidentCreationResponseDTO>(`${this.apiUrl}/${incident.attractionId}/incidents`, incident);
   }
 }

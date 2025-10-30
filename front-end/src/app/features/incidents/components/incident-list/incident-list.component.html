@@ -7,13 +7,13 @@
       @if (incidents$ | async; as incidents) {
         @if (incidents.length > 0) {
           <mat-list>
-            @for (incident of incidents; track incident.id; let i = $index) {
+            @for (incident of incidents; track incident.incidentId; let i = $index) {
               <mat-list-item>
                 <mat-icon matListItemIcon>warning</mat-icon>
                 <div matListItemTitle>{{ incident.reason }}</div>
-                <div matListItemLine>ID: {{ incident.id }}</div>
+                <div matListItemLine>ID: {{ incident.incidentId }}</div>
                 <div matListItemLine>Activo: {{ incident.isActive }}</div>
-                <button mat-icon-button [routerLink]="['/incident-detail', incident.id]">
+                <button mat-icon-button [routerLink]="['/incident-detail', incident.incidentId]">
                   <mat-icon>visibility</mat-icon>
                 </button>
               </mat-list-item>

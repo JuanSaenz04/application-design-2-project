@@ -132,7 +132,7 @@ public class AccessService(IRepository<Attraction> attractions, IRepository<Tick
 
     private void EnsureAttractionAcceptsEntries(Attraction a)
     {
-        if (!a.IsActive || a.HasActiveIncident(_clock.CurrentTime))
+        if (!a.IsActive || a.HasActiveIncidentAt(_clock.CurrentTime))
         {
             throw new AttractionAccessDeniedException("The attraction is not accepting entries.");
         }
