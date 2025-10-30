@@ -24,5 +24,5 @@ export interface AttractionDetailDTO {
     type: string;
     minimumAge: number;
     isActive: boolean;
-    hasActiveIncidents: boolean;
+    hasActiveIncident: boolean;
 }
