@@ -24,6 +24,7 @@ import {RewardDetailComponent} from './features/rewards/components/reward-detail
 import { IncidentDetailComponent } from './features/incidents/components/incident-detail/incident-detail.component';
 import { RewardSummaryComponent } from './features/rewards/components/reward-summary/reward-summary.component';
 import { authGuard } from './features/auth/guards/auth.guard';
+import { MaintenanceListComponent } from './features/maintenance/maintenance-list/maintenance-list.component';
 
 export const routes: Routes = [
     {
@@ -147,6 +148,11 @@ export const routes: Routes = [
     {
       path: 'maintenance/create',
       component: MaintenanceCreateFormComponent,
+      canActivate: [authGuard]
+    },
+    {
+      path: 'maintenances',
+      component: MaintenanceListComponent,
       canActivate: [authGuard]
     }
 

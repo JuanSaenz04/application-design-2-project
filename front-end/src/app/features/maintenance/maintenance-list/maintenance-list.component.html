@@ -1,0 +1,38 @@
+<div class="maintenance-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Mantenimientos</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      @if (maintenances$ | async; as maintenances) {
+        @if (maintenances.length > 0) {
+          <mat-list>
+            @for (m of maintenances; track m.id; let i = $index) {
+              <mat-list-item>
+                <mat-icon matListItemIcon>build</mat-icon>
+                <div matListItemTitle>{{ m.description }}</div>
+                <div matListItemLine>
+                  <span class="mono">ID: {{ m.id }}</span>
+                </div>
+                <div matListItemLine>
+                  <span>Inicio: {{ m.scheduledStart | date:'short' }}</span>
+                  <span class="sep">—</span>
+                  <span>Fin: {{ m.scheduledEnd | date:'short' }}</span>
+                </div>
+              </mat-list-item>
+              @if (i < maintenances.length - 1) {
+                <mat-divider></mat-divider>
+              }
+            }
+          </mat-list>
+        } @else {
+          <p class="empty-message">No se encontraron mantenimientos.</p>
+        }
+      } @else {
+        <div class="spinner-container">
+          <mat-spinner></mat-spinner>
+        </div>
+      }
+    </mat-card-content>
+  </mat-card>
+</div>
