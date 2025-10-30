@@ -12,7 +12,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 
 @Component({
-  selector: 'app-attraction-summary',
+  selector: 'app-attractions-list',
   standalone: true,
   imports: [
     CommonModule,
@@ -24,10 +24,10 @@ import { MatButtonModule } from '@angular/material/button';
     MatIconModule,
     MatButtonModule,
   ],
-  templateUrl: './attraction-summary.component.html',
-  styleUrl: './attraction-summary.component.css'
+  templateUrl: './attractions-list.component.html',
+  styleUrls: ['./attractions-list.component.css']
 })
-export class AttractionSummaryComponent implements OnInit {
+export class AttractionsListComponent implements OnInit {
   attractions$!: Observable<AttractionSummary[]>;
 
   constructor(private attractionService: AttractionService) { }

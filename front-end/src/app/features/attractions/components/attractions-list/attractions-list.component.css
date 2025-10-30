@@ -1,12 +1,22 @@
-.header {
+.summary-container {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
+  justify-content: center;
+  margin-top: 2rem;
 }
 
-.table { width: 100%; }
+mat-card {
+  width: 600px;
+  max-width: 100%;
+}
 
-.state { margin: 8px 0; }
-.error { color: #c62828; }
+.spinner-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.empty-message {
+  text-align: center;
+  padding: 2rem;
+}

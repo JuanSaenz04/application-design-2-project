@@ -1,49 +1,34 @@
-<mat-card>
-  <div class="header">
-    <h2>Attractions</h2>
-    <button mat-raised-button color="primary" (click)="onCreate()">
-      <mat-icon class="icon">add</mat-icon>
-      Add attraction
-    </button>
-  </div>
-
-  <div *ngIf="loading" class="state">Loading...</div>
-  <div *ngIf="!loading && error" class="state error">{{ error }}</div>
-
-  <div *ngIf="!loading && !error">
-    <table mat-table [dataSource]="dataSource" class="mat-elevation-z1 table">
-
-      <ng-container matColumnDef="Name">
-        <th mat-header-cell *matHeaderCellDef>Name</th>
-        <td mat-cell *matCellDef="let row">{{ row.Name }}</td>
-      </ng-container>
-
-      <ng-container matColumnDef="Type">
-        <th mat-header-cell *matHeaderCellDef>Type</th>
-        <td mat-cell *matCellDef="let row">{{ row.Type || '-' }}</td>
-      </ng-container>
-
-      <ng-container matColumnDef="Capacity">
-        <th mat-header-cell *matHeaderCellDef>Capacity</th>
-        <td mat-cell *matCellDef="let row">{{ row.Capacity ?? '-' }}</td>
-      </ng-container>
-
-      <ng-container matColumnDef="IsActive">
-        <th mat-header-cell *matHeaderCellDef>Active</th>
-        <td mat-cell *matCellDef="let row">
-          {{ row.IsActive === true ? 'Yes' : row.IsActive === false ? 'No' : '-' }}
-        </td>
-      </ng-container>
-
-      <ng-container matColumnDef="actions">
-        <th mat-header-cell *matHeaderCellDef>Actions</th>
-        <td mat-cell *matCellDef="let row">
-          <button mat-stroked-button color="primary">View</button>
-        </td>
-      </ng-container>
-
-      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-      <tr mat-row *matRowDef="let r; columns: displayedColumns;"></tr>
-    </table>
-  </div>
-</mat-card>
+<div class="summary-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Atracciones</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      @if (attractions$ | async; as attractions) {
+        @if (attractions.length > 0) {
+          <mat-list>
+            @for (attraction of attractions; track attraction.AttractionId; let i = $index) {
+              <mat-list-item>
+                <mat-icon matListItemIcon>star</mat-icon>
+                <div matListItemTitle>{{ attraction.Name }}</div>
+                <div matListItemLine>ID: {{ attraction.AttractionId }}</div>
+                <button mat-icon-button [routerLink]="['/attraction-detail', attraction.AttractionId]">
+                  <mat-icon>visibility</mat-icon>
+                </button>
+              </mat-list-item>
+              @if (i < attractions.length - 1) {
+                <mat-divider></mat-divider>
+              }
+            }
+          </mat-list>
+        } @else {
+          <p class="empty-message">No se encontraron atracciones.</p>
+        }
+      } @else {
+        <div class="spinner-container">
+          <mat-spinner></mat-spinner>
+        </div>
+      }
+    </mat-card-content>
+  </mat-card>
+</div>
