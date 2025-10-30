@@ -6,6 +6,7 @@ import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../features/auth/services/auth.service';
 import { CommonModule } from '@angular/common';
 import { MatMenuModule } from '@angular/material/menu';
+import { HasRoleDirective } from '../../../features/auth/directives/has-role.directive';
 
 @Component({
   selector: 'app-navbar',
@@ -16,7 +17,8 @@ import { MatMenuModule } from '@angular/material/menu';
     MatButtonModule,
     MatIconModule,
     RouterLink,
-    MatMenuModule
+    MatMenuModule,
+    HasRoleDirective
   ],
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.css'
