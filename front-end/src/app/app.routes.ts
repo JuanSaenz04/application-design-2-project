@@ -135,6 +135,7 @@ export const routes: Routes = [
     },
     {
       path: 'incident-detail/:id',
-      component: IncidentDetailComponent
+      component: IncidentDetailComponent,
+      canActivate: [authGuard]
     }
 ];
