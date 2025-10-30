@@ -2,6 +2,7 @@
 using DataAccess;
 using DataAccess.Helpers;
 using DataAccess.Repositories;
+using DataAccess.Stores;
 using Domain;
 using DTOs.Request.Attraction;
 using DTOs.Response.Incident;
@@ -18,6 +19,7 @@ public class AttractionServiceTests
     private TestDbContextFactory _factory = null!;
     private SqlContext _context = null!;
     private IAttractionService _attractionService = null!;
+    private ITimeService _timeService = null!;
 
     [TestInitialize]
     public void Setup()
@@ -33,8 +35,9 @@ public class AttractionServiceTests
         }, NullLoggerFactory.Instance);
 
         var mapper = mapperConfig.CreateMapper();
-
-        _attractionService = new AttractionService(attractionRepository, mapper);
+        var appSettingStore = new AppSettingStore(_context);
+        _timeService = new TimeService(appSettingStore);
+        _attractionService = new AttractionService(attractionRepository, mapper, _timeService);
     }
 
     [TestCleanup]

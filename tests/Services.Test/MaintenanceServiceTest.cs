@@ -46,7 +46,7 @@ public class MaintenanceServiceTests
         _maintenanceRepository = new MaintenanceRepository(_context);
         _timeService = new TimeService(appSettingStore);
         _incidentService = new IncidentService(_incidentRepository, mapper);
-        _attractionService = new AttractionService(_attractionRepository, mapper);
+        _attractionService = new AttractionService(_attractionRepository, mapper, _timeService);
         _maintenanceService = new MaintenanceService(_maintenanceRepository, _attractionRepository, mapper, _timeService, _attractionService);
     }
 

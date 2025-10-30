@@ -2,6 +2,7 @@
 using DataAccess;
 using DataAccess.Helpers;
 using DataAccess.Repositories;
+using DataAccess.Stores;
 using Domain;
 using DTOs.Request.Attraction;
 using DTOs.Request.Event;
@@ -20,6 +21,7 @@ public class EventServiceTests
     private IEventService _eventService = null!;
     private IAttractionService _attractionService = null!;
     private EventCreationDTO _eventExample = null!;
+    private ITimeService _timeService = null!;
 
     [TestInitialize]
     public void Setup()
@@ -28,6 +30,9 @@ public class EventServiceTests
         _context = _factory.CreateDbContext();
         var eventRepository = new EventRepository(_context);
         var attractionRepository = new AttractionRepository(_context);
+        var appSettingStore = new AppSettingStore(_context);
+        _timeService = new TimeService(appSettingStore);
+        _timeService.SetCurrentTime(new DateTimeOffset(2024, 01, 01, 12, 0, 0, TimeSpan.Zero));
 
         var mapperConfig = new MapperConfiguration(cfg =>
         {
@@ -38,7 +43,7 @@ public class EventServiceTests
         var mapper = mapperConfig.CreateMapper();
 
         _eventService = new EventService(eventRepository, attractionRepository, mapper);
-        _attractionService = new AttractionService(attractionRepository, mapper);
+        _attractionService = new AttractionService(attractionRepository, mapper, _timeService);
 
         _eventExample = new EventCreationDTO
         {
