@@ -32,14 +32,15 @@ import { AttractionService } from '../../services/attraction.service';
 })
 export class AttractionCreateFormComponent {
     attraction: AttractionCreationDTO = {
-        Name: '',
-        Capacity: 0,
-        Type: '',
-        MinimumAge: 0,
-        IsActive: true
+        name: '',
+        capacity: 0,
+        type: '',
+        minimumAge: 0,
+        isActive: true
     };
 
     errorMessage: string | null = null;
+    successMessage: string | null = null;
 
     constructor(private attractionService: AttractionService) { }
 
@@ -49,13 +50,14 @@ export class AttractionCreateFormComponent {
             next: (response) => {
                 const created = response as unknown as AttractionCreatedResponseDTO;
                 console.log('Attraction created:', created);
+                this.successMessage = 'Atraccion creada con ID: ' + created.attractionId;
             },
             error: (error: HttpErrorResponse) => {
                 if (error.status >= 400 && error.status < 500) {
                     const errorResponse: ErrorResponse = error.error;
-                    this.errorMessage = errorResponse?.message ?? 'Invalid request.';
+                    this.errorMessage = errorResponse?.message ?? 'Pedido invalido.';
                 } else {
-                    this.errorMessage = 'An unexpected error occurred. Please try again.';
+                    this.errorMessage = 'Ocurrió un error inesperado. Por favor, inténtelo de nuevo.';
                 }
                 console.error('Create attraction error:', error);
             }
