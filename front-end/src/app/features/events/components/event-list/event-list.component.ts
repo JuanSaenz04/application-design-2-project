@@ -7,6 +7,9 @@ import { HttpErrorResponse } from '@angular/common/http';
 import {MatCard, MatCardContent, MatCardHeader, MatCardTitle} from '@angular/material/card';
 import {ErrorResponse} from '../../../../models/error.model';
 import { EventSummaryDTO } from '../../models/event.model';
+import {MatMenuItem} from '@angular/material/menu';
+import {RouterLink} from '@angular/router';
+import {MatIcon} from '@angular/material/icon';
 
 @Component({
   selector: 'app-event-list',
@@ -18,7 +21,9 @@ import { EventSummaryDTO } from '../../models/event.model';
     MatCardHeader,
     MatCardTitle,
     MatCardContent,
-    MatCard
+    MatCard,
+    RouterLink,
+    MatIcon
   ],
   templateUrl: './event-list.component.html',
   styleUrls: ['./event-list.component.css']
@@ -62,7 +67,6 @@ export class EventListComponent implements OnInit {
   deleteEvent(eventId: string) {
     this.eventService.deleteEvent(eventId).subscribe({
       next: () => {
-        console.log(`Evento ${eventId} eliminado correctamente`);
         this.events = this.events.filter(e => e.eventId !== eventId);
       },
       error: (error: HttpErrorResponse) => {
