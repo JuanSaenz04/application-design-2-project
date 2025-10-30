@@ -59,7 +59,17 @@ export class EventListComponent implements OnInit {
     console.log(`Ver detalle del evento ${eventId}`);
   }
 
-  deleteEvent(eventId: number) {
-    console.log(`Eliminar evento ${eventId}`);
+  deleteEvent(eventId: string) {
+    this.eventService.deleteEvent(eventId).subscribe({
+      next: () => {
+        console.log(`Evento ${eventId} eliminado correctamente`);
+        this.events = this.events.filter(e => e.eventId !== eventId);
+      },
+      error: (error: HttpErrorResponse) => {
+        const errorResponse: ErrorResponse = error.error;
+        this.errorMessage = errorResponse.message;
+        console.error(error);
+      }
+    });
   }
 }
