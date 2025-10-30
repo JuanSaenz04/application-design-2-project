@@ -13,9 +13,8 @@
                 <div matListItemTitle>{{ attraction.name }}</div>
                 <div matListItemTitle>{{ attraction.isActive ? 'Activa' : 'Inactiva' }}</div>
                 <div matListItemLine>ID: {{ attraction.attractionId }}</div>
-                <button mat-icon-button [routerLink]="['/attraction-detail', attraction.attractionId]">
-                  <mat-icon>visibility</mat-icon>
-                </button>
+                <button mat-stroked-button color="primary" [routerLink]="['/attraction-detail', attraction.attractionId]">Ver</button>
+                <button mat-stroked-button color="warn" (click)="deleteAttraction(attraction.attractionId)">Eliminar</button>
               </mat-list-item>
               @if (i < attractions.length - 1) {
                 <mat-divider></mat-divider>

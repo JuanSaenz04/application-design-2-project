@@ -24,4 +24,7 @@ export class AttractionService {
   addIncidentToAttraction(incident: IncidentCreationDTO): Observable<IncidentCreationResponseDTO> {
     return this.http.post<IncidentCreationResponseDTO>(`${this.apiUrl}/${incident.attractionId}/incidents`, incident);
   }
+  deleteAttraction(id: string): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  }
 }
