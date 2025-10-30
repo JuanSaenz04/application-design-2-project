@@ -33,17 +33,19 @@ import { AttractionService } from '../../services/attraction.service';
 })
 export class IncidentCreateFormComponent implements OnInit {
     incident: IncidentCreationDTO = {
-        Reason: '',
-        AttractionId: ''
+        reason: '',
+        attractionId: '',
+        isActive: true
     };
 
     errorMessage: string | null = null;
+    successMessage: string | null = null;
 
     constructor(private attractionService: AttractionService, private route: ActivatedRoute) { }
 
     ngOnInit(): void {
         const idFromRoute = this.route.snapshot.paramMap.get('id') ?? '';
-        this.incident.AttractionId = idFromRoute;
+        this.incident.attractionId = idFromRoute;
     }
 
     createIncident() {
@@ -52,6 +54,7 @@ export class IncidentCreateFormComponent implements OnInit {
             next: (response) => {
                 const created = response as unknown as IncidentCreationResponseDTO;
                 console.log('Incidente creado:', created);
+                this.successMessage = 'Incidente creado con éxito.';
             },
             error: (error: HttpErrorResponse) => {
                 if (error.status >= 400 && error.status < 500) {

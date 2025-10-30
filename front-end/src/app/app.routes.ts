@@ -99,7 +99,7 @@ export const routes: Routes = [
       canActivate: [authGuard]
     },
     {
-      path: 'attractions/:id/incidents/create',
+      path: 'attractions/:id/create-incident',
       component: IncidentCreateFormComponent,
       canActivate: [authGuard]
     },

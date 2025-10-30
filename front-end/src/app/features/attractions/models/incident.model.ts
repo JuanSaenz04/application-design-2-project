@@ -1,8 +1,9 @@
 export interface IncidentCreationDTO {
-    AttractionId: string;
-    Reason: string;
+    attractionId: string;
+    reason: string;
+    isActive: boolean;
 }
 
 export interface IncidentCreationResponseDTO {
-    IncidentId: string;
+    incidentId: string;
 }
