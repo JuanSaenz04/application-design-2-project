@@ -13,9 +13,8 @@
                 <div matListItemTitle>{{ incident.reason }}</div>
                 <div matListItemLine>ID: {{ incident.incidentId }}</div>
                 <div matListItemLine>Activo: {{ incident.isActive }}</div>
-                <button mat-icon-button [routerLink]="['/incident-detail', incident.incidentId]">
-                  <mat-icon>visibility</mat-icon>
-                </button>
+                <button mat-stroked-button color="primary" [routerLink]="['/incident-detail', incident.incidentId]">Ver</button>
+                <button mat-stroked-button color="warn" (click)="deleteIncident(incident.incidentId)">Eliminar</button>
               </mat-list-item>
               @if (i < incidents.length - 1) {
                 <mat-divider></mat-divider>

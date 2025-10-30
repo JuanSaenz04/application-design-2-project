@@ -19,4 +19,9 @@ export class IncidentService {
     const url = `${this.apiUrl}/${id}`;
     return this.http.get<IncidentDetailDTO>(url);
   }
+
+  deleteIncident(id: string): Observable<void> {
+    const url = `${this.apiUrl}/${id}`;
+    return this.http.delete<void>(url);
+  }
 }

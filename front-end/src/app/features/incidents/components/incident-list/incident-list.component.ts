@@ -1,5 +1,5 @@
 import { Component, OnInit, Input } from '@angular/core';
-import { Observable } from 'rxjs';
+import { map, Observable } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { IncidentSummaryDTO } from '../../models/incident.model';
@@ -11,6 +11,8 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
+import { HttpErrorResponse } from '@angular/common/http';
+import { ErrorResponse } from '../../../../models/error.model';
 
 @Component({
   selector: 'app-incident-list',
@@ -31,6 +33,7 @@ import { MatButtonModule } from '@angular/material/button';
 export class IncidentListComponent implements OnInit {
   @Input() attractionId?: string;
   incidents$!: Observable<IncidentSummaryDTO[]>;
+  errorMessage: string = '';
 
   constructor(
     private incidentService: IncidentService,
@@ -43,5 +46,20 @@ export class IncidentListComponent implements OnInit {
     } else {
       this.incidents$ = this.incidentService.getIncidents();
     }
+  }
+
+  deleteIncident(incidentId: string) {
+    this.incidentService.deleteIncident(incidentId).subscribe({
+      next: () => {
+        this.incidents$ = this.incidents$.pipe(
+          map(incidents => incidents.filter(i => i.incidentId !== incidentId))
+        );
+      },
+      error: (error: HttpErrorResponse) => {
+        const errorResponse: ErrorResponse = error.error;
+        this.errorMessage = errorResponse?.message ?? 'No se pudo eliminar el incidente';
+        console.error(error);
+      }
+    });
   }
 }
