@@ -10,6 +10,11 @@
   height: 100vh;
 }
 
+.table-container {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
 .error-message {
   color: red;
   margin-bottom: 16px;

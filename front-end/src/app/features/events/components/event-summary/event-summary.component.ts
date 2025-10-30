@@ -57,10 +57,6 @@ export class EventSummaryComponent implements OnInit {
     });
   }
 
-  viewEvent(eventId: number) {
-    console.log(`Ver detalle del evento ${eventId}`);
-  }
-
   deleteEvent(eventId: string) {
     this.eventService.deleteEvent(eventId).subscribe({
       next: () => {

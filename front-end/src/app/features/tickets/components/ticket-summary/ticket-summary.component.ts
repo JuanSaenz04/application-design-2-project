@@ -7,6 +7,7 @@ import { TicketSummaryDTO } from '../../models/ticket.model';
 import { HttpErrorResponse } from '@angular/common/http';
 import {MatCard, MatCardContent, MatCardHeader, MatCardTitle} from '@angular/material/card';
 import {ErrorResponse} from '../../../../models/error.model';
+import {RouterLink} from '@angular/router';
 
 @Component({
   selector: 'app-ticket-summary',
@@ -18,7 +19,8 @@ import {ErrorResponse} from '../../../../models/error.model';
     MatCardHeader,
     MatCardTitle,
     MatCardContent,
-    MatCard
+    MatCard,
+    RouterLink
   ],
   templateUrl: './ticket-summary.component.html',
   styleUrls: ['./ticket-summary.component.css']
@@ -26,7 +28,7 @@ import {ErrorResponse} from '../../../../models/error.model';
 export class TicketSummaryComponent implements OnInit {
 
   tickets: TicketSummaryDTO[] = [];
-  displayedColumns: string[] = ['id', 'date', 'eventId', 'actions'];
+  displayedColumns: string[] = ['date', 'eventId', 'actions'];
 
   errorMessage: string | null = null;
   isLoading = false;
@@ -53,9 +55,5 @@ export class TicketSummaryComponent implements OnInit {
         this.isLoading = false;
       }
     });
-  }
-
-  viewTicket(ticketId: number) {
-    console.log(`Ver detalle del ticket ${ticketId}`);
   }
 }

@@ -9,7 +9,7 @@ export interface TicketCreationDTO {
 
 export interface TicketSummaryDTO {
   visitDate: Date;
-  ticketId?: string;
+  ticketId: string;
   eventId?: string;
 }
 
