@@ -1,9 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, NgForm } from '@angular/forms';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { CommonModule } from '@angular/common';
 import { EventService } from '../../services/event.service';
@@ -27,6 +27,8 @@ import { EventCreatedResponseDTO, EventCreationDTO } from '../../models/event.mo
   styleUrls: ['./event-create-form.component.css']
 })
 export class EventCreateFormComponent {
+  @ViewChild('eventForm') form!: NgForm;
+
   event: EventCreationDTO = {
     name: '',
     date: new Date(),
@@ -45,6 +47,18 @@ export class EventCreateFormComponent {
     this.eventService.createEvent(this.event).subscribe({
       next: (response: EventCreatedResponseDTO) => {
         console.log(response);
+
+        this.event = {
+          name: '',
+          date: new Date(),
+          time: '',
+          capacity: 0,
+          additionalCost: 0
+        };
+
+        setTimeout(() => {
+          this.form.resetForm(this.event);
+        }, 0);
       },
       error: (error: HttpErrorResponse) => {
         if (error.status >= 400 && error.status < 500) {
