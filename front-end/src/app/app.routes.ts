@@ -3,7 +3,7 @@ import { LoginFormComponent } from './features/auth/components/login-form/login-
 import { SignupFormComponent } from './features/users/components/signup-form/signup-form.component';
 import { AttractionsListComponent } from './features/attractions/components/attractions-list/attractions-list.component';
 import { EventCreateFormComponent } from './features/events/components/event-create-form/event-create-form.component';
-import { EventListComponent } from './features/events/components/event-list/event-list.component';
+import { EventSummaryComponent } from './features/events/components/event-summary/event-summary.component';
 import { EventDetailComponent } from './features/events/components/event-detail/event-detail.component';
 import { UserSummaryComponent } from './features/users/components/user-summary/user-summary.component';
 import { UserDetailComponent } from './features/users/components/user-detail/user-detail.component';
@@ -69,8 +69,8 @@ export const routes: Routes = [
       canActivate: [authGuard]
     },
     {
-      path: 'events/list',
-      component: EventListComponent,
+      path: 'events-summary',
+      component: EventSummaryComponent,
       canActivate: [authGuard]
     },
     {

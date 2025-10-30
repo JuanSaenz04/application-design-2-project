@@ -10,6 +10,11 @@
   height: 100vh;
 }
 
+.table-container {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
 .error-message {
   color: red;
   margin-bottom: 16px;
@@ -19,6 +24,7 @@
 mat-card-header {
   display: flex;
   justify-content: center;
+  position: sticky;
 }
 
 .empty-message {

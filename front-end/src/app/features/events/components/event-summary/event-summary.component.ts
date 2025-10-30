@@ -7,9 +7,10 @@ import { HttpErrorResponse } from '@angular/common/http';
 import {MatCard, MatCardContent, MatCardHeader, MatCardTitle} from '@angular/material/card';
 import {ErrorResponse} from '../../../../models/error.model';
 import { EventSummaryDTO } from '../../models/event.model';
+import {RouterLink} from '@angular/router';
 
 @Component({
-  selector: 'app-event-list',
+  selector: 'app-event-summary',
   standalone: true,
   imports: [
     CommonModule,
@@ -18,15 +19,16 @@ import { EventSummaryDTO } from '../../models/event.model';
     MatCardHeader,
     MatCardTitle,
     MatCardContent,
-    MatCard
+    MatCard,
+    RouterLink,
   ],
-  templateUrl: './event-list.component.html',
-  styleUrls: ['./event-list.component.css']
+  templateUrl: './event-summary.component.html',
+  styleUrls: ['./event-summary.component.css']
 })
-export class EventListComponent implements OnInit {
+export class EventSummaryComponent implements OnInit {
 
   events: EventSummaryDTO[] = [];
-  displayedColumns: string[] = ['id', 'name', 'actions'];
+  displayedColumns: string[] = ['name', 'actions'];
 
   errorMessage: string | null = null;
   isLoading = false;
@@ -59,7 +61,16 @@ export class EventListComponent implements OnInit {
     console.log(`Ver detalle del evento ${eventId}`);
   }
 
-  deleteEvent(eventId: number) {
-    console.log(`Eliminar evento ${eventId}`);
+  deleteEvent(eventId: string) {
+    this.eventService.deleteEvent(eventId).subscribe({
+      next: () => {
+        this.events = this.events.filter(e => e.eventId !== eventId);
+      },
+      error: (error: HttpErrorResponse) => {
+        const errorResponse: ErrorResponse = error.error;
+        this.errorMessage = errorResponse.message;
+        console.error(error);
+      }
+    });
   }
 }

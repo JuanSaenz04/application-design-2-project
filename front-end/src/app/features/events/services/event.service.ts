@@ -7,7 +7,7 @@ import { EventCreatedResponseDTO, EventCreationDTO, EventDetailDTO, EventSummary
   providedIn: 'root'
 })
 export class EventService {
-  private apiUrl = 'https://localhost:5154/events';
+  private apiUrl = 'http://localhost:5154/events';
 
   constructor(private http: HttpClient) {}
 
@@ -21,5 +21,9 @@ export class EventService {
 
   getEventById(eventId: string): Observable<EventDetailDTO> {
     return this.http.get<EventDetailDTO>(`${this.apiUrl}/${eventId}`);
+  }
+
+  deleteEvent(eventId: string): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${eventId}`);
   }
 }
