@@ -7,35 +7,38 @@
         <mat-card-content>
             <form class="attraction-form" #maintenanceForm="ngForm" (ngSubmit)="createMaintenance()">
                 <mat-form-field>
-                    <input matInput placeholder="AttractionId" [(ngModel)]="maintenance.attractionId" name="attractionId" #attractionIdModel="ngModel" required readonly />
+                    <input matInput placeholder="AttractionId" [(ngModel)]="maintenance.attractionId" name="attractionId" required readonly />
                 </mat-form-field>
 
                 <mat-form-field>
                     <mat-label>Descripción</mat-label>
                     <input matInput placeholder="Descripción" [(ngModel)]="maintenance.description" name="description" required />
                 </mat-form-field>
+                
+                <mat-form-field appearance="fill">
+                    <mat-label>Fecha de Comienzo</mat-label>
+                    <input matInput [matDatepicker]="picker" [(ngModel)]="scheduledStartDate" name="scheduledStartDate" required>
+                    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                    <mat-datepicker #picker></mat-datepicker>
+                </mat-form-field>
 
-                <mat-form-field>
-                    <mat-label>Comienzo</mat-label>
-                    <input matInput placeholder="Comienzo" [(ngModel)]="maintenance.scheduledStart" name="scheduledStart"
-                        required type="datetime-local" step="1" [min]="minDateTimeLocal" />
+                <mat-form-field appearance="fill">
+                    <mat-label>Hora de Comienzo (HH:mm)</mat-label>
+                    <input matInput type="time" [(ngModel)]="scheduledStartTime" name="scheduledStartTime" required />
                 </mat-form-field>
 
                 <mat-form-field>
-                    <mat-label>Duración (Formato HH:mm:ss)</mat-label>
-                    <input matInput placeholder="Duración" [(ngModel)]="maintenance.estimatedDuration" name="estimatedDuration" required />
+                    <mat-label>Duración (HH:mm:ss)</mat-label>
+                    <input matInput placeholder="ej: 02:30:00" [(ngModel)]="maintenance.estimatedDuration" name="estimatedDuration" pattern="\d{2}:\d{2}:\d{2}" required />
+                    <mat-hint>Formato: HH:mm:ss</mat-hint>
                 </mat-form-field>
 
-                <button mat-raised-button color="primary" type="submit">Crear Mantenimiento</button>
+                <button mat-raised-button color="primary" type="submit" [disabled]="!maintenanceForm.valid">Crear Mantenimiento</button>
             </form>
         </mat-card-content>
         <mat-card-footer>
-            @if (successMessage) {
-                <div class="success-message">{{ successMessage }}</div>
-            }
-            @if (errorMessage) {
-                <div class="error-message">{{ errorMessage }}</div>
-            }
+            <div *ngIf="successMessage" class="success-message">{{ successMessage }}</div>
+            <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
         </mat-card-footer>
     </mat-card>
 </div>

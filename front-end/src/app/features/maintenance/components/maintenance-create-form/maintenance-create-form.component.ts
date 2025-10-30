@@ -13,6 +13,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatSelectModule } from '@angular/material/select';
 import { MaintenanceService } from '../../services/maintenance.service';
 import { ActivatedRoute } from '@angular/router';
+import { MatDatepickerApply, MatDatepickerModule } from '@angular/material/datepicker';
 
 
 @Component({
@@ -25,7 +26,8 @@ import { ActivatedRoute } from '@angular/router';
         MatFormFieldModule,
         MatInputModule,
         MatButtonModule,
-        MatSelectModule,      
+        MatSelectModule,
+        MatDatepickerModule,
         MatCheckboxModule
     ],
     templateUrl: './maintenance-create-form.component.html',
@@ -35,10 +37,13 @@ export class MaintenanceCreateFormComponent implements OnInit {
     maintenance: MaintenanceCreationDTO = {
         attractionId: '',
         description: '',
-        scheduledStart: '',
-        estimatedDuration: ''
+        scheduledStart: '', //  el ISO string final
+        estimatedDuration: '' // formato "HH:mm:ss"
     };
-    
+
+    scheduledStartDate: Date | null = null;
+    scheduledStartTime: string = ''; // formato "HH:mm"
+
     errorMessage: string | null = null;
     successMessage: string | null = null;
     @ViewChild('maintenanceForm') form!: NgForm;
@@ -51,23 +56,42 @@ export class MaintenanceCreateFormComponent implements OnInit {
             this.maintenance.attractionId = id;
         }
     }
-    
+
     createMaintenance() {
         this.errorMessage = null;
+        if (this.scheduledStartDate && this.scheduledStartTime) {
+            const [hours, minutes] = this.scheduledStartTime.split(':').map(Number);
+            const combined = new Date(this.scheduledStartDate);
+            combined.setHours(hours, minutes, 0, 0);
+
+            // construir string con offset local (ej: "2025-10-31T15:01:00-03:00")
+            const offset = -combined.getTimezoneOffset(); // offset en minutos (ej: 180 para UTC-3)
+            const sign = offset >= 0 ? '+' : '-';
+            const absOffset = Math.abs(offset);
+            const offsetHours = String(Math.floor(absOffset / 60)).padStart(2, '0');
+            const offsetMinutes = String(absOffset % 60).padStart(2, '0');
+
+            const year = combined.getFullYear();
+            const month = String(combined.getMonth() + 1).padStart(2, '0');
+            const day = String(combined.getDate()).padStart(2, '0');
+            const hour = String(combined.getHours()).padStart(2, '0');
+            const minute = String(combined.getMinutes()).padStart(2, '0');
+            const second = String(combined.getSeconds()).padStart(2, '0');
+
+            this.maintenance.scheduledStart = `${year}-${month}-${day}T${hour}:${minute}:${second}${sign}${offsetHours}:${offsetMinutes}`;
+        }
         this.maintenanceService.createMaintenance(this.maintenance).subscribe({
             next: (response) => {
                 const created = response as unknown as MaintenanceCreatedResponseDTO;
                 console.log('Attraction created:', created);
-                    this.successMessage = 'Mantenimiento creado con ID: ' + created.maintenanceId;
-                    this.maintenance = {
-                        attractionId: '',
-                        description: '',
-                        scheduledStart: '',
-                        estimatedDuration: ''
-                    };
-                    setTimeout(() => {
-                        this.form.resetForm();
-                    }, 0);
+                this.successMessage = 'Mantenimiento creado con ID: ' + created.maintenanceId;
+                this.maintenance = {
+                    attractionId: this.maintenance.attractionId,
+                    description: '',
+                    scheduledStart: '',
+                    estimatedDuration: ''
+                };
+
             },
             error: (error: HttpErrorResponse) => {
                 if (error.status >= 400 && error.status < 500) {

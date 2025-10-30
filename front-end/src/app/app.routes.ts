@@ -143,5 +143,11 @@ export const routes: Routes = [
       path: 'incident-detail/:id',
       component: IncidentDetailComponent,
       canActivate: [authGuard]
+    },
+    {
+      path: 'maintenance/create',
+      component: MaintenanceCreateFormComponent,
+      canActivate: [authGuard]
     }
+
 ];

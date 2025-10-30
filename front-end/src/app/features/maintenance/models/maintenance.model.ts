@@ -3,7 +3,7 @@ export interface MaintenanceCreationDTO {
 
     description: string;
 
-    scheduledStart: string; // ISO or datetime-local string
+    scheduledStart: string; 
 
     estimatedDuration: string;
 }
