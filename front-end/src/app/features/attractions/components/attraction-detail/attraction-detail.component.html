@@ -1,16 +1,51 @@
 @if (attraction$ | async; as attraction) {
-  <div>
-    <h1>Detalle de la atraccion {{ attraction.name }}</h1>
-    <p><strong>ID:</strong> {{ attraction.attractionId }}</p>
-    <p><strong>Nombre:</strong> {{ attraction.name }}</p>
-    <p><strong>Capacidad:</strong> {{ attraction.capacity }}</p>
-    <p><strong>Capacidad Restante:</strong> {{ attraction.remainingCapacity }}</p>
-    <p><strong>Tipo:</strong> {{ attraction.type }}</p>
-    <p><strong>Edad Mínima:</strong> {{ attraction.minimumAge }}</p>
-    <p><strong>Está Activa:</strong> {{ attraction.isActive? 'Sí' : 'No' }}</p>
-    <p><strong>Incidentes Activos:</strong> {{ attraction.hasActiveIncident? 'Sí' : 'No' }}</p>
+  <div class="detail-container">
+    <mat-card>
+      <mat-card-header>
+        <div class="title">
+          <mat-icon aria-hidden="true">attractions</mat-icon>
+          <h1>Detalle de la atracción</h1>
+        </div>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="details-grid">
+          <div class="label">ID</div>
+          <div class="value">{{ attraction.attractionId }}</div>
+
+          <div class="label">Nombre</div>
+          <div class="value">{{ attraction.name }}</div>
+
+          <div class="label">Capacidad</div>
+          <div class="value">{{ attraction.capacity }}</div>
+
+          <div class="label">Capacidad restante</div>
+          <div class="value">{{ attraction.remainingCapacity }}</div>
+
+          <div class="label">Tipo</div>
+          <div class="value">{{ attraction.type }}</div>
+
+          <div class="label">Edad mínima</div>
+          <div class="value">{{ attraction.minimumAge }}</div>
+
+          <div class="label">Está activa</div>
+          <div class="value status" [class.active]="attraction.isActive" [class.inactive]="!attraction.isActive">
+            {{ attraction.isActive ? 'Sí' : 'No' }}
+          </div>
+
+          <div class="label">Incidentes activos</div>
+          <div class="value status" [class.active]="attraction.hasActiveIncident" [class.inactive]="!attraction.hasActiveIncident">
+            {{ attraction.hasActiveIncident ? 'Sí' : 'No' }}
+          </div>
+        </div>
+        <mat-divider class="section-divider"></mat-divider>
+        <app-incident-list [attractionId]="attraction.attractionId"></app-incident-list>
+      </mat-card-content>
+    </mat-card>
   </div>
 } @else {
-  <p>Cargando detalles de la atracción...</p>
+  <div class="spinner-container">
+    <mat-icon>hourglass_empty</mat-icon>
+    <span>Cargando detalles de la atracción...</span>
+  </div>
 }
 

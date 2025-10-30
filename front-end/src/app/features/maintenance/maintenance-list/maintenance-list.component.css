@@ -1,0 +1,44 @@
+.maintenance-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+mat-card {
+  width: 720px;
+  max-width: 100%;
+}
+
+.spinner-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.empty-message {
+  text-align: center;
+  padding: 1rem 0;
+  color: #666;
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 0.85rem;
+}
+
+.sep { margin: 0 8px; }
+
+.chip {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  line-height: 18px;
+  background: #eee;
+}
+
+.chip.preventive { background: #e8f5e9; color: #2e7d32; }
+.chip.corrective { background: #ffebee; color: #c62828; }
+
+.actions { display: flex; gap: 8px; align-items: center; }

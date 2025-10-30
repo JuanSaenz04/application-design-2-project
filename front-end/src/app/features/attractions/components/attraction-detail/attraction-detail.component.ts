@@ -5,11 +5,15 @@ import { switchMap } from 'rxjs/operators';
 import { CommonModule } from '@angular/common';
 import { AttractionDetailDTO } from '../../models/attraction.model';
 import { AttractionService } from '../../services/attraction.service';
+import { IncidentListComponent } from '../../../incidents/components/incident-list/incident-list.component';
+import { MatCardModule } from '@angular/material/card';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-attraction-detail',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, IncidentListComponent, MatCardModule, MatDividerModule, MatIconModule],
   templateUrl: './attraction-detail.component.html',
   styleUrls: ['./attraction-detail.component.css']
 })

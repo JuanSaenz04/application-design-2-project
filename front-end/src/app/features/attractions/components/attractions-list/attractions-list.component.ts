@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Observable } from 'rxjs';
+import { map, Observable } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { AttractionSummary } from '../../models/attraction.model';
@@ -10,6 +10,8 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
+import { ErrorResponse } from '../../../../models/error.model';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-attractions-list',
@@ -29,10 +31,29 @@ import { MatButtonModule } from '@angular/material/button';
 })
 export class AttractionsListComponent implements OnInit {
   attractions$!: Observable<AttractionSummary[]>;
+  errorMessage: string = '';
 
   constructor(private attractionService: AttractionService) { }
 
   ngOnInit(): void {
     this.attractions$ = this.attractionService.getAttractions();
+  }
+  viewAttraction(attractionId: number) {
+    console.log(`Ver detalle de la atracción ${attractionId}`);
+  }
+
+  deleteAttraction(attractionId: string) {
+    this.attractionService.deleteAttraction(attractionId).subscribe({
+      next: () => {
+        this.attractions$ = this.attractions$.pipe(
+          map(attractions => attractions.filter(a => a.attractionId !== attractionId))
+        );
+      },
+      error: (error: HttpErrorResponse) => {
+        const errorResponse: ErrorResponse = error.error;
+        this.errorMessage = errorResponse.message;
+        console.error(error);
+      }
+    });
   }
 }

@@ -54,6 +54,7 @@ export class IncidentCreateFormComponent implements OnInit {
             next: (response) => {
                 const created = response as unknown as IncidentCreationResponseDTO;
                 console.log('Incidente creado:', created);
+                this.incident.reason = '';
                 this.successMessage = 'Incidente creado con éxito.';
             },
             error: (error: HttpErrorResponse) => {
