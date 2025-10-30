@@ -1,0 +1,23 @@
+<div class="container mt-4">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Set Current Time</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <form #timeForm="ngForm" (ngSubmit)="setTime()">
+        <mat-form-field appearance="fill">
+          <mat-label>Current Time</mat-label>
+          <input matInput type="datetime-local" name="timeValue" [(ngModel)]="timeValue" required>
+        </mat-form-field>
+        <br>
+        <button mat-raised-button color="primary" type="submit" [disabled]="timeForm.invalid">Set Time</button>
+      </form>
+
+      @if (currentTime$ | async; as currentTime) {
+        <div class="mt-4">
+          <p>Current time in API: <strong>{{ currentTime.timeValue | date:'yyyy-MM-dd HH:mm' }}</strong></p>
+        </div>
+      }
+    </mat-card-content>
+  </mat-card>
+</div>

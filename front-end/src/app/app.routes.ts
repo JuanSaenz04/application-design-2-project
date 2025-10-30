@@ -23,6 +23,7 @@ import {RewardDetailComponent} from './features/rewards/components/reward-detail
 import { IncidentDetailComponent } from './features/incidents/components/incident-detail/incident-detail.component';
 import { RewardSummaryComponent } from './features/rewards/components/reward-summary/reward-summary.component';
 import { authGuard } from './features/auth/guards/auth.guard';
+import { SetTimeComponent } from './features/time/components/set-time/set-time.component';
 
 export const routes: Routes = [
     {
@@ -136,5 +137,10 @@ export const routes: Routes = [
     {
       path: 'incident-detail/:id',
       component: IncidentDetailComponent
+    },
+    {
+      path: 'set-time',
+      component: SetTimeComponent,
+      canActivate: [authGuard]
     }
 ];
