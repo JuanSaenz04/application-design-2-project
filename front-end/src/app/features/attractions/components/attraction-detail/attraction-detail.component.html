@@ -9,6 +9,8 @@
     <p><strong>Edad Mínima:</strong> {{ attraction.minimumAge }}</p>
     <p><strong>Está Activa:</strong> {{ attraction.isActive? 'Sí' : 'No' }}</p>
     <p><strong>Incidentes Activos:</strong> {{ attraction.hasActiveIncident? 'Sí' : 'No' }}</p>
+    <h2>Incidentes de esta atracción</h2>
+    <app-incident-list [attractionId]="attraction.attractionId"></app-incident-list>
   </div>
 } @else {
   <p>Cargando detalles de la atracción...</p>

@@ -1,9 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 import { Observable } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { IncidentSummaryDTO } from '../../models/incident.model';
 import { IncidentService } from '../../services/incident.service';
+import { AttractionService } from '../../../attractions/services/attraction.service';
 import { MatCardModule } from '@angular/material/card';
 import { MatListModule } from '@angular/material/list';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
@@ -28,11 +29,19 @@ import { MatButtonModule } from '@angular/material/button';
   styleUrl: './incident-list.component.css'
 })
 export class IncidentListComponent implements OnInit {
+  @Input() attractionId?: string;
   incidents$!: Observable<IncidentSummaryDTO[]>;
 
-  constructor(private incidentService: IncidentService) { }
+  constructor(
+    private incidentService: IncidentService,
+    private attractionService: AttractionService,
+  ) { }
 
   ngOnInit(): void {
-    this.incidents$ = this.incidentService.getIncidents();
+    if (this.attractionId) {
+      this.incidents$ = this.attractionService.getIncidentsOfAttraction(this.attractionId);
+    } else {
+      this.incidents$ = this.incidentService.getIncidents();
+    }
   }
 }
