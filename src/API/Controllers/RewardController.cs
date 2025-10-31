@@ -8,7 +8,6 @@ namespace API.Controllers;
 
 [ApiController]
 [Route("rewards")]
-[RoleAuthorize(Roles = "Administrator")]
 public class RewardController(IRewardService rewardService) : ControllerBase
 {
     [HttpGet]
@@ -20,6 +19,7 @@ public class RewardController(IRewardService rewardService) : ControllerBase
     }
 
     [HttpPost]
+    [RoleAuthorize(Roles = "Administrator")]
     public ActionResult<RewardCreatedResponseDTO> AddReward([FromBody] RewardCreationDTO dto)
     {
         var rewardId = rewardService.AddReward(dto);
