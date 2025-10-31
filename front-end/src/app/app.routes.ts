@@ -16,6 +16,7 @@ import { AttractionCreateFormComponent } from './features/attractions/components
 import { ChangeStrategyComponent } from './features/strategies/components/change-strategy/change-strategy.component';
 import { AttractionDetailComponent } from './features/attractions/components/attraction-detail/attraction-detail.component';
 import { IncidentCreateFormComponent } from './features/attractions/components/incident-create-form/incident-create-form.component';
+import { MaintenanceCreateFormComponent } from './features/maintenance/components/maintenance-create-form/maintenance-create-form.component';
 import { RankingScoreboardComponent } from './features/ranking/components/ranking-scoreboard/ranking-scoreboard.component';
 import { RewardCreateFormComponent } from './features/rewards/components/reward-create-form/reward-create-form.component';
 import { IncidentListComponent } from './features/incidents/components/incident-list/incident-list.component';
@@ -23,6 +24,7 @@ import {RewardDetailComponent} from './features/rewards/components/reward-detail
 import { IncidentDetailComponent } from './features/incidents/components/incident-detail/incident-detail.component';
 import { RewardSummaryComponent } from './features/rewards/components/reward-summary/reward-summary.component';
 import { authGuard } from './features/auth/guards/auth.guard';
+import { MaintenanceListComponent } from './features/maintenance/maintenance-list/maintenance-list.component';
 import { SetTimeComponent } from './features/time/components/set-time/set-time.component';
 
 export const routes: Routes = [
@@ -105,6 +107,11 @@ export const routes: Routes = [
       canActivate: [authGuard]
     },
     {
+      path: 'attractions/:id/create-maintenance',
+      component: MaintenanceCreateFormComponent,
+      canActivate: [authGuard]
+    },
+    {
       path: 'tickets-summary',
       component: TicketSummaryComponent,
       canActivate: [authGuard]
@@ -136,7 +143,18 @@ export const routes: Routes = [
     },
     {
       path: 'incident-detail/:id',
-      component: IncidentDetailComponent
+      component: IncidentDetailComponent,
+      canActivate: [authGuard]
+    },
+    {
+      path: 'maintenance/create',
+      component: MaintenanceCreateFormComponent,
+      canActivate: [authGuard]
+    },
+    {
+      path: 'maintenances',
+      component: MaintenanceListComponent,
+      canActivate: [authGuard]
     },
     {
       path: 'set-time',

@@ -2,45 +2,61 @@
   <span>Attraction Park</span>
   <span class="spacer"></span>
   @if (isLoggedIn()) {
-    <button mat-button [matMenuTriggerFor]="attractionsMenu">Attractions</button>
-    <mat-menu #attractionsMenu="matMenu">
-      <button mat-menu-item routerLink="/attractions">View Attractions</button>
-      <button mat-menu-item routerLink="/attractions/create">Add Attraction</button>
-    </mat-menu>
+    <ng-container>
+      <button mat-button [matMenuTriggerFor]="attractionsMenu">Attractions</button>
+      <mat-menu #attractionsMenu="matMenu">
+        <button mat-menu-item routerLink="/attractions">View Attractions</button>
+        <button *appHasRole="['Administrator']" mat-menu-item routerLink="/attractions/create">Add Attraction</button>
+      </mat-menu>
 
-    <button mat-button [matMenuTriggerFor]="eventsMenu">Events</button>
-    <mat-menu #eventsMenu="matMenu">
-      <button mat-menu-item routerLink="/events-summary">View Events</button>
-      <button mat-menu-item routerLink="/events/create">Add Event</button>
-    </mat-menu>
+      <button *appHasRole="['Administrator', 'Operator']" mat-button routerLink="/incidents">Incidentes</button>
+      <button *appHasRole="['Administrator', 'Operator']" mat-button routerLink="/maintenances">Mantenimientos</button>
 
-    <button mat-button [matMenuTriggerFor]="usersMenu">Users</button>
-    <mat-menu #usersMenu="matMenu">
-      <button mat-menu-item routerLink="/users-summary">View Users</button>
-      <button mat-menu-item routerLink="/create-user">Add User</button>
-    </mat-menu>
+      <button mat-button [matMenuTriggerFor]="eventsMenu">Events</button>
+      <mat-menu #eventsMenu="matMenu">
+        <button mat-menu-item routerLink="/events-summary">View Events</button>
+        <button *appHasRole="['Administrator']" mat-menu-item routerLink="/events/create">Add Event</button>
+      </mat-menu>
 
-    <button mat-button [matMenuTriggerFor]="ticketsMenu">Tickets</button>
-    <mat-menu #ticketsMenu="matMenu">
-      <button mat-menu-item routerLink="/buy-ticket">Buy Ticket</button>
-      <button mat-menu-item routerLink="/ticket-summary">View Tickets</button>
-    </mat-menu>
+      <button mat-button [matMenuTriggerFor]="rewardsMenu">Rewards</button>
+      <mat-menu #rewardsMenu="matMenu">
+        <button mat-menu-item routerLink="/rewards-summary">View Rewards</button>
+        <button *appHasRole="['Administrator']" mat-menu-item routerLink="/rewards/create">Add Reward</button>
+      </mat-menu>
+    </ng-container>
 
-    <button mat-button [matMenuTriggerFor]="rewardsMenu">Rewards</button>
-    <mat-menu #rewardsMenu="matMenu">
-      <button mat-menu-item routerLink="/rewards-summary">View Rewards</button>
-      <button mat-menu-item routerLink="/rewards/create">Add Reward</button>
-    </mat-menu>
+    <ng-container *appHasRole="['Administrator']">
+      <button mat-button [matMenuTriggerFor]="usersMenu">Users</button>
+      <mat-menu #usersMenu="matMenu">
+        <button mat-menu-item routerLink="/users-summary">View Users</button>
+        <button mat-menu-item routerLink="/create-user">Add User</button>
+      </mat-menu>
+    </ng-container>
 
-    <button mat-button routerLink="/ranking">Ranking</button>
-    <button mat-button routerLink="/set-time">Set Time</button>
+    <ng-container *appHasRole="['Visitor']">
+      <button mat-button [matMenuTriggerFor]="ticketsMenu">Tickets</button>
+      <mat-menu #ticketsMenu="matMenu">
+        <button mat-menu-item routerLink="/buy-ticket">Buy Ticket</button>
+        <button mat-menu-item routerLink="/ticket-summary">View Tickets</button>
+      </mat-menu>
+    </ng-container>
+
+    <ng-container *appHasRole="['Administrator']">
+        <button mat-button [matMenuTriggerFor]="managementMenu">Management</button>
+        <mat-menu #managementMenu="matMenu">
+            <button mat-menu-item routerLink="/change-strategy">Change Strategy</button>
+            <button mat-menu-item routerLink="/set-time">Set Time</button>
+            <button mat-button routerLink="/ranking">Ranking</button>
+        </mat-menu>
+    </ng-container>
+
     <button mat-button routerLink="/profile">Profile</button>
     <button mat-button (click)="logout()">
       <mat-icon>logout</mat-icon>
-      Log out
+      Cerrar sesión
     </button>
   } @else {
-    <button mat-button routerLink="/login">Login</button>
-    <button mat-button routerLink="/signup">Sign Up</button>
+    <button mat-button routerLink="/login">Iniciar sesión</button>
+    <button mat-button routerLink="/signup">Registrarse</button>
   }
 </mat-toolbar>

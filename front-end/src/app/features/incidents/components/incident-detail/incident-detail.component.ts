@@ -20,7 +20,7 @@ import { MatIconModule } from '@angular/material/icon';
     MatListModule,
     MatProgressSpinnerModule,
     MatDividerModule,
-    MatIconModule,
+    MatIconModule
   ],
   templateUrl: './incident-detail.component.html',
   styleUrls: ['./incident-detail.component.css']

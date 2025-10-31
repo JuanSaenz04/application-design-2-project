@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { AttractionCreationDTO, AttractionDetailDTO, AttractionSummary } from '../models/attraction.model';
 import { IncidentCreationDTO, IncidentCreationResponseDTO } from '../models/incident.model';
+import { IncidentSummaryDTO } from '../../incidents/models/incident.model';
 
 @Injectable({ providedIn: 'root' })
 export class AttractionService {
@@ -21,7 +22,14 @@ export class AttractionService {
   getAttractionById(id: string): Observable<AttractionDetailDTO> {
     return this.http.get<AttractionDetailDTO>(`${this.apiUrl}/${id}`);
   }
+  
+  getIncidentsOfAttraction(id: string): Observable<IncidentSummaryDTO[]> {
+    return this.http.get<IncidentSummaryDTO[]>(`${this.apiUrl}/${id}/incidents`);
+  }
   addIncidentToAttraction(incident: IncidentCreationDTO): Observable<IncidentCreationResponseDTO> {
     return this.http.post<IncidentCreationResponseDTO>(`${this.apiUrl}/${incident.attractionId}/incidents`, incident);
+  }
+  deleteAttraction(id: string): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
 }

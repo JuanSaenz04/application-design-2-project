@@ -1,17 +1,56 @@
 .detail-container {
   display: flex;
   justify-content: center;
-  align-items: center;
   margin-top: 2rem;
 }
 
 mat-card {
-  width: 500px;
+  width: 720px;
+  max-width: 100%;
+}
+
+mat-card-header .title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 8px 16px;
+  margin-top: 0.5rem;
+}
+
+.label {
+  color: rgba(0,0,0,0.6);
+}
+
+.value {
+  font-weight: 500;
+}
+
+.status.active {
+  color: #2e7d32; /* green 800 */
+}
+
+.status.inactive {
+  color: #c62828; /* red 800 */
+}
+
+.section-divider {
+  margin: 8px 0;
+}
+
+.section-title {
+  margin: 0 0 6px 0;
+  font-size: 1.1rem;
 }
 
 .spinner-container {
   display: flex;
+  gap: 8px;
   justify-content: center;
   align-items: center;
-  height: 100%;
+  padding: 2rem;
 }
