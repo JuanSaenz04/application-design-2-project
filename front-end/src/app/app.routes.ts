@@ -112,7 +112,7 @@ export const routes: Routes = [
       canActivate: [authGuard]
     },
     {
-      path: 'ticket-summary',
+      path: 'tickets-summary',
       component: TicketSummaryComponent,
       canActivate: [authGuard]
     },

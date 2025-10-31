@@ -1,18 +1,21 @@
-import { Component } from '@angular/core';
+import {Component, ViewChild} from '@angular/core';
 import { TicketCreationDTO } from '../../models/ticket.model';
 import { TicketService } from '../../services/ticket.service';
 import { EventService } from '../../../events/services/event.service';
 import { CommonModule } from '@angular/common';
 import { take } from 'rxjs';
-import { FormsModule } from '@angular/forms';
+import {FormsModule, NgForm} from '@angular/forms';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatSelectModule } from '@angular/material/select';
-import {MatCheckboxChange, MatCheckboxModule} from '@angular/material/checkbox';
 import { MatButtonModule } from '@angular/material/button';
+import {TicketCreatedResponseDTO} from '../../models/ticket.model';
+import {HttpErrorResponse} from '@angular/common/http';
+import {ErrorResponse} from '../../../../models/error.model';
+import {MatCheckboxModule} from '@angular/material/checkbox';
 
 @Component({
   selector: 'app-buy-ticket',
@@ -33,21 +36,26 @@ import { MatButtonModule } from '@angular/material/button';
   styleUrl: './buy-ticket.component.css'
 })
 export class BuyTicketComponent {
-  constructor(private ticketService: TicketService, private eventService: EventService) { }
+  @ViewChild('eventForm') form!: NgForm;
 
   ticket: TicketCreationDTO = {
     visitDate: new Date(),
     eventId: ''
   }
 
+  errorMessage: string | null = null;
   availableEvents: { eventId: string, name: string }[] = [];
+  constructor(private ticketService: TicketService, private eventService: EventService) { }
 
   ngOnInit(): void {
     this.eventService.getEvents().pipe(take(1)).subscribe({
       next: (events) => {
         this.availableEvents = [{ eventId: '', name: '' }, ...events];
       },
-      error: (err) => console.error('Error cargando los eventos:', err)
+      error: (error) => {
+        const errorResponse: ErrorResponse = error.error;
+        this.errorMessage = errorResponse.message;
+      }
     });
   }
 
@@ -62,8 +70,29 @@ export class BuyTicketComponent {
   }
 
   onTicketCreate() {
-    this.ticketService.buyTicket(this.ticket).pipe(take(1)).subscribe(response => {
-      console.log('Ticket creado con ID:', response.ticketId);
+    this.errorMessage = null;
+
+    this.ticketService.buyTicket(this.ticket).subscribe({
+      next: (response: TicketCreatedResponseDTO) => {
+        console.log(response);
+
+        this.ticket = {
+          visitDate: new Date()
+        };
+
+        setTimeout(() => {
+          this.form.resetForm(this.ticket);
+        }, 0);
+      },
+      error: (error: HttpErrorResponse) => {
+        if (error.status >= 400 && error.status < 500) {
+          const errorResponse: ErrorResponse = error.error;
+          this.errorMessage = errorResponse.message;
+        } else {
+          this.errorMessage = 'An unexpected error occurred. Please try again.';
+        }
+        console.error('An unexpected error occurred:', error);
+      }
     });
   }
 }

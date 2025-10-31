@@ -1,20 +1,27 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import {ActivatedRoute, RouterLink} from '@angular/router';
 import { TicketService } from '../../services/ticket.service';
 import { TicketDetailDTO } from '../../models/ticket.model';
-import { Observable } from 'rxjs';
+import {BehaviorSubject, catchError, finalize, Observable, of, tap} from 'rxjs';
 import { switchMap } from 'rxjs/operators';
 import { CommonModule } from '@angular/common';
+import {MatButton} from '@angular/material/button';
+import {MatCard, MatCardContent, MatCardHeader, MatCardTitle} from '@angular/material/card';
+import {MatProgressSpinner} from '@angular/material/progress-spinner';
+import {HttpErrorResponse} from '@angular/common/http';
+import {ErrorResponse} from '../../../../models/error.model';
 
 @Component({
   selector: 'app-ticket-detail',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, MatButton, MatCard, MatCardContent, MatCardHeader, MatCardTitle, MatProgressSpinner, RouterLink],
   templateUrl: './ticket-detail.component.html',
   styleUrls: ['./ticket-detail.component.css']
 })
 export class TicketDetailComponent implements OnInit {
-  ticket$!: Observable<TicketDetailDTO>;
+  ticket$!: Observable<TicketDetailDTO | null>;
+  isLoading$ = new BehaviorSubject(false);
+  errorMessage$ = new BehaviorSubject<string | null>(null);
 
   constructor(
     private route: ActivatedRoute,
@@ -25,10 +32,28 @@ export class TicketDetailComponent implements OnInit {
     this.ticket$ = this.route.paramMap.pipe(
       switchMap(params => {
         const id = params.get('id');
-        if (id) {
-          return this.ticketService.getTicketById(id);
+        if (!id) {
+          this.isLoading$.next(false);
+          return of(null);
         }
-        return new Observable<TicketDetailDTO>();
+
+        this.isLoading$.next(true);
+        this.errorMessage$.next(null);
+
+        return this.ticketService.getTicketById(id).pipe(
+          tap(() => {
+            this.errorMessage$.next(null);
+          }),
+          catchError((error: HttpErrorResponse) => {
+            const errorResponse: ErrorResponse = error.error;
+            this.errorMessage$.next(error.error.message);
+            console.error(error);
+            return of(null);
+          }),
+          finalize(() => {
+            this.isLoading$.next(false);
+          })
+        );
       })
     );
   }
