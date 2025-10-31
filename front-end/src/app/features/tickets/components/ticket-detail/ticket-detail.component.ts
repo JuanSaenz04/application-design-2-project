@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import {ChangeDetectionStrategy, Component, OnInit} from '@angular/core';
 import {ActivatedRoute, RouterLink} from '@angular/router';
 import { TicketService } from '../../services/ticket.service';
 import { TicketDetailDTO } from '../../models/ticket.model';
@@ -16,7 +16,8 @@ import {ErrorResponse} from '../../../../models/error.model';
   standalone: true,
   imports: [CommonModule, MatButton, MatCard, MatCardContent, MatCardHeader, MatCardTitle, MatProgressSpinner, RouterLink],
   templateUrl: './ticket-detail.component.html',
-  styleUrls: ['./ticket-detail.component.css']
+  styleUrls: ['./ticket-detail.component.css'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class TicketDetailComponent implements OnInit {
   ticket$!: Observable<TicketDetailDTO | null>;

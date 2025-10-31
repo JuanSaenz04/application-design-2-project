@@ -8,13 +8,13 @@ namespace API.Controllers;
 
 [ApiController]
 [Route("tickets")]
-[RoleAuthorize]
 public class TicketsController(ITicketService ticketService, ICurrentUserService currentUserService) : ControllerBase
 {
     private readonly ITicketService _ticketService = ticketService;
     private readonly ICurrentUserService _currentUserService = currentUserService;
 
     [HttpGet]
+    [RoleAuthorize]
     public ActionResult<IEnumerable<TicketSummaryDTO>> GetTickets()
     {
         var userId = _currentUserService.GetCurrentUserId();
@@ -23,6 +23,7 @@ public class TicketsController(ITicketService ticketService, ICurrentUserService
     }
 
     [HttpPost]
+    [RoleAuthorize]
     public ActionResult<TicketCreatedResponseDTO> BuyTicket([FromBody] TicketCreationDTO dto)
     {
         var userId = _currentUserService.GetCurrentUserId();
@@ -32,6 +33,7 @@ public class TicketsController(ITicketService ticketService, ICurrentUserService
     }
 
     [HttpPost("special")]
+    [RoleAuthorize]
     public ActionResult<TicketCreatedResponseDTO> BuySpecialTicket([FromBody] SpecialTicketCreationDTO dto)
     {
         var userId = _currentUserService.GetCurrentUserId();
@@ -41,6 +43,7 @@ public class TicketsController(ITicketService ticketService, ICurrentUserService
     }
 
     [HttpGet("{ticketId}")]
+    [RoleAuthorize]
     public ActionResult<TicketDetailDTO> GetTicketById([FromRoute] Guid ticketId)
     {
         var userId = _currentUserService.GetCurrentUserId();
