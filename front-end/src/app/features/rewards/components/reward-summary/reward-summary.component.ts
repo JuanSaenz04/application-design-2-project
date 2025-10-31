@@ -26,7 +26,7 @@ import { RewardSummaryDTO } from '../../models/reward.model';
 export class RewardSummaryComponent implements OnInit {
 
   rewards: RewardSummaryDTO[] = [];
-  displayedColumns: string[] = ['id', 'name', 'actions'];
+  displayedColumns: string[] = ['name', 'actions'];
 
   errorMessage: string | null = null;
   isLoading = false;
@@ -43,7 +43,7 @@ export class RewardSummaryComponent implements OnInit {
 
     this.rewardService.getRewards().subscribe({
       next: (data: RewardSummaryDTO[]) => {
-        this.rewards = [];
+        this.rewards = data;
         this.isLoading = false;
       },
       error: (error: HttpErrorResponse) => {
