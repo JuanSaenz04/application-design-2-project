@@ -9,7 +9,7 @@ import {RewardDetailDTO} from "../models/reward.model";
   providedIn: 'root'
 })
 export class RewardService {
-  private apiUrl = 'https://localhost:5154/rewards';
+  private apiUrl = 'http://localhost:5154/rewards';
 
   constructor(private http: HttpClient) {}
 
