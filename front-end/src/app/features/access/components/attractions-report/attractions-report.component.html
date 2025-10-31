@@ -1,0 +1,41 @@
+<div class="report-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Reporte de visitas por atracción</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <form class="form" (ngSubmit)="generate()">
+        <mat-form-field appearance="outline">
+          <mat-label>Desde</mat-label>
+          <input matInput type="date" [(ngModel)]="startDate" name="startDate" required>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Hasta</mat-label>
+          <input matInput type="date" [(ngModel)]="endDate" name="endDate" required>
+        </mat-form-field>
+        <button mat-stroked-button color="primary" type="submit" [disabled]="!startDate || !endDate">Generar</button>
+      </form>
+
+      @if (reports$ | async; as reports) {
+        @if (reports.length > 0) {
+          <mat-divider class="section-divider"></mat-divider>
+          <mat-list>
+            @for (r of reports; track r.attractionId; let i = $index) {
+              <mat-list-item>
+                <mat-icon matListItemIcon>bar_chart</mat-icon>
+                <div matListItemTitle>{{ r.name }}</div>
+                <div matListItemLine>ID: {{ r.attractionId }}</div>
+                <div matListItemLine>Total de visitas: <strong>{{ r.totalVisits }}</strong></div>
+              </mat-list-item>
+              @if (i < reports.length - 1) {
+                <mat-divider></mat-divider>
+              }
+            }
+          </mat-list>
+        } @else {
+          <p class="empty-message">No hay visitas para el rango seleccionado.</p>
+        }
+      }
+    </mat-card-content>
+  </mat-card>
+</div>
