@@ -1,0 +1,30 @@
+.report-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+mat-card {
+  width: 720px;
+  max-width: 100%;
+}
+
+.form {
+  display: flex;
+  gap: 12px;
+  align-items: end;
+  flex-wrap: wrap;
+}
+
+.form mat-form-field {
+  width: 220px;
+}
+
+.section-divider { margin: 16px 0; }
+
+.empty-message {
+  text-align: center;
+  padding: 1rem 0;
+  color: #666;
+}
+
