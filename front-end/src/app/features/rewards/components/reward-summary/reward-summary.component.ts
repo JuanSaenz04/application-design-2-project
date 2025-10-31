@@ -7,6 +7,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import {MatCard, MatCardContent, MatCardHeader, MatCardTitle} from '@angular/material/card';
 import {ErrorResponse} from '../../../../models/error.model';
 import { RewardSummaryDTO } from '../../models/reward.model';
+import {RouterLink} from '@angular/router';
 
 @Component({
   selector: 'app-reward-summary',
@@ -18,7 +19,8 @@ import { RewardSummaryDTO } from '../../models/reward.model';
     MatCardHeader,
     MatCardTitle,
     MatCardContent,
-    MatCard
+    MatCard,
+    RouterLink
   ],
   templateUrl: './reward-summary.component.html',
   styleUrls: ['./reward-summary.component.css']

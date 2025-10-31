@@ -137,7 +137,7 @@ export const routes: Routes = [
       canActivate: [authGuard]
     },
     {
-      path: 'rewards-detail/:id',
+      path: 'reward-detail/:id',
       component: RewardDetailComponent,
       canActivate: [authGuard]
     },

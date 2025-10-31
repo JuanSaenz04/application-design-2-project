@@ -1,0 +1,31 @@
+.detail-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-top: 2rem;
+  box-sizing: border-box;
+}
+
+mat-card {
+  width: 500px;
+}
+
+.spinner-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.error-message {
+  color: red;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.footer-button {
+  margin-top: auto;
+  align-self: center;
+  padding-top: 20px;
+}
