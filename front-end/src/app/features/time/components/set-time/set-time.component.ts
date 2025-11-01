@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -27,6 +27,8 @@ export class SetTimeComponent implements OnInit {
   timeValue: string = '';
   currentTime$!: Observable<GetTimeDTO>;
   timeService = inject(TimeService);
+  successMessage = signal<string | null>(null);
+  errorMessage = signal<string | null>(null);
 
   ngOnInit(): void {
     this.loadCurrentTime();
@@ -47,11 +49,13 @@ export class SetTimeComponent implements OnInit {
       };
       this.timeService.setTime(request).subscribe({
         next: () => {
-          console.log('Time set successfully');
+          this.successMessage.set('Se ha establecido la hora correctamente.');
+          this.errorMessage.set(null);
           this.loadCurrentTime();
         },
         error: (err) => {
-          console.error('Error setting time', err);
+          this.errorMessage.set('Error al establecer la hora: ' + err.message);
+          this.successMessage.set(null);
         }
       });
     }

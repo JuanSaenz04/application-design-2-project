@@ -43,11 +43,17 @@
     </ng-container>
 
     <ng-container *appHasRole="['Administrator']">
-        <button mat-button [matMenuTriggerFor]="managementMenu">Gestión</button>
+        <button mat-button [matMenuTriggerFor]="managementMenu">Tiempo</button>
         <mat-menu #managementMenu="matMenu">
-            <button mat-menu-item routerLink="/change-strategy">Cambiar estrategia</button>
             <button mat-menu-item routerLink="/set-time">Establecer hora</button>
-            <button mat-button routerLink="/ranking">Ranking</button>
+        </mat-menu>
+    </ng-container>
+
+    <ng-container *appHasRole="['Administrator']">
+        <button mat-button [matMenuTriggerFor]="rankingsMenu">Ranking</button>
+        <mat-menu #rankingsMenu="matMenu">
+            <button mat-menu-item routerLink="/ranking">Ver top 10</button>
+            <button mat-menu-item routerLink="/change-strategy">Estrategia</button>
         </mat-menu>
     </ng-container>
 

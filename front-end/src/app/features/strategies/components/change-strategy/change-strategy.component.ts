@@ -31,12 +31,12 @@ export class ChangeStrategyComponent implements OnInit {
     onSubmit(): void {
         this.strategyService.setStrategy(this.selectedStrategy).subscribe({
             next: () => {
-                this.successMessage.set('Strategy updated successfully!');
+                this.successMessage.set('Estrategia actualizada correctamente!');
                 this.errorMessage.set(null);
                 this.availableStrategies$ = this.strategyService.getAvailableStrategies();
             },
             error:(error) => {
-                this.errorMessage.set('Failed to update strategy. Please try again.');
+                this.errorMessage.set('Ha ocurrido un error al actualizar la estrategia: ' + error.message);
                 this.successMessage.set(null);
             }
         });
