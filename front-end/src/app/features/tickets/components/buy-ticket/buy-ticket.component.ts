@@ -36,7 +36,7 @@ import {MatCheckboxModule} from '@angular/material/checkbox';
   styleUrl: './buy-ticket.component.css'
 })
 export class BuyTicketComponent {
-  @ViewChild('eventForm') form!: NgForm;
+  @ViewChild('ticketForm') form!: NgForm;
 
   ticket: TicketCreationDTO = {
     visitDate: new Date(),

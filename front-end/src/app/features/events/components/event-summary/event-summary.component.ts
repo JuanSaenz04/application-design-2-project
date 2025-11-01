@@ -8,6 +8,7 @@ import {MatCard, MatCardContent, MatCardHeader, MatCardTitle} from '@angular/mat
 import {ErrorResponse} from '../../../../models/error.model';
 import { EventSummaryDTO } from '../../models/event.model';
 import {RouterLink} from '@angular/router';
+import {HasRoleDirective} from '../../../auth/directives/has-role.directive';
 
 @Component({
   selector: 'app-event-summary',
@@ -21,6 +22,7 @@ import {RouterLink} from '@angular/router';
     MatCardContent,
     MatCard,
     RouterLink,
+    HasRoleDirective,
   ],
   templateUrl: './event-summary.component.html',
   styleUrls: ['./event-summary.component.css']
