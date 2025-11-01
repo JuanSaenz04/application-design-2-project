@@ -7,12 +7,13 @@ namespace API.Controllers;
 
 [ApiController]
 [Route("maintenances")]
-[RoleAuthorize(Roles = "Administrator")]
+
 public class MaintenanceController(IMaintenanceService maintenanceService) : ControllerBase
 {
     private readonly IMaintenanceService _maintenanceService = maintenanceService;
 
     [HttpGet]
+    [RoleAuthorize(Roles = "Administrator, Operator")]
     public ActionResult GetAllMaintenances()
     {
         var maintenances = _maintenanceService.GetAllMaintenances();
@@ -20,6 +21,7 @@ public class MaintenanceController(IMaintenanceService maintenanceService) : Con
     }
 
     [HttpGet("{id}")]
+    [RoleAuthorize(Roles = "Administrator, Operator")]
     public ActionResult GetMaintenanceById([FromRoute] Guid id)
     {
         var maintenance = _maintenanceService.GetMaintenanceById(id);
@@ -27,6 +29,7 @@ public class MaintenanceController(IMaintenanceService maintenanceService) : Con
     }
 
     [HttpGet("under-maintenance")]
+    [RoleAuthorize(Roles = "Administrator, Operator")]
     public ActionResult IsAttractionUnderMaintenance([FromQuery] Guid? attractionId = null)
     {
         var result = _maintenanceService.IsAttractionUnderMaintenance(attractionId!.Value);
@@ -34,6 +37,7 @@ public class MaintenanceController(IMaintenanceService maintenanceService) : Con
     }
 
     [HttpPost]
+    [RoleAuthorize(Roles = "Administrator")]
     public ActionResult ScheduleMaintenance([FromBody] MaintenanceCreationDto dto)
     {
         var maintenanceId = _maintenanceService.ScheduleMaintenance(dto);
