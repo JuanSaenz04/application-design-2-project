@@ -1,8 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import {ActivatedRoute, RouterLink} from '@angular/router';
 import { TicketService } from '../../services/ticket.service';
 import { TicketDetailDTO } from '../../models/ticket.model';
-import {BehaviorSubject, catchError, finalize, Observable, of, tap} from 'rxjs';
+import { catchError, finalize, Observable, of, tap } from 'rxjs';
 import { switchMap } from 'rxjs/operators';
 import { CommonModule } from '@angular/common';
 import {MatButton} from '@angular/material/button';
@@ -20,8 +20,8 @@ import {ErrorResponse} from '../../../../models/error.model';
 })
 export class TicketDetailComponent implements OnInit {
   ticket$!: Observable<TicketDetailDTO | null>;
-  isLoading$ = new BehaviorSubject(false);
-  errorMessage$ = new BehaviorSubject<string | null>(null);
+  isLoading = signal(false);
+  errorMessage = signal<string | null>(null);
 
   constructor(
     private route: ActivatedRoute,
@@ -33,25 +33,25 @@ export class TicketDetailComponent implements OnInit {
       switchMap(params => {
         const id = params.get('id');
         if (!id) {
-          this.isLoading$.next(false);
+          this.isLoading.set(false);
           return of(null);
         }
 
-        this.isLoading$.next(true);
-        this.errorMessage$.next(null);
+        this.isLoading.set(true);
+        this.errorMessage.set(null);
 
         return this.ticketService.getTicketById(id).pipe(
           tap(() => {
-            this.errorMessage$.next(null);
+            this.errorMessage.set(null);
           }),
           catchError((error: HttpErrorResponse) => {
             const errorResponse: ErrorResponse = error.error;
-            this.errorMessage$.next(error.error.message);
+            this.errorMessage.set(error.error.message);
             console.error(error);
             return of(null);
           }),
           finalize(() => {
-            this.isLoading$.next(false);
+            this.isLoading.set(false);
           })
         );
       })
