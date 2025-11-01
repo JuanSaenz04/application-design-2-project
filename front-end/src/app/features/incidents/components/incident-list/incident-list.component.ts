@@ -13,6 +13,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ErrorResponse } from '../../../../models/error.model';
+import { HasRoleDirective } from '../../../auth/directives/has-role.directive';
 
 @Component({
   selector: 'app-incident-list',
@@ -26,6 +27,7 @@ import { ErrorResponse } from '../../../../models/error.model';
     MatDividerModule,
     MatIconModule,
     MatButtonModule,
+    HasRoleDirective
   ],
   templateUrl: './incident-list.component.html',
   styleUrl: './incident-list.component.css'

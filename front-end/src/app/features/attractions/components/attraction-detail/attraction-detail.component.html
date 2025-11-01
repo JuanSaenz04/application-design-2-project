@@ -38,7 +38,7 @@
           </div>
         </div>
         <mat-divider class="section-divider"></mat-divider>
-        <app-incident-list [attractionId]="attraction.attractionId"></app-incident-list>
+        <app-incident-list [attractionId]="attraction.attractionId" *appHasRole="['Administrator', 'Operator']"></app-incident-list>
       </mat-card-content>
     </mat-card>
   </div>
