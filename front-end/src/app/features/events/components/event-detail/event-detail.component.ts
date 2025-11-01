@@ -1,7 +1,7 @@
-import {ChangeDetectionStrategy, Component, OnInit} from '@angular/core';
+import {ChangeDetectionStrategy, Component, OnInit, signal} from '@angular/core';
 import {ActivatedRoute, RouterLink} from '@angular/router';
 import { EventService } from '../../services/event.service';
-import {BehaviorSubject, catchError, finalize, Observable, of, tap} from 'rxjs';
+import { catchError, finalize, Observable, of, tap } from 'rxjs';
 import { switchMap } from 'rxjs/operators';
 import { CommonModule } from '@angular/common';
 import { EventDetailDTO } from '../../models/event.model';
@@ -21,8 +21,8 @@ import {MatButton} from '@angular/material/button';
 })
 export class EventDetailComponent implements OnInit {
   event$!: Observable<EventDetailDTO | null>;
-  isLoading$ = new BehaviorSubject(false);
-  errorMessage$ = new BehaviorSubject<string | null>(null);
+  isLoading = signal(false);
+  errorMessage = signal<string | null>(null);
 
   constructor(
     private route: ActivatedRoute,
@@ -34,25 +34,25 @@ export class EventDetailComponent implements OnInit {
       switchMap(params => {
         const id = params.get('id');
         if (!id) {
-          this.isLoading$.next(false);
+          this.isLoading.set(false);
           return of(null);
         }
 
-        this.isLoading$.next(true);
-        this.errorMessage$.next(null);
+        this.isLoading.set(true);
+        this.errorMessage.set(null);
 
         return this.eventService.getEventById(id).pipe(
           tap(() => {
-            this.errorMessage$.next(null);
+            this.errorMessage.set(null);
           }),
           catchError((error: HttpErrorResponse) => {
             const errorResponse: ErrorResponse = error.error;
-            this.errorMessage$.next(error.error.message);
+            this.errorMessage.set(error.error.message);
             console.error(error);
             return of(null);
           }),
           finalize(() => {
-            this.isLoading$.next(false);
+            this.isLoading.set(false);
           })
         );
       })
