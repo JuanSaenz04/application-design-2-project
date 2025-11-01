@@ -60,11 +60,11 @@ export class CreateUserComponent {
     onUserCreate() {
         this.userService.createUser(this.user).pipe(take(1)).subscribe({
             next: (response) => {
-                this.successMessage.set(`User created successfully with ID: ${response.userId}`);
+                this.successMessage.set(`Usuario creado exitosamente con ID: ${response.userId}`);
                 this.errorMessage.set(null);
             },
             error: (err) => {
-                this.errorMessage.set('Error creating user. Please try again.');
+                this.errorMessage.set('Error al crear el usuario. Por favor, inténtelo de nuevo.');
                 this.successMessage.set(null);
             }
         });
