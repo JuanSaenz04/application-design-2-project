@@ -3,9 +3,7 @@
     <mat-card-header>
       <mat-card-title>Atracciones</mat-card-title>
     </mat-card-header>
-    <div class="header-actions">
-      <button mat-stroked-button color="primary" [routerLink]="['/attractions-report']">Reporte</button>
-    </div>
+
     <mat-card-content>
       @if (attractions$ | async; as attractions) {
       @if (attractions.length > 0) {
@@ -19,14 +17,14 @@
           <div matListItemLine>
             <button mat-stroked-button color="primary"
               [routerLink]="['/attraction-detail', attraction.attractionId]">Ver</button>
-            <button mat-stroked-button color="primary"
+            <button mat-stroked-button color="primary" *appHasRole="['Administrator']"
               [routerLink]="['/attractions', attraction.attractionId, 'create-maintenance']">Crear
               mantenimiento</button>
-            <button mat-stroked-button color="primary"
+            <button mat-stroked-button color="primary" *appHasRole="['Administrator', 'Operator']"
               [routerLink]="['/attractions', attraction.attractionId, 'create-incident']">Crear incidencia</button>
           </div>
           <div matListItemLine>
-            <button mat-stroked-button color="warn"
+            <button mat-stroked-button color="warn" *appHasRole="['Administrator']"
               (click)="deleteAttraction(attraction.attractionId)">Eliminar</button>
           </div>
 

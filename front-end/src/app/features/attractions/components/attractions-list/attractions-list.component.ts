@@ -12,7 +12,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { ErrorResponse } from '../../../../models/error.model';
 import { HttpErrorResponse } from '@angular/common/http';
-
+import { HasRoleDirective } from '../../../auth/directives/has-role.directive';
 @Component({
   selector: 'app-attractions-list',
   standalone: true,
@@ -25,6 +25,7 @@ import { HttpErrorResponse } from '@angular/common/http';
     MatDividerModule,
     MatIconModule,
     MatButtonModule,
+    HasRoleDirective
   ],
   templateUrl: './attractions-list.component.html',
   styleUrls: ['./attractions-list.component.css']
