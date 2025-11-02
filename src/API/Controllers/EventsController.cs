@@ -1,6 +1,7 @@
 ﻿using API.Filters;
 using DTOs.Request.Attraction;
 using DTOs.Request.Event;
+using DTOs.Response.Attraction;
 using DTOs.Response.Event;
 using Microsoft.AspNetCore.Mvc;
 using Services.Interfaces;
@@ -48,7 +49,7 @@ public class EventsController(IEventService eventService) : ControllerBase
 
     [HttpGet("{eventId}/attractions")]
     [RoleAuthorize]
-    public ActionResult<IEnumerable<EventSummaryDTO>> GetAttractions([FromRoute] Guid eventId)
+    public ActionResult<IEnumerable<AttractionSummaryEventDTO>> GetAttractions([FromRoute] Guid eventId)
     {
         var attractions = _eventService.GetAttractions(eventId);
         return Ok(attractions);
