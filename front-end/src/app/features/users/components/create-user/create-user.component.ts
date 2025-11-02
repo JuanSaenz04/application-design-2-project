@@ -12,6 +12,8 @@ import { MatCheckboxChange, MatCheckboxModule } from '@angular/material/checkbox
 import { MatButtonModule } from '@angular/material/button';
 import { UserCreationDTO } from '../../models/user.model';
 import { UserService } from '../../services/user.service';
+import { HttpErrorResponse } from '@angular/common/http';
+import { ErrorResponse } from '../../../../models/error.model';
 
 @Component({
   selector: 'app-create-user',
@@ -60,11 +62,16 @@ export class CreateUserComponent {
     onUserCreate() {
         this.userService.createUser(this.user).pipe(take(1)).subscribe({
             next: (response) => {
-                this.successMessage.set(`User created successfully with ID: ${response.userId}`);
+                this.successMessage.set(`Usuario creado exitosamente con ID: ${response.userId}`);
                 this.errorMessage.set(null);
             },
-            error: (err) => {
-                this.errorMessage.set('Error creating user. Please try again.');
+            error: (err: HttpErrorResponse) => {
+                if (err.status >= 400 && err.status < 500) {
+                    var message: ErrorResponse = err.error;
+                    this.errorMessage.set(`Error al crear el usuario: ${message.message}`);
+                } else {
+                    this.errorMessage.set('Error al crear el usuario. Por favor, inténtelo de nuevo.');
+                }
                 this.successMessage.set(null);
             }
         });

@@ -9,11 +9,12 @@ import { IncidentListComponent } from '../../../incidents/components/incident-li
 import { MatCardModule } from '@angular/material/card';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
+import { HasRoleDirective } from '../../../auth/directives/has-role.directive';
 
 @Component({
   selector: 'app-attraction-detail',
   standalone: true,
-  imports: [CommonModule, IncidentListComponent, MatCardModule, MatDividerModule, MatIconModule],
+  imports: [CommonModule, IncidentListComponent, MatCardModule, MatDividerModule, MatIconModule, HasRoleDirective],
   templateUrl: './attraction-detail.component.html',
   styleUrls: ['./attraction-detail.component.css']
 })

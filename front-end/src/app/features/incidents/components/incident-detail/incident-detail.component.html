@@ -7,9 +7,9 @@
     <mat-card-content>
       <div class="incident-details">
         <p><strong>ID:</strong> {{ incident.incidentId }}</p>
-        <p><strong>Razon:</strong> {{ incident.reason }}</p>
+        <p><strong>Motivo:</strong> {{ incident.reason }}</p>
         @if(!incident.activeFrom && !incident.activeUntil) {
-        <p><strong>Activo:</strong> {{ incident.isActive }}</p>
+        <p><strong>Activo:</strong> {{ incident.isActive ? 'Sí' : 'No' }}</p>
         }
         @if(incident.activeFrom && incident.activeUntil) {
         <p><strong>Mantenimiento desde:</strong> {{ incident.activeFrom | date }}</p>

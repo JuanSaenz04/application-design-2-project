@@ -59,9 +59,9 @@ export class SignupFormComponent implements OnInit {
           const errorResponse: ErrorResponse = error.error;
           this.errorMessage.set(errorResponse.message);
         } else {
-          this.errorMessage.set('An unexpected error occurred. Please try again.');
+          this.errorMessage.set('Ha ocurrido un error inesperado. Por favor, intenta nuevamente más tarde.');
         }
-        console.error('An unexpected error occurred:', error);
+        console.error('Ha ocurrido un error al registrar tu usuario:', error);
       }
     });
   }
