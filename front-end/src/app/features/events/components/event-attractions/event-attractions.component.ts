@@ -2,22 +2,15 @@ import {Component, signal} from '@angular/core';
 import {HasRoleDirective} from '../../../auth/directives/has-role.directive';
 import {MatButton} from '@angular/material/button';
 import {MatCard, MatCardContent, MatCardHeader, MatCardTitle} from '@angular/material/card';
-import {
-  MatCell,
-  MatCellDef,
-  MatColumnDef,
-  MatHeaderCell,
-  MatHeaderRow,
-  MatHeaderRowDef,
-  MatRow, MatRowDef, MatTable
-} from '@angular/material/table';
+import {MatTableModule} from '@angular/material/table';
 import {NgIf} from '@angular/common';
 import {AttractionSummaryEventDTO} from '../../models/event.model';
 import {EventService} from '../../services/event.service';
 import {HttpErrorResponse} from '@angular/common/http';
-import {ActivatedRoute} from '@angular/router';
+import {ActivatedRoute, RouterLink} from '@angular/router';
 import {switchMap} from 'rxjs/operators';
-import {catchError, finalize, map, Observable, of} from 'rxjs';
+import {catchError, finalize, map, Observable, of, Subject} from 'rxjs';
+import { EventAddAttractionsComponent } from '../event-add-attractions/event-add-attractions.component';
 
 @Component({
   selector: 'app-event-attractions',
@@ -28,16 +21,10 @@ import {catchError, finalize, map, Observable, of} from 'rxjs';
     MatCardContent,
     MatCardHeader,
     MatCardTitle,
-    MatCell,
-    MatCellDef,
-    MatColumnDef,
-    MatHeaderCell,
-    MatHeaderRow,
-    MatHeaderRowDef,
-    MatRow,
-    MatRowDef,
-    MatTable,
-    NgIf
+    MatTableModule,
+    NgIf,
+    EventAddAttractionsComponent,
+    RouterLink
   ],
   templateUrl: './event-attractions.component.html',
   styleUrls: ['./event-attractions.component.css']
@@ -45,11 +32,12 @@ import {catchError, finalize, map, Observable, of} from 'rxjs';
 export class EventAttractionsComponent {
 
   attractions: AttractionSummaryEventDTO[] = [];
-  displayedColumns: string[] = ['attractioId', 'name', 'actions'];
+  displayedColumns: string[] = ['attractionId', 'name', 'actions'];
 
   errorMessage = signal<string | null>(null);
   isLoading = signal(false);
   currentEventId: string | null = null;
+  reloadAttractions$ = new Subject<void>();
 
   constructor(
     private route: ActivatedRoute,
@@ -91,7 +79,7 @@ export class EventAttractionsComponent {
     this.isLoading.set(true);
     this.errorMessage.set(null);
 
-    return this.eventService.getAttractions(eventId).pipe(
+    const obs = this.eventService.getAttractions(eventId).pipe(
       catchError((error: HttpErrorResponse) => {
         this.errorMessage.set(error.error.message);
         console.error(error);
@@ -101,12 +89,26 @@ export class EventAttractionsComponent {
         this.isLoading.set(false);
       })
     );
+
+    obs.subscribe(data => {
+      this.attractions = data ?? [];
+    });
+
+    return obs;
+  }
+
+  onAttractionAdded() {
+    if (!this.currentEventId) return;
+    this.loadAttractions(this.currentEventId).subscribe(data => {
+      this.attractions = [...(data ?? [])];
+    });
   }
 
   deleteAttraction(eventId: string, attractionId: string) {
     this.eventService.deleteAttraction(eventId, attractionId).subscribe({
       next: () => {
         this.attractions = this.attractions.filter(a => a.attractionId !== attractionId);
+        this.reloadAttractions$.next();
       },
       error: (error: HttpErrorResponse) => {
         this.errorMessage.set(error.error.message);

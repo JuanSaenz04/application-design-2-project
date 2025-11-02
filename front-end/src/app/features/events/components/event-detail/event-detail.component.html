@@ -22,7 +22,7 @@
         <p><strong>Capacity:</strong> {{ event()?.capacity }}</p>
         <p><strong>Additional Cost:</strong> {{ event()?.additionalCost }}</p>
       </mat-card-content>
-      <button mat-stroked-button color="primary" [routerLink]="['/event-attractions', event()?.eventId]">Ver Atracciones</button>
+      <button class="attractions-button" mat-stroked-button color="primary" [routerLink]="['/event-attractions', event()?.eventId]">Ver Atracciones</button>
     </mat-card>
   </div>
 

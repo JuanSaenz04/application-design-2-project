@@ -2,6 +2,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import {
+  AttractionIdDTO,
   AttractionSummaryEventDTO,
   EventCreatedResponseDTO,
   EventCreationDTO,
@@ -39,5 +40,9 @@ export class EventService {
 
   deleteAttraction(eventId: string, attractionId: string): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${eventId}/attractions/${attractionId}`);
+  }
+
+  addAttraction(eventId: string, dto: AttractionIdDTO): Observable<void> {
+    return this.http.post<void>(`${this.apiUrl}/${eventId}/attractions`, dto);
   }
 }

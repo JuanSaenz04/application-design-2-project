@@ -39,6 +39,23 @@
           <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
         </table>
       </div>
+
+      <ng-container *ngIf="attractions">
+        <app-event-add-attractions
+          *appHasRole="['Administrator']"
+          [currentEventId]="currentEventId!"
+          (attractionAdded)="loadAttractions(currentEventId!)"
+          [reloadTrigger]="reloadAttractions$">
+          [currentAttractions]="attractions">
+        </app-event-add-attractions>
+      </ng-container>
+
+      <div *ngIf="isLoading()">Cargando atracciones...</div>
+
     </mat-card-content>
   </mat-card>
+
+  <div class="footer-button">
+    <button mat-stroked-button color="primary" [routerLink]="['/event-detail', currentEventId]">Volver</button>
+  </div>
 </div>

@@ -3,11 +3,20 @@
   margin-top: 1rem;
 }
 
-.attraction-container {
+.attraction-containerr {
   display: flex;
   justify-content: center;
   align-items: center;
   height: 100vh;
+}
+
+.attraction-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-top: 2rem;
+  box-sizing: border-box;
 }
 
 .table-container {
@@ -31,5 +40,11 @@ mat-card-header {
   text-align: center;
   margin: 20px 0;
   color: #666;
+}
+
+.footer-button {
+  margin-top: auto;
+  align-self: center;
+  padding-top: 20px;
 }
 

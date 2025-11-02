@@ -28,3 +28,7 @@ export interface AttractionSummaryEventDTO {
   attractionId: string;
   name: string;
 }
+
+export interface AttractionIdDTO {
+  attractionId: string;
+}
