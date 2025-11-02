@@ -27,6 +27,7 @@ import { authGuard } from './features/auth/guards/auth.guard';
 import { AttractionsReportComponent } from './features/access/components/attractions-report/attractions-report.component';
 import { MaintenanceListComponent } from './features/maintenance/maintenance-list/maintenance-list.component';
 import { SetTimeComponent } from './features/time/components/set-time/set-time.component';
+import {EventAttractionsComponent} from './features/events/components/event-attractions/event-attractions.component';
 
 export const routes: Routes = [
     {
@@ -165,6 +166,11 @@ export const routes: Routes = [
     {
       path: 'attractions-report',
       component: AttractionsReportComponent,
+      canActivate: [authGuard]
+    },
+    {
+      path: 'event-attractions/:id',
+      component: EventAttractionsComponent,
       canActivate: [authGuard]
     }
 ];

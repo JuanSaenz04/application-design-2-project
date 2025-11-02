@@ -27,6 +27,7 @@
                 <p><strong>Additional Cost:</strong> {{ event.additionalCost }}</p>
               </div>
             </mat-card-content>
+            <button mat-stroked-button color="primary" [routerLink]="['/event-attractions', event.eventId]">Ver Atracciones</button>
           </mat-card>
         }
       }
