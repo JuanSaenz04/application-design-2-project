@@ -5,7 +5,7 @@
         </mat-card-header>
 
         <mat-card-content>
-            <form class="attraction-form" (ngSubmit)="createAttraction()">
+            <form #attractionForm="ngForm" class="attraction-form" (ngSubmit)="createAttraction()">
                 <mat-form-field>
                     <input matInput placeholder="Name" [(ngModel)]="attraction.name" name="name" required />
                 </mat-form-field>

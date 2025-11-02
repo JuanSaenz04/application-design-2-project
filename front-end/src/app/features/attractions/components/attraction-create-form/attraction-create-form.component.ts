@@ -52,16 +52,13 @@ export class AttractionCreateFormComponent {
                 const created = response as unknown as AttractionCreatedResponseDTO;
                 console.log('Attraction created:', created);
                     this.successMessage = 'Atraccion creada con ID: ' + created.attractionId;
-                    this.attraction = {
+                    this.form.resetForm({
                         name: '',
                         capacity: 0,
                         type: '',
                         minimumAge: 0,
                         isActive: true
-                    };
-                    setTimeout(() => {
-                        this.form.resetForm();
-                    }, 0);
+                    });
             },
             error: (error: HttpErrorResponse) => {
                 if (error.status >= 400 && error.status < 500) {

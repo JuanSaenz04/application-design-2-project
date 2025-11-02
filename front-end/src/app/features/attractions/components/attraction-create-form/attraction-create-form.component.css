@@ -1,8 +1,7 @@
 .attraction-container {
   display: flex;
   justify-content: center;
-  align-items: center;
-  height: 100vh;
+  margin-top: 2rem;
 }
 
 .attraction-form {
@@ -19,11 +18,21 @@ mat-form-field {
 
 .error-message {
   color: red;
-  margin-bottom: 16px;
+  padding: 2rem;;
   text-align: center;
 }
 
+.success-message {
+  color: green;
+  padding: 2rem;
+  text-align: center;
+}
 mat-card-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+mat-card-footer {
   display: flex;
   justify-content: center;
 }
