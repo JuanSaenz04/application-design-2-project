@@ -61,11 +61,11 @@ export class ProfileComponent implements OnInit {
         next: () => {
           this.isModifying.set(false);
           this.user$ = this.userService.getUserProfile();
-          this.successMessage.set('Profile updated successfully.');
+          this.successMessage.set('Perfil actualizado con éxito.');
           this.errorMessage.set(null);
         },
         error: (err) => {
-          this.errorMessage.set('Error updating profile. Please try again.');
+          this.errorMessage.set('Error al actualizar el perfil');
           this.successMessage.set(null);
         }
       });
