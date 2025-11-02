@@ -24,6 +24,8 @@
               [routerLink]="['/attractions', attraction.attractionId, 'create-incident']">Crear incidencia</button>
           </div>
           <div matListItemLine>
+            <button mat-stroked-button color="primary" *appHasRole="['Administrator', 'Operator']"
+              [routerLink]="['/attractions', attraction.attractionId, 'edit']">Editar</button>
             <button mat-stroked-button color="warn" *appHasRole="['Administrator']"
               (click)="deleteAttraction(attraction.attractionId)">Eliminar</button>
           </div>

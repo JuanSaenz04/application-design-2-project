@@ -1,0 +1,35 @@
+.attraction-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.attraction-form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 320px;
+}
+
+mat-form-field {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.error-message {
+  color: #c62828;
+  margin: 12px 0;
+  text-align: center;
+}
+
+.success-message {
+  color: #2e7d32;
+  margin: 12px 0;
+  text-align: center;
+}
+
+mat-card-header {
+  display: flex;
+  justify-content: center;
+}
+

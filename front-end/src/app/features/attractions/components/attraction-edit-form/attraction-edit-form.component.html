@@ -1,0 +1,53 @@
+<div class="attraction-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Modificar Atracción</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      @if (loading) {
+        <p>Cargando...</p>
+      } @else {
+        <form class="attraction-form" (ngSubmit)="updateAttraction()">
+          <mat-form-field>
+            <input matInput placeholder="Nombre" [(ngModel)]="model.name" name="name" required />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Tipo</mat-label>
+            <mat-select [(ngModel)]="model.type" name="type" required>
+              <mat-option value="RollerCoaster">Montaña Rusa</mat-option>
+              <mat-option value="Simulator">Simulador</mat-option>
+              <mat-option value="Show">Espectáculo</mat-option>
+              <mat-option value="InteractiveZone">Zona Interactiva</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field>
+            <mat-label>Capacidad</mat-label>
+            <input matInput type="number" placeholder="Capacidad" [(ngModel)]="model.capacity" name="capacity" required />
+          </mat-form-field>
+
+          <mat-form-field>
+            <mat-label>Edad mínima</mat-label>
+            <input matInput type="number" placeholder="Edad mínima" [(ngModel)]="model.minimumAge" name="minimumAge" required />
+          </mat-form-field>
+
+          <mat-checkbox [(ngModel)]="model.isActive" name="isActive">¿Está Activa?</mat-checkbox>
+
+          <button mat-raised-button color="primary" type="submit">Guardar cambios</button>
+        </form>
+      }
+    </mat-card-content>
+
+    <mat-card-footer>
+      @if (successMessage) {
+        <div class="success-message">{{ successMessage }}</div>
+      }
+      @if (errorMessage) {
+        <div class="error-message">{{ errorMessage }}</div>
+      }
+    </mat-card-footer>
+  </mat-card>
+</div>
+

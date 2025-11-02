@@ -32,4 +32,8 @@ export class AttractionService {
   deleteAttraction(id: string): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
+
+  updateAttraction(id: string, dto: AttractionCreationDTO): Observable<void> {
+    return this.http.put<void>(`${this.apiUrl}/${id}`, dto);
+  }
 }

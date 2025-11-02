@@ -22,9 +22,11 @@ import { RewardCreateFormComponent } from './features/rewards/components/reward-
 import { IncidentListComponent } from './features/incidents/components/incident-list/incident-list.component';
 import {RewardDetailComponent} from './features/rewards/components/reward-detail/reward-detail.component';
 import { IncidentDetailComponent } from './features/incidents/components/incident-detail/incident-detail.component';
+import { IncidentEditFormComponent } from './features/incidents/components/incident-edit-form/incident-edit-form.component';
 import { RewardSummaryComponent } from './features/rewards/components/reward-summary/reward-summary.component';
 import { authGuard } from './features/auth/guards/auth.guard';
 import { AttractionsReportComponent } from './features/access/components/attractions-report/attractions-report.component';
+import { AttractionEditFormComponent } from './features/attractions/components/attraction-edit-form/attraction-edit-form.component';
 import { MaintenanceListComponent } from './features/maintenance/maintenance-list/maintenance-list.component';
 import { SetTimeComponent } from './features/time/components/set-time/set-time.component';
 
@@ -148,6 +150,11 @@ export const routes: Routes = [
       canActivate: [authGuard]
     },
     {
+      path: 'incidents/:id/edit',
+      component: IncidentEditFormComponent,
+      canActivate: [authGuard]
+    },
+    {
       path: 'maintenance/create',
       component: MaintenanceCreateFormComponent,
       canActivate: [authGuard]
@@ -165,6 +172,11 @@ export const routes: Routes = [
     {
       path: 'attractions-report',
       component: AttractionsReportComponent,
+      canActivate: [authGuard]
+    },
+    {
+      path: 'attractions/:id/edit',
+      component: AttractionEditFormComponent,
       canActivate: [authGuard]
     }
 ];
