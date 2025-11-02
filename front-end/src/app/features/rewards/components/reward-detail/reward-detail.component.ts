@@ -19,7 +19,7 @@ import { HttpErrorResponse } from '@angular/common/http';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class RewardDetailComponent implements OnInit {
-  reward$!: Observable<RewardDetailDTO | null>;
+  reward = signal<RewardDetailDTO | null>(null);
   isLoading = signal(false);
   errorMessage = signal<string | null>(null);
 
@@ -29,31 +29,30 @@ export class RewardDetailComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.reward$ = this.route.paramMap.pipe(
-      switchMap(params => {
-        const id = params.get('id');
-        if (!id) {
-          this.isLoading.set(false);
-          return of(null);
-        }
-
-        this.isLoading.set(true);
-        this.errorMessage.set(null);
-
-        return this.rewardService.getRewardById(id).pipe(
-          tap(() => {
-            this.errorMessage.set(null);
-          }),
-          catchError((error: HttpErrorResponse) => {
-            this.errorMessage.set(error.error.message);
-            console.error(error);
-            return of(null);
-          }),
-          finalize(() => {
+    this.route.paramMap
+      .pipe(
+        switchMap(params => {
+          const id = params.get('id');
+          if (!id) {
             this.isLoading.set(false);
-          })
-        );
-      })
-    );
+            return of(null);
+          }
+
+          this.isLoading.set(true);
+          this.errorMessage.set(null);
+
+          return this.rewardService.getRewardById(id).pipe(
+            catchError((error: HttpErrorResponse) => {
+              this.errorMessage.set(error.error.message);
+              console.error(error);
+              return of(null);
+            }),
+            finalize(() => this.isLoading.set(false))
+          );
+        })
+      )
+      .subscribe(reward => {
+        this.reward.set(reward);
+      });
   }
 }

@@ -9,8 +9,6 @@ import {MatButton} from '@angular/material/button';
 import {MatCard, MatCardContent, MatCardHeader, MatCardTitle} from '@angular/material/card';
 import {MatProgressSpinner} from '@angular/material/progress-spinner';
 import {HttpErrorResponse} from '@angular/common/http';
-import {ErrorResponse} from '../../../../models/error.model';
-
 @Component({
   selector: 'app-ticket-detail',
   standalone: true,
@@ -19,7 +17,7 @@ import {ErrorResponse} from '../../../../models/error.model';
   styleUrls: ['./ticket-detail.component.css']
 })
 export class TicketDetailComponent implements OnInit {
-  ticket$!: Observable<TicketDetailDTO | null>;
+  ticket = signal<TicketDetailDTO | null>(null);
   isLoading = signal(false);
   errorMessage = signal<string | null>(null);
 
@@ -29,32 +27,30 @@ export class TicketDetailComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.ticket$ = this.route.paramMap.pipe(
-      switchMap(params => {
-        const id = params.get('id');
-        if (!id) {
-          this.isLoading.set(false);
-          return of(null);
-        }
-
-        this.isLoading.set(true);
-        this.errorMessage.set(null);
-
-        return this.ticketService.getTicketById(id).pipe(
-          tap(() => {
-            this.errorMessage.set(null);
-          }),
-          catchError((error: HttpErrorResponse) => {
-            const errorResponse: ErrorResponse = error.error;
-            this.errorMessage.set(error.error.message);
-            console.error(error);
-            return of(null);
-          }),
-          finalize(() => {
+    this.route.paramMap
+      .pipe(
+        switchMap(params => {
+          const id = params.get('id');
+          if (!id) {
             this.isLoading.set(false);
-          })
-        );
-      })
-    );
+            return of(null);
+          }
+
+          this.isLoading.set(true);
+          this.errorMessage.set(null);
+
+          return this.ticketService.getTicketById(id).pipe(
+            catchError((error: HttpErrorResponse) => {
+              this.errorMessage.set(error.error.message);
+              console.error(error);
+              return of(null);
+            }),
+            finalize(() => this.isLoading.set(false))
+          );
+        })
+      )
+      .subscribe(ticket => {
+        this.ticket.set(ticket);
+      });
   }
 }

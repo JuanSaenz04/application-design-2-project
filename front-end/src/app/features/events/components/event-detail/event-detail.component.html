@@ -1,39 +1,33 @@
 <div class="detail-container">
-  @if (isLoading()) {
+  <div *ngIf="isLoading()">
     <div class="spinner-container">
       <mat-spinner></mat-spinner>
     </div>
-  }
-  @else{
-    @if (errorMessage()) {
-      <div class="error-message">
-        {{ errorMessage() }}
-      </div>
-    }
-    @else {
-      @if (event$ | async; as event) {
-        @if (event) {
-          <mat-card>
-            <mat-card-header>
-              <mat-card-title>Detalle de Evento</mat-card-title>
-            </mat-card-header>
-            <mat-card-content>
-              <div>
-                <p><strong>ID:</strong> {{ event.eventId }}</p>
-                <p><strong>Name:</strong> {{ event.name }}</p>
-                <p><strong>Date:</strong> {{ event.date | date }}</p>
-                <p><strong>Time:</strong> {{ event.time }}</p>
-                <p><strong>Capacity:</strong> {{ event.capacity }}</p>
-                <p><strong>Additional Cost:</strong> {{ event.additionalCost }}</p>
-              </div>
-            </mat-card-content>
-            <button mat-stroked-button color="primary" [routerLink]="['/event-attractions', event.eventId]">Ver Atracciones</button>
-          </mat-card>
-        }
-      }
-    }
-  }
+  </div>
+
+  <div *ngIf="!isLoading() && errorMessage()">
+    <div class="error-message">{{ errorMessage() }}</div>
+  </div>
+
+  <div *ngIf="!isLoading() && !errorMessage() && event()">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Detalle de Evento</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <p><strong>ID:</strong> {{ event()?.eventId }}</p>
+        <p><strong>Name:</strong> {{ event()?.name }}</p>
+        <p><strong>Date:</strong> {{ event()?.date | date }}</p>
+        <p><strong>Time:</strong> {{ event()?.time }}</p>
+        <p><strong>Capacity:</strong> {{ event()?.capacity }}</p>
+        <p><strong>Additional Cost:</strong> {{ event()?.additionalCost }}</p>
+      </mat-card-content>
+      <button mat-stroked-button color="primary" [routerLink]="['/event-attractions', event()?.eventId]">Ver Atracciones</button>
+    </mat-card>
+  </div>
+
   <div class="footer-button">
     <button mat-stroked-button color="primary" [routerLink]="['/events-summary']">Volver</button>
   </div>
 </div>
+
