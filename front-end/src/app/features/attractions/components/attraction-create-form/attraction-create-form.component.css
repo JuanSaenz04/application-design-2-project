@@ -1,7 +1,11 @@
-.attraction-container {
-  display: flex;
-  justify-content: center;
-  margin-top: 2rem;
+mat-card {
+    max-width: 400px;
+    margin: 2em auto;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    padding-bottom: 1rem;
 }
 
 .attraction-form {
@@ -12,8 +16,7 @@
 }
 
 mat-form-field {
-  width: 100%;
-  margin-bottom: 16px;
+    display: block;
 }
 
 .error-message {
