@@ -14,6 +14,8 @@
           <div matListItemLine>ID: {{ incident.incidentId }}</div>
           <button mat-stroked-button color="primary" *appHasRole="['Administrator', 'Operator']"
             [routerLink]="['/incident-detail', incident.incidentId]">Ver</button>
+          <button mat-stroked-button color="primary" *appHasRole="['Administrator', 'Operator']"
+            [routerLink]="['/incidents', incident.incidentId, 'edit']">Editar</button>
           <button mat-stroked-button color="warn" *appHasRole="['Administrator', 'Operator']" (click)="deleteIncident(incident.incidentId)">Eliminar</button>
         </mat-list-item>
         @if (i < incidents.length - 1) { <mat-divider></mat-divider>

@@ -24,4 +24,9 @@ export class IncidentService {
     const url = `${this.apiUrl}/${id}`;
     return this.http.delete<void>(url);
   }
+
+  updateIncident(id: string, dto: IncidentDetailDTO): Observable<void> {
+    const url = `${this.apiUrl}/${id}`;
+    return this.http.put<void>(url, dto);
+  }
 }

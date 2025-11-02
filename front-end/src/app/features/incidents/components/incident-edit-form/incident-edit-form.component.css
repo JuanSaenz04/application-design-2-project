@@ -1,0 +1,21 @@
+.incident-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.incident-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 360px;
+}
+
+mat-form-field { width: 100%; }
+
+.meta { margin-bottom: 8px; color: rgba(0,0,0,0.6); }
+
+.error-message { color: #c62828; margin: 12px 0; text-align: center; }
+.success-message { color: #2e7d32; margin: 12px 0; text-align: center; }
+.spinner { display: flex; align-items: center; gap: 6px; }
+

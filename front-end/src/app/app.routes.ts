@@ -22,6 +22,7 @@ import { RewardCreateFormComponent } from './features/rewards/components/reward-
 import { IncidentListComponent } from './features/incidents/components/incident-list/incident-list.component';
 import {RewardDetailComponent} from './features/rewards/components/reward-detail/reward-detail.component';
 import { IncidentDetailComponent } from './features/incidents/components/incident-detail/incident-detail.component';
+import { IncidentEditFormComponent } from './features/incidents/components/incident-edit-form/incident-edit-form.component';
 import { RewardSummaryComponent } from './features/rewards/components/reward-summary/reward-summary.component';
 import { authGuard } from './features/auth/guards/auth.guard';
 import { AttractionsReportComponent } from './features/access/components/attractions-report/attractions-report.component';
@@ -146,6 +147,11 @@ export const routes: Routes = [
     {
       path: 'incident-detail/:id',
       component: IncidentDetailComponent,
+      canActivate: [authGuard]
+    },
+    {
+      path: 'incidents/:id/edit',
+      component: IncidentEditFormComponent,
       canActivate: [authGuard]
     },
     {
