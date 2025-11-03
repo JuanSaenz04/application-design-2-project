@@ -1,18 +1,20 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, NgForm } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { ActivatedRoute } from '@angular/router';
+import { RouterModule } from '@angular/router';
 
 import { IncidentCreationDTO, IncidentCreationResponseDTO } from '../../models/incident.model';
 import { ErrorResponse } from '../../../../models/error.model';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatSelectModule } from '@angular/material/select';
 import { AttractionService } from '../../services/attraction.service';
+import { MatIconModule } from '@angular/material/icon';
 
 
 @Component({
@@ -20,11 +22,13 @@ import { AttractionService } from '../../services/attraction.service';
     standalone: true,
     imports: [
         CommonModule,
+        RouterModule,
         FormsModule,
         MatCardModule,
         MatFormFieldModule,
         MatInputModule,
         MatButtonModule,
+        MatIconModule,
         MatSelectModule,      
         MatCheckboxModule
     ],
@@ -40,6 +44,7 @@ export class IncidentCreateFormComponent implements OnInit {
 
     errorMessage: string | null = null;
     successMessage: string | null = null;
+    @ViewChild('incidentForm') form!: NgForm;
 
     constructor(private attractionService: AttractionService, private route: ActivatedRoute) { }
 
@@ -54,7 +59,13 @@ export class IncidentCreateFormComponent implements OnInit {
             next: (response) => {
                 const created = response as unknown as IncidentCreationResponseDTO;
                 console.log('Incidente creado:', created);
-                this.incident.reason = '';
+                if (this.form) {
+                    this.form.resetForm({
+                        reason: '',
+                        attractionId: this.incident.attractionId,
+                        isActive: true
+                    });
+                }
                 this.successMessage = 'Incidente creado con éxito.';
             },
             error: (error: HttpErrorResponse) => {

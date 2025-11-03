@@ -14,7 +14,7 @@
 
 mat-form-field {
   width: 100%;
-  margin-bottom: 16px;
+  margin-top: 0.5rem;
 }
 
 .error-message {
@@ -26,4 +26,14 @@ mat-form-field {
 mat-card-header {
   display: flex;
   justify-content: center;
+}
+
+.post-actions {
+  margin-top: 12px;
+  display: flex;
+  justify-content: center;
+}
+
+button {
+  margin-bottom: 0.5rem;
 }

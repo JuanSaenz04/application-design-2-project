@@ -6,6 +6,9 @@
           <mat-icon aria-hidden="true">attractions</mat-icon>
           <h1>Detalle de la atracción</h1>
         </div>
+        <button mat-stroked-button color="primary" routerLink="/attractions">
+          Volver
+        </button>
       </mat-card-header>
       <mat-card-content>
         <div class="details-grid">
@@ -36,6 +39,12 @@
           <div class="value status" [class.active]="attraction.hasActiveIncident" [class.inactive]="!attraction.hasActiveIncident">
             {{ attraction.hasActiveIncident ? 'Sí' : 'No' }}
           </div>
+        </div>
+        <div class="detail-actions">
+          <button mat-stroked-button color="primary" *appHasRole="['Administrator']"
+            [routerLink]="['/attractions', attraction.attractionId, 'create-maintenance']">Crear mantenimiento</button>
+          <button mat-stroked-button color="primary" *appHasRole="['Administrator', 'Operator']"
+            [routerLink]="['/attractions', attraction.attractionId, 'create-incident']">Crear incidente</button>
         </div>
         <mat-divider class="section-divider"></mat-divider>
         <app-incident-list [attractionId]="attraction.attractionId" *appHasRole="['Administrator', 'Operator']"></app-incident-list>

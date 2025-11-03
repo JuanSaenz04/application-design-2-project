@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { RouterModule } from '@angular/router';
 import { Observable } from 'rxjs';
 import { switchMap } from 'rxjs/operators';
 import { CommonModule } from '@angular/common';
@@ -9,12 +10,13 @@ import { IncidentListComponent } from '../../../incidents/components/incident-li
 import { MatCardModule } from '@angular/material/card';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
 import { HasRoleDirective } from '../../../auth/directives/has-role.directive';
 
 @Component({
   selector: 'app-attraction-detail',
   standalone: true,
-  imports: [CommonModule, IncidentListComponent, MatCardModule, MatDividerModule, MatIconModule, HasRoleDirective],
+  imports: [CommonModule, RouterModule, IncidentListComponent, MatCardModule, MatDividerModule, MatIconModule, MatButtonModule, HasRoleDirective],
   templateUrl: './attraction-detail.component.html',
   styleUrls: ['./attraction-detail.component.css']
 })

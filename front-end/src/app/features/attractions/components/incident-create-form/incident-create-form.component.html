@@ -5,15 +5,17 @@
         </mat-card-header>
 
         <mat-card-content>
-            <form class="create-incident-form" (ngSubmit)="createIncident()">
+            <form #incidentForm="ngForm" class="create-incident-form" (ngSubmit)="createIncident()">
                 <mat-form-field>
-                    <input matInput placeholder="Reason" [(ngModel)]="incident.reason" name="reason" required />
+                    <input matInput placeholder="Motivo" [(ngModel)]="incident.reason" name="reason" required />
                 </mat-form-field>
                 <p></p>
                 <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
                 <div *ngIf="successMessage" class="success-message">{{ successMessage }}</div>
-
                 <button mat-raised-button color="primary" type="submit">Crear Incidente</button>
+                <button mat-stroked-button color="primary" [routerLink]="['/attraction-detail', incident.attractionId]">
+                    Volver  
+                </button>
             </form>
         </mat-card-content>
     </mat-card>

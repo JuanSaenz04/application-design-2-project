@@ -6,14 +6,14 @@ import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
-
 import { MaintenanceCreatedResponseDTO, MaintenanceCreationDTO } from '../../models/maintenance.model';
 import { ErrorResponse } from '../../../../models/error.model';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatSelectModule } from '@angular/material/select';
 import { MaintenanceService } from '../../services/maintenance.service';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterModule } from '@angular/router';
 import { MatDatepickerApply, MatDatepickerModule } from '@angular/material/datepicker';
+import { MatIconModule } from '@angular/material/icon';
 
 
 @Component({
@@ -21,6 +21,7 @@ import { MatDatepickerApply, MatDatepickerModule } from '@angular/material/datep
     standalone: true,
     imports: [
         CommonModule,
+        RouterModule,
         FormsModule,
         MatCardModule,
         MatFormFieldModule,
@@ -28,7 +29,8 @@ import { MatDatepickerApply, MatDatepickerModule } from '@angular/material/datep
         MatButtonModule,
         MatSelectModule,
         MatDatepickerModule,
-        MatCheckboxModule
+        MatCheckboxModule,
+        MatIconModule
     ],
     templateUrl: './maintenance-create-form.component.html',
     styleUrls: ['./maintenance-create-form.component.css']
@@ -85,12 +87,18 @@ export class MaintenanceCreateFormComponent implements OnInit {
                 const created = response as unknown as MaintenanceCreatedResponseDTO;
                 console.log('Attraction created:', created);
                 this.successMessage = 'Mantenimiento creado con ID: ' + created.maintenanceId;
-                this.maintenance = {
-                    attractionId: this.maintenance.attractionId,
-                    description: '',
-                    scheduledStart: '',
-                    estimatedDuration: ''
-                };
+                if (this.form) {
+                    this.form.resetForm({
+                        attractionId: this.maintenance.attractionId,
+                        description: '',
+                        scheduledStartDate: null,
+                        scheduledStartTime: '',
+                        estimatedDuration: ''
+                    });
+                }
+                this.scheduledStartDate = null;
+                this.scheduledStartTime = '';
+                this.maintenance.scheduledStart = '';
 
             },
             error: (error: HttpErrorResponse) => {
