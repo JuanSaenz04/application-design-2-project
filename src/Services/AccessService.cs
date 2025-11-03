@@ -71,9 +71,10 @@ public class AccessService(IRepository<Attraction> attractions, IRepository<Tick
         return result;
     }
 
-    public IEnumerable<VisitDTO> GetAllVisits()
+    public IEnumerable<VisitDTO> GetAllUnexitedVisits()
     {
         var visits = _visits.GetAll()
+            .Where(v => v.ExitTime is null)
             .Select(v => new VisitDTO(
                 v.VisitId,
                 v.EntryTime,
