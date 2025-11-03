@@ -8,6 +8,7 @@
         <button mat-menu-item routerLink="/attractions">Ver atracciones</button>
         <button *appHasRole="['Administrator']" mat-menu-item routerLink="/attractions/create">Agregar atracción</button>
         <button *appHasRole="['Administrator']" mat-menu-item routerLink="/attractions-report">Reporte de atracciones</button>
+        <button *appHasRole="['Administrator', 'Operator']" mat-menu-item routerLink="/enter-attraction">Registrar acceso a atracción</button>
       </mat-menu>
 
       <button *appHasRole="['Administrator', 'Operator']" mat-button routerLink="/incidents">Incidentes</button>
