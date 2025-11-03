@@ -1,10 +1,10 @@
 <mat-card>
   <mat-card-title>Access Attraction</mat-card-title>
   <mat-card-content>
-    <form>
+    <form #accessForm="ngForm">
       <mat-form-field appearance="fill">
         <mat-label>Attraction Id</mat-label>
-        <mat-select id="attractionId" name="attractionId" [(ngModel)]="attractionId">
+        <mat-select id="attractionId" name="attractionId" [(ngModel)]="attractionId" required>
           @if (attractions$ | async; as attractions) {
             @for (attraction of attractions; track attraction.attractionId) {
               <mat-option [value]="attraction.attractionId">{{ attraction.name }}</mat-option>
@@ -14,12 +14,12 @@
       </mat-form-field>
       <mat-form-field appearance="fill">
         <mat-label>Ticket Id</mat-label>
-        <input matInput type="text" id="ticketId" name="ticketId" [(ngModel)]="ticketId">
+        <input matInput type="text" id="ticketId" name="ticketId" [(ngModel)]="ticketId" required>
       </mat-form-field>
     </form>
   </mat-card-content>
   <mat-card-actions>
-    <button mat-raised-button color="primary" (click)="onSubmit()">Submit</button>
+    <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="accessForm.invalid">Submit</button>
   </mat-card-actions>
   <mat-card-footer>
     @if(successMessage()) {

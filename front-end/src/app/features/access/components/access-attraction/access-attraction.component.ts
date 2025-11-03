@@ -44,7 +44,7 @@ export class AccessAttractionComponent implements OnInit{
     }
 
     onSubmit() {
-        this.accessService.enterAttraction(this.attractionId(), this.ticketId()).subscribe({
+        this.accessService.enterAttraction(this.attractionId(), this.ticketId().trim()).subscribe({
             next: (response) => {
                 this.successMessage.set(`Visita registrada con ID: ${response.visitId}`);
                 this.errorMessage.set(null);
@@ -54,8 +54,12 @@ export class AccessAttractionComponent implements OnInit{
             error: (error: HttpErrorResponse) => {
                 this.successMessage.set(null);
                 if (error.status >= 400 && error.status < 500) {
-                    var apiError: ErrorResponse = error.error;
-                    this.errorMessage.set(`Ha ocurrido un error al registrar la visita: ${apiError.message}`);
+                    if (error.status === 400) {
+                      this.errorMessage.set("Debes ingresar un ID de ticket válido.");
+                    } else {
+                      var apiError: ErrorResponse = error.error;
+                      this.errorMessage.set(`Ha ocurrido un error al registrar la visita: ${apiError.message}`);
+                    }
                 } else {
                     this.errorMessage.set("Ha ocurrido un error inesperado al registrar la visita. Por favor, intente nuevamente más tarde.");
                 }
