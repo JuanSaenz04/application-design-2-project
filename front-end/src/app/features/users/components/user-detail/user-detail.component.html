@@ -1,51 +1,51 @@
 <div class="detail-container">
-  @if (user$ | async; as user) {
-    <mat-card>
-      <mat-card-header>
-        <mat-card-title>User Detail</mat-card-title>
-      </mat-card-header>
-      <mat-card-content>
-        <div class="user-details">
-          <p><strong>ID:</strong> {{ user.userId }}</p>
-          <p><strong>First Name:</strong> {{ user.firstName }}</p>
-          <p><strong>Last Name:</strong> {{ user.lastName }}</p>
-          <p><strong>Email:</strong> {{ user.email }}</p>
-          @if(user.birthDate) {
-            <p><strong>Birth Date:</strong> {{ user.birthDate | date }}</p>
-          }
-          @if(user.membershipLevel) {
-            <p><strong>Membership Level:</strong> {{ user.membershipLevel }}</p>
-          }
-        </div>
-        
-        <mat-divider></mat-divider>
-        
-        <h2>Roles</h2>
-        @if(user.roles && user.roles.length > 0) {
-          <mat-list>
-            @for (role of user.roles; track role.roleId) {
-              <mat-list-item>{{ role.name }}</mat-list-item>
-            }
-          </mat-list>
-        } @else {
-          <p>No roles assigned.</p>
-        }
-      </mat-card-content>
-    </mat-card>
-  } @else {
-    @if(errorMessage()) {
+  @if (state(); as s) {
+    @if (isLoading(s)) {
+      <div class="spinner-container">
+        <mat-spinner></mat-spinner>
+      </div>
+    } @else if (hasError(s)) {
       <mat-card>
         <mat-card-header>
           <mat-card-title>Error</mat-card-title>
         </mat-card-header>
         <mat-card-content>
-          <p>{{ errorMessage() }}</p>
+          <p>{{ s.error }}</p>
         </mat-card-content>
       </mat-card>
-    } @else {
-      <div class="spinner-container">
-        <mat-spinner></mat-spinner>
-      </div>
+    } @else if (hasUser(s)) {
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>User Detail</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="user-details">
+            <p><strong>ID:</strong> {{ s.user.userId }}</p>
+            <p><strong>First Name:</strong> {{ s.user.firstName }}</p>
+            <p><strong>Last Name:</strong> {{ s.user.lastName }}</p>
+            <p><strong>Email:</strong> {{ s.user.email }}</p>
+            @if(s.user.birthDate) {
+              <p><strong>Birth Date:</strong> {{ s.user.birthDate | date }}</p>
+            }
+            @if(s.user.membershipLevel) {
+              <p><strong>Membership Level:</strong> {{ s.user.membershipLevel }}</p>
+            }
+          </div>
+
+          <mat-divider></mat-divider>
+
+          <h2>Roles</h2>
+          @if(s.user.roles && s.user.roles.length > 0) {
+            <mat-list>
+              @for (role of s.user.roles; track role.roleId) {
+                <mat-list-item>{{ role.name }}</mat-list-item>
+              }
+            </mat-list>
+          } @else {
+            <p>No roles assigned.</p>
+          }
+        </mat-card-content>
+      </mat-card>
     }
   }
 </div>
