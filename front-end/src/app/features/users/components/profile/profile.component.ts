@@ -1,5 +1,6 @@
-import { Component, inject, OnInit, signal, WritableSignal } from '@angular/core';
-import { Observable, take } from 'rxjs';
+import { Component, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { catchError, map, of, startWith, Subject, switchMap } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
@@ -14,6 +15,11 @@ import { UserDetailDTO, UserModificationDTO } from '../../models/user.model';
 import { UserService } from '../../services/user.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ErrorMessageService } from '../../../../core/services/error-message.service';
+
+type ProfileState =
+  | { loading: true }
+  | { loading: false; user: UserDetailDTO }
+  | { loading: false; error: string };
 
 @Component({
   selector: 'app-profile',
@@ -33,29 +39,45 @@ import { ErrorMessageService } from '../../../../core/services/error-message.ser
   templateUrl: './profile.component.html',
   styleUrls: ['./profile.component.css']
 })
-export class ProfileComponent implements OnInit {
-  user$!: Observable<UserDetailDTO>;
-  isModifying: WritableSignal<boolean> = signal(false);
+export class ProfileComponent {
+  private userService = inject(UserService);
+  private errorMessageService = inject(ErrorMessageService);
+
+  private reloadTrigger$ = new Subject<void>();
+
+  isModifying = signal(false);
   modifiedUser: UserModificationDTO = {
     email: '',
     firstName: '',
     lastName: '',
-  }
+  };
   successMessage = signal<string | null>(null);
   errorMessage = signal<string | null>(null);
 
-  userService = inject(UserService);
-  errorMessageService = inject(ErrorMessageService);
-
-  ngOnInit(): void {
-    this.user$ = this.userService.getUserProfile();
-  }
+  state = toSignal(
+    this.reloadTrigger$.pipe(
+      startWith(undefined),
+      switchMap(() =>
+        this.userService.getUserProfile().pipe(
+          map(user => ({ loading: false, user } as ProfileState)),
+          catchError((err: HttpErrorResponse) => {
+            const error = this.errorMessageService.getGenericMessage(err.status);
+            return of<ProfileState>({ loading: false, error });
+          })
+        )
+      )
+    ),
+    { initialValue: { loading: true } as ProfileState }
+  );
 
   onEditProfile() {
-    this.user$.pipe(take(1)).subscribe(user => {
-      this.modifiedUser = { ...user };
+    const currentState = this.state();
+    if (currentState && this.hasUser(currentState)) {
+      this.modifiedUser = { ...currentState.user };
       this.isModifying.set(true);
-    });
+      this.successMessage.set(null);
+      this.errorMessage.set(null);
+    }
   }
 
   onSaveProfile() {
@@ -63,7 +85,7 @@ export class ProfileComponent implements OnInit {
       this.userService.updateUserProfile(this.modifiedUser).subscribe({
         next: () => {
           this.isModifying.set(false);
-          this.user$ = this.userService.getUserProfile();
+          this.reloadTrigger$.next();
           this.successMessage.set('Perfil actualizado con éxito.');
           this.errorMessage.set(null);
         },
@@ -84,5 +106,19 @@ export class ProfileComponent implements OnInit {
 
   onCancelEdit() {
     this.isModifying.set(false);
+    this.successMessage.set(null);
+    this.errorMessage.set(null);
+  }
+
+  isLoading(state: ProfileState): state is { loading: true } {
+    return state.loading;
+  }
+
+  hasError(state: ProfileState): state is { loading: false; error: string } {
+    return !state.loading && 'error' in state;
+  }
+
+  hasUser(state: ProfileState): state is { loading: false; user: UserDetailDTO } {
+    return !state.loading && 'user' in state;
   }
 }
