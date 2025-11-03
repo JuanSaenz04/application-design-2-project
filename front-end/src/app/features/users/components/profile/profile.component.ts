@@ -1,4 +1,4 @@
-import { Component, OnInit, signal, WritableSignal } from '@angular/core';
+import { Component, inject, OnInit, signal, WritableSignal } from '@angular/core';
 import { Observable, take } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -12,6 +12,8 @@ import { MatListModule } from '@angular/material/list';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { UserDetailDTO, UserModificationDTO } from '../../models/user.model';
 import { UserService } from '../../services/user.service';
+import { HttpErrorResponse } from '@angular/common/http';
+import { ErrorMessageService } from '../../../../core/services/error-message.service';
 
 @Component({
   selector: 'app-profile',
@@ -42,7 +44,8 @@ export class ProfileComponent implements OnInit {
   successMessage = signal<string | null>(null);
   errorMessage = signal<string | null>(null);
 
-  constructor(private userService: UserService) { }
+  userService = inject(UserService);
+  errorMessageService = inject(ErrorMessageService);
 
   ngOnInit(): void {
     this.user$ = this.userService.getUserProfile();
@@ -64,8 +67,15 @@ export class ProfileComponent implements OnInit {
           this.successMessage.set('Perfil actualizado con éxito.');
           this.errorMessage.set(null);
         },
-        error: (err) => {
-          this.errorMessage.set('Error al actualizar el perfil');
+        error: (err: HttpErrorResponse) => {
+          switch (err.status) {
+            case 409:
+              this.errorMessage.set(this.errorMessageService.getMessage('AUTH_EMAIL_IN_USE'));
+              break;
+            default:
+              this.errorMessage.set(this.errorMessageService.getGenericMessage(err.status));
+              break;
+          }
           this.successMessage.set(null);
         }
       });

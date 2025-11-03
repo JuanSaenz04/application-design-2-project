@@ -1,7 +1,7 @@
 <div class="summary-container">
   <mat-card>
     <mat-card-header>
-      <mat-card-title>Users Summary</mat-card-title>
+      <mat-card-title>Resumen de usuarios</mat-card-title>
     </mat-card-header>
     <mat-card-content>
       @if (users$ | async; as users) {
@@ -22,7 +22,7 @@
             }
           </mat-list>
         } @else {
-          <p class="empty-message">No users found.</p>
+          <p class="empty-message">No hay usuarios en el sistema</p>
         }
       } @else {
         <div class="spinner-container">
