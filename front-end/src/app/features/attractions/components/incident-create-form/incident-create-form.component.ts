@@ -1,6 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, NgForm } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -40,6 +40,7 @@ export class IncidentCreateFormComponent implements OnInit {
 
     errorMessage: string | null = null;
     successMessage: string | null = null;
+    @ViewChild('incidentForm') form!: NgForm;
 
     constructor(private attractionService: AttractionService, private route: ActivatedRoute) { }
 
@@ -54,7 +55,13 @@ export class IncidentCreateFormComponent implements OnInit {
             next: (response) => {
                 const created = response as unknown as IncidentCreationResponseDTO;
                 console.log('Incidente creado:', created);
-                this.incident.reason = '';
+                if (this.form) {
+                    this.form.resetForm({
+                        reason: '',
+                        attractionId: this.incident.attractionId,
+                        isActive: true
+                    });
+                }
                 this.successMessage = 'Incidente creado con éxito.';
             },
             error: (error: HttpErrorResponse) => {

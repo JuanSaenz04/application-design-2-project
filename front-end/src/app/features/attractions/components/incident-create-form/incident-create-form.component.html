@@ -5,7 +5,7 @@
         </mat-card-header>
 
         <mat-card-content>
-            <form class="create-incident-form" (ngSubmit)="createIncident()">
+            <form #incidentForm="ngForm" class="create-incident-form" (ngSubmit)="createIncident()">
                 <mat-form-field>
                     <input matInput placeholder="Reason" [(ngModel)]="incident.reason" name="reason" required />
                 </mat-form-field>
