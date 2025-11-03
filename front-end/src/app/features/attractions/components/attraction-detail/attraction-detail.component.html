@@ -37,6 +37,12 @@
             {{ attraction.hasActiveIncident ? 'Sí' : 'No' }}
           </div>
         </div>
+        <div class="detail-actions">
+          <button mat-stroked-button color="primary" *appHasRole="['Administrator']"
+            [routerLink]="['/attractions', attraction.attractionId, 'create-maintenance']">Crear mantenimiento</button>
+          <button mat-stroked-button color="primary" *appHasRole="['Administrator', 'Operator']"
+            [routerLink]="['/attractions', attraction.attractionId, 'create-incident']">Crear incidencia</button>
+        </div>
         <mat-divider class="section-divider"></mat-divider>
         <app-incident-list [attractionId]="attraction.attractionId" *appHasRole="['Administrator', 'Operator']"></app-incident-list>
       </mat-card-content>

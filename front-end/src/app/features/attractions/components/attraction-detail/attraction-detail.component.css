@@ -47,6 +47,13 @@ mat-card-header .title {
   font-size: 1.1rem;
 }
 
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 8px 0;
+}
+
 .spinner-container {
   display: flex;
   gap: 8px;

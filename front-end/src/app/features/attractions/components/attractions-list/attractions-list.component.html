@@ -18,10 +18,6 @@
           <div matListItemLine>
             <button mat-stroked-button color="primary"
               [routerLink]="['/attraction-detail', attraction.attractionId]">Ver</button>
-            <button mat-stroked-button color="primary" *appHasRole="['Administrator']"
-              [routerLink]="['/attractions', attraction.attractionId, 'create-maintenance']">Crear mantenimiento</button>
-            <button mat-stroked-button color="primary" *appHasRole="['Administrator', 'Operator']"
-              [routerLink]="['/attractions', attraction.attractionId, 'create-incident']">Crear incidencia</button>
             <button mat-stroked-button color="primary" *appHasRole="['Administrator', 'Operator']"
               [routerLink]="['/attractions', attraction.attractionId, 'edit']">Editar</button>
             <button mat-stroked-button color="warn" *appHasRole="['Administrator']"
