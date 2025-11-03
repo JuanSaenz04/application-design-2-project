@@ -7,7 +7,7 @@
         <mat-card-content>
             <form #incidentForm="ngForm" class="create-incident-form" (ngSubmit)="createIncident()">
                 <mat-form-field>
-                    <input matInput placeholder="Reason" [(ngModel)]="incident.reason" name="reason" required />
+                    <input matInput placeholder="Motivo" [(ngModel)]="incident.reason" name="reason" required />
                 </mat-form-field>
                 <p></p>
                 <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
