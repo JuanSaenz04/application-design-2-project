@@ -1,4 +1,5 @@
 using API.Filters;
+using DTOs.Response.Visit;
 using Microsoft.AspNetCore.Mvc;
 
 namespace API.Controllers;
@@ -29,5 +30,12 @@ public class AccessController(IAccessService accessService) : ControllerBase
     {
         var visits = _accessService.GetAllAttractionsVisitsBetweenDates(startDate, endDate);
         return Ok(visits);
+    }
+
+    [HttpGet("visits/unexited")]
+    public ActionResult<GetVisitsDTO> GetAllUnexitedVisits()
+    {
+        var visits = _accessService.GetAllUnexitedVisits();
+        return Ok(new GetVisitsDTO(visits));
     }
 }

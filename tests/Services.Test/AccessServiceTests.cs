@@ -681,4 +681,53 @@ public class AccessServiceTests
         Assert.AreEqual(2, visitsByAttraction.First(r => r.AttractionId == attraction1.AttractionId).TotalVisits);
         Assert.AreEqual(0, visitsByAttraction.First(r => r.AttractionId == attraction2.AttractionId).TotalVisits);
     }
+
+    [TestMethod]
+    public void GetAllVisits_ReturnsAllVisits()
+    {
+        var attraction = BuildAttraction();
+        _attractionRepository.Add(attraction);
+        _attractionRepository.Save();
+
+        var user = new User("Test", "User", "test@mail.com", "password123!");
+        _userRepository.Add(user);
+
+        var ticket = BuildGeneralTicket(owner: user, visitDate: _timeService.CurrentTime);
+        _ticketRepository.Add(ticket);
+        _ticketRepository.Save();
+
+        _accessService.EnterAttraction(attraction.AttractionId, ticket.TicketId);
+
+        var visits = _accessService.GetAllUnexitedVisits();
+
+        Assert.AreEqual(1, visits.Count());
+        var visitDto = visits.First();
+        Assert.AreEqual(attraction.Name, visitDto.AttractionName);
+        Assert.AreEqual(user.Email, visitDto.UserEmail);
+        Assert.AreEqual(_timeService.CurrentTime, visitDto.EntryTime);
+    }
+
+    [TestMethod]
+    public void GetAllVisits_WhenVisitsWithExitTime_ExcludesThem()
+    {
+        var attraction = BuildAttraction();
+        _attractionRepository.Add(attraction);
+        _attractionRepository.Save();
+
+        var user = new User("Test", "User", "test@mail.com", "password");
+        _userRepository.Add(user);
+
+        var ticket1 = BuildGeneralTicket(owner: user, visitDate: _timeService.CurrentTime);
+        var ticket2 = BuildGeneralTicket(owner: user, visitDate: _timeService.CurrentTime);
+        _ticketRepository.Add(ticket1);
+        _ticketRepository.Add(ticket2);
+        _ticketRepository.Save();
+
+        var visitId = _accessService.EnterAttraction(attraction.AttractionId, ticket1.TicketId);
+        _accessService.ExitAttraction(visitId);
+        _accessService.EnterAttraction(attraction.AttractionId, ticket2.TicketId);
+
+        var visits = _accessService.GetAllUnexitedVisits();
+        Assert.AreEqual(1, visits.Count());
+    }
 }

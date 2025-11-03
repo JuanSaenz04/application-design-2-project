@@ -20,7 +20,7 @@ import { MaintenanceCreateFormComponent } from './features/maintenance/component
 import { RankingScoreboardComponent } from './features/ranking/components/ranking-scoreboard/ranking-scoreboard.component';
 import { RewardCreateFormComponent } from './features/rewards/components/reward-create-form/reward-create-form.component';
 import { IncidentListComponent } from './features/incidents/components/incident-list/incident-list.component';
-import {RewardDetailComponent} from './features/rewards/components/reward-detail/reward-detail.component';
+import { RewardDetailComponent } from './features/rewards/components/reward-detail/reward-detail.component';
 import { IncidentDetailComponent } from './features/incidents/components/incident-detail/incident-detail.component';
 import { IncidentEditFormComponent } from './features/incidents/components/incident-edit-form/incident-edit-form.component';
 import { RewardSummaryComponent } from './features/rewards/components/reward-summary/reward-summary.component';
@@ -29,10 +29,10 @@ import { AttractionsReportComponent } from './features/access/components/attract
 import { AttractionEditFormComponent } from './features/attractions/components/attraction-edit-form/attraction-edit-form.component';
 import { MaintenanceListComponent } from './features/maintenance/maintenance-list/maintenance-list.component';
 import { SetTimeComponent } from './features/time/components/set-time/set-time.component';
-import {EventAttractionsComponent} from './features/events/components/event-attractions/event-attractions.component';
-import {
-  EventAddAttractionsComponent
-} from './features/events/components/event-add-attractions/event-add-attractions.component';
+import { EventAttractionsComponent } from './features/events/components/event-attractions/event-attractions.component';
+import { EventAddAttractionsComponent } from './features/events/components/event-add-attractions/event-add-attractions.component';
+import { AccessAttractionComponent } from './features/access/components/access-attraction/access-attraction.component';
+import { ExitAttractionComponent } from './features/access/components/exit-attraction/exit-attraction.component';
 
 export const routes: Routes = [
     {
@@ -192,5 +192,15 @@ export const routes: Routes = [
       path: 'event-add-attractions',
       component: EventAddAttractionsComponent,
       canActivate: [authGuard]
+    },
+    {
+        path: 'enter-attraction',
+        component: AccessAttractionComponent,
+        canActivate: [authGuard]
+    },
+    {
+        path: 'exit-attraction',
+        component: ExitAttractionComponent,
+        canActivate: [authGuard]
     }
 ];

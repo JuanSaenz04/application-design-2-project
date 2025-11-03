@@ -1,0 +1,26 @@
+<mat-card>
+  <mat-card-title>Seleccione la visita para registrar la salida:</mat-card-title>
+  <mat-card-content>
+    <div class="visits-container">
+      @if(visits$ | async; as visits) {
+          @for (visit of visits; track visit.visitId) {
+              <app-visit-card 
+                [visit]="visit"
+                [selected]="visit.visitId === selectedVisitId()"
+                (click)="selectedVisitId.set(visit.visitId)"
+              ></app-visit-card>
+          } @empty {
+              <p>No hay visitas pendientes de salida.</p>
+          }
+      }
+    </div>
+  </mat-card-content>
+  <mat-card-actions>
+    <button mat-raised-button color="primary" (click)="handleExit()" [disabled]="!selectedVisitId()">Marcar salida</button>
+  </mat-card-actions>
+  <mat-card-footer>
+    @if(errorMessage()) {
+        <div class="error-message">{{ errorMessage() }}</div>
+    }
+  </mat-card-footer>
+</mat-card>

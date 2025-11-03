@@ -73,4 +73,13 @@ public class AccessControllerTest
 
         _mockAccessService.Verify(s => s.GetAllAttractionsVisitsBetweenDates(startDate, endDate), Times.Once);
     }
+
+    [TestMethod]
+    public void GetAllVisits_CallsGetAllVisits()
+    {
+        var result = _controller.GetAllUnexitedVisits();
+        Assert.IsInstanceOfType<OkObjectResult>(result.Result);
+
+        _mockAccessService.Verify(s => s.GetAllUnexitedVisits(), Times.Once);
+    }
 }
