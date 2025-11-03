@@ -30,5 +30,9 @@ export class AccessService {
     return this.http.get<GetVisitsDTO>(`${this.apiUrl}/visits/unexited`)
         .pipe(map(response => response.visits));
   }
+
+  exitAttraction(visitId: string): Observable<void> {
+    return this.http.put<void>(`${this.apiUrl}/${visitId}`, {});
+  }
 }
 
