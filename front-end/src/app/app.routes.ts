@@ -29,6 +29,10 @@ import { AttractionsReportComponent } from './features/access/components/attract
 import { AttractionEditFormComponent } from './features/attractions/components/attraction-edit-form/attraction-edit-form.component';
 import { MaintenanceListComponent } from './features/maintenance/maintenance-list/maintenance-list.component';
 import { SetTimeComponent } from './features/time/components/set-time/set-time.component';
+import {EventAttractionsComponent} from './features/events/components/event-attractions/event-attractions.component';
+import {
+  EventAddAttractionsComponent
+} from './features/events/components/event-add-attractions/event-add-attractions.component';
 
 export const routes: Routes = [
     {
@@ -177,6 +181,16 @@ export const routes: Routes = [
     {
       path: 'attractions/:id/edit',
       component: AttractionEditFormComponent,
+      canActivate: [authGuard]
+    },
+    {
+      path: 'event-attractions/:id',
+      component: EventAttractionsComponent,
+      canActivate: [authGuard]
+    },
+    {
+      path: 'event-add-attractions',
+      component: EventAddAttractionsComponent,
       canActivate: [authGuard]
     }
 ];

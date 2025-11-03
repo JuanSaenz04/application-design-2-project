@@ -23,3 +23,12 @@ export interface EventDetailDTO {
   capacity: number;
   additionalCost: number;
 }
+
+export interface AttractionSummaryEventDTO {
+  attractionId: string;
+  name: string;
+}
+
+export interface AttractionIdDTO {
+  attractionId: string;
+}

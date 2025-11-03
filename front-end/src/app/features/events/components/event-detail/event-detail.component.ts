@@ -17,10 +17,9 @@ import {MatButton} from '@angular/material/button';
   imports: [CommonModule, MatCard, MatCardContent, MatCardHeader, MatCardTitle, MatProgressSpinner, MatButton, RouterLink],
   templateUrl: './event-detail.component.html',
   styleUrls: ['./event-detail.component.css'],
-  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class EventDetailComponent implements OnInit {
-  event$!: Observable<EventDetailDTO | null>;
+  event = signal<EventDetailDTO | null>(null);
   isLoading = signal(false);
   errorMessage = signal<string | null>(null);
 
@@ -30,32 +29,30 @@ export class EventDetailComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.event$ = this.route.paramMap.pipe(
-      switchMap(params => {
-        const id = params.get('id');
-        if (!id) {
-          this.isLoading.set(false);
-          return of(null);
-        }
-
-        this.isLoading.set(true);
-        this.errorMessage.set(null);
-
-        return this.eventService.getEventById(id).pipe(
-          tap(() => {
-            this.errorMessage.set(null);
-          }),
-          catchError((error: HttpErrorResponse) => {
-            const errorResponse: ErrorResponse = error.error;
-            this.errorMessage.set(error.error.message);
-            console.error(error);
-            return of(null);
-          }),
-          finalize(() => {
+    this.route.paramMap
+      .pipe(
+        switchMap(params => {
+          const id = params.get('id');
+          if (!id) {
             this.isLoading.set(false);
-          })
-        );
-      })
-    );
+            return of(null);
+          }
+
+          this.isLoading.set(true);
+          this.errorMessage.set(null);
+
+          return this.eventService.getEventById(id).pipe(
+            catchError((error: HttpErrorResponse) => {
+              this.errorMessage.set(error.error.message);
+              console.error(error);
+              return of(null);
+            }),
+            finalize(() => this.isLoading.set(false))
+          );
+        })
+      )
+      .subscribe(event => {
+        this.event.set(event);
+      });
   }
 }

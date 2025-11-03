@@ -1,37 +1,29 @@
 <div class="detail-container">
-  @if (isLoading()) {
+  <div *ngIf="isLoading()">
     <div class="spinner-container">
       <mat-spinner></mat-spinner>
     </div>
-  }
-  @else{
-    @if (errorMessage()) {
-      <div class="error-message">
-        {{ errorMessage() }}
-      </div>
-    }
-    @else {
-      @if (ticket$ | async; as ticket) {
-        @if (ticket) {
-          <mat-card>
-            <mat-card-header>
-              <mat-card-title>Detalle del Ticket</mat-card-title>
-            </mat-card-header>
-            <mat-card-content>
-              <div>
-                <h1>Detalle del Ticket</h1>
-                <p><strong>ID:</strong> {{ ticket.ticketId }}</p>
-                <p><strong>ID del Dueño:</strong> {{ ticket.ownerId }}</p>
-                <p><strong>Fecha:</strong> {{ ticket.visitDate | date}}</p>
-                <p><strong>Tipo:</strong> {{ ticket.type }}</p>
-                <p><strong>ID del Evento:</strong> {{ ticket.eventId }}</p>
-              </div>
-            </mat-card-content>
-          </mat-card>
-        }
-      }
-    }
-  }
+  </div>
+
+  <div *ngIf="!isLoading() && errorMessage()">
+    <div class="error-message">{{ errorMessage() }}</div>
+  </div>
+
+  <div *ngIf="!isLoading() && !errorMessage() && ticket()">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Detalle de Ticket</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <p><strong>ID:</strong> {{ ticket()?.ticketId }}</p>
+        <p><strong>ID del Dueño:</strong> {{ ticket()?.ownerId }}</p>
+        <p><strong>Fecha:</strong> {{ ticket()?.visitDate | date}}</p>
+        <p><strong>Tipo:</strong> {{ ticket()?.type }}</p>
+        <p><strong>ID del Evento:</strong> {{ ticket()?.eventId }}</p>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
   <div class="footer-button">
     <button mat-stroked-button color="primary" [routerLink]="['/tickets-summary']">Volver</button>
   </div>

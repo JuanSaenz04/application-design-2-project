@@ -1,0 +1,61 @@
+<div class="attraction-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Atracciones del Evento</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div *ngIf="isLoading()">Cargando atracciones...</div>
+      <div *ngIf="errorMessage()" class="error">{{ errorMessage() }}</div>
+      <div *ngIf="!isLoading() && !errorMessage() && attractions.length === 0" class="empty-message">No hay atracciones registradas para este evento.</div>
+
+      <div class="table-container" *ngIf="!isLoading() && attractions.length > 0">
+        <table mat-table [dataSource]="attractions" class="mat-elevation-z2 full-width-table">
+
+          <ng-container matColumnDef="attractionId">
+            <th mat-header-cell *matHeaderCellDef>Id de atracción</th>
+            <td mat-cell *matCellDef="let a">{{ a.attractionId }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef>Nombre</th>
+            <td mat-cell *matCellDef="let a">{{ a.name }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef>Acciones</th>
+            <td mat-cell *matCellDef="let a">
+              <button
+                *appHasRole="['Administrator']"
+                mat-stroked-button
+                color="warn"
+                (click)="deleteAttraction(currentEventId!, a.attractionId)">
+                Eliminar
+              </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+      </div>
+
+      <ng-container *ngIf="attractions">
+        <app-event-add-attractions
+          *appHasRole="['Administrator']"
+          [currentEventId]="currentEventId!"
+          (attractionAdded)="loadAttractions(currentEventId!)"
+          [reloadTrigger]="reloadAttractions$">
+          [currentAttractions]="attractions">
+        </app-event-add-attractions>
+      </ng-container>
+
+      <div *ngIf="isLoading()">Cargando atracciones...</div>
+
+    </mat-card-content>
+  </mat-card>
+
+  <div class="footer-button">
+    <button mat-stroked-button color="primary" [routerLink]="['/event-detail', currentEventId]">Volver</button>
+  </div>
+</div>
