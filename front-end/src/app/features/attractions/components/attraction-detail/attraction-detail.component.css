@@ -9,6 +9,12 @@ mat-card {
   max-width: 100%;
 }
 
+mat-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
 mat-card-header .title {
   display: flex;
   align-items: center;
