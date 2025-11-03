@@ -4,7 +4,13 @@
     <form>
       <mat-form-field appearance="fill">
         <mat-label>Attraction Id</mat-label>
-        <input matInput type="text" id="attractionId" name="attractionId" [(ngModel)]="attractionId">
+        <mat-select id="attractionId" name="attractionId" [(ngModel)]="attractionId">
+          @if (attractions$ | async; as attractions) {
+            @for (attraction of attractions; track attraction.attractionId) {
+              <mat-option [value]="attraction.attractionId">{{ attraction.name }}</mat-option>
+            }
+          }
+        </mat-select>
       </mat-form-field>
       <mat-form-field appearance="fill">
         <mat-label>Ticket Id</mat-label>

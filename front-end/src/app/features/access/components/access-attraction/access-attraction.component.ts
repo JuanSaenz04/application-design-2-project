@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -8,6 +8,11 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { ErrorResponse } from '../../../../models/error.model';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { AttractionService } from '../../../attractions/services/attraction.service';
+import { Observable } from 'rxjs';
+import { AttractionSummary } from '../../../attractions/models/attraction.model';
+import { MatOptionModule } from '@angular/material/core';
+import { MatSelectModule } from '@angular/material/select';
 
 @Component({
   selector: 'app-access-attraction',
@@ -17,18 +22,26 @@ import { FormsModule } from '@angular/forms';
     MatCardModule,
     MatFormFieldModule,
     MatInputModule,
-    MatButtonModule
+    MatButtonModule,
+    MatOptionModule,
+    MatSelectModule
   ],
   templateUrl: './access-attraction.component.html',
   styleUrl: './access-attraction.component.css'
 })
-export class AccessAttractionComponent {
+export class AccessAttractionComponent implements OnInit{
     accessService = inject(AccessService);
+    attractionService = inject(AttractionService);
 
+    attractions$!: Observable<AttractionSummary[]>;
     attractionId = signal<string>('');
     ticketId = signal<string>('')
     errorMessage = signal<string | null>(null);
     successMessage = signal<string | null>(null);
+
+    ngOnInit() {
+        this.attractions$ = this.attractionService.getAttractions();
+    }
 
     onSubmit() {
         this.accessService.enterAttraction(this.attractionId(), this.ticketId()).subscribe({
