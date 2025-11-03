@@ -2,13 +2,14 @@
   <span>Attraction Park</span>
   <span class="spacer"></span>
   @if (isLoggedIn()) {
-    <ng-container>
+    <ng-container>  
       <button mat-button [matMenuTriggerFor]="attractionsMenu">Atracciones</button>
       <mat-menu #attractionsMenu="matMenu">
         <button mat-menu-item routerLink="/attractions">Ver atracciones</button>
         <button *appHasRole="['Administrator']" mat-menu-item routerLink="/attractions/create">Agregar atracción</button>
         <button *appHasRole="['Administrator']" mat-menu-item routerLink="/attractions-report">Reporte de atracciones</button>
         <button *appHasRole="['Administrator', 'Operator']" mat-menu-item routerLink="/enter-attraction">Registrar acceso a atracción</button>
+        <button *appHasRole="['Administrator', 'Operator']" mat-menu-item routerLink="/exit-attraction">Registrar salida de atracción</button>
       </mat-menu>
 
       <button *appHasRole="['Administrator', 'Operator']" mat-button routerLink="/incidents">Incidentes</button>

@@ -1,0 +1,11 @@
+:host {
+  display: block;
+  padding: 20px;
+}
+
+.visits-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}

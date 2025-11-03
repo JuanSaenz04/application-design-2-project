@@ -6,3 +6,14 @@ export interface VisitCreationDTO {
 export interface VisitCreatedDTO {
     visitId: string;
 }
+
+export interface VisitDTO {
+    visitId: string;
+    entryTime: string;
+    attractionName: string;
+    userEmail: string;
+}
+
+export interface GetVisitsDTO {
+    visits: VisitDTO[];
+}

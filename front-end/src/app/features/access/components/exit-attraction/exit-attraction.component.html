@@ -1,0 +1,12 @@
+<h2>Seleccione la visita para registrar la salida:</h2>
+<div class="visits-container">
+    @if(visits$ | async; as visits) {
+        @for (visit of visits; track visit.visitId) {
+            <app-visit-card 
+              [visit]="visit"
+              [selected]="visit.visitId === selectedVisitId()"
+              (click)="selectedVisitId.set(visit.visitId)"
+            ></app-visit-card>
+        }
+    }
+</div>

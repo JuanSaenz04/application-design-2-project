@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { map, Observable } from 'rxjs';
 import { AttractionReportDTO } from '../models/report.model';
-import { VisitCreatedDTO, VisitCreationDTO } from '../models/access.model';
+import { GetVisitsDTO, VisitCreatedDTO, VisitCreationDTO, VisitDTO } from '../models/access.model';
 
 @Injectable({ providedIn: 'root' })
 export class AccessService {
@@ -24,6 +24,11 @@ export class AccessService {
     };
 
     return this.http.post<VisitCreatedDTO>(this.apiUrl, dto);
+  }
+
+  getUnexitedVisits(): Observable<VisitDTO[]> {
+    return this.http.get<GetVisitsDTO>(`${this.apiUrl}/visits/unexited`)
+        .pipe(map(response => response.visits));
   }
 }
 

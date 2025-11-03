@@ -32,6 +32,7 @@ import { SetTimeComponent } from './features/time/components/set-time/set-time.c
 import { EventAttractionsComponent } from './features/events/components/event-attractions/event-attractions.component';
 import { EventAddAttractionsComponent } from './features/events/components/event-add-attractions/event-add-attractions.component';
 import { AccessAttractionComponent } from './features/access/components/access-attraction/access-attraction.component';
+import { ExitAttractionComponent } from './features/access/components/exit-attraction/exit-attraction.component';
 
 export const routes: Routes = [
     {
@@ -195,6 +196,11 @@ export const routes: Routes = [
     {
         path: 'enter-attraction',
         component: AccessAttractionComponent,
+        canActivate: [authGuard]
+    },
+    {
+        path: 'exit-attraction',
+        component: ExitAttractionComponent,
         canActivate: [authGuard]
     }
 ];
