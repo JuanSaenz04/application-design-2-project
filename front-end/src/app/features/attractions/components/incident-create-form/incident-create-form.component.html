@@ -12,8 +12,10 @@
                 <p></p>
                 <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
                 <div *ngIf="successMessage" class="success-message">{{ successMessage }}</div>
-
                 <button mat-raised-button color="primary" type="submit">Crear Incidente</button>
+                <button mat-stroked-button color="primary" [routerLink]="['/attraction-detail', incident.attractionId]">
+                    Volver  
+                </button>
             </form>
         </mat-card-content>
     </mat-card>
