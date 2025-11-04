@@ -12,6 +12,7 @@ import { CreationResponseDTO, UserSignupDTO } from '../../models/user.model';
 import { UserService } from '../../services/user.service';
 import { AuthService } from '../../../auth/services/auth.service';
 import { Router } from '@angular/router';
+import { ErrorMessageService } from '../../../../core/services/error-message.service';
 
 @Component({
   selector: 'app-signup-form',
@@ -40,6 +41,7 @@ export class SignupFormComponent implements OnInit {
 
   userService = inject(UserService);
   authService = inject(AuthService);
+  errorMessageService = inject(ErrorMessageService);
   routes = inject(Router);
 
   ngOnInit(): void {
@@ -55,13 +57,14 @@ export class SignupFormComponent implements OnInit {
         this.routes.navigate(['/login']);
       },
       error: (error: HttpErrorResponse) => {
-        if (error.status >= 400 && error.status < 500) {
-          const errorResponse: ErrorResponse = error.error;
-          this.errorMessage.set(errorResponse.message);
-        } else {
-          this.errorMessage.set('Ha ocurrido un error inesperado. Por favor, intenta nuevamente más tarde.');
+        switch (error.status) {
+          case 409:
+            this.errorMessage.set(this.errorMessageService.getMessage('AUTH_EMAIL_IN_USE'));
+            break;
+          default:
+            this.errorMessage.set(this.errorMessageService.getGenericMessage(error.status));
+            break;
         }
-        console.error('Ha ocurrido un error al registrar tu usuario:', error);
       }
     });
   }

@@ -1,7 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { Observable } from 'rxjs';
-import { switchMap } from 'rxjs/operators';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { catchError, map, of, switchMap } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { UserDetailDTO } from '../../models/user.model';
 import { UserService } from '../../services/user.service';
@@ -10,6 +10,13 @@ import { MatListModule } from '@angular/material/list';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
+import { HttpErrorResponse } from '@angular/common/http';
+import { ErrorMessageService } from '../../../../core/services/error-message.service';
+
+type UserState =
+  | { loading: true }
+  | { loading: false; user: UserDetailDTO }
+  | { loading: false; error: string };
 
 @Component({
   selector: 'app-user-detail',
@@ -25,25 +32,45 @@ import { MatIconModule } from '@angular/material/icon';
   templateUrl: './user-detail.component.html',
   styleUrls: ['./user-detail.component.css']
 })
-export class UserDetailComponent implements OnInit {
-  user$!: Observable<UserDetailDTO>;
+export class UserDetailComponent {
+  private route = inject(ActivatedRoute);
+  private userService = inject(UserService);
+  private errorMessageService = inject(ErrorMessageService);
 
-  constructor(
-    private route: ActivatedRoute,
-    private userService: UserService
-  ) { }
-
-  ngOnInit(): void {
-    this.user$ = this.route.paramMap.pipe(
+  state = toSignal(
+    this.route.paramMap.pipe(
       switchMap(params => {
         const id = params.get('id');
-        if (id) {
-          return this.userService.getUserById(id);
+        if (!id) {
+          return of<UserState>({
+            loading: false,
+            error: 'No se ha proporcionado un ID de usuario válido.'
+          });
         }
-        // The observable returns an empty UserDetailDTO if no id is found
-        // This makes the component hang with a loading state
-        return new Observable<UserDetailDTO>();
+
+        return this.userService.getUserById(id).pipe(
+          map(user => ({ loading: false, user } as UserState)),
+          catchError((err: HttpErrorResponse) => {
+            const error = err.status === 404
+              ? this.errorMessageService.getMessage('USER_NOT_FOUND')
+              : this.errorMessageService.getGenericMessage(err.status);
+            return of<UserState>({ loading: false, error });
+          })
+        );
       })
-    );
+    ),
+    { initialValue: { loading: true } as UserState }
+  );
+
+  isLoading(state: UserState): state is { loading: true } {
+    return state.loading;
+  }
+
+  hasError(state: UserState): state is { loading: false; error: string } {
+    return !state.loading && 'error' in state;
+  }
+
+  hasUser(state: UserState): state is { loading: false; user: UserDetailDTO } {
+    return !state.loading && 'user' in state;
   }
 }
