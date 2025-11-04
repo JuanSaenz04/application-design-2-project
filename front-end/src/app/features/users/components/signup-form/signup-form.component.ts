@@ -1,12 +1,11 @@
-import { Component, inject, OnInit, signal, WritableSignal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
-import { FormsModule } from '@angular/forms';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { HttpErrorResponse } from '@angular/common/http';
-import { ErrorResponse } from '../../../../models/error.model';
 import { CommonModule } from '@angular/common';
 import { CreationResponseDTO, UserSignupDTO } from '../../models/user.model';
 import { UserService } from '../../services/user.service';
@@ -22,7 +21,7 @@ import { ErrorMessageService } from '../../../../core/services/error-message.ser
     MatFormFieldModule,
     MatInputModule,
     MatButtonModule,
-    FormsModule,
+    ReactiveFormsModule,
     MatDatepickerModule,
     CommonModule
   ],
@@ -30,31 +29,40 @@ import { ErrorMessageService } from '../../../../core/services/error-message.ser
   styleUrls: ['./signup-form.component.css']
 })
 export class SignupFormComponent implements OnInit {
-  user: UserSignupDTO = {
-    firstName: '',
-    lastName: '',
-    email: '',
-    password: '',
-    birthDate: new Date()
-  };
-  errorMessage: WritableSignal<string | null> = signal(null);
+  private fb = inject(FormBuilder);
+  private userService = inject(UserService);
+  private authService = inject(AuthService);
+  private errorMessageService = inject(ErrorMessageService);
+  private router = inject(Router);
 
-  userService = inject(UserService);
-  authService = inject(AuthService);
-  errorMessageService = inject(ErrorMessageService);
-  routes = inject(Router);
+  signupForm = this.fb.group({
+    firstName: ['', Validators.required],
+    lastName: ['', Validators.required],
+    email: ['', [Validators.required, Validators.email]],
+    password: ['', Validators.required],
+    birthDate: [new Date(), Validators.required]
+  });
+
+  errorMessage = signal<string | null>(null);
 
   ngOnInit(): void {
     if (this.authService.isLoggedIn()) {
-      this.routes.navigate(['/']);
+      this.router.navigate(['/']);
     }
   }
 
   signup() {
+    if (this.signupForm.invalid) {
+      this.errorMessage.set('Por favor, completa todos los campos requeridos correctamente.');
+      return;
+    }
+
     this.errorMessage.set(null);
-    this.userService.signUpUser(this.user).subscribe({
-      next: (response: CreationResponseDTO) => {
-        this.routes.navigate(['/login']);
+    const userData = this.signupForm.value as UserSignupDTO;
+
+    this.userService.signUpUser(userData).subscribe({
+      next: () => {
+        this.router.navigate(['/login']);
       },
       error: (error: HttpErrorResponse) => {
         switch (error.status) {

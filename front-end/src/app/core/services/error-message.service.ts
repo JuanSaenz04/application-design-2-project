@@ -6,6 +6,7 @@ export type ErrorKey =
   | 'ATTRACTION_CAPACITY_FULL'
   | 'ATTRACTION_NAME_DUPLICATE'
   | 'USER_NOT_FOUND'
+  | 'MISSING_FIELDS'
   | 'GENERIC_INVALID_DATA'
   | 'GENERIC_UNAUTHORIZED'
   | 'GENERIC_UNAUTHENTICATED'
@@ -26,6 +27,7 @@ export class ErrorMessageService {
     ['ATTRACTION_CAPACITY_FULL', 'La capacidad máxima de la atracción ha sido alcanzada. No permite nuevos ingresos.'],
     ['ATTRACTION_NAME_DUPLICATE', 'El nombre de la atracción ya existe. Por favor, elige otro nombre.'],
     ['USER_NOT_FOUND', 'Usuario no encontrado. Por favor, verifica los datos ingresados.'],
+    ['MISSING_FIELDS', 'Faltan campos obligatorios. Por favor, completa todos los campos requeridos.'],
     ['GENERIC_INVALID_DATA', 'Los datos proporcionados son inválidos. Por favor, verifica e intenta nuevamente.'],
     ['GENERIC_UNAUTHORIZED', 'No tienes permiso para realizar esta acción.'],
     ['GENERIC_UNAUTHENTICATED', 'Por favor, inicia sesión para realizar esta acción.'],
