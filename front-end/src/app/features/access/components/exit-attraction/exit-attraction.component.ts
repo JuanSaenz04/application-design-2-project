@@ -9,6 +9,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { ErrorResponse } from '../../../../models/error.model';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
+import { ErrorMessageService } from '../../../../core/services/error-message.service';
 
 @Component({
   selector: 'app-exit-attraction',
@@ -24,7 +25,8 @@ import { MatButtonModule } from '@angular/material/button';
   styleUrls: ['./exit-attraction.component.css']
 })
 export class ExitAttractionComponent implements OnInit {
-  accessService = inject(AccessService);
+  private accessService = inject(AccessService);
+  private errorMessageService = inject(ErrorMessageService);
   
   visits$!: Observable<VisitDTO[]>;
   selectedVisitId = signal<string | null>(null);
@@ -42,13 +44,8 @@ export class ExitAttractionComponent implements OnInit {
           this.selectedVisitId.set(null);
           this.errorMessage.set(null);
         },
-        error: (error: HttpErrorResponse) => {
-          if (error.status >= 400 && error.status < 500) {
-            var apiError: ErrorResponse = error.error;
-            this.errorMessage.set(`Ha ocurrido un error al registrar la salida de la atracción: ${apiError.message}`);
-          } else {
-            this.errorMessage.set("Ha ocurrido un error inesperado al registrar la salida de la atracción. Por favor, intente nuevamente más tarde.");
-          } 
+        error: (err: HttpErrorResponse) => {
+          this.errorMessage.set(this.errorMessageService.getGenericMessage(err.status));
         }
       });
     } else {
