@@ -13,6 +13,7 @@ import { Observable } from 'rxjs';
 import { AttractionSummary } from '../../../attractions/models/attraction.model';
 import { MatOptionModule } from '@angular/material/core';
 import { MatSelectModule } from '@angular/material/select';
+import { ErrorKey, ErrorMessageService } from '../../../../core/services/error-message.service';
 
 @Component({
   selector: 'app-access-attraction',
@@ -30,8 +31,9 @@ import { MatSelectModule } from '@angular/material/select';
   styleUrl: './access-attraction.component.css'
 })
 export class AccessAttractionComponent implements OnInit{
-    accessService = inject(AccessService);
-    attractionService = inject(AttractionService);
+    private accessService = inject(AccessService);
+    private attractionService = inject(AttractionService);
+    private errorMessageService = inject(ErrorMessageService);
 
     attractions$!: Observable<AttractionSummary[]>;
     attractionId = signal<string>('');
@@ -46,23 +48,49 @@ export class AccessAttractionComponent implements OnInit{
     onSubmit() {
         this.accessService.enterAttraction(this.attractionId(), this.ticketId().trim()).subscribe({
             next: (response) => {
-                this.successMessage.set(`Visita registrada con ID: ${response.visitId}`);
+                this.successMessage.set(`¡Éxito! Visita registrada con ID: ${response.visitId}`);
                 this.errorMessage.set(null);
                 this.attractionId.set('');
                 this.ticketId.set('');
             },
             error: (error: HttpErrorResponse) => {
                 this.successMessage.set(null);
-                if (error.status >= 400 && error.status < 500) {
-                    if (error.status === 400) {
-                      this.errorMessage.set("Debes ingresar un ID de ticket válido.");
-                    } else {
-                      var apiError: ErrorResponse = error.error;
-                      this.errorMessage.set(`Ha ocurrido un error al registrar la visita: ${apiError.message}`);
+                switch (error.status) {
+                  case 403:
+                    const errorResponse = error.error as ErrorResponse;
+                    let errorKey: ErrorKey;
+                    switch (errorResponse.message) {
+                      case "No valid QR tickets found for NFC access":
+                        errorKey = 'ACCESS_NO_VALID_QR_TICKET';
+                        break;
+                      case "Attraction at full capacity":
+                        errorKey = 'ATTRACTION_CAPACITY_FULL';
+                        break;
+                      case "The attraction is not accepting entries.":
+                        errorKey = 'ATTRACTION_NOT_ACCEPTING_VISITORS';
+                        break;
+                      case "Ticket not valid for today":
+                        errorKey = 'INVALID_TICKET_DATE';
+                        break;
+                      case "Minimum age not met":
+                        errorKey = 'MINIMUM_AGE_NOT_MET';
+                        break;
+                      case "The ticket does not provide access to this attraction":
+                        errorKey = 'INVALID_TICKET_FOR_ATTRACTION';
+                        break;
+                      case "Ticket is already in use":
+                        errorKey = 'TICKET_ALREADY_USED';
+                        break;
+                      default:
+                        errorKey = 'ATTRACTION_ACCESS_DENIED';
+                        return;
                     }
-                } else {
-                    this.errorMessage.set("Ha ocurrido un error inesperado al registrar la visita. Por favor, intente nuevamente más tarde.");
-                }
+                    this.errorMessage.set(this.errorMessageService.getMessage(errorKey));
+                    break;
+                  default:
+                      this.errorMessage.set(this.errorMessageService.getGenericMessage(error.status));
+                      break;
+                  }
             }
         });
     }
