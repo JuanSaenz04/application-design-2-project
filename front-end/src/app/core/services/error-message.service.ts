@@ -7,6 +7,7 @@ export type ErrorKey =
   | 'ATTRACTION_NAME_DUPLICATE'
   | 'USER_NOT_FOUND'
   | 'MISSING_FIELDS'
+  | 'MISSING_BIRTHDATE'
   | 'GENERIC_INVALID_DATA'
   | 'GENERIC_UNAUTHORIZED'
   | 'GENERIC_UNAUTHENTICATED'
@@ -28,6 +29,7 @@ export class ErrorMessageService {
     ['ATTRACTION_NAME_DUPLICATE', 'El nombre de la atracción ya existe. Por favor, elige otro nombre.'],
     ['USER_NOT_FOUND', 'Usuario no encontrado. Por favor, verifica los datos ingresados.'],
     ['MISSING_FIELDS', 'Faltan campos obligatorios. Por favor, completa todos los campos requeridos.'],
+    ['MISSING_BIRTHDATE', 'La fecha de nacimiento es obligatoria para el rol de Visitante. Por favor, ingresa una fecha válida.'],
     ['GENERIC_INVALID_DATA', 'Los datos proporcionados son inválidos. Por favor, verifica e intenta nuevamente.'],
     ['GENERIC_UNAUTHORIZED', 'No tienes permiso para realizar esta acción.'],
     ['GENERIC_UNAUTHENTICATED', 'Por favor, inicia sesión para realizar esta acción.'],
