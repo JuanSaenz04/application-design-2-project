@@ -1,6 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { catchError, map, of, startWith, Subject, switchMap } from 'rxjs';
+import { Component, effect, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
@@ -43,7 +41,8 @@ export class ProfileComponent {
   private userService = inject(UserService);
   private errorMessageService = inject(ErrorMessageService);
 
-  private reloadTrigger$ = new Subject<void>();
+  private reloadTrigger = signal(0);
+  state = signal<ProfileState>({ loading: true });
 
   isModifying = signal(false);
   modifiedUser: UserModificationDTO = {
@@ -54,25 +53,27 @@ export class ProfileComponent {
   successMessage = signal<string | null>(null);
   errorMessage = signal<string | null>(null);
 
-  state = toSignal(
-    this.reloadTrigger$.pipe(
-      startWith(undefined),
-      switchMap(() =>
-        this.userService.getUserProfile().pipe(
-          map(user => ({ loading: false, user } as ProfileState)),
-          catchError((err: HttpErrorResponse) => {
-            const error = this.errorMessageService.getGenericMessage(err.status);
-            return of<ProfileState>({ loading: false, error });
-          })
-        )
-      )
-    ),
-    { initialValue: { loading: true } as ProfileState }
-  );
+  constructor() {
+    effect(() => {
+      this.reloadTrigger();
+
+      this.state.set({ loading: true });
+
+      this.userService.getUserProfile().subscribe({
+        next: (user) => {
+          this.state.set({ loading: false, user });
+        },
+        error: (err: HttpErrorResponse) => {
+          const error = this.errorMessageService.getGenericMessage(err.status);
+          this.state.set({ loading: false, error });
+        }
+      });
+    });
+  }
 
   onEditProfile() {
     const currentState = this.state();
-    if (currentState && this.hasUser(currentState)) {
+    if (this.hasUser(currentState)) {
       this.modifiedUser = { ...currentState.user };
       this.isModifying.set(true);
       this.successMessage.set(null);
@@ -85,7 +86,7 @@ export class ProfileComponent {
       this.userService.updateUserProfile(this.modifiedUser).subscribe({
         next: () => {
           this.isModifying.set(false);
-          this.reloadTrigger$.next();
+          this.reloadTrigger.update(n => n + 1);
           this.successMessage.set('Perfil actualizado con éxito.');
           this.errorMessage.set(null);
         },
