@@ -1,4 +1,4 @@
-import { Component, ViewChild } from '@angular/core';
+import {Component, signal, ViewChild} from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -37,12 +37,14 @@ export class EventCreateFormComponent {
     additionalCost: 0
   };
 
+  successMessage = signal<string | null>(null);
   errorMessage: string | null = null;
 
   constructor(private eventService: EventService) {}
 
   createEvent() {
     this.errorMessage = null;
+    this.successMessage.set(null);
 
     this.eventService.createEvent(this.event).subscribe({
       next: (response: EventCreatedResponseDTO) => {
@@ -59,6 +61,8 @@ export class EventCreateFormComponent {
         setTimeout(() => {
           this.form.resetForm(this.event);
         }, 0);
+
+        this.successMessage.set(`Evento creado exitosamente con ID: ${response.eventId}`);
       },
       error: (error: HttpErrorResponse) => {
         if (error.status >= 400 && error.status < 500) {

@@ -35,6 +35,8 @@
 
         <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
 
+        <div *ngIf="successMessage" class="success-message">{{ successMessage() }}</div>
+
         <button mat-raised-button color="primary" type="submit">Crear evento</button>
       </form>
     </mat-card-content>
