@@ -53,7 +53,7 @@ export class SignupFormComponent implements OnInit {
 
   signup() {
     if (this.signupForm.invalid) {
-      this.errorMessage.set('Por favor, completa todos los campos requeridos correctamente.');
+      this.errorMessage.set(this.errorMessageService.getMessage('MISSING_FIELDS'));
       return;
     }
 

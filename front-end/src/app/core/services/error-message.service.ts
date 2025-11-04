@@ -28,7 +28,7 @@ export class ErrorMessageService {
     ['ATTRACTION_CAPACITY_FULL', 'La capacidad máxima de la atracción ha sido alcanzada. No permite nuevos ingresos.'],
     ['ATTRACTION_NAME_DUPLICATE', 'El nombre de la atracción ya existe. Por favor, elige otro nombre.'],
     ['USER_NOT_FOUND', 'Usuario no encontrado. Por favor, verifica los datos ingresados.'],
-    ['MISSING_FIELDS', 'Faltan campos obligatorios. Por favor, completa todos los campos requeridos.'],
+    ['MISSING_FIELDS', 'Faltan campos obligatorios. Por favor, completa todos los campos requeridos de forma correcta.'],
     ['MISSING_BIRTHDATE', 'La fecha de nacimiento es obligatoria para el rol de Visitante. Por favor, ingresa una fecha válida.'],
     ['GENERIC_INVALID_DATA', 'Los datos proporcionados son inválidos. Por favor, verifica e intenta nuevamente.'],
     ['GENERIC_UNAUTHORIZED', 'No tienes permiso para realizar esta acción.'],
