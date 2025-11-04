@@ -1,4 +1,4 @@
-import {Component, ViewChild} from '@angular/core';
+import {Component, signal, ViewChild} from '@angular/core';
 import { TicketCreationDTO } from '../../models/ticket.model';
 import { TicketService } from '../../services/ticket.service';
 import { EventService } from '../../../events/services/event.service';
@@ -43,7 +43,8 @@ export class BuyTicketComponent {
     eventId: ''
   }
 
-  errorMessage: string | null = null;
+  successMessage = signal<string | null>(null);
+  errorMessage= signal<string | null>(null);
   availableEvents: { eventId: string, name: string }[] = [];
   constructor(private ticketService: TicketService, private eventService: EventService) { }
 
@@ -54,7 +55,7 @@ export class BuyTicketComponent {
       },
       error: (error) => {
         const errorResponse: ErrorResponse = error.error;
-        this.errorMessage = errorResponse.message;
+        this.errorMessage.set(errorResponse.message);
       }
     });
   }
@@ -70,7 +71,8 @@ export class BuyTicketComponent {
   }
 
   onTicketCreate() {
-    this.errorMessage = null;
+    this.errorMessage.set(null);
+    this.successMessage.set(null);
 
     this.ticketService.buyTicket(this.ticket).subscribe({
       next: (response: TicketCreatedResponseDTO) => {
@@ -83,13 +85,15 @@ export class BuyTicketComponent {
         setTimeout(() => {
           this.form.resetForm(this.ticket);
         }, 0);
+
+        this.successMessage.set(`Ticket comprado exitosamente con ID: ${response.ticketId}`);
       },
       error: (error: HttpErrorResponse) => {
         if (error.status >= 400 && error.status < 500) {
           const errorResponse: ErrorResponse = error.error;
-          this.errorMessage = errorResponse.message;
+          this.errorMessage.set(errorResponse.message);
         } else {
-          this.errorMessage = 'An unexpected error occurred. Please try again.';
+          this.errorMessage.set('An unexpected error occurred. Please try again.');
         }
         console.error('An unexpected error occurred:', error);
       }
