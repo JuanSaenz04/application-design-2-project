@@ -1,4 +1,4 @@
-import {Component, ViewChild} from '@angular/core';
+import {Component, signal, ViewChild} from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -41,12 +41,14 @@ export class RewardCreateFormComponent {
     membershipLevelRequired: ''
   };
 
-  errorMessage: string | null = null;
+  successMessage = signal<string | null>(null);
+  errorMessage= signal<string | null>(null);
 
   constructor(private rewardService: RewardService) {}
 
   createReward() {
-    this.errorMessage = null;
+    this.errorMessage.set(null);
+    this.successMessage.set(null);
 
     this.rewardService.createReward(this.reward).subscribe({
       next: (response: RewardCreatedResponseDTO) => {
@@ -63,13 +65,15 @@ export class RewardCreateFormComponent {
         setTimeout(() => {
           this.form.resetForm(this.reward);
         }, 0);
+
+        this.successMessage.set(`Recompensa creada exitosamente con ID: ${response.rewardId}`);
       },
       error: (error: HttpErrorResponse) => {
         if (error.status >= 400 && error.status < 500) {
           const errorResponse: ErrorResponse = error.error;
-          this.errorMessage = errorResponse.message;
+          this.errorMessage.set(errorResponse.message);
         } else {
-          this.errorMessage = 'An unexpected error occurred. Please try again.';
+          this.errorMessage.set('An unexpected error occurred. Please try again.');
         }
         console.error('An unexpected error occurred:', error);
       }
