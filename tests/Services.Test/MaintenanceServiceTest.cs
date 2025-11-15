@@ -104,25 +104,6 @@ public class MaintenanceServiceTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(InvalidOperationException))]
-    public void ScheduleMaintenance_PastScheduledStart_ThrowsInvalidOperationException()
-    {
-        var attraction = new Attraction { AttractionId = Guid.NewGuid(), Name = "TestAtr2", IsActive = true };
-        _attractionRepository.Add(attraction);
-        _attractionRepository.Save();
-
-        var dto = new MaintenanceCreationDto
-        {
-            AttractionId = attraction.AttractionId,
-            ScheduledStart = _timeService.CurrentTime.AddMinutes(-30),
-            EstimatedDuration = TimeSpan.FromHours(1),
-            Description = "Test pasado"
-        };
-
-        _maintenanceService.ScheduleMaintenance(dto);
-    }
-
-    [TestMethod]
     [ExpectedException(typeof(InvalidMaintenanceDateException))]
     public void ScheduleMaintenance_PastScheduledStart_ThrowsInvalidMaintenanceDateException()
     {

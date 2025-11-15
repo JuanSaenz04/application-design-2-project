@@ -63,7 +63,7 @@ public class MaintenanceService(IRepository<Maintenance> maintenanceRepository, 
 
         if (maintenanceDto.ScheduledStart < _clock.CurrentTime)
         {
-            throw new InvalidOperationException("Cannot schedule maintenance in the past");
+            throw new InvalidMaintenanceDateException();
         }
 
         var scheduledEnd = maintenanceDto.ScheduledStart.Add(maintenanceDto.EstimatedDuration);
