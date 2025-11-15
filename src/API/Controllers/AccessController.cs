@@ -78,7 +78,17 @@ public class AccessController(IAccessService accessService) : ControllerBase
         return Ok(visits);
     }
 
+    /// <summary>
+    /// Obtiene todas las visitas que no han registrado su salida.
+    /// </summary>
+    /// <returns>Lista de visitas que aun no han registrado su salida.</returns>
+    /// <response code="200">Consulta realizada exitosamente.</response>
+    /// <response code="401">Usuario no autenticado.</response>
+    /// <response code="403">Usuario no dispone de los permisos necesarios.</response>
     [HttpGet("visits/unexited")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public ActionResult<GetVisitsDTO> GetAllUnexitedVisits()
     {
         var visits = _accessService.GetAllUnexitedVisits();
