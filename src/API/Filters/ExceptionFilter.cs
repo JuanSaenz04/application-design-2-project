@@ -66,6 +66,12 @@ public class ExceptionFilter(ILogger<ExceptionFilter> logger) : IExceptionFilter
             response.Message = context.Exception.Message;
         }
 
+        if (context.Exception is InvalidMaintenanceDateException)
+        {
+            statusCode = 400;
+            response.Message = context.Exception.Message;
+        }
+
         if (context.Exception is InvalidMembershipLevelException)
         {
             statusCode = 400;
