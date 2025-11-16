@@ -1,0 +1,50 @@
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
+import { MatCardModule } from '@angular/material/card';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatGridListModule } from '@angular/material/grid-list';
+
+@Component({
+  selector: 'app-home-page',
+  standalone: true,
+  imports: [
+    CommonModule,
+    RouterModule,
+    MatCardModule,
+    MatButtonModule,
+    MatIconModule,
+    MatGridListModule
+  ],
+  templateUrl: './home-page.component.html',
+  styleUrl: './home-page.component.css'
+})
+export class HomePageComponent {
+  features = [
+    {
+      title: 'Atracciones',
+      description: 'Explora nuestras emocionantes atracciones y vive experiencias inolvidables',
+      icon: 'roller_coaster',
+      route: '/attractions'
+    },
+    {
+      title: 'Eventos Especiales',
+      description: 'Descubre eventos exclusivos y actividades especiales durante tu visita',
+      icon: 'event',
+      route: '/events-summary'
+    },
+    {
+      title: 'Entradas',
+      description: 'Compra tus entradas y planifica tu visita al parque',
+      icon: 'confirmation_number',
+      route: '/buy-ticket'
+    },
+    {
+      title: 'Ranking',
+      description: 'Consulta el ranking de visitantes y gana recompensas por tu participación',
+      icon: 'leaderboard',
+      route: '/ranking'
+    }
+  ];
+}
