@@ -40,6 +40,8 @@ services:
       - sql-server
     networks:
       - app-network
+    volumes:
+      - ./Plugins:/app/Plugins
 
   ui:
     container_name: parque-tematico-ui
