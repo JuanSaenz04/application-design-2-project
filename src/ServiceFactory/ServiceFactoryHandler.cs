@@ -24,7 +24,10 @@ public static class ServiceFactoryHandler
             options.AddPolicy(name: AllowSpecificOrigins,
                 policy =>
                 {
-                    policy.WithOrigins("http://localhost:4200")
+                    var allowedOrigins = configuration.GetSection("Cors:AllowedOrigins").Get<string[]>()
+                                         ?? ["http://localhost:4200"];
+
+                    policy.WithOrigins(allowedOrigins)
                         .AllowAnyHeader()
                         .AllowAnyMethod();
                 });

@@ -37,7 +37,7 @@ export class AuthService {
     }
 
     loadUserProfile(): void {
-        this.http.get<UserDetailDTO>('http://localhost:5154/users/profile').subscribe(user => {
+        this.http.get<UserDetailDTO>(`${environment.apiUrl}/users/profile`).subscribe(user => {
             this.currentUserRoles.set(user.roles.map(role => role.name));
         });
     }
