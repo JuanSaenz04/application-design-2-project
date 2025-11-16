@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DataAccess;
 
-public class SqlContext(DbContextOptions<SqlContext> options) : DbContext(options)
+public class SqlContext : DbContext
 {
     public DbSet<User> Users { get; set; }
     public DbSet<Attraction> Attractions { get; set; }
@@ -18,6 +18,12 @@ public class SqlContext(DbContextOptions<SqlContext> options) : DbContext(option
     public DbSet<Reward> Rewards { get; set; }
     public DbSet<PointTransaction> PointTransactions { get; set; }
     public DbSet<Maintenance> Maintenances { get; set; }
+
+    public SqlContext(DbContextOptions<SqlContext> options)
+        : base(options)
+    {
+        Database.EnsureCreated();
+    }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

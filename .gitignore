@@ -786,4 +786,7 @@ coverage*[.json, .xml, .info]
 
 GEMINI.md
 
+# Environment variables
+.env
+
 # End of https://www.toptal.com/developers/gitignore/api/csharp,dotnetcore,aspnetcore,rider,visualstudiocode,vs
