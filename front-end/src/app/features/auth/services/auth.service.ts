@@ -4,12 +4,13 @@ import { inject, Injectable, signal } from "@angular/core";
 import { LoginRequestDTO, LoginResponseDTO } from "../models/auth.model";
 import { tap } from "rxjs";
 import { UserDetailDTO } from "../../users/models/user.model";
+import { environment } from "../../../../environments/environment";
 
 @Injectable({
     providedIn: 'root'
 })
 export class AuthService {
-    private apiUrl = 'http://localhost:5154/login';
+    private apiUrl = `${environment.apiUrl}/login`;
     private http = inject(HttpClient);
     private document = inject(DOCUMENT);
     private localStorage = this.document.defaultView?.localStorage;
