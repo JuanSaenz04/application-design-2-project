@@ -91,7 +91,7 @@ public class PointTransactionServiceTests
 
         var mapper = mapperConfig.CreateMapper();
 
-        _transactionService = new PointTransactionService(_transactionsRepository, _rewardsRepository, _scoreRepository, mapper);
+        _transactionService = new PointTransactionService(_transactionsRepository, _rewardsRepository, mapper);
         _rewardService = new RewardService(_rewardsRepository, mapper);
     }
 

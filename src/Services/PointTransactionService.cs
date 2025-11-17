@@ -8,7 +8,7 @@ using Services.Interfaces;
 
 namespace Services;
 
-public class PointTransactionService(IRepository<PointTransaction> transactionRepository, IRepository<Reward> rewardRepository, IRepository<Score> scoreRepository, IMapper mapper) : IPointTransactionService
+public class PointTransactionService(IRepository<PointTransaction> transactionRepository, IRepository<Reward> rewardRepository, IMapper mapper) : IPointTransactionService
 {
     public GetPointTransactionsResponseDTO GetTransactionsForUser(Guid userId)
     {
@@ -52,7 +52,7 @@ public class PointTransactionService(IRepository<PointTransaction> transactionRe
 
     private int GetUserPoints(Guid userId)
     {
-        return scoreRepository.GetAll(s => s.UserId == userId).Sum(t => t.AccumulatedPoints);
+        return transactionRepository.GetAll(s => s.UserId == userId).Sum(t => t.Points);
     }
 
     private void DecreaseRewardQuantity(Reward reward)
