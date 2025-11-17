@@ -413,7 +413,8 @@ namespace DataAccess.Migrations
                 {
                     b.HasOne("Domain.Attraction", null)
                         .WithMany("Incidents")
-                        .HasForeignKey("AttractionId");
+                        .HasForeignKey("AttractionId")
+                        .OnDelete(DeleteBehavior.Cascade);
                 });
 
             modelBuilder.Entity("Domain.Maintenance", b =>
@@ -426,7 +427,7 @@ namespace DataAccess.Migrations
                     b.HasOne("Domain.Incident", "Incident")
                         .WithMany()
                         .HasForeignKey("IncidentId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.ClientCascade);
 
                     b.Navigation("Attraction");
 

@@ -23,3 +23,7 @@ export interface RewardDetailDTO {
   quantity: number;
   membershipLevelRequired: string;
 }
+
+export interface RewardIdDTO {
+  rewardId: string;
+}

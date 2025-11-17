@@ -4,6 +4,9 @@ using Domain.Enums;
 using DTOs.Response.Visit;
 using Services.Exceptions;
 using Services.Interfaces;
+
+namespace Services;
+
 public class AccessService(IRepository<Attraction> attractions, IRepository<Ticket> tickets, IRepository<Visit> visits, IRepository<User> users, ITimeService clock) : IAccessService
 {
     private readonly IRepository<Attraction> _attractions = attractions;

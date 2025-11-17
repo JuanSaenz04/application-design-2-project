@@ -3,10 +3,11 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { map, Observable } from 'rxjs';
 import { AttractionReportDTO } from '../models/report.model';
 import { GetVisitsDTO, VisitCreatedDTO, VisitCreationDTO, VisitDTO } from '../models/access.model';
+import { environment } from '../../../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class AccessService {
-  private apiUrl = 'http://localhost:5154/access';
+  private apiUrl = `${environment.apiUrl}/access`;
 
   constructor(private http: HttpClient) {}
 

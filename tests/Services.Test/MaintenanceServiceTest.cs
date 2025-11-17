@@ -104,8 +104,8 @@ public class MaintenanceServiceTests
     }
 
     [TestMethod]
-    [ExpectedException(typeof(InvalidOperationException))]
-    public void ScheduleMaintenance_PastScheduledStart_ThrowsInvalidOperationException()
+    [ExpectedException(typeof(InvalidMaintenanceDateException))]
+    public void ScheduleMaintenance_PastScheduledStart_ThrowsInvalidMaintenanceDateException()
     {
         var attraction = new Attraction { AttractionId = Guid.NewGuid(), Name = "TestAtr2", IsActive = true };
         _attractionRepository.Add(attraction);

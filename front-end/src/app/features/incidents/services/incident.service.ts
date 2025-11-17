@@ -2,12 +2,13 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { IncidentDetailDTO, IncidentSummaryDTO } from '../models/incident.model';
+import { environment } from '../../../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class IncidentService {
-  private apiUrl = 'http://localhost:5154/incidents';
+  private apiUrl = `${environment.apiUrl}/incidents`;
 
   constructor(private http: HttpClient) {}
 

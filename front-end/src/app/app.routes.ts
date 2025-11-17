@@ -33,11 +33,14 @@ import { EventAttractionsComponent } from './features/events/components/event-at
 import { EventAddAttractionsComponent } from './features/events/components/event-add-attractions/event-add-attractions.component';
 import { AccessAttractionComponent } from './features/access/components/access-attraction/access-attraction.component';
 import { ExitAttractionComponent } from './features/access/components/exit-attraction/exit-attraction.component';
-import {
-  TransactionsSummaryComponent
-} from './features/transactions/components/transactions-summary/transactions-summary.component';
+import { HomePageComponent } from './shared/components/home-page/home-page.component';
+import {TransactionsSummaryComponent} from './features/transactions/components/transactions-summary/transactions-summary.component';
 
 export const routes: Routes = [
+    {
+        path: '',
+        component: HomePageComponent
+    },
     {
        path: 'login',
        component: LoginFormComponent

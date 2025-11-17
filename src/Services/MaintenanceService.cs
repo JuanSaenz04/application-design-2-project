@@ -6,6 +6,9 @@ using DTOs.Response.Incident;
 using DTOs.Response.Maintenance;
 using Services.Exceptions;
 using Services.Interfaces;
+
+namespace Services;
+
 public class MaintenanceService(IRepository<Maintenance> maintenanceRepository, IRepository<Attraction> attractionRepository, IMapper mapper, ITimeService clock, IAttractionService attractionService) : IMaintenanceService
 {
     private readonly IRepository<Maintenance> _maintenanceRepository = maintenanceRepository;
@@ -63,7 +66,7 @@ public class MaintenanceService(IRepository<Maintenance> maintenanceRepository, 
 
         if (maintenanceDto.ScheduledStart < _clock.CurrentTime)
         {
-            throw new InvalidOperationException("Cannot schedule maintenance in the past");
+            throw new InvalidMaintenanceDateException();
         }
 
         var scheduledEnd = maintenanceDto.ScheduledStart.Add(maintenanceDto.EstimatedDuration);
