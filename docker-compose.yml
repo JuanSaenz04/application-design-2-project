@@ -24,7 +24,7 @@ services:
       ConnectionStrings__DefaultConnection: "Server=sql-server,1433;Database=${DB_NAME:-ParqueTematicoVirtual};User=sa;Password=${DB_PASSWORD:-9YUNMFSxOzVlvX2KHFoIpB2WI14y6UEYJ9ZEw5LuwcA=};TrustServerCertificate=true;"
 
       # CORS Configuration
-      Cors__AllowedOrigins__0: ${CORS_ALLOWED_ORIGINS_0:-http://localhost:80}
+      Cors__AllowedOrigins__0: ${CORS_ALLOWED_ORIGINS_0:-http://localhost}
 
       # JWT Configuration
       Jwt__Key: ${JWT_KEY:-1e579ca01a734fa49238a407ede57fac24351c30451855a3d57bcf8fbfee2400}
