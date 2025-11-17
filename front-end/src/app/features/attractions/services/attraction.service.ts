@@ -4,10 +4,11 @@ import { Observable } from 'rxjs';
 import { AttractionCreationDTO, AttractionDetailDTO, AttractionSummary } from '../models/attraction.model';
 import { IncidentCreationDTO, IncidentCreationResponseDTO } from '../models/incident.model';
 import { IncidentSummaryDTO } from '../../incidents/models/incident.model';
+import { environment } from '../../../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class AttractionService {
-  private apiUrl = 'http://localhost:5154/attractions';
+  private apiUrl = `${environment.apiUrl}/attractions`;
 
   constructor(private http: HttpClient) {}
 

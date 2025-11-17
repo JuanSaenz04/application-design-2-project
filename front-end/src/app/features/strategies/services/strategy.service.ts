@@ -2,12 +2,13 @@ import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { AvailableStrategiesDTO, SetRankingStrategyDTO } from "../models/strategy.model";
+import { environment } from "../../../../environments/environment";
 
 @Injectable({
     providedIn: 'root'
 })
 export class StrategyService {
-    private apiUrl = 'http://localhost:5154/strategies'
+    private apiUrl = `${environment.apiUrl}/strategies`;
 
     constructor(private http: HttpClient) {}
     

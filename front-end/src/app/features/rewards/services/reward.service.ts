@@ -4,12 +4,13 @@ import { Observable } from 'rxjs';
 import { RewardCreationDTO, RewardCreatedResponseDTO } from '../models/reward.model';
 import {RewardSummaryDTO} from "../models/reward.model";
 import {RewardDetailDTO} from "../models/reward.model";
+import { environment } from '../../../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class RewardService {
-  private apiUrl = 'http://localhost:5154/rewards';
+  private apiUrl = `${environment.apiUrl}/rewards`;
 
   constructor(private http: HttpClient) {}
 

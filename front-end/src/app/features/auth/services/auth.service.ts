@@ -4,12 +4,13 @@ import { inject, Injectable, signal } from "@angular/core";
 import { LoginRequestDTO, LoginResponseDTO } from "../models/auth.model";
 import { tap } from "rxjs";
 import { UserDetailDTO } from "../../users/models/user.model";
+import { environment } from "../../../../environments/environment";
 
 @Injectable({
     providedIn: 'root'
 })
 export class AuthService {
-    private apiUrl = 'http://localhost:5154/login';
+    private apiUrl = `${environment.apiUrl}/login`;
     private http = inject(HttpClient);
     private document = inject(DOCUMENT);
     private localStorage = this.document.defaultView?.localStorage;
@@ -36,7 +37,7 @@ export class AuthService {
     }
 
     loadUserProfile(): void {
-        this.http.get<UserDetailDTO>('http://localhost:5154/users/profile').subscribe(user => {
+        this.http.get<UserDetailDTO>(`${environment.apiUrl}/users/profile`).subscribe(user => {
             this.currentUserRoles.set(user.roles.map(role => role.name));
         });
     }
