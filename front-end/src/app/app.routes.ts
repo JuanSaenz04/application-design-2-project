@@ -33,6 +33,9 @@ import { EventAttractionsComponent } from './features/events/components/event-at
 import { EventAddAttractionsComponent } from './features/events/components/event-add-attractions/event-add-attractions.component';
 import { AccessAttractionComponent } from './features/access/components/access-attraction/access-attraction.component';
 import { ExitAttractionComponent } from './features/access/components/exit-attraction/exit-attraction.component';
+import {
+  TransactionsSummaryComponent
+} from './features/transactions/components/transactions-summary/transactions-summary.component';
 
 export const routes: Routes = [
     {
@@ -202,5 +205,10 @@ export const routes: Routes = [
         path: 'exit-attraction',
         component: ExitAttractionComponent,
         canActivate: [authGuard]
+    },
+    {
+      path: 'transactions-summary',
+      component: TransactionsSummaryComponent,
+      canActivate: [authGuard]
     }
 ];
