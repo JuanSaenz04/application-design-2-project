@@ -1,40 +1,20 @@
 import { Component } from '@angular/core';
-import {HasRoleDirective} from '../../../auth/directives/has-role.directive';
-import {MatButton} from '@angular/material/button';
-import {MatCard, MatCardContent, MatCardHeader, MatCardTitle} from '@angular/material/card';
-import {
-  MatCell,
-  MatCellDef,
-  MatColumnDef,
-  MatHeaderCell,
-  MatHeaderRow,
-  MatHeaderRowDef,
-  MatRow, MatRowDef, MatTable
-} from '@angular/material/table';
-import {NgIf} from '@angular/common';
+import { MatTableModule } from '@angular/material/table';
 import {GetPointTransactionsResponseDTO, PointTransactionDTO} from '../../models/transaction.model';
 import {TransactionService} from '../../services/transaction.service';
 import {HttpErrorResponse} from '@angular/common/http';
 import {ErrorResponse} from '../../../../models/error.model';
+import {MatCard, MatCardContent, MatCardHeader, MatCardTitle} from "@angular/material/card";
+import {NgIf} from "@angular/common";
 
 @Component({
   selector: 'app-transactions-summary',
   imports: [
-    HasRoleDirective,
-    MatButton,
     MatCard,
     MatCardContent,
     MatCardHeader,
     MatCardTitle,
-    MatCell,
-    MatCellDef,
-    MatColumnDef,
-    MatHeaderCell,
-    MatHeaderRow,
-    MatHeaderRowDef,
-    MatRow,
-    MatRowDef,
-    MatTable,
+    MatTableModule,
     NgIf
   ],
   templateUrl: './transactions-summary.component.html',
@@ -42,7 +22,7 @@ import {ErrorResponse} from '../../../../models/error.model';
 })
 export class TransactionsSummaryComponent {
   transactions: PointTransactionDTO[] = [];
-  displayedColumns: string[] = ['name', 'actions'];
+  displayedColumns: string[] = ['pointTransactionId', 'points', 'timestamp', 'reason', 'rankingStrategyName'];
 
   errorMessage: string | null = null;
   isLoading = false;
