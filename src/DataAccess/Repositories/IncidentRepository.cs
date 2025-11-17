@@ -1,5 +1,6 @@
 ﻿using DataAccess.Interfaces;
 using Domain;
+using Microsoft.EntityFrameworkCore;
 
 namespace DataAccess.Repositories;
 
@@ -33,7 +34,9 @@ public class IncidentRepository(SqlContext context) : IRepository<Incident>
 
     public void Delete(Guid id)
     {
-        var incident = _context.Incidents.Find(id);
+        var incident = _context.Incidents
+            .Include(i => i.Maintenances)
+            .FirstOrDefault(i => i.IncidentId == id);
         if (incident is not null)
         {
             _context.Incidents.Remove(incident);
