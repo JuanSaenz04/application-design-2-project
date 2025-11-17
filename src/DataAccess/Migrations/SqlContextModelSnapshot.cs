@@ -425,7 +425,7 @@ namespace DataAccess.Migrations
                         .OnDelete(DeleteBehavior.Cascade);
 
                     b.HasOne("Domain.Incident", "Incident")
-                        .WithMany()
+                        .WithMany("Maintenances")
                         .HasForeignKey("IncidentId")
                         .OnDelete(DeleteBehavior.ClientCascade);
 
@@ -529,6 +529,11 @@ namespace DataAccess.Migrations
                     b.Navigation("Incidents");
 
                     b.Navigation("Visits");
+                });
+
+            modelBuilder.Entity("Domain.Incident", b =>
+                {
+                    b.Navigation("Maintenances");
                 });
 #pragma warning restore 612, 618
         }

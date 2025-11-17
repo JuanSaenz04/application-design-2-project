@@ -16,7 +16,7 @@ public class MaintenanceConfiguration : IEntityTypeConfiguration<Maintenance>
 
         builder
             .HasOne(m => m.Incident)
-            .WithMany()
+            .WithMany(i => i.Maintenances)
             .HasForeignKey(m => m.IncidentId)
             .OnDelete(DeleteBehavior.ClientCascade);
     }
