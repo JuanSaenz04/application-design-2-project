@@ -1,7 +1,7 @@
 ﻿import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { RewardCreationDTO, RewardCreatedResponseDTO } from '../models/reward.model';
+import {RewardCreationDTO, RewardCreatedResponseDTO, RewardIdDTO} from '../models/reward.model';
 import {RewardSummaryDTO} from "../models/reward.model";
 import {RewardDetailDTO} from "../models/reward.model";
 
@@ -23,5 +23,9 @@ export class RewardService {
 
   getRewardById(rewardId: string): Observable<RewardDetailDTO> {
     return this.http.get<RewardDetailDTO>(`${this.apiUrl}/${rewardId}`);
+  }
+
+  addRewardTrade(dto: RewardIdDTO): Observable<void> {
+    return this.http.post<void>(`http://localhost:5154/point-transactions`, dto);
   }
 }

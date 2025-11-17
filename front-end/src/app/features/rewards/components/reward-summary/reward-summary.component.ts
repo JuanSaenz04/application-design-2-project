@@ -31,6 +31,8 @@ export class RewardSummaryComponent implements OnInit {
   displayedColumns: string[] = ['name', 'actions'];
 
   errorMessage = signal<string | null>(null);
+  buyingErrorMessage = signal<string | null>(null);
+  successMessage = signal<string | null>(null);
   isLoading = signal(false);
 
   constructor(private rewardService: RewardService) {}
@@ -42,6 +44,8 @@ export class RewardSummaryComponent implements OnInit {
   loadRewards() {
     this.isLoading.set(true);
     this.errorMessage.set(null);
+    this.buyingErrorMessage.set(null);
+    this.successMessage.set(null);
 
     this.rewardService.getRewards().subscribe({
       next: (data: RewardSummaryDTO[]) => {
@@ -57,7 +61,18 @@ export class RewardSummaryComponent implements OnInit {
     });
   }
 
-  viewReward(rewardId: number) {
-    console.log(`Ver detalle de la recompensa ${rewardId}`);
+  addRewardTrade(rewardId: string) {
+    this.rewardService.addRewardTrade({ rewardId: rewardId }).subscribe({
+      next: () => {
+        this.successMessage.set(`Recompensa comprada exitosamente con ID: ${rewardId}`);
+        this.buyingErrorMessage.set(null);
+      },
+      error: (error: HttpErrorResponse) => {
+        const errorResponse: ErrorResponse = error.error;
+        this.buyingErrorMessage.set(errorResponse.message);
+        console.error(error);
+        this.successMessage.set(null);
+      }
+    });
   }
 }
