@@ -8,6 +8,8 @@ public class Incident(string reason)
     public Guid IncidentId { get; set; } = Guid.Empty;
     public DateTimeOffset? ActiveFrom { get; set; }
     public DateTimeOffset? ActiveUntil { get; set; }
+    public ICollection<Maintenance> Maintenances { get; set; } = [];
+
     public bool IsActiveAt(DateTimeOffset currentTime)
     {
         if (ActiveFrom.HasValue || ActiveUntil.HasValue)

@@ -225,4 +225,26 @@ public class IncidentTests
 
         Assert.IsTrue(incident.IsActiveAt(currentTime));
     }
+
+    [TestMethod]
+    public void Maintenances_Default_ShouldBeEmptyCollection()
+    {
+        Assert.IsNotNull(_incident.Maintenances);
+        Assert.AreEqual(0, _incident.Maintenances.Count);
+    }
+
+    [TestMethod]
+    public void Maintenances_Setter_ModifiesCollection()
+    {
+        var maintenance = new Maintenance
+        {
+            Description = "Test Maintenance"
+        };
+
+        var maintenances = new List<Maintenance> { maintenance };
+        _incident.Maintenances = maintenances;
+
+        Assert.AreEqual(1, _incident.Maintenances.Count);
+        Assert.AreEqual("Test Maintenance", _incident.Maintenances.First().Description);
+    }
 }
