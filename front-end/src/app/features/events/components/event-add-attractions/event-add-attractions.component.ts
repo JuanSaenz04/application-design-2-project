@@ -21,7 +21,6 @@ import {NgForOf, NgIf} from '@angular/common';
     ReactiveFormsModule,
     MatButton,
     FormsModule,
-    NgIf,
     NgForOf
   ],
   templateUrl: './event-add-attractions.component.html',

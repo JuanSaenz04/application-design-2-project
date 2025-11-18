@@ -33,9 +33,12 @@
           <input matInput [(ngModel)]="event.additionalCost" name="additionalCost" required type="number" />
         </mat-form-field>
 
-        <div *ngIf="errorMessage" class="error-message">{{ errorMessage() }}</div>
-
-        <div *ngIf="successMessage" class="success-message">{{ successMessage() }}</div>
+        @if (errorMessage()) {
+          <div class="error-message">{{ errorMessage() }}</div>
+        }
+        @if (successMessage()) {
+          <div class="success-message">{{ successMessage() }}</div>
+        } 
 
         <button mat-raised-button color="primary" type="submit">Crear evento</button>
       </form>
