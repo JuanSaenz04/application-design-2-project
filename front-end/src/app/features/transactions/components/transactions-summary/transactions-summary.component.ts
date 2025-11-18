@@ -15,7 +15,6 @@ import {NgIf} from "@angular/common";
     MatCardHeader,
     MatCardTitle,
     MatTableModule,
-    NgIf
   ],
   templateUrl: './transactions-summary.component.html',
   styleUrl: './transactions-summary.component.css'
