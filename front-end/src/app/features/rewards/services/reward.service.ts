@@ -27,6 +27,6 @@ export class RewardService {
   }
 
   addRewardTrade(dto: RewardIdDTO): Observable<void> {
-    return this.http.post<void>(`http://localhost:5154/point-transactions`, dto);
+    return this.http.post<void>(`${environment.apiUrl}/point-transactions`, dto);
   }
 }
