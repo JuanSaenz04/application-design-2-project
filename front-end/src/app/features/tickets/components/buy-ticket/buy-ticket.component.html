@@ -14,9 +14,11 @@
         <mat-label>Eventos: </mat-label>
         <mat-select [(ngModel)]="ticket.eventId" (selectionChange)="onEventChange($event)" name="events">
           <mat-option [value]="null">(Entrada General)</mat-option>
-          <mat-option *ngFor="let event of availableEvents" [value]="event.eventId">
-            {{ event.name }}
-          </mat-option>
+          @for (event of availableEvents; track event.eventId) {
+            <mat-option [value]="event.eventId">
+              {{ event.name }}
+            </mat-option>
+          }
         </mat-select>
 
         @if (errorMessage()) {
