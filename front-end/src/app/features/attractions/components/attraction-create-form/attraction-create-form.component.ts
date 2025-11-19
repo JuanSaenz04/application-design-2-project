@@ -68,8 +68,13 @@ export class AttractionCreateFormComponent {
             error: (error: HttpErrorResponse) => {
                 this.successMessage = null;
                 if (error.status >= 400 && error.status < 500) {
-                    const errorResponse: ErrorResponse = error.error;
-                    this.errorMessage = this.errorMessageService.getGenericMessage(error.status);
+                    switch (error.status) {
+                        case 409:
+                            this.errorMessage = this.errorMessageService.getMessage('ATTRACTION_NAME_DUPLICATE');
+                            return;
+                        default:
+                            this.errorMessage = this.errorMessageService.getGenericMessage(error.status);
+                    }
                 } else {
                     this.errorMessage = 'Ocurrió un error inesperado. Por favor, inténtelo de nuevo.';
                 }
