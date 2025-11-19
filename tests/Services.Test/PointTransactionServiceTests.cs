@@ -233,7 +233,7 @@ public class PointTransactionServiceTests
 
         var user1Id = AddTestTransactions();
 
-        Assert.ThrowsException<InvalidMembershipLevelException>(() =>
+        Assert.ThrowsException<InsufficientMembershipException>(() =>
         {
             _transactionService.AddRewardTrade(user1Id, dto);
         });

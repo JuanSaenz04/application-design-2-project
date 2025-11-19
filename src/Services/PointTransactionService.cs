@@ -38,7 +38,7 @@ public class PointTransactionService(IRepository<PointTransaction> transactionRe
 
         if (user.MembershipLevel < reward.MembershipLevelRequired)
         {
-            throw new InvalidMembershipLevelException(".");
+            throw new InsufficientMembershipException();
         }
 
         var transaction = new PointTransaction
