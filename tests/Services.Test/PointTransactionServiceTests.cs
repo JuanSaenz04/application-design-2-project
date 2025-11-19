@@ -92,7 +92,7 @@ public class PointTransactionServiceTests
 
         var mapper = mapperConfig.CreateMapper();
 
-        _transactionService = new PointTransactionService(_transactionsRepository, _rewardsRepository, mapper);
+        _transactionService = new PointTransactionService(_transactionsRepository, _rewardsRepository, _userRepository, mapper);
         _rewardService = new RewardService(_rewardsRepository, mapper);
     }
 
@@ -131,7 +131,7 @@ public class PointTransactionServiceTests
             Description = "Get a free coffee at our cafe.",
             Cost = 150,
             Quantity = 10,
-            MembershipLevelRequired = "Premium"
+            MembershipLevelRequired = "Standard"
         });
 
         var dto = new RewardIdDTO()
