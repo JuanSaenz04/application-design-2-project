@@ -2,7 +2,15 @@
   <span class="home-page-button" routerLink="/">Attraction Park</span>
   <span class="spacer"></span>
   @if (isLoggedIn()) {
-    <ng-container>  
+
+    <ng-container *appHasRole="['Visitor', 'Administrator', 'Operator']">
+      <button mat-button [matMenuTriggerFor]="managementMenu">Historial</button>
+      <mat-menu #managementMenu="matMenu">
+        <button mat-menu-item routerLink="/transactions-summary">Ver historial de transacciones</button>
+      </mat-menu>
+    </ng-container>
+
+    <ng-container>
       <button mat-button [matMenuTriggerFor]="attractionsMenu">Atracciones</button>
       <mat-menu #attractionsMenu="matMenu">
         <button mat-menu-item routerLink="/attractions">Ver atracciones</button>

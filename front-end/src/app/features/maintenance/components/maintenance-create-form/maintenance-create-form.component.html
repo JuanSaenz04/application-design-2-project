@@ -42,8 +42,13 @@
             </form>
         </mat-card-content>
         <mat-card-footer>
-            <div *ngIf="successMessage" class="success-message">{{ successMessage }}</div>
-            <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+            @if (successMessage) {
+              <div class="success-message">{{ successMessage }}</div>
+            }
+            @if (errorMessage) {
+              <div class="error-message">{{ errorMessage }}</div>
+            }
+                
         </mat-card-footer>
     </mat-card>
 </div>

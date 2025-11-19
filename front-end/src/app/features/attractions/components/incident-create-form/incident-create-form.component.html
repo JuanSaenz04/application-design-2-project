@@ -10,8 +10,13 @@
                     <input matInput placeholder="Motivo" [(ngModel)]="incident.reason" name="reason" required />
                 </mat-form-field>
                 <p></p>
-                <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
-                <div *ngIf="successMessage" class="success-message">{{ successMessage }}</div>
+                @if (errorMessage) {
+                    <div class="error-message">{{ errorMessage }}</div>
+
+                }
+                @if (successMessage) {
+                    <div class="success-message">{{ successMessage }}</div>
+                }
                 <button mat-raised-button color="primary" type="submit">Crear Incidente</button>
                 <button type="button" mat-stroked-button color="primary"
                     [routerLink]="['/attraction-detail', incident.attractionId]">

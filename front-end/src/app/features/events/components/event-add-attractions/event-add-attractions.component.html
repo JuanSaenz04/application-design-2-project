@@ -2,13 +2,17 @@
   <mat-form-field appearance="outline" class="full-width">
     <mat-label>Seleccionar atracción</mat-label>
     <mat-select [(ngModel)]="selectedAttractionId">
-      <mat-option *ngFor="let a of availableAttractions" [value]="a.attractionId">
-        {{ a.name }}
-      </mat-option>
+      @for (a of availableAttractions; track a.attractionId) {
+        <mat-option [value]="a.attractionId">
+          {{ a.name }}
+        </mat-option>
+      })
     </mat-select>
   </mat-form-field>
 
   <button mat-flat-button color="primary" [disabled]="!selectedAttractionId" (click)="addAttraction()">Añadir atracción</button>
 
-  <div *ngIf="errorMessage()" class="error-message">{{ errorMessage() }}</div>
+  @if (errorMessage()) {
+    <div class="error-message">{{ errorMessage() }}</div>
+  }
 </div>

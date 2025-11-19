@@ -64,7 +64,7 @@ export class RewardSummaryComponent implements OnInit {
   addRewardTrade(rewardId: string) {
     this.rewardService.addRewardTrade({ rewardId: rewardId }).subscribe({
       next: () => {
-        this.successMessage.set(`Recompensa comprada exitosamente con ID: ${rewardId}`);
+        this.successMessage.set(`Recompensa con ID: ${rewardId} comprada exitosamente`);
         this.buyingErrorMessage.set(null);
       },
       error: (error: HttpErrorResponse) => {

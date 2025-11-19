@@ -22,7 +22,6 @@ import { EventAddAttractionsComponent } from '../event-add-attractions/event-add
     MatCardHeader,
     MatCardTitle,
     MatTableModule,
-    NgIf,
     EventAddAttractionsComponent,
     RouterLink
   ],

@@ -34,6 +34,7 @@ import { EventAddAttractionsComponent } from './features/events/components/event
 import { AccessAttractionComponent } from './features/access/components/access-attraction/access-attraction.component';
 import { ExitAttractionComponent } from './features/access/components/exit-attraction/exit-attraction.component';
 import { HomePageComponent } from './shared/components/home-page/home-page.component';
+import {TransactionsSummaryComponent} from './features/transactions/components/transactions-summary/transactions-summary.component';
 
 export const routes: Routes = [
     {
@@ -207,5 +208,10 @@ export const routes: Routes = [
         path: 'exit-attraction',
         component: ExitAttractionComponent,
         canActivate: [authGuard]
+    },
+    {
+      path: 'transactions-summary',
+      component: TransactionsSummaryComponent,
+      canActivate: [authGuard]
     }
 ];

@@ -1,0 +1,56 @@
+<div class="transaction-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Transacciones de Puntos</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      @if (isLoading) {
+        <div>Cargando transacciones...</div>
+      }
+      @if (errorMessage) {
+        <div class="error">{{ errorMessage }}</div>
+      }
+      @if (!isLoading && !errorMessage && transactions.length === 0) {
+        <div class="empty-message">No hay transacciones registrados.</div>
+      }
+
+      @if (!isLoading && transactions.length > 0) {
+        <div class="table-container">
+            @if (!isLoading && transactions.length > 0) {
+              <table mat-table [dataSource]="transactions" class="mat-elevation-z2 full-width-table">
+        
+                    <ng-container matColumnDef="pointTransactionId">
+                        <th mat-header-cell *matHeaderCellDef>Id</th>
+                        <td mat-cell *matCellDef="let e">{{ e.pointTransactionId }}</td>
+                    </ng-container>
+        
+                    <ng-container matColumnDef="points">
+                        <th mat-header-cell *matHeaderCellDef>Puntos</th>
+                        <td mat-cell *matCellDef="let e">{{ e.points }}</td>
+                    </ng-container>
+        
+                    <ng-container matColumnDef="timestamp">
+                        <th mat-header-cell *matHeaderCellDef>Hora</th>
+                        <td mat-cell *matCellDef="let e">{{ e.timestamp }}</td>
+                    </ng-container>
+        
+                    <ng-container matColumnDef="reason">
+                        <th mat-header-cell *matHeaderCellDef>Razón</th>
+                        <td mat-cell *matCellDef="let e">{{ e.reason }}</td>
+                    </ng-container>
+        
+                    <ng-container matColumnDef="rankingStrategyName">
+                        <th mat-header-cell *matHeaderCellDef>Nombre de estrategia de ranking</th>
+                        <td mat-cell *matCellDef="let e">{{ e.rankingStrategyName }}</td>
+                    </ng-container>
+        
+                  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+              </table>
+            }
+        </div>
+      }
+    </mat-card-content>
+  </mat-card>
+</div>
