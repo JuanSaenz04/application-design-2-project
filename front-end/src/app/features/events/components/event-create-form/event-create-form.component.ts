@@ -1,4 +1,4 @@
-import {Component, signal, ViewChild} from '@angular/core';
+import {Component, inject, signal, ViewChild} from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -10,6 +10,7 @@ import { EventService } from '../../services/event.service';
 import { ErrorResponse } from '../../../../models/error.model';
 import { HttpErrorResponse } from '@angular/common/http';
 import { EventCreatedResponseDTO, EventCreationDTO } from '../../models/event.model';
+import { ErrorMessageService } from '../../../../core/services/error-message.service';
 
 @Component({
   selector: 'app-event-create-form',
@@ -40,7 +41,8 @@ export class EventCreateFormComponent {
   successMessage = signal<string | null>(null);
   errorMessage= signal<string | null>(null);
 
-  constructor(private eventService: EventService) {}
+  private eventService = inject(EventService);
+  private errorMessageService = inject(ErrorMessageService);
 
   createEvent() {
     this.errorMessage.set(null);
@@ -66,12 +68,11 @@ export class EventCreateFormComponent {
       },
       error: (error: HttpErrorResponse) => {
         if (error.status >= 400 && error.status < 500) {
-          const errorResponse: ErrorResponse = error.error;
-          this.errorMessage.set(errorResponse.message);
+          this.errorMessage.set(this.errorMessageService.getGenericMessage(error.status));
         } else {
-          this.errorMessage.set('An unexpected error occurred. Please try again.');
+          this.errorMessage.set('Ha ocurrido un error en el servidor. Por favor, intente nuevamente más tarde.');
+          console.error('An unexpected error occurred:', error);
         }
-        console.error('An unexpected error occurred:', error);
       }
     });
   }

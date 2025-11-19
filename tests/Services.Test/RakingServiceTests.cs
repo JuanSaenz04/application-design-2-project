@@ -4,6 +4,7 @@ using DataAccess.Interfaces;
 using DataAccess.Repositories;
 using DataAccess.Stores;
 using Domain;
+using Domain.Enums;
 using Services.Interfaces;
 using Services.RankingStrategies;
 
