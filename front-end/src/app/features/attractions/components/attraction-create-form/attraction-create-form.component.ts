@@ -55,6 +55,7 @@ export class AttractionCreateFormComponent {
             next: (response) => {
                 const created = response as unknown as AttractionCreatedResponseDTO;
                 console.log('Attraction created:', created);
+                    this.errorMessage = null;
                     this.successMessage = 'Atraccion creada con ID: ' + created.attractionId;
                     this.form.resetForm({
                         name: '',
@@ -65,6 +66,7 @@ export class AttractionCreateFormComponent {
                     });
             },
             error: (error: HttpErrorResponse) => {
+                this.successMessage = null;
                 if (error.status >= 400 && error.status < 500) {
                     const errorResponse: ErrorResponse = error.error;
                     this.errorMessage = this.errorMessageService.getGenericMessage(error.status);
