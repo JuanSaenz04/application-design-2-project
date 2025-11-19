@@ -24,7 +24,7 @@ public class PointTransactionService(IRepository<PointTransaction> transactionRe
     public Guid AddRewardTrade(Guid userId, RewardIdDTO dto)
     {
         var reward = rewardRepository.GetById(dto.RewardId) ?? throw new NotFoundException<Reward>(dto.RewardId);
-        var user = userRepository.GetById(userId);
+        var user = userRepository.GetById(userId) ?? throw new NotFoundException<User>(userId);
         if (reward.Quantity == 0)
         {
             throw new NoRewardsLeftException();
