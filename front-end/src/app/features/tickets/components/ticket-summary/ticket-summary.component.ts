@@ -1,13 +1,13 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatTableModule } from '@angular/material/table';
 import { MatButtonModule } from '@angular/material/button';
 import { TicketService } from '../../services/ticket.service';
 import { TicketSummaryDTO } from '../../models/ticket.model';
 import { HttpErrorResponse } from '@angular/common/http';
-import {MatCard, MatCardContent, MatCardHeader, MatCardTitle} from '@angular/material/card';
-import {ErrorResponse} from '../../../../models/error.model';
-import {RouterLink} from '@angular/router';
+import { MatCard, MatCardContent, MatCardHeader, MatCardTitle } from '@angular/material/card';
+import { ErrorResponse } from '../../../../models/error.model';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-ticket-summary',
@@ -33,7 +33,7 @@ export class TicketSummaryComponent implements OnInit {
   errorMessage: string | null = null;
   isLoading = false;
 
-  constructor(private ticketService: TicketService) {}
+  private ticketService = inject(TicketService);
 
   ngOnInit() {
     this.loadTickets();

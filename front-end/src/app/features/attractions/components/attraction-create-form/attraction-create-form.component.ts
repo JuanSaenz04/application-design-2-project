@@ -1,4 +1,4 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, inject, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -12,6 +12,7 @@ import { ErrorResponse } from '../../../../models/error.model';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatSelectModule } from '@angular/material/select';
 import { AttractionService } from '../../services/attraction.service';
+import { ErrorMessageService } from '../../../../core/services/error-message.service';
 
 
 @Component({
@@ -43,7 +44,10 @@ export class AttractionCreateFormComponent {
     successMessage: string | null = null;
     @ViewChild('attractionForm') form!: NgForm;
 
-    constructor(private attractionService: AttractionService) { }
+    constructor() { }
+
+    private attractionService = inject(AttractionService);
+    private errorMessageService = inject(ErrorMessageService);
 
     createAttraction() {
         this.errorMessage = null;
@@ -51,6 +55,7 @@ export class AttractionCreateFormComponent {
             next: (response) => {
                 const created = response as unknown as AttractionCreatedResponseDTO;
                 console.log('Attraction created:', created);
+                    this.errorMessage = null;
                     this.successMessage = 'Atraccion creada con ID: ' + created.attractionId;
                     this.form.resetForm({
                         name: '',
@@ -61,9 +66,15 @@ export class AttractionCreateFormComponent {
                     });
             },
             error: (error: HttpErrorResponse) => {
+                this.successMessage = null;
                 if (error.status >= 400 && error.status < 500) {
-                    const errorResponse: ErrorResponse = error.error;
-                    this.errorMessage = errorResponse?.message ?? 'Pedido invalido.';
+                    switch (error.status) {
+                        case 409:
+                            this.errorMessage = this.errorMessageService.getMessage('ATTRACTION_NAME_DUPLICATE');
+                            return;
+                        default:
+                            this.errorMessage = this.errorMessageService.getGenericMessage(error.status);
+                    }
                 } else {
                     this.errorMessage = 'Ocurrió un error inesperado. Por favor, inténtelo de nuevo.';
                 }

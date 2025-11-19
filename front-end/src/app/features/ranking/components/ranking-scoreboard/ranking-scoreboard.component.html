@@ -20,6 +20,11 @@
       </tbody>
     </table>
   } @else {
-    <p>Loading scoreboard...</p>
+    @if (errorMessage()) {
+      <p class="error-message">{{ errorMessage() }}</p>
+    }
+    @else {
+      <p>Cargando ranking...</p>
+    }
   }
 </div>

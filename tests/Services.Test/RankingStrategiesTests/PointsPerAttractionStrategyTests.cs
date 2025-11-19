@@ -1,4 +1,5 @@
 using Domain;
+using Domain.Enums;
 using Services.RankingStrategies;
 
 namespace Services.Test.RankingStrategiesTests;
