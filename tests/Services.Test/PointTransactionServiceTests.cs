@@ -165,6 +165,31 @@ public class PointTransactionServiceTests
     }
 
     [TestMethod]
+    public void AddRewardTrade_WhenUserDoesNotExist_ShouldThrowException()
+    {
+        var user1Id = Guid.NewGuid();
+
+        var rewardId = _rewardService.AddReward(new RewardCreationDTO()
+        {
+            Name = "Free Coffee",
+            Description = "Get a free coffee at our cafe.",
+            Cost = 1,
+            Quantity = 2,
+            MembershipLevelRequired = "Standard"
+        });
+
+        var dto = new RewardIdDTO()
+        {
+            RewardId = rewardId
+        };
+
+        Assert.ThrowsException<NotFoundException<User>>(() =>
+        {
+            _transactionService.AddRewardTrade(user1Id, dto);
+        });
+    }
+
+    [TestMethod]
     public void AddRewardTrade_WhenRewardQuantityIsZero_ShouldThrowException()
     {
         var rewardId = _rewardService.AddReward(new RewardCreationDTO()
