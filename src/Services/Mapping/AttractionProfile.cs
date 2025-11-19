@@ -1,4 +1,5 @@
 ﻿using Domain;
+using Domain.Enums;
 using DTOs.Request.Attraction;
 using DTOs.Response.Attraction;
 

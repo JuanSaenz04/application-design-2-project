@@ -1,6 +1,7 @@
 ﻿using DataAccess.Helpers;
 using DataAccess.Repositories;
 using Domain;
+using Domain.Enums;
 
 namespace DataAccess.Test;
 
