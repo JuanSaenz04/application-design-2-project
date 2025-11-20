@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatTableModule } from '@angular/material/table';
 import { MatButtonModule } from '@angular/material/button';
@@ -8,6 +8,7 @@ import {MatCard, MatCardContent, MatCardHeader, MatCardTitle} from '@angular/mat
 import {ErrorResponse} from '../../../../models/error.model';
 import { RewardSummaryDTO } from '../../models/reward.model';
 import {RouterLink} from '@angular/router';
+import { ErrorMessageService } from '../../../../core/services/error-message.service';
 
 @Component({
   selector: 'app-reward-summary',
@@ -35,7 +36,8 @@ export class RewardSummaryComponent implements OnInit {
   successMessage = signal<string | null>(null);
   isLoading = signal(false);
 
-  constructor(private rewardService: RewardService) {}
+  private rewardService = inject(RewardService);
+  private errorMessageService = inject(ErrorMessageService);
 
   ngOnInit() {
     this.loadRewards();
@@ -69,8 +71,25 @@ export class RewardSummaryComponent implements OnInit {
       },
       error: (error: HttpErrorResponse) => {
         const errorResponse: ErrorResponse = error.error;
-        this.buyingErrorMessage.set(errorResponse.message);
-        console.error(error);
+        if (error.status === 409) {
+            switch (errorResponse.message) {
+                case 'User does not have the membership level required to trade for reward':
+                    this.buyingErrorMessage.set(this.errorMessageService.getMessage('INSUFFICIENT_MEMBERSHIP_LEVEL'));
+                    break;
+                case 'User does not have enough points to trade for reward':
+                    this.buyingErrorMessage.set(this.errorMessageService.getMessage('INSUFFICIENT_POINTS'));
+                    break;
+                case 'There are no rewards left to trade':
+                    this.buyingErrorMessage.set(this.errorMessageService.getMessage('NO_REWARDS_AVAILABLE'));
+                    break;
+            }
+        } else {
+            this.buyingErrorMessage.set(this.errorMessageService.getGenericMessage(error.status));
+        }
+
+        if (error.status >= 500 && error.status < 600) {
+            console.error(`error`);
+        }
         this.successMessage.set(null);
       }
     });

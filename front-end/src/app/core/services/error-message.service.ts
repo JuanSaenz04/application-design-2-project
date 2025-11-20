@@ -15,6 +15,9 @@ export type ErrorKey =
   | 'USER_NOT_FOUND'
   | 'MISSING_FIELDS'
   | 'MISSING_BIRTHDATE'
+  | 'INSUFFICIENT_POINTS'
+  | 'INSUFFICIENT_MEMBERSHIP_LEVEL'
+  | 'NO_REWARDS_AVAILABLE'
   | 'GENERIC_INVALID_DATA'
   | 'GENERIC_UNAUTHORIZED'
   | 'GENERIC_UNAUTHENTICATED'
@@ -44,6 +47,9 @@ export class ErrorMessageService {
     ['USER_NOT_FOUND', 'Usuario no encontrado. Por favor, verifica los datos ingresados.'],
     ['MISSING_FIELDS', 'Faltan campos obligatorios. Por favor, completa todos los campos requeridos de forma correcta.'],
     ['MISSING_BIRTHDATE', 'La fecha de nacimiento es obligatoria para el rol de Visitante. Por favor, ingresa una fecha válida.'],
+    ['INSUFFICIENT_POINTS', 'No tienes puntos suficientes para canjear esta recompensa.'],
+    ['INSUFFICIENT_MEMBERSHIP_LEVEL', 'Tu nivel de membresía no es suficiente para canjear esta recompensa.'],
+    ['NO_REWARDS_AVAILABLE', 'No hay recompensas de este tipo disponibles en este momento. Por favor, vuelve más tarde.'],
     ['GENERIC_INVALID_DATA', 'Los datos proporcionados son inválidos. Por favor, verifica e intenta nuevamente.'],
     ['GENERIC_UNAUTHORIZED', 'No tienes permiso para realizar esta acción.'],
     ['GENERIC_UNAUTHENTICATED', 'Por favor, inicia sesión para realizar esta acción.'],
