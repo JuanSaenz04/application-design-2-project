@@ -7,10 +7,6 @@ CREATE DATABASE ParqueTematicoVirtual;
 -- CREATE SCHEMA dbo;
 -- ParqueTematicoVirtual.dbo.AppSettings definition
 
--- Drop table
-
--- DROP TABLE ParqueTematicoVirtual.dbo.AppSettings;
-
 CREATE TABLE ParqueTematicoVirtual.dbo.AppSettings (
 	AppSettingId uniqueidentifier NOT NULL,
 	[Key] nvarchar(450) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
@@ -24,9 +20,6 @@ CREATE TABLE ParqueTematicoVirtual.dbo.AppSettings (
 
 -- ParqueTematicoVirtual.dbo.Attractions definition
 
--- Drop table
-
--- DROP TABLE ParqueTematicoVirtual.dbo.Attractions;
 
 CREATE TABLE ParqueTematicoVirtual.dbo.Attractions (
 	AttractionId uniqueidentifier NOT NULL,
@@ -42,9 +35,6 @@ CREATE TABLE ParqueTematicoVirtual.dbo.Attractions (
 
 -- ParqueTematicoVirtual.dbo.Events definition
 
--- Drop table
-
--- DROP TABLE ParqueTematicoVirtual.dbo.Events;
 
 CREATE TABLE ParqueTematicoVirtual.dbo.Events (
 	EventId uniqueidentifier NOT NULL,
@@ -57,11 +47,20 @@ CREATE TABLE ParqueTematicoVirtual.dbo.Events (
 );
 
 
+-- ParqueTematicoVirtual.dbo.Rewards definition
+CREATE TABLE ParqueTematicoVirtual.dbo.Rewards (
+	RewardId uniqueidentifier NOT NULL,
+	Name nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	Description nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	Cost int NOT NULL,
+	Quantity int NOT NULL,
+	MembershipLevelRequired int NULL,
+	CONSTRAINT PK_Rewards PRIMARY KEY (RewardId)
+);
+
+
 -- ParqueTematicoVirtual.dbo.Roles definition
 
--- Drop table
-
--- DROP TABLE ParqueTematicoVirtual.dbo.Roles;
 
 CREATE TABLE ParqueTematicoVirtual.dbo.Roles (
 	RoleId uniqueidentifier NOT NULL,
@@ -75,9 +74,6 @@ CREATE TABLE ParqueTematicoVirtual.dbo.Roles (
 
 -- ParqueTematicoVirtual.dbo.Users definition
 
--- Drop table
-
--- DROP TABLE ParqueTematicoVirtual.dbo.Users;
 
 CREATE TABLE ParqueTematicoVirtual.dbo.Users (
 	UserId uniqueidentifier NOT NULL,
@@ -97,10 +93,6 @@ CREATE TABLE ParqueTematicoVirtual.dbo.Users (
 
 -- ParqueTematicoVirtual.dbo.[__EFMigrationsHistory] definition
 
--- Drop table
-
--- DROP TABLE ParqueTematicoVirtual.dbo.[__EFMigrationsHistory];
-
 CREATE TABLE ParqueTematicoVirtual.dbo.[__EFMigrationsHistory] (
 	MigrationId nvarchar(150) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 	ProductVersion nvarchar(32) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
@@ -110,9 +102,6 @@ CREATE TABLE ParqueTematicoVirtual.dbo.[__EFMigrationsHistory] (
 
 -- ParqueTematicoVirtual.dbo.EventAttraction definition
 
--- Drop table
-
--- DROP TABLE ParqueTematicoVirtual.dbo.EventAttraction;
 
 CREATE TABLE ParqueTematicoVirtual.dbo.EventAttraction (
 	EventId uniqueidentifier NOT NULL,
@@ -128,28 +117,60 @@ CREATE TABLE ParqueTematicoVirtual.dbo.EventAttraction (
 
 -- ParqueTematicoVirtual.dbo.Incidents definition
 
--- Drop table
-
--- DROP TABLE ParqueTematicoVirtual.dbo.Incidents;
-
 CREATE TABLE ParqueTematicoVirtual.dbo.Incidents (
 	IncidentId uniqueidentifier NOT NULL,
 	Reason nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
 	IsActive bit NOT NULL,
 	AttractionId uniqueidentifier NULL,
+	ActiveFrom datetimeoffset NULL,
+	ActiveUntil datetimeoffset NULL,
 	CONSTRAINT PK_Incidents PRIMARY KEY (IncidentId),
-	CONSTRAINT FK_Incidents_Attractions_AttractionId FOREIGN KEY (AttractionId) REFERENCES ParqueTematicoVirtual.dbo.Attractions(AttractionId)
+	CONSTRAINT FK_Incidents_Attractions_AttractionId FOREIGN KEY (AttractionId) REFERENCES ParqueTematicoVirtual.dbo.Attractions(AttractionId) ON DELETE CASCADE
 );
  CREATE NONCLUSTERED INDEX IX_Incidents_AttractionId ON ParqueTematicoVirtual.dbo.Incidents (  AttractionId ASC  )  
 	 WITH (  PAD_INDEX = OFF ,FILLFACTOR = 100  ,SORT_IN_TEMPDB = OFF , IGNORE_DUP_KEY = OFF , STATISTICS_NORECOMPUTE = OFF , ONLINE = OFF , ALLOW_ROW_LOCKS = ON , ALLOW_PAGE_LOCKS = ON  )
 	 ON [PRIMARY ] ;
 
 
+-- ParqueTematicoVirtual.dbo.Maintenances definition
+
+CREATE TABLE ParqueTematicoVirtual.dbo.Maintenances (
+	Id uniqueidentifier NOT NULL,
+	AttractionId uniqueidentifier NULL,
+	Description nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	ScheduledStart datetimeoffset NOT NULL,
+	EstimatedDuration time NOT NULL,
+	IncidentId uniqueidentifier NULL,
+	CONSTRAINT PK_Maintenances PRIMARY KEY (Id),
+	CONSTRAINT FK_Maintenances_Attractions_AttractionId FOREIGN KEY (AttractionId) REFERENCES ParqueTematicoVirtual.dbo.Attractions(AttractionId) ON DELETE CASCADE,
+	CONSTRAINT FK_Maintenances_Incidents_IncidentId FOREIGN KEY (IncidentId) REFERENCES ParqueTematicoVirtual.dbo.Incidents(IncidentId)
+);
+ CREATE NONCLUSTERED INDEX IX_Maintenances_AttractionId ON ParqueTematicoVirtual.dbo.Maintenances (  AttractionId ASC  )  
+	 WITH (  PAD_INDEX = OFF ,FILLFACTOR = 100  ,SORT_IN_TEMPDB = OFF , IGNORE_DUP_KEY = OFF , STATISTICS_NORECOMPUTE = OFF , ONLINE = OFF , ALLOW_ROW_LOCKS = ON , ALLOW_PAGE_LOCKS = ON  )
+	 ON [PRIMARY ] ;
+ CREATE NONCLUSTERED INDEX IX_Maintenances_IncidentId ON ParqueTematicoVirtual.dbo.Maintenances (  IncidentId ASC  )  
+	 WITH (  PAD_INDEX = OFF ,FILLFACTOR = 100  ,SORT_IN_TEMPDB = OFF , IGNORE_DUP_KEY = OFF , STATISTICS_NORECOMPUTE = OFF , ONLINE = OFF , ALLOW_ROW_LOCKS = ON , ALLOW_PAGE_LOCKS = ON  )
+	 ON [PRIMARY ] ;
+
+
+-- ParqueTematicoVirtual.dbo.PointTransactions definition
+
+CREATE TABLE ParqueTematicoVirtual.dbo.PointTransactions (
+	PointTransactionId uniqueidentifier NOT NULL,
+	UserId uniqueidentifier NOT NULL,
+	Points int NOT NULL,
+	[Timestamp] datetimeoffset NOT NULL,
+	Reason nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	RankingStrategyName nvarchar(MAX) COLLATE SQL_Latin1_General_CP1_CI_AS NOT NULL,
+	CONSTRAINT PK_PointTransactions PRIMARY KEY (PointTransactionId),
+	CONSTRAINT FK_PointTransactions_Users_UserId FOREIGN KEY (UserId) REFERENCES ParqueTematicoVirtual.dbo.Users(UserId) ON DELETE CASCADE
+);
+ CREATE NONCLUSTERED INDEX IX_PointTransactions_UserId ON ParqueTematicoVirtual.dbo.PointTransactions (  UserId ASC  )  
+	 WITH (  PAD_INDEX = OFF ,FILLFACTOR = 100  ,SORT_IN_TEMPDB = OFF , IGNORE_DUP_KEY = OFF , STATISTICS_NORECOMPUTE = OFF , ONLINE = OFF , ALLOW_ROW_LOCKS = ON , ALLOW_PAGE_LOCKS = ON  )
+	 ON [PRIMARY ] ;
+
+
 -- ParqueTematicoVirtual.dbo.Scores definition
-
--- Drop table
-
--- DROP TABLE ParqueTematicoVirtual.dbo.Scores;
 
 CREATE TABLE ParqueTematicoVirtual.dbo.Scores (
 	ScoreId uniqueidentifier NOT NULL,
@@ -166,10 +187,6 @@ CREATE TABLE ParqueTematicoVirtual.dbo.Scores (
 
 
 -- ParqueTematicoVirtual.dbo.Tickets definition
-
--- Drop table
-
--- DROP TABLE ParqueTematicoVirtual.dbo.Tickets;
 
 CREATE TABLE ParqueTematicoVirtual.dbo.Tickets (
 	TicketId uniqueidentifier NOT NULL,
@@ -188,10 +205,6 @@ CREATE TABLE ParqueTematicoVirtual.dbo.Tickets (
 
 -- ParqueTematicoVirtual.dbo.UserRole definition
 
--- Drop table
-
--- DROP TABLE ParqueTematicoVirtual.dbo.UserRole;
-
 CREATE TABLE ParqueTematicoVirtual.dbo.UserRole (
 	UserId uniqueidentifier NOT NULL,
 	RoleId uniqueidentifier NOT NULL,
@@ -205,10 +218,6 @@ CREATE TABLE ParqueTematicoVirtual.dbo.UserRole (
 
 
 -- ParqueTematicoVirtual.dbo.Visits definition
-
--- Drop table
-
--- DROP TABLE ParqueTematicoVirtual.dbo.Visits;
 
 CREATE TABLE ParqueTematicoVirtual.dbo.Visits (
 	VisitId uniqueidentifier NOT NULL,
