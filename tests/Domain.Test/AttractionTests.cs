@@ -218,7 +218,7 @@ public class AttractionTests
     {
         _attraction.Capacity = 5;
 
-        var result = _attraction.TryEnter();
+        var result = _attraction.TryEnter(DateTimeOffset.UtcNow);
 
         Assert.IsTrue(result);
     }
@@ -228,7 +228,7 @@ public class AttractionTests
     {
         _attraction.Capacity = 0;
 
-        var result = _attraction.TryEnter();
+        var result = _attraction.TryEnter(DateTimeOffset.UtcNow);
 
         Assert.IsFalse(result);
     }
@@ -239,7 +239,7 @@ public class AttractionTests
         _attraction.Capacity = 5;
 
         var oldOccupancy = _attraction.Occupancy;
-        _attraction.TryEnter();
+        _attraction.TryEnter(DateTimeOffset.UtcNow);
 
         Assert.AreEqual(oldOccupancy, _attraction.Occupancy);
         Assert.AreEqual(0, _attraction.Occupancy);
@@ -266,26 +266,26 @@ public class AttractionTests
     }
 
     [TestMethod]
-    public void HasActiveIncident_WithNoIncidents_ShouldBeFalse()
+    public void HasActiveIncidentAt_WithNoIncidents_ShouldBeFalse()
     {
-        Assert.IsFalse(_attraction.HasActiveIncident);
+        Assert.IsFalse(_attraction.HasActiveIncidentAt(DateTimeOffset.UtcNow));
     }
 
     [TestMethod]
-    public void HasActiveIncident_WithOneActive_ShouldBeTrue()
+    public void HasActiveIncidentAt_WithOneActive_ShouldBeTrue()
     {
         _attraction.Incidents.Add(new Incident("X"));
 
-        Assert.IsTrue(_attraction.HasActiveIncident);
+        Assert.IsTrue(_attraction.HasActiveIncidentAt(DateTimeOffset.UtcNow));
     }
 
     [TestMethod]
-    public void HasActiveIncident_WithOnlyInactive_ShouldBeFalse()
+    public void HasActiveIncidentAt_WithOnlyInactive_ShouldBeFalse()
     {
         _attraction.Incidents.Add(new Incident("X") { IsActive = false });
         _attraction.Incidents.Add(new Incident("Y") { IsActive = false });
 
-        Assert.IsFalse(_attraction.HasActiveIncident);
+        Assert.IsFalse(_attraction.HasActiveIncidentAt(DateTimeOffset.UtcNow));
     }
 
     [TestMethod]
@@ -294,7 +294,7 @@ public class AttractionTests
         _attraction.Capacity = 5;
         _attraction.IsActive = false;
 
-        var ok = _attraction.TryEnter();
+        var ok = _attraction.TryEnter(DateTimeOffset.UtcNow);
 
         Assert.IsFalse(ok);
         Assert.AreEqual(0, _attraction.Occupancy);
@@ -308,7 +308,7 @@ public class AttractionTests
         _attraction.IsActive = true;
         _attraction.Incidents.Add(new Incident("X"));
 
-        var ok = _attraction.TryEnter();
+        var ok = _attraction.TryEnter(DateTimeOffset.UtcNow);
 
         Assert.IsFalse(ok);
         Assert.AreEqual(0, _attraction.Occupancy);
@@ -320,7 +320,7 @@ public class AttractionTests
     {
         _attraction.Capacity = 3;
 
-        var ok = _attraction.TryEnter();
+        var ok = _attraction.TryEnter(DateTimeOffset.UtcNow);
 
         Assert.IsTrue(ok);
         Assert.AreEqual(0, _attraction.Occupancy);

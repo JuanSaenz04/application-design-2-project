@@ -68,4 +68,14 @@ public class RankingStrategyProviderTests
     {
         Assert.ThrowsException<InvalidStrategyNameException>(() => _provider.SetActiveStrategy("InvalidStrategy"));
     }
+
+    [TestMethod]
+    public void GetActiveStrategy_IfInvalidStrategyWasSet_ShouldReturnDefaultStrategy()
+    {
+        _store.SetValue("ActiveRankingStrategy", "InvalidStrategyName");
+
+        var activeStrategy = _provider.GetActiveStrategy();
+
+        Assert.IsInstanceOfType<PointsPerAttractionStrategy>(activeStrategy);
+    }
 }

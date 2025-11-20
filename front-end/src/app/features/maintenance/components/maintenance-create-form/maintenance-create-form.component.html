@@ -1,0 +1,54 @@
+<div class="attraction-container">
+    <mat-card>
+        <mat-card-header>
+            <div class="header-bar">
+                <mat-card-title>Crear Mantenimiento</mat-card-title>
+                <button mat-stroked-button color="primary" [routerLink]="['/attraction-detail', maintenance.attractionId]">
+                    Volver
+                </button>
+            </div>
+        </mat-card-header>
+
+        <mat-card-content>
+            <form class="attraction-form" #maintenanceForm="ngForm" (ngSubmit)="createMaintenance()">
+                <mat-form-field>
+                    <input matInput placeholder="AttractionId" [(ngModel)]="maintenance.attractionId" name="attractionId" required readonly />
+                </mat-form-field>
+
+                <mat-form-field>
+                    <mat-label>Descripción</mat-label>
+                    <input matInput placeholder="Descripción" [(ngModel)]="maintenance.description" name="description" required />
+                </mat-form-field>
+                
+                <mat-form-field appearance="fill">
+                    <mat-label>Fecha de Comienzo</mat-label>
+                    <input matInput [matDatepicker]="picker" [(ngModel)]="scheduledStartDate" name="scheduledStartDate" required>
+                    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                    <mat-datepicker #picker></mat-datepicker>
+                </mat-form-field>
+
+                <mat-form-field appearance="fill">
+                    <mat-label>Hora de Comienzo (HH:mm)</mat-label>
+                    <input matInput type="time" [(ngModel)]="scheduledStartTime" name="scheduledStartTime" required />
+                </mat-form-field>
+
+                <mat-form-field>
+                    <mat-label>Duración (HH:mm:ss)</mat-label>
+                    <input matInput placeholder="ej: 02:30:00" [(ngModel)]="maintenance.estimatedDuration" name="estimatedDuration" pattern="\d{2}:\d{2}:\d{2}" required />
+                    <mat-hint>Formato: HH:mm:ss</mat-hint>
+                </mat-form-field>
+
+                <button mat-raised-button color="primary" type="submit" [disabled]="!maintenanceForm.valid">Crear Mantenimiento</button>
+            </form>
+        </mat-card-content>
+        <mat-card-footer>
+            @if (successMessage) {
+              <div class="success-message">{{ successMessage }}</div>
+            }
+            @if (errorMessage) {
+              <div class="error-message">{{ errorMessage }}</div>
+            }
+                
+        </mat-card-footer>
+    </mat-card>
+</div>

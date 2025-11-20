@@ -1,0 +1,38 @@
+<div class="summary-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Resumen de usuarios</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      @if (state(); as s) {
+        @if (isLoading(s)) {
+          <div class="spinner-container">
+            <mat-spinner></mat-spinner>
+          </div>
+        } @else if (hasError(s)) {
+          <p class="error-message">{{ s.error }}</p>
+        } @else if (hasUsers(s)) {
+          @if (s.users.length > 0) {
+            <mat-list>
+              @for (user of s.users; track user.userId; let i = $index) {
+                <mat-list-item>
+                  <mat-icon matListItemIcon>person</mat-icon>
+                  <div matListItemTitle>{{ user.email }}</div>
+                  <div matListItemLine>ID: {{ user.userId }}</div>
+                  <button mat-icon-button [routerLink]="['/user-detail', user.userId]">
+                    <mat-icon>visibility</mat-icon>
+                  </button>
+                </mat-list-item>
+                @if (i < s.users.length - 1) {
+                  <mat-divider></mat-divider>
+                }
+              }
+            </mat-list>
+          } @else {
+            <p class="empty-message">No hay usuarios en el sistema</p>
+          }
+        }
+      }
+    </mat-card-content>
+  </mat-card>
+</div>

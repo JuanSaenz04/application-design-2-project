@@ -9,13 +9,12 @@ namespace API.Controllers;
 
 [ApiController]
 [Route("attractions")]
-[RoleAuthorize(Roles = "Administrator,Operator")]
 public class AttractionController(IAttractionService attractionService) : ControllerBase
 {
     private readonly IAttractionService _attractionService = attractionService;
 
     [HttpGet]
-    [RoleAuthorize]
+    [RoleAuthorize(Roles = "Administrator,Operator,Visitor")]
     public ActionResult<IEnumerable<AttractionSummaryDto>> GetAttractions()
     {
         var attractions = _attractionService.GetAttractionSummaries();
@@ -31,6 +30,7 @@ public class AttractionController(IAttractionService attractionService) : Contro
     }
 
     [HttpPost("{attractionId}/incidents")]
+    [RoleAuthorize(Roles = "Administrator,Operator")]
     public ActionResult AddIncidentToAttraction([FromRoute] Guid attractionId, [FromBody] IncidentDto dto)
     {
         var incidentId = _attractionService.AddIncidentToAttraction(attractionId, dto);
@@ -38,7 +38,7 @@ public class AttractionController(IAttractionService attractionService) : Contro
     }
 
     [HttpGet("{attractionId}")]
-    [RoleAuthorize]
+    [RoleAuthorize(Roles = "Administrator,Operator,Visitor")]
     public ActionResult<AttractionDetailDto> GetAttractionById([FromRoute] Guid attractionId)
     {
         var attraction = _attractionService.GetAttractionById(attractionId);
@@ -46,6 +46,7 @@ public class AttractionController(IAttractionService attractionService) : Contro
     }
 
     [HttpGet("{attractionId}/incidents")]
+    [RoleAuthorize(Roles = "Administrator,Operator")]
     public ActionResult<IEnumerable<IncidentDto>> GetIncidentsOfAttraction([FromRoute] Guid attractionId)
     {
         var incidents = _attractionService.GetIncidentsOfAttraction(attractionId);
@@ -53,6 +54,7 @@ public class AttractionController(IAttractionService attractionService) : Contro
     }
 
     [HttpPut("{attractionId}")]
+    [RoleAuthorize(Roles = "Administrator")]
     public IActionResult UpdateAttraction([FromRoute] Guid attractionId, [FromBody] AttractionCreationDto dto)
     {
         _attractionService.UpdateAttraction(attractionId, dto);

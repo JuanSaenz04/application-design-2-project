@@ -1,0 +1,39 @@
+<div class="detail-container">
+  @if (isLoading()) {
+    <div>
+      <div class="spinner-container">
+        <mat-spinner></mat-spinner>
+      </div>
+    </div>
+  }
+
+  @if (!isLoading() && errorMessage()) {
+    <div>
+      <div class="error-message">{{ errorMessage() }}</div>
+    </div>
+  }
+
+  @if (!isLoading() && !errorMessage() && reward()) {
+    <div>
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>Detalle de Recompensa</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p><strong>ID:</strong> {{ reward()?.rewardId }}</p>
+          <p><strong>Nombre:</strong> {{ reward()?.name }}</p>
+          <p><strong>Descripción:</strong> {{ reward()?.description }}</p>
+          <p><strong>Costo:</strong> {{ reward()?.cost }}</p>
+          <p><strong>Cantidad:</strong> {{ reward()?.quantity }}</p>
+          <p><strong>Nivel de Membresía Requerido:</strong> {{ reward()?.membershipLevelRequired }}</p>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  }
+
+  <div class="footer-button">
+    <button mat-stroked-button color="primary" [routerLink]="['/rewards-summary']">Volver</button>
+  </div>
+</div>
+
+

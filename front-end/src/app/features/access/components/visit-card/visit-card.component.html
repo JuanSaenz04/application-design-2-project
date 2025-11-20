@@ -1,0 +1,12 @@
+@if(visit(); as visit) {
+    <mat-card [class.selected]="selected()">
+        <mat-card-header>
+            <mat-card-title>{{ visit.attractionName }}</mat-card-title>
+            <mat-card-subtitle>Visit ID: {{ visit.visitId }}</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+            <p><strong>User:</strong> {{ visit.userEmail }}</p>
+            <p><strong>Entry Time:</strong> {{ visit.entryTime | date: 'short' }}</p>
+        </mat-card-content>
+    </mat-card>
+}

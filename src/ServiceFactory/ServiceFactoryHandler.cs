@@ -15,8 +15,24 @@ namespace ServiceFactory;
 
 public static class ServiceFactoryHandler
 {
+    public static readonly string AllowSpecificOrigins = "_allowSpecificOrigins";
+
     public static IServiceCollection AddServices(this IServiceCollection services, IConfiguration configuration)
     {
+        services.AddCors(options =>
+        {
+            options.AddPolicy(name: AllowSpecificOrigins,
+                policy =>
+                {
+                    var allowedOrigins = configuration.GetSection("Cors:AllowedOrigins").Get<string[]>()
+                                         ?? ["http://localhost:4200"];
+
+                    policy.WithOrigins(allowedOrigins)
+                        .AllowAnyHeader()
+                        .AllowAnyMethod();
+                });
+        });
+
         // ASP.NET
         services.AddHttpContextAccessor();
 
@@ -31,15 +47,18 @@ public static class ServiceFactoryHandler
         services.AddScoped<IRepository<Ticket>, TicketRepository>();
         services.AddScoped<IRepository<Visit>, VisitRepository>();
         services.AddScoped<IRepository<Score>, ScoreRepository>();
+        services.AddScoped<IRepository<Reward>, RewardRepository>();
+        services.AddScoped<IRepository<PointTransaction>, PointTransactionRepository>();
+        services.AddScoped<IRepository<Maintenance>, MaintenanceRepository>();
         services.AddScoped<IAppSettingStore, AppSettingStore>();
 
         // Strategies
-        services.AddScoped<IRankingStrategy, PointsPerAttractionStrategy>();
-        services.AddScoped<IRankingStrategy, PointsPerSpecialEventStrategy>();
-        services.AddScoped<IRankingStrategy, PointsPerComboStrategy>();
+        services.AddSingleton<IRankingStrategy, PointsPerAttractionStrategy>();
+        services.AddSingleton<IRankingStrategy, PointsPerSpecialEventStrategy>();
+        services.AddSingleton<IRankingStrategy, PointsPerComboStrategy>();
 
         // Providers and registries
-        services.AddScoped<IRankingStrategyRegistry, RankingStrategyRegistry>();
+        services.AddSingleton<IRankingStrategyRegistry, DynamicRankingStrategyRegistry>();
         services.AddScoped<IRankingStrategyProvider, RankingStrategyProvider>();
 
         // Services
@@ -57,6 +76,9 @@ public static class ServiceFactoryHandler
         services.AddScoped<ITicketService, TicketService>();
         services.AddScoped<ITokenService, TokenService>();
         services.AddScoped<IRankingService, RankingService>();
+        services.AddScoped<IRewardService, RewardService>();
+        services.AddScoped<IPointTransactionService, PointTransactionService>();
+        services.AddScoped<IMaintenanceService, MaintenanceService>();
 
         return services;
     }

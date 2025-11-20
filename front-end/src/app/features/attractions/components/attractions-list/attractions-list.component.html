@@ -1,0 +1,41 @@
+<div class="summary-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Atracciones</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      @if (attractions$ | async; as attractions) {
+      @if (attractions.length > 0) {
+      <mat-list>
+        @for (attraction of attractions; track attraction.attractionId; let i = $index) {
+        <mat-list-item>
+          <mat-icon matListItemIcon>star</mat-icon>
+          <div matListItemTitle>{{ attraction.name }}</div>
+          <div matListItemLine>
+            ID: {{ attraction.attractionId }} — {{ attraction.isActive ? 'Activa' : 'Inactiva' }}
+          </div>
+          <div matListItemLine>
+            <button mat-stroked-button color="primary"
+              [routerLink]="['/attraction-detail', attraction.attractionId]">Ver</button>
+            <button mat-stroked-button color="primary" *appHasRole="['Administrator', 'Operator']"
+              [routerLink]="['/attractions', attraction.attractionId, 'edit']">Editar</button>
+            <button mat-stroked-button color="warn" *appHasRole="['Administrator']"
+              (click)="deleteAttraction(attraction.attractionId)">Eliminar</button>
+          </div>
+        </mat-list-item>
+        @if (i < attractions.length - 1) { <mat-divider></mat-divider>
+          }
+          }
+      </mat-list>
+      } @else {
+      <p class="empty-message">No se encontraron atracciones.</p>
+      }
+      } @else {
+      <div class="spinner-container">
+        <mat-spinner></mat-spinner>
+      </div>
+      }
+    </mat-card-content>
+  </mat-card>
+</div>

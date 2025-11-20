@@ -1,4 +1,5 @@
 using Domain;
+using Domain.Enums;
 using Services.RankingStrategies;
 
 namespace Services.Test.RankingStrategiesTests;
@@ -75,7 +76,7 @@ public class PointsPerAttractionStrategyTests
         var points = _strategy.ComputePoints(visits);
 
         Assert.AreEqual(5, points.Count);
-        Assert.IsTrue(points.All(p => p.Value == 20));
+        Assert.IsTrue(points.All(p => p.Points == 20));
     }
 
     [TestMethod]
@@ -124,7 +125,10 @@ public class PointsPerAttractionStrategyTests
             CreateVisit(_testVisitors[9], AttractionType.InteractiveZone, entryTime.AddHours(4))
         };
 
-        var points = _strategy.ComputePoints(visits);
+        var transactions = _strategy.ComputePoints(visits);
+        var points = transactions
+            .GroupBy(t => t.UserId)
+            .ToDictionary(g => g.Key, g => g.Sum(t => t.Points));
 
         var expectedPoints = new Dictionary<Guid, int>
         {
@@ -182,10 +186,26 @@ public class PointsPerAttractionStrategyTests
 
         var visits = new List<Visit> { visit };
 
-        var points = _strategy.ComputePoints(visits);
+        var transactions = _strategy.ComputePoints(visits);
 
-        Assert.AreEqual(1, points.Count);
-        Assert.IsTrue(points.ContainsKey(visitor.UserId));
-        Assert.AreEqual(0, points[visitor.UserId]);
+        Assert.AreEqual(1, transactions.Count);
+        Assert.IsTrue(transactions.Any(t => t.UserId == visitor.UserId));
+        Assert.AreEqual(0, transactions.First(t => t.UserId == visitor.UserId).Points);
+    }
+
+    [TestMethod]
+    public void ComputePoints_ShouldReturnTransactionsWithProperStrategyName()
+    {
+        var entryTime = DateTime.Now.AddDays(-10);
+        var visits = new List<Visit>
+        {
+            CreateVisit(_testVisitors[0], AttractionType.RollerCoaster, entryTime),
+            CreateVisit(_testVisitors[1], AttractionType.Simulator, entryTime),
+            CreateVisit(_testVisitors[2], AttractionType.Show, entryTime)
+        };
+
+        var transactions = _strategy.ComputePoints(visits);
+
+        Assert.IsTrue(transactions.All(t => t.RankingStrategyName == _strategy.Name));
     }
 }

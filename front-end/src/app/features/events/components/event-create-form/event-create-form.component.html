@@ -1,0 +1,47 @@
+<div class="event-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Crear nuevo evento</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form class="event-form" (ngSubmit)="createEvent()" #eventForm="ngForm">
+        <mat-form-field>
+          <mat-label>Nombre del evento</mat-label>
+          <input matInput [(ngModel)]="event.name" name="name" required />
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Fecha</mat-label>
+          <input matInput [matDatepicker]="picker" [(ngModel)]="event.date" name="date" required />
+          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Hora (HH:mm)</mat-label>
+          <input matInput [(ngModel)]="event.time" name="time" required type="time" />
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Capacidad</mat-label>
+          <input matInput [(ngModel)]="event.capacity" name="capacity" required type="number" />
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Costo adicional</mat-label>
+          <input matInput [(ngModel)]="event.additionalCost" name="additionalCost" required type="number" />
+        </mat-form-field>
+
+        @if (errorMessage()) {
+          <div class="error-message">{{ errorMessage() }}</div>
+        }
+        @if (successMessage()) {
+          <div class="success-message">{{ successMessage() }}</div>
+        } 
+
+        <button mat-raised-button color="primary" type="submit">Crear evento</button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

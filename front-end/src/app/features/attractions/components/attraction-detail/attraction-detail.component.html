@@ -1,0 +1,60 @@
+@if (attraction$ | async; as attraction) {
+  <div class="detail-container">
+    <mat-card>
+      <mat-card-header>
+        <div class="title">
+          <mat-icon aria-hidden="true">attractions</mat-icon>
+          <h1>Detalle de la atracción</h1>
+        </div>
+        <button mat-stroked-button color="primary" routerLink="/attractions">
+          Volver
+        </button>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="details-grid">
+          <div class="label">ID</div>
+          <div class="value">{{ attraction.attractionId }}</div>
+
+          <div class="label">Nombre</div>
+          <div class="value">{{ attraction.name }}</div>
+
+          <div class="label">Capacidad</div>
+          <div class="value">{{ attraction.capacity }}</div>
+
+          <div class="label">Capacidad restante</div>
+          <div class="value">{{ attraction.remainingCapacity }}</div>
+
+          <div class="label">Tipo</div>
+          <div class="value">{{ attraction.type }}</div>
+
+          <div class="label">Edad mínima</div>
+          <div class="value">{{ attraction.minimumAge }}</div>
+
+          <div class="label">Está activa</div>
+          <div class="value status" [class.active]="attraction.isActive" [class.inactive]="!attraction.isActive">
+            {{ attraction.isActive ? 'Sí' : 'No' }}
+          </div>
+
+          <div class="label">Incidentes activos</div>
+          <div class="value status" [class.active]="attraction.hasActiveIncident" [class.inactive]="!attraction.hasActiveIncident">
+            {{ attraction.hasActiveIncident ? 'Sí' : 'No' }}
+          </div>
+        </div>
+        <div class="detail-actions">
+          <button mat-stroked-button color="primary" *appHasRole="['Administrator']"
+            [routerLink]="['/attractions', attraction.attractionId, 'create-maintenance']">Crear mantenimiento</button>
+          <button mat-stroked-button color="primary" *appHasRole="['Administrator', 'Operator']"
+            [routerLink]="['/attractions', attraction.attractionId, 'create-incident']">Crear incidente</button>
+        </div>
+        <mat-divider class="section-divider"></mat-divider>
+        <app-incident-list [attractionId]="attraction.attractionId" *appHasRole="['Administrator', 'Operator']"></app-incident-list>
+      </mat-card-content>
+    </mat-card>
+  </div>
+} @else {
+  <div class="spinner-container">
+    <mat-icon>hourglass_empty</mat-icon>
+    <span>Cargando detalles de la atracción...</span>
+  </div>
+}
+

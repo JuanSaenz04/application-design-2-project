@@ -134,6 +134,7 @@ public class IncidentRepositoryTest
     {
         var incidence = new Incident("To be deleted");
         _repository.Add(incidence);
+        _repository.Save();
 
         _repository.Delete(incidence.IncidentId);
         _repository.Save();

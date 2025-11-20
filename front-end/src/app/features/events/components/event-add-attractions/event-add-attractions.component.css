@@ -1,0 +1,17 @@
+.add-attraction-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.full-width {
+  padding-top: 20px;
+  width: 300px;
+}
+
+.error-message {
+  color: red;
+  margin-bottom: 16px;
+  text-align: center;
+}

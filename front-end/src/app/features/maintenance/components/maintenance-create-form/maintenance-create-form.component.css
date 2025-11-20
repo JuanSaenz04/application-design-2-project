@@ -1,0 +1,43 @@
+.attraction-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+mat-card {
+  width: 720px;
+  max-width: 100%;
+}
+
+mat-card-header {
+  padding-right: 16px;
+}
+
+.header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.attraction-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+.attraction-form button[type="submit"] {
+  justify-self: end;
+}
+
+.success-message {
+  color: #2e7d32; 
+}
+
+.error-message {
+  color: #c62828; 
+}

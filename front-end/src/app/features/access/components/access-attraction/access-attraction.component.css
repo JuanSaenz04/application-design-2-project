@@ -1,0 +1,32 @@
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+mat-card {
+  width: 400px;
+  margin-top: 40px;
+}
+
+mat-card-title {
+  text-align: center;
+  font-size: 24px;
+  margin: 16px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+.success-message {
+  color: green;
+}
+
+.error-message {
+  color: red;
+  margin-bottom: 16px;
+  text-align: center;
+}

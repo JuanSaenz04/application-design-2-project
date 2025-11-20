@@ -7,7 +7,7 @@ namespace API.Controllers;
 
 [ApiController]
 [Route("ranking")]
-[RoleAuthorize(Roles = "Administrator")]
+[RoleAuthorize]
 public class RankingController(IRankingService rankingService) : ControllerBase
 {
     [HttpGet]

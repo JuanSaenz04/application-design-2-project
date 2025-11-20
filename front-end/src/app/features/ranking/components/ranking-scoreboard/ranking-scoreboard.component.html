@@ -1,0 +1,30 @@
+<div class="container">
+  <h2>Ranking Scoreboard</h2>
+  @if (scoreboard$ | async; as scoreboard) {
+    <table>
+      <thead>
+        <tr>
+          <th>User</th>
+          <th>Email</th>
+          <th>Total Score</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (user of scoreboard.topVisitors; track user.userId) {
+          <tr>
+            <td>{{ user.userId }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.totalScore }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else {
+    @if (errorMessage()) {
+      <p class="error-message">{{ errorMessage() }}</p>
+    }
+    @else {
+      <p>Cargando ranking...</p>
+    }
+  }
+</div>

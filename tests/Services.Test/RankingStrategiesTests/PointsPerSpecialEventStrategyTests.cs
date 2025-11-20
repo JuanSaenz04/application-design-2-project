@@ -1,4 +1,5 @@
 using Domain;
+using Domain.Enums;
 using Services.RankingStrategies;
 
 namespace Services.Test.RankingStrategiesTests;
@@ -96,7 +97,10 @@ public class PointsPerSpecialEventStrategyTests
             // Visitors 4-10: No visits --> 0 points
         };
 
-        var topVisitors = _strategy.ComputePoints(visits);
+        var transactions = _strategy.ComputePoints(visits);
+        var topVisitors = transactions
+            .GroupBy(t => t.UserId)
+            .ToDictionary(g => g.Key, g => g.Sum(t => t.Points));
 
         var expectedPoints = new Dictionary<Guid, int>
         {
@@ -142,7 +146,10 @@ public class PointsPerSpecialEventStrategyTests
             new Visit(DateTime.Now.AddDays(-2), DateTime.Now.AddDays(-2).AddHours(1), attractionNotIncluded, specialTicket, visitor)
         };
 
-        var topVisitors = _strategy.ComputePoints(visits);
+        var transactions = _strategy.ComputePoints(visits);
+        var topVisitors = transactions
+            .GroupBy(t => t.UserId)
+            .ToDictionary(g => g.Key, g => g.Sum(t => t.Points));
 
         Assert.AreEqual(1, topVisitors.Count);
         Assert.IsTrue(topVisitors.ContainsKey(visitor.UserId));
@@ -161,5 +168,19 @@ public class PointsPerSpecialEventStrategyTests
         _strategy.ComputePoints(visits);
 
         Assert.IsTrue(visits.All(v => v.AccountedForPoints));
+    }
+
+    [TestMethod]
+    public void ComputePoints_ShouldReturnTransactionsWithProperStrategyName()
+    {
+        var visits = new List<Visit>
+        {
+            CreateVisit(_testVisitors[0], AttractionType.RollerCoaster, DateTime.Now.AddDays(-1), true),
+            CreateVisit(_testVisitors[1], AttractionType.Show, DateTime.Now.AddDays(-2))
+        };
+
+        var transactions = _strategy.ComputePoints(visits);
+
+        Assert.IsTrue(transactions.All(t => t.RankingStrategyName == _strategy.Name));
     }
 }

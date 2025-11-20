@@ -1,0 +1,28 @@
+.summary-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+mat-card {
+  width: 600px;
+  max-width: 100%;
+}
+
+.header-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px 16px 0 16px;
+}
+
+.spinner-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.empty-message {
+  text-align: center;
+  padding: 2rem;
+}

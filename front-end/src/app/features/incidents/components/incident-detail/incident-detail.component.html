@@ -1,0 +1,22 @@
+<div class="detail-container">
+  @if (incident$ | async; as incident) {
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Incidente {{ incident.incidentId }}</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="incident-details">
+        <p><strong>ID:</strong> {{ incident.incidentId }}</p>
+        <p><strong>Motivo:</strong> {{ incident.reason }}</p>
+        @if(!incident.activeFrom && !incident.activeUntil) {
+        <p><strong>Activo:</strong> {{ incident.isActive ? 'Sí' : 'No' }}</p>
+        }
+        @if(incident.activeFrom && incident.activeUntil) {
+        <p><strong>Mantenimiento desde:</strong> {{ incident.activeFrom | date }}</p>
+        <p><strong>Mantenimiento hasta:</strong> {{ incident.activeUntil | date }}</p>
+        }
+      </div>
+    </mat-card-content>
+  </mat-card>
+  }
+</div>

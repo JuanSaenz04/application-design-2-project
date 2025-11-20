@@ -1,0 +1,49 @@
+.full-width-table {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.event-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.event-container mat-card {
+  min-width: 600px;
+  max-width: 90vw;
+  width: auto;
+}
+
+.table-container {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.error-message {
+  color: red;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+mat-card-header {
+  display: flex;
+  justify-content: center;
+  position: sticky;
+}
+
+.empty-message {
+  text-align: center;
+  margin: 20px 0;
+  color: #666;
+}
+
+td[mat-cell] button {
+  margin-right: 8px;
+}
+
+td[mat-cell] button:last-child {
+  margin-right: 0;
+}
+

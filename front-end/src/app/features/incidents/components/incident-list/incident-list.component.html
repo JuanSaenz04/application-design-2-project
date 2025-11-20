@@ -1,0 +1,35 @@
+<div class="incident-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Incidentes</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      @if (incidents$ | async; as incidents) {
+      @if (incidents.length > 0) {
+      <mat-list>
+        @for (incident of incidents; track incident.incidentId; let i = $index) {
+        <mat-list-item>
+          <mat-icon matListItemIcon>warning</mat-icon>
+          <div matListItemTitle>{{ incident.reason }}</div>
+          <div matListItemLine>ID: {{ incident.incidentId }}</div>
+          <button mat-stroked-button color="primary" *appHasRole="['Administrator', 'Operator']"
+            [routerLink]="['/incident-detail', incident.incidentId]">Ver</button>
+          <button mat-stroked-button color="primary" *appHasRole="['Administrator', 'Operator']"
+            [routerLink]="['/incidents', incident.incidentId, 'edit']">Editar</button>
+          <button mat-stroked-button color="warn" *appHasRole="['Administrator', 'Operator']" (click)="deleteIncident(incident.incidentId)">Eliminar</button>
+        </mat-list-item>
+        @if (i < incidents.length - 1) { <mat-divider></mat-divider>
+          }
+          }
+      </mat-list>
+      } @else {
+      <p class="empty-message">No se encontraron incidentes.</p>
+      }
+      } @else {
+      <div class="spinner-container">
+        <mat-spinner></mat-spinner>
+      </div>
+      }
+    </mat-card-content>
+  </mat-card>
+</div>

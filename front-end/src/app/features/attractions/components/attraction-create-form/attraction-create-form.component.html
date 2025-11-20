@@ -1,0 +1,46 @@
+<mat-card class="attraction-container">
+    <mat-card-header>
+        <mat-card-title>Crear Atracción</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+        <form #attractionForm="ngForm" class="attraction-form" (ngSubmit)="createAttraction()">
+            <mat-form-field>
+                <input matInput placeholder="Name" [(ngModel)]="attraction.name" name="name" required />
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+                <mat-label>Type</mat-label>
+                <mat-select [(ngModel)]="attraction.type" name="type" required>
+                    <mat-option value="RollerCoaster">Montaña Rusa</mat-option>
+                    <mat-option value="Simulator">Simulador</mat-option>
+                    <mat-option value="Show">Espectáculo</mat-option>
+                    <mat-option value="InteractiveZone">Zona Interactiva</mat-option>
+                </mat-select>
+            </mat-form-field>
+
+            <mat-form-field>
+                <mat-label>Capacidad</mat-label>
+                <input matInput placeholder="Capacidad" [(ngModel)]="attraction.capacity" name="capacity" required
+                    type="number" />
+            </mat-form-field>
+
+            <mat-form-field>
+                <mat-label>Edad mínima</mat-label>
+                <input matInput placeholder="Edad mínima" [(ngModel)]="attraction.minimumAge" name="minimumAge" required
+                    type="number" />
+            </mat-form-field>
+
+            <mat-checkbox [(ngModel)]="attraction.isActive" name="isActive">¿Establecer Activa?</mat-checkbox>
+
+            <button mat-raised-button color="primary" type="submit">Crear Atracción</button>
+        </form>
+    </mat-card-content>
+    <mat-card-footer>
+        @if (successMessage) {
+        <div class="success-message">{{ successMessage }}</div>
+        }
+        @if (errorMessage) {
+        <div class="error-message">{{ errorMessage }}</div>
+        }
+    </mat-card-footer>
+</mat-card>

@@ -9,6 +9,7 @@ public class RankingService(
     IRepository<Score> scoreRepository,
     IRepository<Visit> visitRepository,
     IRepository<User> userRepository,
+    IRepository<PointTransaction> transactionRepository,
     ITimeService timeService,
     IRankingStrategyProvider strategyProvider) : IRankingService
 {
@@ -57,7 +58,15 @@ public class RankingService(
             .GetAll(v => !v.AccountedForPoints && DateOnly.FromDateTime(v.EntryTime.LocalDateTime) == date)
             .ToList();
 
-        var newPointsPerUser = ActiveStrategy.ComputePoints(visitsInWindow);
+        var transactions = ActiveStrategy.ComputePoints(visitsInWindow);
+
+        transactions.ForEach(t => t.Timestamp = now);
+        transactions.ForEach(transactionRepository.Add);
+
+        var newPointsPerUser = transactions
+            .GroupBy(t => t.UserId)
+            .Select(g => (UserId: g.Key, NewPoints: g.Sum(t => t.Points)))
+            .ToList();
 
         foreach (var (userId, newPoints) in newPointsPerUser)
         {

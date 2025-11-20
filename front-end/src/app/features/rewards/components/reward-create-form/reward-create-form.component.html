@@ -1,0 +1,51 @@
+<div class="reward-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Crear una nueva recompensa</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form class="reward-form" (ngSubmit)="createReward()" #rewardForm="ngForm">
+        <mat-form-field appearance="fill">
+          <mat-label>Nombre</mat-label>
+          <input matInput placeholder="Nombre de la recompensa" [(ngModel)]="reward.name" name="name" required />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Descripción</mat-label>
+          <input matInput placeholder="Descripción" [(ngModel)]="reward.description" name="description" required />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Coste</mat-label>
+          <input matInput placeholder="Coste" [(ngModel)]="reward.cost" name="cost" required type="number" />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Cantidad</mat-label>
+          <input matInput placeholder="Cantidad" [(ngModel)]="reward.quantity" name="quantity" required type="number" />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Nivel de Membresía Requerido</mat-label>
+          <mat-select [(ngModel)]="reward.membershipLevelRequired" name="membershipLevelRequired" required>
+            <mat-option value="Standard">Standard</mat-option>
+            <mat-option value="Premium">Premium</mat-option>
+            <mat-option value="VIP">VIP</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        @if (errorMessage()) {
+          <div class="error-message">{{ errorMessage() }}</div>
+        }
+
+        @if (successMessage()) {
+          <div class="success-message">{{ successMessage() }}</div>
+        }
+            
+
+        <button mat-raised-button color="primary" type="submit">Crear recompensa</button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

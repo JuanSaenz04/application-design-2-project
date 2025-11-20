@@ -9,10 +9,10 @@ namespace API.Controllers;
 
 [ApiController]
 [Route("users")]
-[RoleAuthorize(Roles = "Administrator")]
 public class UsersController(IUserService userService, ITicketService ticketService, ICurrentUserService currentUserService) : ControllerBase
 {
     [HttpGet]
+    [RoleAuthorize(Roles = "Administrator")]
     public ActionResult<IEnumerable<UserSummaryDTO>> GetUserSummariesList()
     {
         var users = userService.GetUserSummariesList();
@@ -20,6 +20,7 @@ public class UsersController(IUserService userService, ITicketService ticketServ
     }
 
     [HttpPost]
+    [RoleAuthorize(Roles = "Administrator")]
     public ActionResult<UserCreatedResponseDTO> AddUserWithRoles([FromBody] UserCreationDTO dto)
     {
         var userId = userService.AddUserWithRoles(dto);
@@ -40,6 +41,7 @@ public class UsersController(IUserService userService, ITicketService ticketServ
     }
 
     [HttpGet("{userId}")]
+    [RoleAuthorize(Roles = "Administrator")]
     public ActionResult<UserDetailDTO> GetUserById([FromRoute] Guid userId)
     {
         var user = userService.GetUserById(userId);

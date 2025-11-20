@@ -1,0 +1,87 @@
+<div class="profile-container">
+  @if (state(); as s) {
+    @if (isLoading(s)) {
+      <div class="spinner-container">
+        <mat-spinner></mat-spinner>
+      </div>
+    } @else if (hasError(s)) {
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>Error</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p>{{ s.error }}</p>
+        </mat-card-content>
+      </mat-card>
+    } @else if (hasUser(s)) {
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>{{ isModifying() ? 'Edit Your Profile' : 'Your Profile' }}</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          @if (isModifying()) {
+            <form (ngSubmit)="onSaveProfile()" class="profile-form" id="profileForm">
+              <mat-form-field appearance="outline">
+                <mat-label>First Name</mat-label>
+                <input matInput [(ngModel)]="modifiedUser.firstName" name="firstName" required>
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>Last Name</mat-label>
+                <input matInput [(ngModel)]="modifiedUser.lastName" name="lastName" required>
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>Email</mat-label>
+                <input matInput type="email" [(ngModel)]="modifiedUser.email" name="email" required>
+              </mat-form-field>
+            </form>
+          } @else {
+            <div class="profile-details">
+              <p><strong>ID:</strong> {{ s.user.userId }}</p>
+              <p><strong>First Name:</strong> {{ s.user.firstName }}</p>
+              <p><strong>Last Name:</strong> {{ s.user.lastName }}</p>
+              <p><strong>Email:</strong> {{ s.user.email }}</p>
+              @if(s.user.birthDate) {
+                <p><strong>Birth Date:</strong> {{ s.user.birthDate | date }}</p>
+              }
+              @if(s.user.membershipLevel) {
+                <p><strong>Membership Level:</strong> {{ s.user.membershipLevel }}</p>
+              }
+            </div>
+
+            <mat-divider></mat-divider>
+
+            <h2>Roles</h2>
+            @if(s.user.roles && s.user.roles.length > 0) {
+              <mat-list>
+                @for (role of s.user.roles; track role.roleId) {
+                  <mat-list-item>{{ role.name }}</mat-list-item>
+                }
+              </mat-list>
+            } @else {
+              <p>No roles assigned.</p>
+            }
+          }
+        </mat-card-content>
+        <mat-card-actions align="end">
+          @if (isModifying()) {
+            <button mat-button (click)="onCancelEdit()">Cancel</button>
+            <button mat-raised-button color="primary" type="submit" form="profileForm">Save</button>
+          } @else {
+            <button mat-raised-button color="primary" (click)="onEditProfile()">
+              <mat-icon>edit</mat-icon>
+              Edit Profile
+            </button>
+          }
+        </mat-card-actions>
+        <mat-card-footer>
+          @if (successMessage()) {
+              <div class="success-message">{{ successMessage() }}</div>
+          }
+          @if (errorMessage()) {
+              <div class="error-message">{{ errorMessage() }}</div>
+          }
+      </mat-card-footer>
+      </mat-card>
+    }
+  }
+</div>

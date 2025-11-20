@@ -9,10 +9,11 @@ using Services.Interfaces;
 
 namespace Services;
 
-public class AttractionService(IRepository<Attraction> attractionRepository, IMapper mapper) : IAttractionService
+public class AttractionService(IRepository<Attraction> attractionRepository, IMapper mapper, ITimeService clock) : IAttractionService
 {
     private readonly IRepository<Attraction> _attractionRepository = attractionRepository;
     private readonly IMapper _mapper = mapper;
+    private readonly ITimeService _clock = clock;
     public IEnumerable<AttractionSummaryDto> GetAttractionSummaries()
     {
         return _mapper.Map<IEnumerable<AttractionSummaryDto>>(_attractionRepository.GetAll());
@@ -20,7 +21,14 @@ public class AttractionService(IRepository<Attraction> attractionRepository, IMa
 
     public AttractionDetailDto? GetAttractionById(Guid id)
     {
-        return _mapper.Map<AttractionDetailDto>(_attractionRepository.GetById(id));
+        var attraction = _attractionRepository.GetById(id);
+        var dto = _mapper.Map<AttractionDetailDto>(attraction);
+        if (attraction is not null)
+        {
+            dto.HasActiveIncident = attraction.HasActiveIncidentAt(_clock.CurrentTime);
+        }
+
+        return dto;
     }
 
     public Guid AddAttraction(AttractionCreationDto dto)

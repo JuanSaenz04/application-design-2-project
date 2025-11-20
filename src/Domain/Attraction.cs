@@ -1,4 +1,6 @@
-﻿namespace Domain;
+﻿using Domain.Enums;
+
+namespace Domain;
 
 public class Attraction
 {
@@ -62,8 +64,6 @@ public class Attraction
     public int RemainingCapacity => Math.Max(0, Capacity - Occupancy);
     public bool IsActive { get; set; } = true;
     public ICollection<Incident> Incidents { get; } = [];
-
-    public bool HasActiveIncident => Incidents.Any(i => i.IsActive);
     public Guid AttractionId { get; set; } = Guid.Empty;
     public ICollection<Visit> Visits { get; set; } = [];
     public Attraction()
@@ -79,9 +79,14 @@ public class Attraction
         Description = description;
     }
 
-    public bool TryEnter()
+    public bool HasActiveIncidentAt(DateTimeOffset currentTime)
     {
-        if (!IsActive || HasActiveIncident || RemainingCapacity == 0)
+        return Incidents.Any(i => i.IsActiveAt(currentTime));
+    }
+
+    public bool TryEnter(DateTimeOffset currentTime)
+    {
+        if (!IsActive || HasActiveIncidentAt(currentTime) || RemainingCapacity == 0)
         {
             return false;
         }

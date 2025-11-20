@@ -106,6 +106,12 @@ namespace DataAccess.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<DateTimeOffset?>("ActiveFrom")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTimeOffset?>("ActiveUntil")
+                        .HasColumnType("datetimeoffset");
+
                     b.Property<Guid?>("AttractionId")
                         .HasColumnType("uniqueidentifier");
 
@@ -121,6 +127,95 @@ namespace DataAccess.Migrations
                     b.HasIndex("AttractionId");
 
                     b.ToTable("Incidents");
+                });
+
+            modelBuilder.Entity("Domain.Maintenance", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("AttractionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<TimeSpan>("EstimatedDuration")
+                        .HasColumnType("time");
+
+                    b.Property<Guid?>("IncidentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("ScheduledStart")
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AttractionId");
+
+                    b.HasIndex("IncidentId");
+
+                    b.ToTable("Maintenances");
+                });
+
+            modelBuilder.Entity("Domain.PointTransaction", b =>
+                {
+                    b.Property<Guid>("PointTransactionId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Points")
+                        .HasColumnType("int");
+
+                    b.Property<string>("RankingStrategyName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTimeOffset>("Timestamp")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("PointTransactionId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("PointTransactions");
+                });
+
+            modelBuilder.Entity("Domain.Reward", b =>
+                {
+                    b.Property<Guid>("RewardId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Cost")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("MembershipLevelRequired")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.HasKey("RewardId");
+
+                    b.ToTable("Rewards");
                 });
 
             modelBuilder.Entity("Domain.Role", b =>
@@ -318,7 +413,34 @@ namespace DataAccess.Migrations
                 {
                     b.HasOne("Domain.Attraction", null)
                         .WithMany("Incidents")
-                        .HasForeignKey("AttractionId");
+                        .HasForeignKey("AttractionId")
+                        .OnDelete(DeleteBehavior.Cascade);
+                });
+
+            modelBuilder.Entity("Domain.Maintenance", b =>
+                {
+                    b.HasOne("Domain.Attraction", "Attraction")
+                        .WithMany()
+                        .HasForeignKey("AttractionId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.HasOne("Domain.Incident", "Incident")
+                        .WithMany("Maintenances")
+                        .HasForeignKey("IncidentId")
+                        .OnDelete(DeleteBehavior.ClientCascade);
+
+                    b.Navigation("Attraction");
+
+                    b.Navigation("Incident");
+                });
+
+            modelBuilder.Entity("Domain.PointTransaction", b =>
+                {
+                    b.HasOne("Domain.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Domain.Score", b =>
@@ -407,6 +529,11 @@ namespace DataAccess.Migrations
                     b.Navigation("Incidents");
 
                     b.Navigation("Visits");
+                });
+
+            modelBuilder.Entity("Domain.Incident", b =>
+                {
+                    b.Navigation("Maintenances");
                 });
 #pragma warning restore 612, 618
         }

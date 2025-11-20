@@ -1,0 +1,18 @@
+<div class="add-attraction-container">
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Seleccionar atracción</mat-label>
+    <mat-select [(ngModel)]="selectedAttractionId">
+      @for (a of availableAttractions; track a.attractionId) {
+        <mat-option [value]="a.attractionId">
+          {{ a.name }}
+        </mat-option>
+      })
+    </mat-select>
+  </mat-form-field>
+
+  <button mat-flat-button color="primary" [disabled]="!selectedAttractionId" (click)="addAttraction()">Añadir atracción</button>
+
+  @if (errorMessage()) {
+    <div class="error-message">{{ errorMessage() }}</div>
+  }
+</div>

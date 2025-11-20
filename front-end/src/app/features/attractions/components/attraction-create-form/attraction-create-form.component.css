@@ -1,0 +1,41 @@
+mat-card {
+    max-width: 400px;
+    margin: 2em auto;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    padding-bottom: 1rem;
+}
+
+.attraction-form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 300px;
+}
+
+mat-form-field {
+    display: block;
+}
+
+.error-message {
+  color: red;
+  padding: 2rem;;
+  text-align: center;
+}
+
+.success-message {
+  color: green;
+  padding: 2rem;
+  text-align: center;
+}
+mat-card-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+mat-card-footer {
+  display: flex;
+  justify-content: center;
+}

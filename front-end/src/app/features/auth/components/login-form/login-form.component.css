@@ -1,0 +1,21 @@
+.login-form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+}
+
+.error-message {
+  color: red;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+mat-card {
+  width: 350px;
+  padding: 16px 0;
+}
+
+.full-width {
+  width: 100%;
+}

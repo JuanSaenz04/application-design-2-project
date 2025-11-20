@@ -1,0 +1,51 @@
+<div class="reward-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Recompensas</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      @if (isLoading()) {
+        <div>Cargando recompensas...</div>
+      }
+      @else if (errorMessage()) {
+        <div class="error-message">
+          {{ errorMessage() }}
+        </div>
+      }
+      @else if (!isLoading() && !errorMessage() && rewards().length === 0) {
+        <div class="empty-message">No hay recompensas.</div>
+      }
+      @else {
+        <div class="table-container">
+          <table mat-table [dataSource]="rewards()" class="mat-elevation-z2 full-width-table">
+            <ng-container matColumnDef="name">
+              <th mat-header-cell *matHeaderCellDef>Nombre</th>
+              <td mat-cell *matCellDef="let r">{{ r.name }}</td>
+            </ng-container>
+            <ng-container matColumnDef="actions">
+              <th mat-header-cell *matHeaderCellDef>Acciones</th>
+              <td mat-cell *matCellDef="let r">
+                <button mat-stroked-button color="primary" [routerLink]="['/reward-detail', r.rewardId]">Ver</button>
+                <button mat-stroked-button color="primary" (click)="addRewardTrade(r.rewardId)">Comprar</button>
+              </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+          </table>
+        </div>
+        @if (buyingErrorMessage()) {
+          <div class="error-message">
+            {{ buyingErrorMessage() }}
+          </div>
+        }
+        @else if (successMessage()) {
+          <div>
+            {{ successMessage() }}
+          </div>
+        }
+      }
+    </mat-card-content>
+  </mat-card>
+</div>

@@ -4,6 +4,7 @@ using DataAccess.Interfaces;
 using DataAccess.Repositories;
 using DataAccess.Stores;
 using Domain;
+using Domain.Enums;
 using Services.Interfaces;
 using Services.RankingStrategies;
 
@@ -17,6 +18,8 @@ public class RankingServiceTests
     private IRepository<Visit> _visitRepository = null!;
     private IRepository<User> _userRepository = null!;
     private IRepository<Score> _scoreRepository = null!;
+    private IRepository<PointTransaction> _transactionRepository = null!;
+    private IAppSettingStore _appSettingStore = null!;
     private ITimeService _timeService = null!;
     private IRankingStrategyProvider _strategyProvider = null!;
     private RankingService _rankingService = null!;
@@ -40,10 +43,11 @@ public class RankingServiceTests
         _visitRepository = new VisitRepository(_context);
         _userRepository = new UserRepository(_context);
         _scoreRepository = new ScoreRepository(_context);
-        var store = new AppSettingStore(_context);
+        _transactionRepository = new PointTransactionRepository(_context);
+        _appSettingStore = new AppSettingStore(_context);
 
-        _timeService = new TimeService(store);
-        var appSettingStore = new AppSettingStore(_context);
+        _timeService = new TimeService(_appSettingStore);
+        _timeService.SetCurrentTime(new DateTimeOffset(2023, 1, 1, 12, 0, 0, TimeSpan.Zero));
         var strategies = new List<IRankingStrategy>
         {
             new PointsPerAttractionStrategy(),
@@ -51,12 +55,13 @@ public class RankingServiceTests
             new PointsPerComboStrategy()
         };
         var strategyRegistry = new RankingStrategyRegistry(strategies);
-        _strategyProvider = new RankingStrategyProvider(appSettingStore, strategyRegistry);
+        _strategyProvider = new RankingStrategyProvider(_appSettingStore, strategyRegistry);
 
         _rankingService = new RankingService(
             _scoreRepository,
             _visitRepository,
             _userRepository,
+            _transactionRepository,
             _timeService,
             _strategyProvider);
     }
@@ -258,5 +263,63 @@ public class RankingServiceTests
         _rankingService.SetRankingStrategy("PointsPerSpecialEvent");
 
         Assert.IsTrue(_visitRepository.GetAll().All(v => v.AccountedForPoints));
+    }
+
+    [TestMethod]
+    public void UpdateUserRankings_ShouldAddNewTransactions()
+    {
+        Add10Users();
+        var users = _userRepository.GetAll().ToList();
+
+        var now = _timeService.CurrentTime;
+        foreach (var user in users)
+        {
+            var ticket = new Ticket() { OwnerId = user.UserId, VisitDate = now };
+            var visit = new Visit(now.AddMinutes(-30), now, new Attraction() { Type = AttractionType.RollerCoaster }, ticket, user);
+            _visitRepository.Add(visit);
+        }
+
+        // Each user has one visit worth 20 points
+        _visitRepository.Save();
+
+        // First call to populate scores
+        _rankingService.GetTop10RankedVisitors();
+
+        var transactions = _transactionRepository.GetAll().ToList();
+        Assert.AreEqual(10, transactions.Count);
+        Assert.IsTrue(transactions.All(t => t.Points == 20));
+    }
+
+    [TestMethod]
+    public void UpdateUserRanking_ShouldAddNewTransactionsWithTimeServiceTime()
+    {
+        Add10Users();
+        var users = _userRepository.GetAll().ToList();
+
+        var now = _timeService.CurrentTime;
+        foreach (var user in users)
+        {
+            var ticket = new Ticket() { OwnerId = user.UserId, VisitDate = now };
+            var visit = new Visit(now.AddMinutes(-30), now, new Attraction() { Type = AttractionType.RollerCoaster }, ticket, user);
+            _visitRepository.Add(visit);
+        }
+
+        // Each user has one visit worth 20 points
+        _visitRepository.Save();
+
+        // First call to populate scores
+        _rankingService.GetTop10RankedVisitors();
+
+        var transactions = _transactionRepository.GetAll().ToList();
+        Assert.AreEqual(10, transactions.Count);
+        Assert.IsTrue(transactions.All(t => t.Timestamp == now));
+    }
+
+    [TestMethod]
+    public void SetRankingStrategy_IfInvalidStrategyWasSet_ShouldNotThrow()
+    {
+        _appSettingStore.SetValue("ActiveRankingStrategy", "InvalidStrategyName");
+
+        _rankingService.SetRankingStrategy("PointsPerAttraction");
     }
 }

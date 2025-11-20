@@ -1,0 +1,27 @@
+<div>
+    @if (availableStrategies$ | async; as strategies) {
+        <p>La estrategia activa actual es <strong>{{ strategies.activeStrategy }}</strong></p>
+        <form (ngSubmit)="onSubmit()">
+            @for (strategy of strategies.availableStrategies; track strategy) {
+                <div>
+                    <input 
+                        type="radio" 
+                        name="strategy" 
+                        [value]="strategy"
+                        [(ngModel)]="selectedStrategy"
+                    />
+                    <label>{{ strategy }}</label>
+                </div>
+            }
+            <button type="submit">Save</button>
+        </form>
+        @if (successMessage()) {
+            <div class="success-message">{{ successMessage() }}</div>
+        }
+        @if (errorMessage()) {
+            <div class="error-message">{{ errorMessage() }}</div>
+        }
+    } @else {
+        <p>Loading strategies...</p>
+    }
+</div>

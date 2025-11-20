@@ -1,4 +1,5 @@
 ﻿using Domain;
+using Domain.Enums;
 using Services.RankingStrategies;
 
 namespace Services.Test.RankingStrategiesTests;
@@ -106,7 +107,10 @@ public class PointsPerComboStrategyTests
             // Visitors 4-10: No visits --> 0 points
         };
 
-        var topVisitors = _strategy.ComputePoints(visits);
+        var transactions = _strategy.ComputePoints(visits);
+        var topVisitors = transactions
+            .GroupBy(t => t.UserId)
+            .ToDictionary(g => g.Key, g => g.Sum(t => t.Points));
 
         var expectedPoints = new Dictionary<Guid, int>
         {
@@ -115,7 +119,7 @@ public class PointsPerComboStrategyTests
             { _testVisitors[2].UserId, 0 }
         };
 
-        Assert.AreEqual(3, topVisitors.Count);
+        Assert.AreEqual(2, topVisitors.Count);
         Assert.IsTrue(topVisitors.All(tp => expectedPoints.ContainsKey(tp.Key) && expectedPoints[tp.Key] == tp.Value));
     }
 
@@ -142,5 +146,23 @@ public class PointsPerComboStrategyTests
 
         // Visit 3 should be marked as accounted for points since it can't form any combo
         Assert.IsTrue(visits[2].AccountedForPoints);
+    }
+
+    [TestMethod]
+    public void ComputePoints_ShouldReturnTransactionsWithProperStrategyName()
+    {
+        var now = DateTimeOffset.Now;
+
+        var visits = new List<Visit>
+        {
+            // Visitor 1: 2 visits in combo window --> 5 points
+            CreateVisit(_testVisitors[0], AttractionType.RollerCoaster, now, true),
+            CreateVisit(_testVisitors[0], AttractionType.InteractiveZone, now.AddMinutes(1)),
+            CreateVisit(_testVisitors[0], AttractionType.InteractiveZone, now.AddHours(1)),
+        };
+
+        var transactions = _strategy.ComputePoints(visits);
+
+        Assert.IsTrue(transactions.All(t => t.RankingStrategyName == _strategy.Name));
     }
 }

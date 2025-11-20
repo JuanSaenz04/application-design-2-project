@@ -1,0 +1,33 @@
+.full-width-table {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.incident-container {
+  margin-top: 8px;
+}
+
+.error-message {
+  color: red;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+mat-card-header {
+  display: flex;
+  justify-content: center;
+}
+
+.empty-message {
+  text-align: center;
+  margin: 20px 0;
+  color: #666;
+}
+
+/* Ensure compact rendering when embedded inside other views */
+mat-card {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+

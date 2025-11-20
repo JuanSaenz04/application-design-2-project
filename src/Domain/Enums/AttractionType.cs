@@ -1,4 +1,4 @@
-namespace Domain;
+namespace Domain.Enums;
 
 /// <summary>
 /// Represents the different types of attractions available.

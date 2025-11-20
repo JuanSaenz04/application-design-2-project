@@ -1,0 +1,36 @@
+<div class="ticket-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Comprar Ticket</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <form class="ticket-form" (ngSubmit)="onTicketCreate()" #ticketForm="ngForm">
+        <mat-form-field appearance="fill">
+          <mat-label>Fecha de Visita</mat-label>
+          <input matInput [matDatepicker]="picker" [(ngModel)]="ticket.visitDate" name="visitDate">
+          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+        <mat-label>Eventos: </mat-label>
+        <mat-select [(ngModel)]="ticket.eventId" (selectionChange)="onEventChange($event)" name="events">
+          <mat-option [value]="null">(Entrada General)</mat-option>
+          @for (event of availableEvents; track event.eventId) {
+            <mat-option [value]="event.eventId">
+              {{ event.name }}
+            </mat-option>
+          }
+        </mat-select>
+
+        @if (errorMessage()) {
+          <div class="error-message">{{ errorMessage() }}</div>
+        }
+
+        @if (successMessage()) {
+          <div class="success-message">{{ successMessage() }}</div>
+        }
+
+        <button mat-raised-button color="primary" type="submit">Comprar</button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>>

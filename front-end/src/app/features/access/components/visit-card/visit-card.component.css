@@ -1,0 +1,11 @@
+mat-card {
+  margin: 10px;
+  transition: transform 0.2s;
+  max-width: 300px;
+  cursor: pointer;
+}
+
+mat-card.selected {
+  border: 2px solid blue;
+  transform: scale(1.02);
+}
