@@ -4,6 +4,7 @@ using DataAccess.Helpers;
 using DataAccess.Interfaces;
 using DataAccess.Repositories;
 using Domain;
+using Domain.Enums;
 using DTOs.Request.Reward;
 using Microsoft.Extensions.Logging.Abstractions;
 using Services.Exceptions;
@@ -26,7 +27,7 @@ public class PointTransactionServiceTests
 
     private Guid AddTestTransactions()
     {
-        var user1 = new User("Alice", "Smith", "alice@example.com", "Password123");
+        var user1 = new User("Alice", "Smith", "alice@example.com", "Password123") { MembershipLevel = MembershipLevel.Standard };
         var user2 = new User("Bob", "Johnson", "bob@example.com", "Password456");
 
         _userRepository.Add(user1);
@@ -91,7 +92,7 @@ public class PointTransactionServiceTests
 
         var mapper = mapperConfig.CreateMapper();
 
-        _transactionService = new PointTransactionService(_transactionsRepository, _rewardsRepository, mapper);
+        _transactionService = new PointTransactionService(_transactionsRepository, _rewardsRepository, _userRepository, mapper);
         _rewardService = new RewardService(_rewardsRepository, mapper);
     }
 
@@ -130,7 +131,7 @@ public class PointTransactionServiceTests
             Description = "Get a free coffee at our cafe.",
             Cost = 150,
             Quantity = 10,
-            MembershipLevelRequired = "Premium"
+            MembershipLevelRequired = "Standard"
         });
 
         var dto = new RewardIdDTO()
@@ -164,6 +165,31 @@ public class PointTransactionServiceTests
     }
 
     [TestMethod]
+    public void AddRewardTrade_WhenUserDoesNotExist_ShouldThrowException()
+    {
+        var user1Id = Guid.NewGuid();
+
+        var rewardId = _rewardService.AddReward(new RewardCreationDTO()
+        {
+            Name = "Free Coffee",
+            Description = "Get a free coffee at our cafe.",
+            Cost = 1,
+            Quantity = 2,
+            MembershipLevelRequired = "Standard"
+        });
+
+        var dto = new RewardIdDTO()
+        {
+            RewardId = rewardId
+        };
+
+        Assert.ThrowsException<NotFoundException<User>>(() =>
+        {
+            _transactionService.AddRewardTrade(user1Id, dto);
+        });
+    }
+
+    [TestMethod]
     public void AddRewardTrade_WhenRewardQuantityIsZero_ShouldThrowException()
     {
         var rewardId = _rewardService.AddReward(new RewardCreationDTO()
@@ -172,7 +198,7 @@ public class PointTransactionServiceTests
             Description = "Get a free coffee at our cafe.",
             Cost = 150,
             Quantity = 0,
-            MembershipLevelRequired = "Premium"
+            MembershipLevelRequired = "Standard"
         });
 
         var dto = new RewardIdDTO()
@@ -197,7 +223,7 @@ public class PointTransactionServiceTests
             Description = "Get a free coffee at our cafe.",
             Cost = 151,
             Quantity = 2,
-            MembershipLevelRequired = "Premium"
+            MembershipLevelRequired = "Standard"
         });
 
         var dto = new RewardIdDTO()
@@ -214,6 +240,31 @@ public class PointTransactionServiceTests
     }
 
     [TestMethod]
+    public void AddRewardTrade_WhenUserDoesNotHaveMembershipLevelRequired_ShouldThrowException()
+    {
+        var rewardId = _rewardService.AddReward(new RewardCreationDTO()
+        {
+            Name = "Free Coffee",
+            Description = "Get a free coffee at our cafe.",
+            Cost = 1,
+            Quantity = 2,
+            MembershipLevelRequired = "Premium"
+        });
+
+        var dto = new RewardIdDTO()
+        {
+            RewardId = rewardId
+        };
+
+        var user1Id = AddTestTransactions();
+
+        Assert.ThrowsException<InsufficientMembershipException>(() =>
+        {
+            _transactionService.AddRewardTrade(user1Id, dto);
+        });
+    }
+
+    [TestMethod]
     public void AddRewardTrade_ShouldSubstractOneToRewardQuantity()
     {
         var rewardId = _rewardService.AddReward(new RewardCreationDTO()
@@ -222,7 +273,7 @@ public class PointTransactionServiceTests
             Description = "Get a free coffee at our cafe.",
             Cost = 98,
             Quantity = 2,
-            MembershipLevelRequired = "Premium"
+            MembershipLevelRequired = "Standard"
         });
 
         var dto = new RewardIdDTO()

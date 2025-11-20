@@ -8,7 +8,7 @@ using Services.Interfaces;
 
 namespace Services;
 
-public class PointTransactionService(IRepository<PointTransaction> transactionRepository, IRepository<Reward> rewardRepository, IMapper mapper) : IPointTransactionService
+public class PointTransactionService(IRepository<PointTransaction> transactionRepository, IRepository<Reward> rewardRepository, IRepository<User> userRepository, IMapper mapper) : IPointTransactionService
 {
     public GetPointTransactionsResponseDTO GetTransactionsForUser(Guid userId)
     {
@@ -24,6 +24,7 @@ public class PointTransactionService(IRepository<PointTransaction> transactionRe
     public Guid AddRewardTrade(Guid userId, RewardIdDTO dto)
     {
         var reward = rewardRepository.GetById(dto.RewardId) ?? throw new NotFoundException<Reward>(dto.RewardId);
+        var user = userRepository.GetById(userId) ?? throw new NotFoundException<User>(userId);
         if (reward.Quantity == 0)
         {
             throw new NoRewardsLeftException();
@@ -33,6 +34,11 @@ public class PointTransactionService(IRepository<PointTransaction> transactionRe
         if (userPoints < reward.Cost)
         {
             throw new NotEnoughPointsException();
+        }
+
+        if (user.MembershipLevel < reward.MembershipLevelRequired)
+        {
+            throw new InsufficientMembershipException();
         }
 
         var transaction = new PointTransaction
