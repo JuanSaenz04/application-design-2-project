@@ -9,6 +9,8 @@ import {ErrorResponse} from '../../../../models/error.model';
 import { RewardSummaryDTO } from '../../models/reward.model';
 import {RouterLink} from '@angular/router';
 import { ErrorMessageService } from '../../../../core/services/error-message.service';
+import { RankingService } from '../../../ranking/services/ranking.service';
+import { catchError, of, switchMap } from 'rxjs';
 
 @Component({
   selector: 'app-reward-summary',
@@ -38,6 +40,7 @@ export class RewardSummaryComponent implements OnInit {
 
   private rewardService = inject(RewardService);
   private errorMessageService = inject(ErrorMessageService);
+  private rankingService = inject(RankingService);
 
   ngOnInit() {
     this.loadRewards();
@@ -64,11 +67,14 @@ export class RewardSummaryComponent implements OnInit {
   }
 
   addRewardTrade(rewardId: string) {
-    this.rewardService.addRewardTrade({ rewardId: rewardId }).subscribe({
-      next: () => {
-        this.successMessage.set(`Recompensa con ID: ${rewardId} comprada exitosamente`);
-        this.buyingErrorMessage.set(null);
-      },
+    this.rankingService.getScoreboard().pipe(
+        catchError(() => of(null)), // Ignore the result, we just call this to ensure the scoreboard is up to date
+        switchMap(() => this.rewardService.addRewardTrade({ rewardId: rewardId }))
+    ).subscribe({
+        next: () => {
+            this.successMessage.set(`Recompensa con ID: ${rewardId} comprada exitosamente`);
+            this.buyingErrorMessage.set(null);
+        },
       error: (error: HttpErrorResponse) => {
         const errorResponse: ErrorResponse = error.error;
         if (error.status === 409) {
@@ -92,6 +98,6 @@ export class RewardSummaryComponent implements OnInit {
         }
         this.successMessage.set(null);
       }
-    });
+    })
   }
 }
